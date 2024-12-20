@@ -45,7 +45,7 @@ const WorkoutGenerator: React.FC = () => {
     <div className="rounded-lg bg-white p-4 shadow-lg dark:bg-gray-800">
       <div className="mb-4 grid gap-4 sm:grid-cols-3">
         <Select value={focus} onValueChange={(val) => setFocus(val as WorkoutFocus)}>
-          <SelectTrigger className="w-full dark:border-gray-600 dark:bg-gray-700 text-light-white">
+          <SelectTrigger className="text-light-white w-full dark:border-gray-600 dark:bg-gray-700">
             <SelectValue placeholder="Select Focus" />
           </SelectTrigger>
           <SelectContent>
@@ -58,7 +58,7 @@ const WorkoutGenerator: React.FC = () => {
         </Select>
 
         <Select value={type} onValueChange={(val) => setType(val as WorkoutType)}>
-          <SelectTrigger className="w-full dark:border-gray-600 dark:bg-gray-700 text-light-white">
+          <SelectTrigger className="text-light-white w-full dark:border-gray-600 dark:bg-gray-700">
             <SelectValue placeholder="Select Workout Type" />
           </SelectTrigger>
           <SelectContent>
@@ -70,11 +70,8 @@ const WorkoutGenerator: React.FC = () => {
           </SelectContent>
         </Select>
 
-        <Select
-          value={targetTime.toString()}
-          onValueChange={(val) => setTargetTime(Number(val))}
-        >
-          <SelectTrigger className="w-full dark:border-gray-600 dark:bg-gray-700 text-light-white">
+        <Select value={targetTime.toString()} onValueChange={(val) => setTargetTime(Number(val))}>
+          <SelectTrigger className="text-light-white w-full dark:border-gray-600 dark:bg-gray-700">
             <SelectValue placeholder="Select Time/Reps" />
           </SelectTrigger>
           <SelectContent>
@@ -107,7 +104,7 @@ const WorkoutGenerator: React.FC = () => {
               const unit = isCalories ? 'calories' : 'reps'
               return (
                 <li key={index} className="flex items-center gap-3 dark:text-gray-200">
-                  <Icon className="h-5 w-5 text-primary-500 dark:text-primary-400" />
+                  <Icon className="text-primary-500 dark:text-primary-400 h-5 w-5" />
                   <span>
                     {movement.units} {unit} {movement.exercise.name}
                   </span>

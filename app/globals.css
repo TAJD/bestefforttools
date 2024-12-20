@@ -1,9 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
-  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-family: 'Lato', Arial, Helvetica, sans-serif;
 }
 
 @layer base {
@@ -63,7 +65,7 @@ body {
     @apply bg-background text-foreground;
   }
   .dark body {
-    @apply bg-dark-background text-dark-foreground;
+    @apply text-dark-foreground bg-dark-background;
   }
   .text-dark-background {
     color: var(--dark-background);

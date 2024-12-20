@@ -6,7 +6,9 @@ export default function Page() {
     <>
       <Header />
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
-        <h1 className="mb-8 text-3xl font-bold border p-2 rounded-lg text-light-white bg-gray-800 shadow-md">Timer</h1>
+        <h1 className="text-light-white mb-8 rounded-lg border bg-gray-800 p-2 text-3xl font-bold shadow-md">
+          Timer
+        </h1>
         <WorkoutTimerApp />
       </div>
     </>

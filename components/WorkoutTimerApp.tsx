@@ -193,13 +193,7 @@ const TimerControls: React.FC<{
   onReset: () => void
   isRunning: boolean
   onNotificationToggle: () => void
-}> = ({
-  onStart,
-  onStop,
-  onReset,
-  isRunning,
-  onNotificationToggle,
-}) => (
+}> = ({ onStart, onStop, onReset, isRunning, onNotificationToggle }) => (
   <div className="flex space-x-4">
     <Button variant="outline" onClick={onStart} disabled={isRunning}>
       <Play />
@@ -263,12 +257,11 @@ const RepCounter: React.FC<{
     <button
       onClick={onCount}
       disabled={!isTimerRunning}
-      className={`h-20 w-20 rounded-full text-2xl font-bold transition-all
-        ${
-          isTimerRunning
-            ? 'bg-red-500 text-white hover:bg-red-600 active:scale-95 dark:bg-red-600 dark:hover:bg-red-700'
-            : 'cursor-not-allowed bg-gray-300 dark:bg-gray-700'
-        }`}
+      className={`h-20 w-20 rounded-full text-2xl font-bold transition-all ${
+        isTimerRunning
+          ? 'bg-red-500 text-white hover:bg-red-600 active:scale-95 dark:bg-red-600 dark:hover:bg-red-700'
+          : 'cursor-not-allowed bg-gray-300 dark:bg-gray-700'
+      }`}
       title={isTimerRunning ? 'Click to count rep' : 'Start timer to count reps'}
     >
       {count}
@@ -313,8 +306,7 @@ const WorkoutTimerApp: React.FC = () => {
 
   // Request notification permission on mount
   useEffect(() => {
-    const checkNotificationPermission = async () => {
-    }
+    const checkNotificationPermission = async () => {}
     checkNotificationPermission()
   }, [])
 
@@ -586,13 +578,11 @@ const WorkoutTimerApp: React.FC = () => {
           <button
             key={mode}
             onClick={() => setTimerMode(mode as typeof timerMode)}
-            className={`flex w-full items-center justify-center rounded p-2
-              ${
-                timerMode === mode
-                  ? 'bg-blue-500 text-white dark:bg-blue-600'
-                  : 'bg-gray-200 dark:bg-gray-700 dark:text-gray-200'
-              }
-              transition-opacity hover:opacity-90`}
+            className={`flex w-full items-center justify-center rounded p-2 ${
+              timerMode === mode
+                ? 'bg-blue-500 text-white dark:bg-blue-600'
+                : 'bg-gray-200 dark:bg-gray-700 dark:text-gray-200'
+            } transition-opacity hover:opacity-90`}
           >
             <Icon className="mr-2 h-4 w-4" /> {label}
           </button>
