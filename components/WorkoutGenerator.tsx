@@ -10,6 +10,14 @@ import {
   WORKOUT_CONFIG,
 } from '@/lib/workoutGenerator'
 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
 const WorkoutGenerator: React.FC = () => {
   const [focus, setFocus] = useState<WorkoutFocus>(
     WORKOUT_CONFIG.focusOptions[0].value as WorkoutFocus
@@ -36,47 +44,53 @@ const WorkoutGenerator: React.FC = () => {
   return (
     <div className="rounded-lg bg-white p-4 shadow-lg dark:bg-gray-800">
       <div className="mb-4 grid gap-4 sm:grid-cols-3">
-        <select
-          value={focus}
-          onChange={(e) => setFocus(e.target.value as WorkoutFocus)}
-          className="rounded border p-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-        >
-          {WORKOUT_CONFIG.focusOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+        <Select value={focus} onValueChange={(val) => setFocus(val as WorkoutFocus)}>
+          <SelectTrigger className="w-full dark:border-gray-600 dark:bg-gray-700 text-light-white">
+            <SelectValue placeholder="Select Focus" />
+          </SelectTrigger>
+          <SelectContent>
+            {WORKOUT_CONFIG.focusOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
-        <select
-          value={type}
-          onChange={(e) => setType(e.target.value as WorkoutType)}
-          className="rounded border p-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-        >
-          {WORKOUT_CONFIG.typeOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+        <Select value={type} onValueChange={(val) => setType(val as WorkoutType)}>
+          <SelectTrigger className="w-full dark:border-gray-600 dark:bg-gray-700 text-light-white">
+            <SelectValue placeholder="Select Workout Type" />
+          </SelectTrigger>
+          <SelectContent>
+            {WORKOUT_CONFIG.typeOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
-        <select
-          value={targetTime}
-          onChange={(e) => setTargetTime(Number(e.target.value))}
-          className="rounded border p-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+        <Select
+          value={targetTime.toString()}
+          onValueChange={(val) => setTargetTime(Number(val))}
         >
-          {type === 'totalreps'
-            ? WORKOUT_CONFIG.totalRepsOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))
-            : WORKOUT_CONFIG.timeOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-        </select>
+          <SelectTrigger className="w-full dark:border-gray-600 dark:bg-gray-700 text-light-white">
+            <SelectValue placeholder="Select Time/Reps" />
+          </SelectTrigger>
+          <SelectContent>
+            {type === 'totalreps'
+              ? WORKOUT_CONFIG.totalRepsOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value.toString()}>
+                    {option.label}
+                  </SelectItem>
+                ))
+              : WORKOUT_CONFIG.timeOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value.toString()}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+          </SelectContent>
+        </Select>
       </div>
 
       {workout && (
