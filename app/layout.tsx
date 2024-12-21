@@ -3,6 +3,7 @@ import { Lato } from 'next/font/google'
 import './globals.css'
 import { Footer } from '@/components/Footer'
 import Header from '@/components/Header'
+import { Toaster } from '@/components/ui/toaster'
 
 const geistSans = Lato({
   weight: '400',
@@ -51,6 +52,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Toaster />
       </body>
     </html>
   )
