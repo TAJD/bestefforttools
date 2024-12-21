@@ -4,15 +4,17 @@ import { LucideIcon } from 'lucide-react'
 export type WorkoutFocus = 'total' | 'lower' | 'upper'
 export type WorkoutType = 'couplet' | 'triplet' | 'totalreps'
 export type ExerciseModality = 'time' | 'reps' | 'calories'
+export type Equipment = 'Dumbbell' | 'Kettlebell' | 'Barbell' | 'Body weight' | 'Assualt bike' | 'Rower' | 'Ski-erg' | 'Medicine ball' | 'Roller'
 
 export interface Exercise {
   name: string
   type: WorkoutFocus[]
   modality: ExerciseModality
-  timePerUnit: number // seconds per rep/calorie
-  minUnits?: number // minimum reps/cals
-  maxUnits?: number // maximum reps/cals
-  icon: LucideIcon // Add icon field
+  timePerUnit: number
+  minUnits?: number
+  maxUnits?: number
+  icon: LucideIcon
+  equipment?: Equipment
 }
 
 export interface TimeOption {
@@ -41,6 +43,17 @@ export const WORKOUT_CONFIG = {
     { value: 100, label: '100 reps' },
     { value: 120, label: '120 reps' },
   ],
+  equipmentOptions: [
+    { value: 'Body weight', label: 'Body Weight' },
+    { value: 'Dumbbell', label: 'Dumbbells' },
+    { value: 'Kettlebell', label: 'Kettlebells' },
+    { value: 'Barbell', label: 'Barbells' },
+    { value: 'Assualt bike', label: 'Assault Bike' },
+    { value: 'Rower', label: 'Rower' },
+    { value: 'Ski-erg', label: 'Ski Erg' },
+    { value: 'Medicine ball', label: 'Medicine Ball' },
+    { value: 'Roller', label: 'Roller' },
+  ],
 } as const
 
 export const EXERCISES: Exercise[] = [
@@ -52,6 +65,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 5,
     maxUnits: 20,
     icon: ArrowDownUp,
+    equipment: 'Body weight',
   },
   {
     name: 'Bicep Curls',
@@ -61,6 +75,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 8,
     maxUnits: 20,
     icon: Dumbbell,
+    equipment: 'Dumbbell',
   },
   {
     name: 'Air Squats',
@@ -70,6 +85,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 10,
     maxUnits: 30,
     icon: Dumbbell,
+    equipment: 'Dumbbell',
   },
   {
     name: 'Burpees',
@@ -79,6 +95,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 5,
     maxUnits: 15,
     icon: ArrowDownUp,
+    equipment: 'Body weight',
   },
   {
     name: 'Rower',
@@ -88,6 +105,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 8,
     maxUnits: 20,
     icon: Waves,
+    equipment: 'Rower',
   },
   {
     name: 'Assualt Bike',
@@ -97,6 +115,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 8,
     maxUnits: 20,
     icon: Bike,
+    equipment: 'Assualt bike',
   },
   {
     name: 'Ski-erg',
@@ -106,6 +125,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 8,
     maxUnits: 20,
     icon: MountainSnow,
+    equipment: 'Ski-erg',
   },
   {
     name: 'Kettlebell Swings',
@@ -115,6 +135,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 6,
     maxUnits: 12,
     icon: Dumbbell,
+    equipment: 'Kettlebell',
   },
   {
     name: 'Box Jumps',
@@ -124,6 +145,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 5,
     maxUnits: 15,
     icon: ArrowDownUp,
+    equipment: 'Body weight',
   },
   {
     name: 'Wall Balls',
@@ -133,6 +155,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 5,
     maxUnits: 15,
     icon: ArrowDownUp,
+    equipment: 'Medicine ball',
   },
   {
     name: 'Dumbbell Snatch',
@@ -142,6 +165,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 5,
     maxUnits: 15,
     icon: Dumbbell,
+    equipment: 'Dumbbell',
   },
   {
     name: 'Lunges',
@@ -151,6 +175,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 10,
     maxUnits: 20,
     icon: ArrowDownUp,
+    equipment: 'Body weight',
   },
   {
     name: 'Kettlebell cleans',
@@ -160,6 +185,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 5,
     maxUnits: 8,
     icon: Dumbbell,
+    equipment: 'Kettlebell',
   },
   {
     name: 'Goblet Squats',
@@ -169,13 +195,55 @@ export const EXERCISES: Exercise[] = [
     minUnits: 5,
     maxUnits: 12,
     icon: Dumbbell,
+    equipment: 'Kettlebell',
   },
+  {
+    name: 'Roll outs',
+    type: ['upper', 'total', 'lower'],
+    modality: 'reps',
+    timePerUnit: 10,
+    minUnits: 2,
+    maxUnits: 5,
+    icon: ArrowDownUp,
+    equipment: 'Roller'
+  },
+  {
+    name: 'Rows',
+    type: ['upper'],
+    modality: 'reps',
+    timePerUnit: 3,
+    minUnits: 5,
+    maxUnits: 12,
+    icon: Dumbbell,
+    equipment: 'Dumbbell',
+  },
+  {
+    name: 'Push Press',
+    type: ['upper'],
+    modality: 'reps',
+    timePerUnit: 3,
+    minUnits: 5,
+    maxUnits: 12,
+    icon: Dumbbell,
+    equipment: 'Dumbbell',
+  },
+  {
+    name: 'Deadlifts',
+    type: ['lower', 'total'],
+    modality: 'reps',
+    timePerUnit: 4,
+    minUnits: 5,
+    maxUnits: 12,
+    icon: Dumbbell,
+    equipment: 'Dumbbell',
+  }
 ]
 
 export interface WorkoutGenConfig {
   focus: WorkoutFocus
   targetTime: number // in seconds
   type: WorkoutType
+  availableEquipment: Equipment[] // Add this line
 }
 
 export interface WorkoutMovement {
@@ -204,10 +272,19 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     return selected
   }
 
-  if (config.type === 'totalreps') {
-    const availableExercises = EXERCISES.filter(
+  // Update exercise filtering to include equipment
+  const filterExercises = (exercises: Exercise[]) => {
+    return exercises.filter(
       (ex) =>
-        ex.type.includes(config.focus) && (ex.modality === 'reps' || ex.modality === 'calories')
+        ex.type.includes(config.focus) &&
+        (config.availableEquipment.length === 0 || // If no equipment selected, show all
+          (ex.equipment && config.availableEquipment.includes(ex.equipment)))
+    )
+  }
+
+  if (config.type === 'totalreps') {
+    const availableExercises = filterExercises(
+      EXERCISES.filter((ex) => ex.modality === 'reps' || ex.modality === 'calories')
     )
 
     const numExercises = Math.min(
@@ -241,7 +318,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   }
 
   // For couplet/triplet workouts
-  const availableExercises = EXERCISES.filter((ex) => ex.type.includes(config.focus))
+  const availableExercises = filterExercises(EXERCISES)
 
   // Check if we have enough exercises
   if (availableExercises.length === 0) {

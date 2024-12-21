@@ -8,6 +8,7 @@ import {
   WorkoutType,
   GeneratedWorkout,
   WORKOUT_CONFIG,
+  Equipment,
 } from '@/lib/workoutGenerator'
 
 import {
@@ -18,25 +19,31 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 
+import { Checkbox } from "@/components/ui/checkbox"
+import { ChevronDown, ChevronUp } from 'lucide-react'
+
 const WorkoutGenerator: React.FC = () => {
   const [focus, setFocus] = useState<WorkoutFocus>(
     WORKOUT_CONFIG.focusOptions[0].value as WorkoutFocus
   )
   const [type, setType] = useState<WorkoutType>(WORKOUT_CONFIG.typeOptions[0].value as WorkoutType)
-  const [targetTime, setTargetTime] = useState(WORKOUT_CONFIG.timeOptions[1].value) // Default to medium
+  const [targetTime, setTargetTime] = useState(WORKOUT_CONFIG.timeOptions[1].value) 
   const [workout, setWorkout] = useState<GeneratedWorkout | null>(null)
+  const [selectedEquipment, setSelectedEquipment] = useState<Equipment[]>(
+    WORKOUT_CONFIG.equipmentOptions.map(option => option.value)
+  )
+  const [showEquipment, setShowEquipment] = useState(false)
 
   const generateNewWorkout = useCallback(() => {
     const config = {
       focus,
       type,
-      // If totalreps type, use the number directly as target, otherwise convert minutes to seconds
       targetTime: type === 'totalreps' ? targetTime : targetTime * 60,
+      availableEquipment: selectedEquipment,
     }
     setWorkout(generateWorkout(config))
-  }, [focus, type, targetTime])
+  }, [focus, type, targetTime, selectedEquipment])
 
-  // Add useEffect to generate workout when options change
   useEffect(() => {
     generateNewWorkout()
   }, [generateNewWorkout])
@@ -88,6 +95,41 @@ const WorkoutGenerator: React.FC = () => {
                 ))}
           </SelectContent>
         </Select>
+      </div>
+
+      <div className="mb-4">
+        <button
+          onClick={() => setShowEquipment(!showEquipment)}
+          className="flex items-center gap-2 text-sm font-medium hover:text-gray-700"
+        >
+          {showEquipment ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          Available Equipment ({selectedEquipment.length})
+        </button>
+        
+        {showEquipment && (
+          <div className="mt-2 p-4 bg-gray-50 rounded-lg border border-gray-100 dark:bg-gray-700/50 dark:border-gray-600">
+            <div className="flex flex-wrap gap-4">
+              {WORKOUT_CONFIG.equipmentOptions.map((equipment) => (
+                <div key={equipment.value} className="flex items-center space-x-2">
+                  <Checkbox
+                    id={equipment.value}
+                    checked={selectedEquipment.includes(equipment.value)}
+                    onCheckedChange={(checked) => {
+                      setSelectedEquipment((prev) =>
+                        checked
+                          ? [...prev, equipment.value]
+                          : prev.filter((item) => item !== equipment.value)
+                      )
+                    }}
+                  />
+                  <label htmlFor={equipment.value} className="text-sm">
+                    {equipment.label}
+                  </label>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {workout && (
