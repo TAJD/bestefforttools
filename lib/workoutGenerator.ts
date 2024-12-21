@@ -265,7 +265,7 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 20,
     icon: ArrowDownUp,
     equipment: 'Body weight',
-  }
+  },
 ]
 
 export interface WorkoutGenConfig {
