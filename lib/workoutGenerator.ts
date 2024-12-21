@@ -87,7 +87,7 @@ export const EXERCISES: Exercise[] = [
     equipment: 'Dumbbell',
   },
   {
-    name: 'Air Squats',
+    name: 'Squats',
     type: ['lower', 'total'],
     modality: 'reps',
     timePerUnit: 2,
@@ -246,6 +246,26 @@ export const EXERCISES: Exercise[] = [
     icon: Dumbbell,
     equipment: 'Dumbbell',
   },
+  {
+    name: 'Thrusters',
+    type: ['total', 'upper', 'lower'],
+    modality: 'reps',
+    timePerUnit: 4,
+    minUnits: 5,
+    maxUnits: 12,
+    icon: Dumbbell,
+    equipment: 'Dumbbell',
+  },
+  {
+    name: 'Mountain climbers',
+    type: ['total'],
+    modality: 'reps',
+    timePerUnit: 2,
+    minUnits: 10,
+    maxUnits: 20,
+    icon: ArrowDownUp,
+    equipment: 'Body weight',
+  }
 ]
 
 export interface WorkoutGenConfig {
