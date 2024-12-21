@@ -8,9 +8,34 @@ const geistSans = Lato({
   subsets: ['latin'],
 })
 
+
+const descriptionContent = 'Tools for giving your best effort'
+
 export const metadata: Metadata = {
   title: 'Best effort tools',
-  description: 'Tools to help you give your best effort',
+  description: descriptionContent,
+  openGraph: {
+    title: 'Best effort tools',
+    description: descriptionContent,
+    url: 'https://bestefforttools.com',
+    siteName: 'Best effort tools',
+    images: [
+      {
+        url: '/dumbell.png',
+        width: 1200,
+        height: 1200,
+        alt: 'Best effort tools preview',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Best effort tools',
+    description: descriptionContent,
+    images: ['/dumbell.png'],
+  },
 }
 
 export default function RootLayout({
