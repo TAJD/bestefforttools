@@ -24,10 +24,8 @@ export default function Header() {
             <NavigationMenuItem key={href}>
               <Link href={href} legacyBehavior passHref>
                 <NavigationMenuLink
-                  className={`rounded-lg border border-powder/20 p-2 ${navigationMenuTriggerStyle()} ${
-                    pathname === href
-                      ? 'bg-paynes text-powder'
-                      : 'bg-celeste text-paynes hover:bg-celeste/80'
+                  className={`rounded-lg border border-powder/20 p-2 ${navigationMenuTriggerStyle()} bg-celeste text-paynes hover:bg-celeste/80 ${
+                    pathname === href ? 'ring ring-paynes' : ''
                   }`}
                 >
                   {label}
