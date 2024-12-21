@@ -242,8 +242,8 @@ const TimerDisplay: React.FC<{
   subLabel?: string
 }> = ({ time, label, subLabel }) => (
   <div className="text-center">
-    <h2 className="mb-2 text-xl font-bold dark:text-white sm:text-2xl">{label}</h2>
-    <div className="mb-2 font-mono text-4xl dark:text-white sm:text-6xl">{formatTime(time)}</div>
+    <h2 className="mb-2 text-xl font-bold sm:text-2xl dark:text-white">{label}</h2>
+    <div className="mb-2 font-mono text-4xl sm:text-6xl dark:text-white">{formatTime(time)}</div>
     {subLabel && <div className="mb-4 text-lg dark:text-gray-300">{subLabel}</div>}
   </div>
 )
@@ -577,7 +577,7 @@ const WorkoutTimerApp: React.FC = () => {
         ].map(({ mode, icon: Icon, label }) => (
           <Button
             key={mode}
-            variant={timerMode === mode ? "default" : "outline"}
+            variant={timerMode === mode ? 'default' : 'outline'}
             onClick={() => setTimerMode(mode as typeof timerMode)}
             className={`flex w-full items-center justify-center gap-2 ${
               timerMode === mode
