@@ -567,7 +567,7 @@ const WorkoutTimerApp: React.FC = () => {
   }
 
   return (
-    <div className="mx-auto max-w-[95%] rounded-lg bg-white p-4 shadow-lg dark:bg-gray-800 sm:max-w-md sm:p-6">
+    <div className="mx-auto max-w-[95%] rounded-xl bg-powder p-4 shadow-lg sm:max-w-md sm:p-6">
       <div className="mb-4 grid grid-cols-2 justify-center gap-2 sm:mb-6 sm:flex sm:flex-wrap">
         {[
           { mode: 'simple', icon: Timer, label: 'Timer' },
@@ -575,17 +575,19 @@ const WorkoutTimerApp: React.FC = () => {
           { mode: 'emom', icon: Clock, label: 'EMOM' },
           { mode: 'tabata', icon: Clock, label: 'Tabata' },
         ].map(({ mode, icon: Icon, label }) => (
-          <button
+          <Button
             key={mode}
+            variant={timerMode === mode ? "default" : "outline"}
             onClick={() => setTimerMode(mode as typeof timerMode)}
-            className={`flex w-full items-center justify-center rounded p-2 ${
+            className={`flex w-full items-center justify-center gap-2 ${
               timerMode === mode
-                ? 'bg-blue-500 text-white dark:bg-blue-600'
-                : 'bg-gray-200 dark:bg-gray-700 dark:text-gray-200'
-            } transition-opacity hover:opacity-90`}
+                ? 'bg-paynes text-powder hover:bg-paynes/90'
+                : 'bg-powder text-paynes hover:bg-celeste/80'
+            }`}
           >
-            <Icon className="mr-2 h-4 w-4" /> {label}
-          </button>
+            <Icon className="h-4 w-4" />
+            {label}
+          </Button>
         ))}
       </div>
       {renderTimer()}

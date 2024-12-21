@@ -42,15 +42,15 @@ const WorkoutGenerator: React.FC = () => {
   }, [generateNewWorkout])
 
   return (
-    <div className="rounded-lg bg-white p-4 shadow-lg dark:bg-gray-800">
+    <div className="rounded-xl bg-white p-4 shadow-lg dark:bg-gray-800">
       <div className="mb-4 grid gap-4 sm:grid-cols-3">
         <Select value={focus} onValueChange={(val) => setFocus(val as WorkoutFocus)}>
-          <SelectTrigger className="text-light-white w-full dark:border-gray-600 dark:bg-gray-700">
+          <SelectTrigger className="rounded-lg text-paynes w-full dark:border-gray-600 dark:bg-gray-700">
             <SelectValue placeholder="Select Focus" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="rounded-lg bg-powder border border-verdigris">
             {WORKOUT_CONFIG.focusOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
+              <SelectItem key={option.value} value={option.value} className="text-paynes">
                 {option.label}
               </SelectItem>
             ))}
@@ -58,12 +58,12 @@ const WorkoutGenerator: React.FC = () => {
         </Select>
 
         <Select value={type} onValueChange={(val) => setType(val as WorkoutType)}>
-          <SelectTrigger className="text-light-white w-full dark:border-gray-600 dark:bg-gray-700">
-            <SelectValue placeholder="Select Workout Type" />
+          <SelectTrigger className="rounded-lg text-paynes w-full dark:border-gray-600 dark:bg-gray-700">
+            <SelectValue placeholder="Select Workout Type" className=""/>
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="rounded-lg bg-powder border border-verdigris">
             {WORKOUT_CONFIG.typeOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
+              <SelectItem key={option.value} value={option.value} className="text-paynes">
                 {option.label}
               </SelectItem>
             ))}
@@ -71,18 +71,18 @@ const WorkoutGenerator: React.FC = () => {
         </Select>
 
         <Select value={targetTime.toString()} onValueChange={(val) => setTargetTime(Number(val))}>
-          <SelectTrigger className="text-light-white w-full dark:border-gray-600 dark:bg-gray-700">
+          <SelectTrigger className="rounded-lg text-paynes w-full dark:border-gray-600 dark:bg-gray-700">
             <SelectValue placeholder="Select Time/Reps" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="rounded-lg bg-powder border border-verdigris">
             {type === 'totalreps'
               ? WORKOUT_CONFIG.totalRepsOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value.toString()}>
+                  <SelectItem key={option.value} value={option.value.toString()} className="text-paynes">
                     {option.label}
                   </SelectItem>
                 ))
               : WORKOUT_CONFIG.timeOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value.toString()}>
+                  <SelectItem key={option.value} value={option.value.toString()} className="text-paynes">
                     {option.label}
                   </SelectItem>
                 ))}
@@ -91,7 +91,7 @@ const WorkoutGenerator: React.FC = () => {
       </div>
 
       {workout && (
-        <div className="space-y-4 rounded-lg bg-gray-50 p-4 dark:bg-gray-700">
+        <div className="space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
           <div className="text-lg font-bold dark:text-white">
             {type === 'totalreps'
               ? `Complete ${targetTime} total reps/calories:`

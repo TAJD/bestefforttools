@@ -1,7 +1,6 @@
 import type { Config } from 'tailwindcss'
 
 export default {
-  darkMode: ['class'],
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -10,79 +9,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        // background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
-        },
-        popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))',
-        },
-        // primary: {
-        //   DEFAULT: 'hsl(var(--primary))',
-        //   foreground: 'hsl(var(--primary-foreground))'
-        // },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
-        },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
-        },
-        // accent: {
-        //   DEFAULT: 'hsl(var(--accent))',
-        //   foreground: 'hsl(var(--accent-foreground))'
-        // },
-        destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
-        },
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        // Light mode
-        background: {
-          DEFAULT: '#ffffff',
-          secondary: '#f5f7fa',
-        },
+        'paynes': '#5d737e',     // Paynes Gray
+        'verdigris': '#64b6ac',  // Verdigris
+        'celeste': '#c0fdfb',    // Celeste
+        'mint': '#daffef',       // Mint Green
+        'powder': '#fcfffd',     // Baby Powder
+        background: '#fcfffd',    // Baby Powder as main background
+        foreground: '#5d737e',   // Paynes Gray as main text
         primary: {
-          DEFAULT: '#2563eb', // Energetic blue
-          hover: '#1d4ed8',
-          light: '#dbeafe',
+          DEFAULT: '#64b6ac',    // Verdigris as primary
+          hover: '#52a198',      // Darker verdigris for hover
         },
         accent: {
-          DEFAULT: '#16a34a', // Success green
-          hover: '#15803d',
-          light: '#dcfce7',
+          DEFAULT: '#c0fdfb',    // Celeste as accent
+          hover: '#9cecea',      // Darker celeste for hover
         },
-        // Dark mode
-        dark: {
-          background: {
-            DEFAULT: '#0f172a', // Deep navy
-            secondary: '#1e293b',
-          },
-          primary: {
-            DEFAULT: '#3b82f6',
-            hover: '#2563eb',
-            light: '#1e40af',
-          },
-          accent: {
-            DEFAULT: '#22c55e',
-            hover: '#16a34a',
-            light: '#166534',
-          },
-          text: {
-            background: '#0f172a', // Deep navy for text-dark-background
-          },
+        muted: {
+          DEFAULT: '#daffef',    // Mint Green for muted backgrounds
+          foreground: '#5d737e', // Paynes Gray for muted text
         },
       },
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        lg: '1rem',
+        md: '0.75rem',
+        sm: '0.5rem',
+        DEFAULT: '0.5rem',
       },
     },
   },
