@@ -9,13 +9,6 @@ export default function Home() {
         <h1 className="mb-8 rounded-xl border border-verdigris bg-celeste p-4 text-3xl font-bold text-paynes shadow-md">
           Best effort tools
         </h1>
-        {/* <Image
-          src="/dumbell.png"
-          alt="Dumbbell"
-          width={200}
-          height={200}
-          className="rounded-lg shadow-md"
-        /> */}
       </div>
     </>
   )
