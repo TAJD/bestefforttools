@@ -1,10 +1,10 @@
-"use client"
+'use client'
 
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
-import * as z from "zod"
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+import * as z from 'zod'
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button'
 import {
   Form,
   FormControl,
@@ -12,24 +12,24 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { toast } from "@/hooks/use-toast"
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { toast } from '@/hooks/use-toast'
 
 const FormSchema = z.object({
   name: z
     .string()
-    .min(2, { message: "Name needs to be at least 2 characters long." })
-    .max(50, { message: "Whoa! Keep your name under 50 characters." }),
+    .min(2, { message: 'Name needs to be at least 2 characters long.' })
+    .max(50, { message: 'Whoa! Keep your name under 50 characters.' }),
   email: z
     .string()
-    .email({ message: "Double check that email address!" })
-    .min(5, { message: "Email looks a bit too short." })
+    .email({ message: 'Double check that email address!' })
+    .min(5, { message: 'Email looks a bit too short.' })
     .max(100, { message: "That's a marathon of an email - keep it under 100 characters." }),
   feedback: z
     .string()
-    .min(10, { message: "Give it your best effort - share at least 10 characters!" })
+    .min(10, { message: 'Give it your best effort - share at least 10 characters!' })
     .max(1000, { message: "Amazing enthusiasm, but let's keep it under 1000 characters." }),
 })
 
@@ -37,9 +37,9 @@ export function Feedback() {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      name: "",
-      email: "",
-      feedback: "",
+      name: '',
+      email: '',
+      feedback: '',
     },
   })
 
@@ -49,36 +49,39 @@ export function Feedback() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           name: data.name,
           email: data.email,
           feedback: data.feedback,
         }),
-      });
+      })
 
-      const result = await response.json();
+      const result = await response.json()
 
       if (!response.ok) {
-        throw new Error(result.details || 'Failed to submit feedback');
+        throw new Error(result.details || 'Failed to submit feedback')
       }
 
       toast({
         title: "You're crushing it! 💪",
         description: (
-          <div className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-            <p className="text-white mb-1">Thanks for the feedback, {data.name}!</p>
-            <p className="text-white">Your input helps us build better tools for everyone's journey.</p>
+          <div className="mt-2 w-[340px] rounded-md bg-paynes p-4">
+            <p className="mb-1 text-white">Thanks for the feedback, {data.name}!</p>
+            <p className="text-white">
+              Your input helps us build better tools for everyone&apos;s journey.
+            </p>
           </div>
         ),
       })
       form.reset()
     } catch (error) {
       toast({
-        title: "Oops! Something went wrong",
-        description: error instanceof Error ? error.message : "Please try submitting your feedback again.",
-        variant: "destructive",
+        title: 'Oops! Something went wrong',
+        description:
+          error instanceof Error ? error.message : 'Please try submitting your feedback again.',
+        variant: 'destructive',
       })
     }
   }
@@ -99,7 +102,7 @@ export function Feedback() {
             </FormItem>
           )}
         />
-        
+
         <FormField
           control={form.control}
           name="email"
@@ -131,7 +134,9 @@ export function Feedback() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full font-bold">Give Feedback 💪</Button>
+        <Button type="submit" className="w-full font-bold">
+          Give Feedback 💪
+        </Button>
       </form>
     </Form>
   )
