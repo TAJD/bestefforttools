@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Best effort tools',
     description: descriptionContent,
-    url: 'https://bestefforttools.vercel.app',
+    url: 'https://bestefforttools.com',
     siteName: 'Best effort tools',
     images: [
       {
