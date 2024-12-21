@@ -567,7 +567,7 @@ const WorkoutTimerApp: React.FC = () => {
   }
 
   return (
-    <div className="mx-auto max-w-[95%] rounded-lg bg-white p-4 shadow-lg dark:bg-gray-800 sm:max-w-md sm:p-6">
+    <div className="mx-auto max-w-[95%] rounded-xl bg-white p-4 shadow-lg dark:bg-gray-800 sm:max-w-md sm:p-6">
       <div className="mb-4 grid grid-cols-2 justify-center gap-2 sm:mb-6 sm:flex sm:flex-wrap">
         {[
           { mode: 'simple', icon: Timer, label: 'Timer' },

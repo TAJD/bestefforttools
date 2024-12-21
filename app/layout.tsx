@@ -12,6 +12,7 @@ const geistSans = Lato({
 const descriptionContent = 'Tools for giving your best effort'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://bestefforttools.com'),
   title: 'Best effort tools',
   description: descriptionContent,
   openGraph: {
@@ -44,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body className={`${geistSans.variable} antialiased`}>{children}</body>
     </html>
   )
