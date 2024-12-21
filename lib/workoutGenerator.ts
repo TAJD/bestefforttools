@@ -4,7 +4,16 @@ import { LucideIcon } from 'lucide-react'
 export type WorkoutFocus = 'total' | 'lower' | 'upper'
 export type WorkoutType = 'couplet' | 'triplet' | 'totalreps'
 export type ExerciseModality = 'time' | 'reps' | 'calories'
-export type Equipment = 'Dumbbell' | 'Kettlebell' | 'Barbell' | 'Body weight' | 'Assualt bike' | 'Rower' | 'Ski-erg' | 'Medicine ball' | 'Roller'
+export type Equipment =
+  | 'Dumbbell'
+  | 'Kettlebell'
+  | 'Barbell'
+  | 'Body weight'
+  | 'Assualt bike'
+  | 'Rower'
+  | 'Ski-erg'
+  | 'Medicine ball'
+  | 'Roller'
 
 export interface Exercise {
   name: string
@@ -205,7 +214,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 2,
     maxUnits: 5,
     icon: ArrowDownUp,
-    equipment: 'Roller'
+    equipment: 'Roller',
   },
   {
     name: 'Rows',
@@ -236,7 +245,7 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 12,
     icon: Dumbbell,
     equipment: 'Dumbbell',
-  }
+  },
 ]
 
 export interface WorkoutGenConfig {
