@@ -43,17 +43,44 @@ export function Feedback() {
     },
   })
 
-  function onSubmit(data: z.infer<typeof FormSchema>) {
-    toast({
-      title: "You're crushing it! 💪",
-      description: (
-        <div className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
-          <p className="text-white mb-1">Thanks for the feedback, {data.name}!</p>
-          <p className="text-white">Your input helps us build better tools for everyone's fitness journey.</p>
-        </div>
-      ),
-    })
-    form.reset()
+  async function onSubmit(data: z.infer<typeof FormSchema>) {
+    try {
+      const response = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          feedback: data.feedback,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.details || 'Failed to submit feedback');
+      }
+
+      toast({
+        title: "You're crushing it! 💪",
+        description: (
+          <div className="mt-2 w-[340px] rounded-md bg-slate-950 p-4">
+            <p className="text-white mb-1">Thanks for the feedback, {data.name}!</p>
+            <p className="text-white">Your input helps us build better tools for everyone's journey.</p>
+          </div>
+        ),
+      })
+      form.reset()
+    } catch (error) {
+      toast({
+        title: "Oops! Something went wrong",
+        description: error instanceof Error ? error.message : "Please try submitting your feedback again.",
+        variant: "destructive",
+      })
+    }
   }
 
   return (
