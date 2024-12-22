@@ -1,0 +1,100 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { POST } from './route'
+import { generateWorkout } from '@/lib/workoutGenerator'
+
+// Mock the workout generator
+vi.mock('@/lib/workoutGenerator', () => ({
+  generateWorkout: vi.fn(),
+}))
+
+describe('Workout API Route', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it('should generate a workout successfully', async () => {
+    const mockWorkout = {
+      movements: [
+        {
+          exercise: {
+            name: 'Push-ups',
+            type: ['upper', 'total'],
+            modality: 'reps',
+            icon: 'arrow-down-up',
+          },
+          units: 10,
+        },
+      ],
+      rounds: 3,
+      estimatedTime: 180,
+    }
+
+    // Mock the generator response
+    vi.mocked(generateWorkout).mockReturnValue(mockWorkout)
+
+    const request = new Request('http://localhost:3000/api/workouts', {
+      method: 'POST',
+      body: JSON.stringify({
+        focus: 'total',
+        type: 'couplet',
+        targetTime: 300,
+        availableEquipment: ['Body weight'],
+      }),
+    })
+
+    const response = await POST(request)
+    const data = await response.json()
+
+    expect(response.status).toBe(200)
+    expect(data).toEqual(mockWorkout)
+    expect(generateWorkout).toHaveBeenCalledTimes(1)
+  })
+
+  it('should handle invalid JSON payload', async () => {
+    const request = new Request('http://localhost:3000/api/workouts', {
+      method: 'POST',
+      body: 'invalid json',
+    })
+
+    const response = await POST(request)
+    const data = await response.json()
+
+    expect(response.status).toBe(500)
+    expect(data).toEqual({ error: 'Failed to generate workout' })
+  })
+
+  it('should handle generator errors', async () => {
+    vi.mocked(generateWorkout).mockImplementation(() => {
+      throw new Error('Generator error')
+    })
+
+    const request = new Request('http://localhost:3000/api/workouts', {
+      method: 'POST',
+      body: JSON.stringify({
+        focus: 'total',
+        type: 'couplet',
+        targetTime: 300,
+        availableEquipment: ['Body weight'],
+      }),
+    })
+
+    const response = await POST(request)
+    const data = await response.json()
+
+    expect(response.status).toBe(500)
+    expect(data).toEqual({ error: 'Failed to generate workout' })
+  })
+
+  it('should validate required fields', async () => {
+    const request = new Request('http://localhost:3000/api/workouts', {
+      method: 'POST',
+      body: JSON.stringify({
+        // Missing required fields
+        focus: 'total',
+      }),
+    })
+
+    const response = await POST(request)
+    expect(response.status).toBe(500)
+  })
+})

@@ -31,7 +31,7 @@ const iconMap: Record<string, Icons.LucideIcon> = {
 }
 
 const IconComponent = ({ iconName }: { iconName: string }) => {
-  const Icon = iconMap[iconName] || Icons.Help
+  const Icon = iconMap[iconName] || Icons.HelpCircle
   return <Icon className="text-primary-500 dark:text-primary-400 h-5 w-5" />
 }
 
