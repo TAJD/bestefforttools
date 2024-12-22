@@ -1,15 +1,15 @@
 'use client'
 
 import React, { useState, useEffect, useCallback } from 'react'
+import * as Icons from 'lucide-react'
 
 import {
-  generateWorkout,
   WorkoutFocus,
   WorkoutType,
   GeneratedWorkout,
   WORKOUT_CONFIG,
   Equipment,
-} from '@/lib/workoutGenerator'
+} from '@/lib/workoutConstants'
 
 import {
   Select,
@@ -22,6 +22,19 @@ import {
 import { Checkbox } from '@/components/ui/checkbox'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 
+const iconMap: Record<string, Icons.LucideIcon> = {
+  'arrow-down-up': Icons.ArrowDownUp,
+  dumbbell: Icons.Dumbbell,
+  waves: Icons.Waves,
+  bike: Icons.Bike,
+  'mountain-snow': Icons.MountainSnow,
+}
+
+const IconComponent = ({ iconName }: { iconName: string }) => {
+  const Icon = iconMap[iconName] || Icons.HelpCircle
+  return <Icon className="text-primary-500 dark:text-primary-400 h-5 w-5" />
+}
+
 const WorkoutGenerator: React.FC = () => {
   const [focus, setFocus] = useState<WorkoutFocus>(
     WORKOUT_CONFIG.focusOptions[0].value as WorkoutFocus
@@ -33,15 +46,42 @@ const WorkoutGenerator: React.FC = () => {
     WORKOUT_CONFIG.equipmentOptions.map((option) => option.value)
   )
   const [showEquipment, setShowEquipment] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  const generateNewWorkout = useCallback(() => {
+  const generateNewWorkout = useCallback(async () => {
+    setIsLoading(true)
+    setError(null)
+
     const config = {
       focus,
       type,
       targetTime: type === 'totalreps' ? targetTime : targetTime * 60,
       availableEquipment: selectedEquipment,
     }
-    setWorkout(generateWorkout(config))
+
+    try {
+      const response = await fetch('/api/workouts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(config),
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to generate workout')
+      }
+
+      const data = await response.json()
+      console.log('Generated workout:', data)
+      setWorkout(data)
+    } catch (err) {
+      setError('Failed to generate workout. Please try again.')
+      console.error('Error generating workout:', err)
+    } finally {
+      setIsLoading(false)
+    }
   }, [focus, type, targetTime, selectedEquipment])
 
   useEffect(() => {
@@ -140,32 +180,43 @@ const WorkoutGenerator: React.FC = () => {
         )}
       </div>
 
-      {workout && (
-        <div className="space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
-          <div className="text-lg font-bold dark:text-white">
-            {type === 'totalreps'
-              ? `Complete ${targetTime} total reps/calories:`
-              : `${workout.rounds} Rounds For Time:`}
-          </div>
-          <ul className="space-y-2">
-            {workout.movements.map((movement, index) => {
-              const Icon = movement.exercise.icon
-              const isCalories = movement.exercise.modality === 'calories'
-              const unit = isCalories ? 'calories' : 'reps'
-              return (
-                <li key={index} className="flex items-center gap-3 dark:text-gray-200">
-                  <Icon className="text-primary-500 dark:text-primary-400 h-5 w-5" />
-                  <span>
-                    {movement.units} {unit} {movement.exercise.name}
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
-          <div className="text-sm text-gray-600 dark:text-gray-400">
-            Estimated time: {Math.round(workout.estimatedTime / 60)} minutes
-          </div>
+      {error && (
+        <div className="mb-4 rounded-lg bg-red-50 p-4 text-red-600 dark:bg-red-900/50 dark:text-red-400">
+          {error}
         </div>
+      )}
+
+      {isLoading ? (
+        <div className="space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
+          <div className="text-lg font-bold dark:text-white">Generating workout...</div>
+        </div>
+      ) : (
+        workout && (
+          <div className="space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
+            <div className="text-lg font-bold dark:text-white">
+              {type === 'totalreps'
+                ? `Complete ${targetTime} total reps/calories:`
+                : `${workout.rounds} Rounds For Time:`}
+            </div>
+            <ul className="space-y-2">
+              {workout.movements.map((movement, index) => {
+                const isCalories = movement.exercise.modality === 'calories'
+                const unit = isCalories ? 'calories' : 'reps'
+                return (
+                  <li key={index} className="flex items-center gap-3 dark:text-gray-200">
+                    <IconComponent iconName={movement.exercise.icon} />
+                    <span>
+                      {movement.units} {unit} {movement.exercise.name}
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
+            <div className="text-sm text-gray-600 dark:text-gray-400">
+              Estimated time: {Math.round(workout.estimatedTime / 60)} minutes
+            </div>
+          </div>
+        )
       )}
     </div>
   )
