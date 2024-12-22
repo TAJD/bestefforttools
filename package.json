@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "format": "prettier --write .",
     "start": "next start",
     "lint": "next lint",
-    "format": "prettier --write .",
+    "build": "next build",
     "test": "vitest",
     "test:cov": "vitest --coverage"
   },
@@ -38,7 +38,6 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vitest/coverage-v8": "^2.1.8",
     "eslint": "^9",
     "eslint-config-next": "15.1.2",
     "postcss": "^8",
