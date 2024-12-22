@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "build": "next build",
-    "test": "vitest",
-    "test:cov": "vitest --coverage"
+    "test": "vitest run",
+    "test:cov": "vitest run --coverage",
+    "check": "pnpm run lint && pnpm run test && pnpm run build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
