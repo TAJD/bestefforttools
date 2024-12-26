@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import config from '@/config'
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -9,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/feedback'],
       },
     ],
-    sitemap: `${process.env.NEXT_PUBLIC_BASE_URL}/sitemap.xml`,
+    sitemap: `${config.appUrl}/sitemap.xml`,
   }
 }

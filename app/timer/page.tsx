@@ -10,6 +10,25 @@ export const metadata = getSEOTags({
     url: config.appUrl,
   },
   canonicalUrlRelative: '/timer',
+  keywords: [
+    'timer',
+    'rounds',
+    'emom',
+    'amrap',
+    'tabata',
+    'Tabata timer',
+    'AMRAP timer',
+    'EMOM timer',
+    'Rounds timer',
+    'WOD timer',
+    'Timer',
+    'Free timer',
+    'Free Crossfit timer',
+    'Crossfit timer',
+    'Crossfit',
+    'Hyrox',
+    'Hyrox timer',
+  ],
 })
 
 export default function Page() {

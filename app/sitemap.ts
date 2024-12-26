@@ -1,18 +1,20 @@
 import { MetadataRoute } from 'next'
+import config from '@/config'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: `${process.env.NEXT_PUBLIC_BASE_URL}/`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${process.env.NEXT_PUBLIC_BASE_URL}/workouts`,
+      url: `${config.appUrl}/`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
     },
     {
-      url: `${process.env.NEXT_PUBLIC_BASE_URL}/timer`,
+      url: `${config.appUrl}/workouts`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+    },
+    {
+      url: `${config.appUrl}/timer`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
     },

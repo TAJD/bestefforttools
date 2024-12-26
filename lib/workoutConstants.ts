@@ -8,7 +8,7 @@ export type Equipment =
   | 'Kettlebell'
   | 'Barbell'
   | 'Body weight'
-  | 'Assualt bike'
+  | 'Assault bike'
   | 'Rower'
   | 'Ski-erg'
   | 'Medicine ball'
@@ -56,7 +56,7 @@ export const WORKOUT_CONFIG = {
     { value: 'Dumbbell', label: 'Dumbbells' },
     { value: 'Kettlebell', label: 'Kettlebells' },
     { value: 'Barbell', label: 'Barbells' },
-    { value: 'Assualt bike', label: 'Assault Bike' },
+    { value: 'Assault bike', label: 'Assault Bike' },
     { value: 'Rower', label: 'Rower' },
     { value: 'Ski-erg', label: 'Ski Erg' },
     { value: 'Medicine ball', label: 'Medicine Ball' },
@@ -116,14 +116,14 @@ export const EXERCISES: Exercise[] = [
     equipment: 'Rower',
   },
   {
-    name: 'Assualt Bike',
+    name: 'Assault Bike',
     type: ['total', 'upper', 'lower'],
     modality: 'calories',
     timePerUnit: 5,
     minUnits: 8,
     maxUnits: 20,
     icon: 'bike',
-    equipment: 'Assualt bike',
+    equipment: 'Assault bike',
   },
   {
     name: 'Ski-erg',
