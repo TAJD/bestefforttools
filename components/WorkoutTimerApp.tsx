@@ -140,6 +140,7 @@ const generateTimeOptions = (maxMinutes: number = 60): { value: number; label: s
 
   // Add specific minute-second combinations
   const specialTimes = [
+    { value: 20, label: '20 sec' },
     { value: 75, label: '1 min 15 sec' },
     { value: 90, label: '1 min 30 sec' },
     { value: 105, label: '1 min 45 sec' },

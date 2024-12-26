@@ -1,8 +1,44 @@
-'use client'
-
 import React from 'react'
 import WorkoutGenerator from '@/components/WorkoutGenerator'
 import { PageTitle } from '@/components/ui/page-title'
+import config from '@/config'
+import { getSEOTags } from '@/lib/seo'
+
+export const metadata = getSEOTags({
+  title: 'Workouts',
+  description: 'Generate workouts, WODs and warm ups.',
+  openGraph: {
+    url: config.appUrl,
+  },
+  canonicalUrlRelative: '/timer',
+  keywords: [
+    'workout',
+    'wod',
+    'warm up',
+    'workout generator',
+    'WOD generator',
+    'Warm up generator',
+    'Workout',
+    'WOD',
+    'Warm up',
+    'Crossfit',
+    'Crossfit workout',
+    'Crossfit WOD',
+    'Crossfit warm up',
+    'Crossfit workout generator',
+    'Crossfit WOD generator',
+    'Crossfit warm up generator',
+    'Generate warm up',
+    'Generate workout',
+    'Generate WOD',
+    'Create workout',
+    'Create WOD',
+    'Free WOD generator',
+    'Free workout generator',
+    'Free warm up generator',
+    'Workout generator',
+  ],
+})
 
 export default function WorkoutPage() {
   return (

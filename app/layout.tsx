@@ -1,9 +1,10 @@
-import type { Metadata } from 'next'
 import { Lato } from 'next/font/google'
 import './globals.css'
 import { Footer } from '@/components/Footer'
 import Header from '@/components/Header'
 import { Toaster } from '@/components/ui/toaster'
+import config from '@/config'
+import { getSEOTags } from '@/lib/seo'
 
 const geistSans = Lato({
   weight: '400',
@@ -11,35 +12,14 @@ const geistSans = Lato({
   subsets: ['latin'],
 })
 
-const descriptionContent = 'Tools for giving your best effort'
-
-export const metadata: Metadata = {
-  metadataBase: new URL('https://bestefforttools.com'),
-  title: 'Best effort tools',
-  description: descriptionContent,
+export const metadata = getSEOTags({
+  title: config.appTitle,
+  description: config.appDescription,
   openGraph: {
-    title: 'Best effort tools',
-    description: descriptionContent,
-    url: 'https://bestefforttools.com',
-    siteName: 'Best effort tools',
-    images: [
-      {
-        url: '/dumbell.png',
-        width: 1200,
-        height: 1200,
-        alt: 'Best effort tools preview',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
+    url: config.appUrl,
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Best effort tools',
-    description: descriptionContent,
-    images: ['/dumbell.png'],
-  },
-}
+  canonicalUrlRelative: '/',
+})
 
 export default function RootLayout({
   children,
