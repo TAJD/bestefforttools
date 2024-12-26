@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { JsonLdSchema } from '@/components/JsonLdSchema'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 
 export default function Home() {
@@ -40,6 +41,7 @@ export default function Home() {
           </Card>
         </div>
       </div>
+      <JsonLdSchema />
     </>
   )
 }
