@@ -1,8 +1,17 @@
-'use client'
-
 import React from 'react'
 import WorkoutGenerator from '@/components/WorkoutGenerator'
 import { PageTitle } from '@/components/ui/page-title'
+import config from '@/config'
+import { getSEOTags } from '@/lib/seo'
+
+export const metadata = getSEOTags({
+  title: 'Workouts',
+  description: 'Generate workouts, WODs and warm ups.',
+  openGraph: {
+    url: config.appUrl,
+  },
+  canonicalUrlRelative: '/timer',
+})
 
 export default function WorkoutPage() {
   return (

@@ -1,5 +1,16 @@
 import WorkoutTimerApp from '@/components/WorkoutTimerApp'
 import { PageTitle } from '@/components/ui/page-title'
+import config from '@/config'
+import { getSEOTags } from '@/lib/seo'
+
+export const metadata = getSEOTags({
+  title: 'Timer',
+  description: 'Rounds, EMOM, AMRAP and Tabata timers.',
+  openGraph: {
+    url: config.appUrl,
+  },
+  canonicalUrlRelative: '/timer',
+})
 
 export default function Page() {
   return (

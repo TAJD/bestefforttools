@@ -1,13 +1,13 @@
 export interface Config {
-  appTitle: string;
-  appDescription: string;
-  appUrl: string;
-  domainName: string;
+  appTitle: string
+  appDescription: string
+  appUrl: string
+  domainName: string
   seo: {
-    title: string;
-    description: string;
-    url: string;
-  };
+    title: string
+    description: string
+    url: string
+  }
 }
 
 const config: Config = {
@@ -19,7 +19,7 @@ const config: Config = {
     title: 'Best effort tools',
     description: 'Tools for giving your best effort',
     url: 'https://bestefforttools.com',
-  }
-};
+  },
+}
 
-export default config;
+export default config

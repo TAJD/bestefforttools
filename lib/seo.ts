@@ -1,5 +1,4 @@
-
-import type { Metadata } from "next";
+import type { Metadata } from 'next'
 import config from '@/config'
 
 // These are all the SEO tags you can add to your pages.
@@ -11,12 +10,11 @@ export const getSEOTags = ({
   title,
   description,
   keywords,
-  openGraph,
   canonicalUrlRelative,
   extraTags,
 }: Metadata & {
-  canonicalUrlRelative?: string;
-  extraTags?: Record<string, string>;
+  canonicalUrlRelative?: string
+  extraTags?: Record<string, string>
 } = {}) => {
   return {
     // up to 50 characters (what does your app do for the user?) > your main should be here
@@ -28,33 +26,33 @@ export const getSEOTags = ({
     applicationName: config.appTitle,
     // set a base URL prefix for other fields that require a fully qualified URL (.e.g og:image: og:image: 'https://yourdomain.com/share.png' => '/share.png')
     metadataBase: new URL(
-      process.env.NODE_ENV === "development"
-        ? "http://localhost:3000/"
+      process.env.NODE_ENV === 'development'
+        ? 'http://localhost:3000/'
         : `https://${config.domainName}/`
     ),
 
     openGraph: {
-        title: config.appTitle,
-        description: config.appDescription,
-        url: config.appUrl,
-        siteName: config.appTitle,
-        images: [
-          {
-            url: '/dumbell.png',
-            width: 1200,
-            height: 1200,
-            alt: 'Best effort tools preview',
-          },
-        ],
-        locale: 'en_US',
-        type: 'website',
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: config.appTitle,
-        description: config.appDescription,
-        images: ['/dumbell.png'],
-      },
+      title: config.appTitle,
+      description: config.appDescription,
+      url: config.appUrl,
+      siteName: config.appTitle,
+      images: [
+        {
+          url: '/dumbell.png',
+          width: 1200,
+          height: 1200,
+          alt: 'Best effort tools preview',
+        },
+      ],
+      locale: 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: config.appTitle,
+      description: config.appDescription,
+      images: ['/dumbell.png'],
+    },
 
     // If a canonical URL is given, we add it. The metadataBase will turn the relative URL into a fully qualified URL
     ...(canonicalUrlRelative && {
@@ -63,5 +61,5 @@ export const getSEOTags = ({
 
     // If you want to add extra tags, you can pass them here
     ...extraTags,
-  };
-};
+  }
+}
