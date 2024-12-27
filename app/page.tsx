@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import { JsonLdSchema } from '@/components/JsonLdSchema'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
+import { HomeCard } from '@/components/HomeCard'
+import { navigationItems } from '@/config/navigation'
 
 export default function Home() {
   return (
@@ -17,28 +17,9 @@ export default function Home() {
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Card className="border-verdigris bg-celeste p-0 shadow-md transition-shadow hover:shadow-lg">
-            <Link href="/workouts" className="block rounded-xl p-6">
-              <CardHeader className="p-0">
-                <CardTitle className="mb-2 text-xl font-bold text-paynes">
-                  Workout Generator
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-0">
-                <p className="text-paynes">Easily create a quick workout plan.</p>
-              </CardContent>
-            </Link>
-          </Card>
-          <Card className="border-verdigris bg-celeste p-0 shadow-md transition-shadow hover:shadow-lg">
-            <Link href="/timer" className="block rounded-xl p-6">
-              <CardHeader className="p-0">
-                <CardTitle className="mb-2 text-xl font-bold text-paynes">Timer</CardTitle>
-              </CardHeader>
-              <CardContent className="p-0">
-                <p className="text-paynes">Track your workout intervals precisely.</p>
-              </CardContent>
-            </Link>
-          </Card>
+          {navigationItems.map((item) => (
+            <HomeCard key={item.href} {...item} />
+          ))}
         </div>
       </div>
       <JsonLdSchema />

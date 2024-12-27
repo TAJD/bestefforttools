@@ -18,5 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly',
     },
+    {
+      url: `${config.appUrl}/deckofcards`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+    },
   ]
 }
