@@ -38,7 +38,7 @@ export const getSEOTags = ({
       siteName: config.appTitle,
       images: [
         {
-          url: '/dumbell.png',
+          url: `https://${config.domainName}/dumbell.png`,
           width: 1200,
           height: 1200,
           alt: 'Best effort tools preview',
@@ -51,7 +51,7 @@ export const getSEOTags = ({
       card: 'summary_large_image',
       title: config.appTitle,
       description: config.appDescription,
-      images: ['/dumbell.png'],
+      images: [`https://${config.domainName}/dumbell.png`],
     },
 
     // If a canonical URL is given, we add it. The metadataBase will turn the relative URL into a fully qualified URL

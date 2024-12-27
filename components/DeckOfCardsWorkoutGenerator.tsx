@@ -1,0 +1,159 @@
+'use client'
+
+import React, { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { PlayingCard } from '@/types/DeckOfCards'
+
+const DeckOfCardsWorkoutGenerator = () => {
+  const [exercises, setExercises] = useState(['', '', '', ''])
+  const [isWorkoutStarted, setIsWorkoutStarted] = useState(false)
+  const [currentCardIndex, setCurrentCardIndex] = useState(0)
+  const [deck, setDeck] = useState<PlayingCard[]>([])
+
+  // Create and shuffle deck
+  const initializeDeck = (): PlayingCard[] => {
+    const suits = ['♠', '♥', '♣', '♦']
+    const values = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']
+    const newDeck: PlayingCard[] = []
+
+    for (const suit of suits) {
+      for (const value of values) {
+        newDeck.push({ suit, value })
+      }
+    }
+
+    // Fisher-Yates shuffle
+    for (let i = newDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[newDeck[i], newDeck[j]] = [newDeck[j], newDeck[i]]
+    }
+
+    return newDeck
+  }
+
+  const handleExerciseChange = (index: number, value: string) => {
+    const newExercises = [...exercises]
+    newExercises[index] = value
+    setExercises(newExercises)
+  }
+
+  const startWorkout = () => {
+    if (exercises.every((ex) => ex.trim() !== '')) {
+      setDeck(initializeDeck())
+      setIsWorkoutStarted(true)
+      setCurrentCardIndex(0)
+    }
+  }
+
+  const getRepCount = (value: string) => {
+    if (value === 'A') return 15
+    if (['K', 'Q', 'J'].includes(value)) return 10
+    return parseInt(value)
+  }
+
+  const getExerciseForSuit = (suit: string) => {
+    const suitIndex = ['♠', '♥', '♣', '♦'].indexOf(suit)
+    return exercises[suitIndex]
+  }
+
+  const getSuitColor = (suit: string) => {
+    return ['♥', '♦'].includes(suit) ? 'text-red-500' : 'text-slate-900'
+  }
+
+  const nextCard = () => {
+    if (currentCardIndex < deck.length - 1) {
+      setCurrentCardIndex(currentCardIndex + 1)
+    }
+  }
+
+  const resetWorkout = () => {
+    setIsWorkoutStarted(false)
+    setCurrentCardIndex(0)
+    setDeck([])
+  }
+
+  if (!isWorkoutStarted) {
+    return (
+      <Card className="mx-auto w-full max-w-md">
+        <CardHeader>
+          <CardTitle>Deck of Cards Workout</CardTitle>
+          <CardDescription>Assign exercises to suits to begin your workout</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {['Spades ♠', 'Hearts ♥', 'Clubs ♣', 'Diamonds ♦'].map((suit, index) => (
+            <div key={suit} className="space-y-2">
+              <Label htmlFor={`exercise-${index}`}>{suit}</Label>
+              <Input
+                id={`exercise-${index}`}
+                placeholder="Enter exercise"
+                value={exercises[index]}
+                onChange={(e) => handleExerciseChange(index, e.target.value)}
+              />
+            </div>
+          ))}
+        </CardContent>
+        <CardFooter>
+          <Button
+            onClick={startWorkout}
+            disabled={!exercises.every((ex) => ex.trim() !== '')}
+            className="w-full"
+          >
+            Start Workout
+          </Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+
+  const currentCard = deck[currentCardIndex]
+  const isLastCard = currentCardIndex === deck.length - 1
+
+  return (
+    <Card className="mx-auto w-full max-w-md">
+      <CardHeader>
+        {/* <CardTitle>Current Exercise</CardTitle> */}
+        {/* <CardDescription>
+          Card {currentCardIndex + 1} of {deck.length}
+        </CardDescription> */}
+      </CardHeader>
+      <CardContent className="space-y-6 text-center">
+        <div className="text-6xl font-bold">
+          <span className={getSuitColor(currentCard.suit)}>
+            {currentCard.value}
+            {currentCard.suit}
+          </span>
+        </div>
+        <div className="space-y-2">
+          <div className="text-2xl font-semibold">{getExerciseForSuit(currentCard.suit)}</div>
+          <div className="text-xl">{getRepCount(currentCard.value)} reps</div>
+        </div>
+      </CardContent>
+      <CardFooter className="flex gap-2">
+        <Button onClick={resetWorkout} variant="outline" className="w-1/2">
+          Reset
+        </Button>
+        {!isLastCard ? (
+          <Button onClick={nextCard} className="w-1/2">
+            Next Card
+          </Button>
+        ) : (
+          <Button onClick={resetWorkout} className="w-1/2">
+            Finish Workout
+          </Button>
+        )}
+      </CardFooter>
+    </Card>
+  )
+}
+
+export default DeckOfCardsWorkoutGenerator
