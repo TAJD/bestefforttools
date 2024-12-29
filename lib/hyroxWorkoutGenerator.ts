@@ -200,12 +200,11 @@ function calculateBalanceScore(multipliers: number[]): number {
   return multipliers.reduce((acc, m) => acc + Math.abs(m - avg), 0)
 }
 
-function selectOptimalSolution(solutions: WorkoutSolution[]): WorkoutSolution {
+function selectOptimalSolution(solutions: WorkoutSolution[]): WorkoutSolution | undefined {
   const validSolutions = solutions.filter((s) => s.timeDeviation < s.totalTime * 0.1)
-
-  return validSolutions.sort(
-    (a, b) => a.timeDeviation + a.balanceScore - (b.timeDeviation + b.balanceScore)
-  )[0]
+  return validSolutions.length > 0 
+    ? validSolutions.sort((a, b) => a.timeDeviation + a.balanceScore - (b.timeDeviation + b.balanceScore))[0]
+    : undefined
 }
 
 function dimensionWorkout(exercise: HyroxExercise, multiplier: number): DimensionedExercise {
@@ -243,7 +242,13 @@ export function generateHyroxTransitionWorkout(
     selectedTimeBox.max_rounds
   )
 
-  const optimal = selectOptimalSolution(solutions)
+  const optimal = selectOptimalSolution(solutions) || {
+    rounds: 1,
+    multipliers: initialExercises.map(() => 1.0),
+    totalTime: selectedTimeBox.value * 60,
+    timeDeviation: 0,
+    balanceScore: 0
+  }
 
   const primaryExercise: DimensionedExercise = {
     name: selectedHyroxExercise.name,
