@@ -49,7 +49,8 @@ const WorkoutGenerator: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const generateNewWorkout = useCallback(async () => {
+  const generateNewWorkout = useCallback(async (e: React.FormEvent) => {
+    e.preventDefault()
     setIsLoading(true)
     setError(null)
 
@@ -83,10 +84,6 @@ const WorkoutGenerator: React.FC = () => {
       setIsLoading(false)
     }
   }, [focus, type, targetTime, selectedEquipment])
-
-  useEffect(() => {
-    generateNewWorkout()
-  }, [generateNewWorkout])
 
   return (
     <div className="rounded-xl bg-white p-4 shadow-lg dark:bg-gray-800">
@@ -179,6 +176,13 @@ const WorkoutGenerator: React.FC = () => {
           </div>
         )}
       </div>
+
+      <button
+        onClick={generateNewWorkout}
+        className="mb-4 w-full rounded-lg px-4 py-2 bg-paynes text-powder hover:bg-paynes/90 focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
+      >
+        Generate Workout
+      </button>
 
       {error && (
         <div className="mb-4 rounded-lg bg-red-50 p-4 text-red-600 dark:bg-red-900/50 dark:text-red-400">
