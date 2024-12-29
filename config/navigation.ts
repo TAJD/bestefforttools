@@ -9,7 +9,7 @@ export const navigationItems: NavigationItem[] = [
   {
     href: '/workouts',
     label: 'Workout Generator',
-    description: 'Easily create a quick workout plan.',
+    description: 'Easily create a warm up, WOD or quick workout plan.',
   },
   {
     href: '/timer',

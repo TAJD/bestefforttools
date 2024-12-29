@@ -12,12 +12,14 @@ export interface Config {
 
 const config: Config = {
   appTitle: 'Best effort tools',
-  appDescription: 'Tools for giving your best effort',
+  appDescription:
+    'Generate workouts, WODs and warm ups then time them. Tools for giving your best effort.',
   appUrl: 'https://bestefforttools.com',
   domainName: 'bestefforttools.com',
   seo: {
     title: 'Best effort tools',
-    description: 'Tools for giving your best effort',
+    description:
+      'Generate workouts, WODs and warm ups then time them. Tools for giving your best effort.',
     url: 'https://bestefforttools.com',
   },
 }
