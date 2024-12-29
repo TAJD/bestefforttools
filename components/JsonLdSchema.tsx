@@ -8,6 +8,8 @@ export const JsonLdSchema = () => {
         __html: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
+          applicationSubCategory: 'FitnessApplication',
+          operatingSystem: 'All',
           name: config.appTitle,
           description: config.appDescription,
           image: `${config.appUrl}/dumbell.png`,
@@ -17,13 +19,11 @@ export const JsonLdSchema = () => {
             name: 'Thomas Dickson',
           },
           datePublished: new Date().toISOString().split('T')[0],
-          applicationCategory: 'UtilityApplication',
+          applicationCategory: 'HealthApplication',
           aggregateRating: {
             '@type': 'AggregateRating',
-            ratingValue: '5.0',
-            ratingCount: '0',
-            bestRating: '5',
-            worstRating: '1',
+            ratingValue: '5',
+            ratingCount: '1',
           },
           offers: {
             '@type': 'Offer',
