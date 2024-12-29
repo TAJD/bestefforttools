@@ -3,22 +3,23 @@ import {
   SupplementaryExercise, 
   WorkoutParams, 
   GeneratedWorkout,
-  WorkoutExercise 
+  WorkoutExercise,
+  WorkoutSolution,
+  DimensionedWorkout,
+  TimeBox
 } from '../types/hyrox';
 
-export const TIME_BOXES = [
-  { value: 6, label: '6 minutes', max_rounds: 2 },
-  { value: 10, label: '10 minutes', max_rounds: 3 },
-  { value: 15, label: '15 minutes', max_rounds: 3 },
-  { value: 20, label: '20 minutes', max_rounds: 5 },
-  { value: 30, label: '30 minutes', max_rounds: 8 },
+export const TIME_BOXES: TimeBox[] = [
+  { value: 30, label: '30 minutes', max_rounds: 6 },
+  { value: 45, label: '45 minutes', max_rounds: 8 },
+  { value: 60, label: '60 minutes', max_rounds: 12 },
 ] as const;
 
 export const HYROX_EXERCISES: HyroxExercise[] = [
   { 
     id: 1, 
     name: 'SkiErg', 
-    timePerUnit: 20, 
+    timePerStandardMeasure: 20, 
     unit: 'distance', 
     standardMeasure: 100,
     competitionDistance: 1000 
@@ -26,7 +27,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   { 
     id: 2, 
     name: 'Sled Push', 
-    timePerUnit: 15, 
+    timePerStandardMeasure: 15, 
     unit: 'distance', 
     standardMeasure: 10,
     competitionDistance: 50 
@@ -34,7 +35,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   { 
     id: 3, 
     name: 'Sled Pull', 
-    timePerUnit: 15, 
+    timePerStandardMeasure: 15, 
     unit: 'distance', 
     standardMeasure: 10,
     competitionDistance: 50 
@@ -42,7 +43,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   { 
     id: 4, 
     name: 'Burpee Broad Jumps', 
-    timePerUnit: 15, 
+    timePerStandardMeasure: 15, 
     unit: 'distance', 
     standardMeasure: 10,
     competitionDistance: 80 
@@ -50,7 +51,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   { 
     id: 5, 
     name: 'Rowing', 
-    timePerUnit: 45, 
+    timePerStandardMeasure: 45, 
     unit: 'distance', 
     standardMeasure: 100,
     competitionDistance: 1000 
@@ -58,7 +59,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   { 
     id: 6, 
     name: 'Lunges', 
-    timePerUnit: 10, 
+    timePerStandardMeasure: 10, 
     unit: 'distance', 
     standardMeasure: 10,
     competitionDistance: 100 
@@ -66,7 +67,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   { 
     id: 7, 
     name: 'Wall Balls', 
-    timePerUnit: 2, 
+    timePerStandardMeasure: 2, 
     unit: 'rep', 
     standardMeasure: 10,
     competitionDistance: 100 
@@ -74,7 +75,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   { 
     id: 8, 
     name: 'Farmers Carry', 
-    timePerUnit: 6, 
+    timePerStandardMeasure: 6, 
     unit: 'distance', 
     standardMeasure: 10,
     competitionDistance: 200 
@@ -84,129 +85,193 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
 const RUNNING_EXERCISE: HyroxExercise = {
   id: 9,
   name: 'Running',
-  timePerUnit: 6, // 6 seconds per 10m (roughly 10min/mile pace)
+  timePerStandardMeasure: 7, 
   unit: 'distance',
   standardMeasure: 50, // 50m increments
   competitionDistance: 1000
 };
 
-const getAdjacentExercises = (focusExercise: HyroxExercise): { prev: HyroxExercise | null, next: HyroxExercise | null } => {
-  const focusIndex = HYROX_EXERCISES.findIndex(ex => ex.id === focusExercise.id);
-  const prev = focusIndex > 0 ? HYROX_EXERCISES[focusIndex - 1] : null;
-  const next = focusIndex < HYROX_EXERCISES.length - 1 ? HYROX_EXERCISES[focusIndex + 1] : null;
-  return { prev, next };
-};
-
-const getRandomExercise = (excludeIds: number[]): HyroxExercise => {
-  const availableExercises = HYROX_EXERCISES.filter(ex => !excludeIds.includes(ex.id));
+function getPreviousOrRandomExercise(currentExerciseId: number): HyroxExercise {
+  const currentIndex = HYROX_EXERCISES.findIndex(ex => ex.id === currentExerciseId);
+  
+  // If there's a previous exercise, return it
+  if (currentIndex > 0) {
+    return HYROX_EXERCISES[currentIndex - 1];
+  }
+  
+  // Get all exercises except the current one and the next one
+  const availableExercises = HYROX_EXERCISES.filter((ex, index) => 
+    index !== currentIndex && index !== (currentIndex + 1) % HYROX_EXERCISES.length
+  );
+  
+  // Return a random exercise from the available ones
   return availableExercises[Math.floor(Math.random() * availableExercises.length)];
-};
+}
 
-const calculateExerciseUnits = (exercise: HyroxExercise, targetTimePerRound: number): number => {
-  const maxUnitsForTime = Math.floor(targetTimePerRound / exercise.timePerUnit);
-  const standardUnits = Math.ceil(maxUnitsForTime / exercise.standardMeasure);
-  const units = Math.max(1, standardUnits) * exercise.standardMeasure;
-  return Math.min(units, exercise.competitionDistance);
-};
-
-export function generateHyroxWorkout(params: WorkoutParams, isTriplet: boolean): GeneratedWorkout {
-  let exercises: WorkoutExercise[] = [];
-  const timeBox = TIME_BOXES.find(tb => tb.value === params.timePeriod);
-  const maxRounds = timeBox ? timeBox.max_rounds : 3;
-  const targetTimePerRound = (params.timePeriod * 60) / maxRounds;
-
-  const timeDistribution = params.includeRunning 
-    ? { running: 0.25, focus: isTriplet ? 0.3 : 0.45, other: isTriplet ? 0.225 : 0.55 } 
-    : { focus: isTriplet ? 0.5 : 0.6, other: isTriplet ? 0.5 : 0.4 };
-
-  if (params.includeRunning) {
-    exercises.push({
-      exercise: RUNNING_EXERCISE,
-      units: calculateExerciseUnits(RUNNING_EXERCISE, targetTimePerRound * timeDistribution.running),
-      estimatedTime: 0,
-      actualUnits: 0
-    });
-  }
-
-  exercises.push({
-    exercise: params.focusExercise,
-    units: calculateExerciseUnits(params.focusExercise, targetTimePerRound * timeDistribution.focus),
-    estimatedTime: 0,
-    actualUnits: 0
-  });
-
-  const { prev, next } = getAdjacentExercises(params.focusExercise);
-  if (isTriplet) {
-    if (prev) {
-      exercises.push({
-        exercise: prev,
-        units: calculateExerciseUnits(prev, targetTimePerRound * timeDistribution.other),
-        estimatedTime: 0,
-        actualUnits: 0
-      });
-    } else {
-      exercises.push({
-        exercise: getRandomExercise([params.focusExercise.id]),
-        units: calculateExerciseUnits(params.focusExercise, targetTimePerRound * timeDistribution.other),
-        estimatedTime: 0,
-        actualUnits: 0
-      });
-    }
-
-    if (next) {
-      exercises.push({
-        exercise: next,
-        units: calculateExerciseUnits(next, targetTimePerRound * timeDistribution.other),
-        estimatedTime: 0,
-        actualUnits: 0
-      });
-    } else {
-      exercises.push({
-        exercise: getRandomExercise([params.focusExercise.id]),
-        units: calculateExerciseUnits(params.focusExercise, targetTimePerRound * timeDistribution.other),
-        estimatedTime: 0,
-        actualUnits: 0
-      });
-    }
-  } else {
-    if (next) {
-      exercises.push({
-        exercise: next,
-        units: calculateExerciseUnits(next, targetTimePerRound * timeDistribution.other),
-        estimatedTime: 0,
-        actualUnits: 0
-      });
-    } else {
-      exercises.push({
-        exercise: getRandomExercise([params.focusExercise.id]),
-        units: calculateExerciseUnits(params.focusExercise, targetTimePerRound * timeDistribution.other),
-        estimatedTime: 0,
-        actualUnits: 0
-      });
+function getNextOrRandomExercise(currentExerciseId: number, previousExerciseId: number): HyroxExercise {
+  const currentIndex = HYROX_EXERCISES.findIndex(ex => ex.id === currentExerciseId);
+  
+  // If there's a next exercise, return it
+  if (currentIndex < HYROX_EXERCISES.length - 1) {
+    const nextExercise = HYROX_EXERCISES[currentIndex + 1];
+    // If next exercise isn't the previous exercise, return it
+    if (nextExercise.id !== previousExerciseId) {
+      return nextExercise;
     }
   }
+  
+  // Get all exercises except the current one and the previous one
+  const availableExercises = HYROX_EXERCISES.filter(ex => 
+    ex.id !== currentExerciseId && ex.id !== previousExerciseId
+  );
+  
+  // Return a random exercise from the available ones
+  return availableExercises[Math.floor(Math.random() * availableExercises.length)];
+}
 
-  exercises = exercises.map(ex => {
-    const estimatedTime = Math.round(ex.units * ex.exercise.timePerUnit);
-    return {
-      ...ex,
-      estimatedTime,
-      actualUnits: ex.units
-    };
-  });
+function timePerDistance( exercise: HyroxExercise ): number {
+  return exercise.timePerStandardMeasure / exercise.standardMeasure;
+}
 
-  const timePerRound = exercises.reduce((total, ex) => total + ex.estimatedTime, 0);
-  const minRounds = 2;
-  const roundsBasedOnTime = Math.floor(params.timePeriod * 60 / timePerRound);
-  const rounds = Math.min(maxRounds, Math.max(minRounds, roundsBasedOnTime));
-  const totalTimeInSeconds = timePerRound * rounds;
+function calculateWorkoutTime(
+  workout: { exercise: HyroxExercise; multiplier: number }[],
+  estimatedTimePerPrimaryExercise: number
+): number {
+  return estimatedTimePerPrimaryExercise + workout.reduce((acc, { exercise, multiplier }) => {
+    return acc + timePerDistance(exercise) * exercise.competitionDistance * multiplier;
+  }, 0);
+}
 
-  // Convert total time to minutes
-  const totalTime = totalTimeInSeconds / 60;
+function addNoise(value: number, percentRange: number): number {
+  const noise = 1 + (Math.random() * 2 - 1) * (percentRange / 100);
+  return value * noise;
+}
 
+function generateWorkoutSolutions(
+  exercises: Array<{exercise: HyroxExercise}>,
+  targetTimeMinutes: number,
+  estimatedTimePerPrimaryExercise: number,
+  maxRounds: number
+): WorkoutSolution[] {
+  const solutions: WorkoutSolution[] = [];
+  const targetSeconds = targetTimeMinutes * 60;
+  const multiplierSteps = [0.5, 1.0, 1.5];
+
+  
+  for (let rounds = 1; rounds <= maxRounds; rounds++) {
+    for (const m1 of multiplierSteps) {
+      for (const m2 of multiplierSteps) {
+        for (const m3 of multiplierSteps) {
+          const multipliers = [m1, m2, m3];
+          const noisyMultipliers = multipliers.map(m => addNoise(m, 5));
+          const totalTime = calculateWorkoutTime(
+            exercises.map((ex, i) => ({
+              ...ex, 
+              multiplier: noisyMultipliers[i] * rounds
+            })),
+            addNoise(estimatedTimePerPrimaryExercise, 5)
+          );
+          
+          const timeDeviation = Math.abs(totalTime - targetSeconds);
+          const balanceScore = calculateBalanceScore(multipliers);
+          
+          solutions.push({
+            rounds,
+            multipliers,
+            totalTime,
+            timeDeviation,
+            balanceScore
+          });
+        }
+      }
+    }
+  }
+  
+  return solutions;
+}
+
+function calculateBalanceScore(multipliers: number[]): number {
+  const avg = multipliers.reduce((a, b) => a + b, 0) / multipliers.length;
+  return multipliers.reduce((acc, m) => acc + Math.abs(m - avg), 0);
+}
+
+function selectOptimalSolution(solutions: WorkoutSolution[]): WorkoutSolution {
+  // Filter solutions within 10% of target time
+  const validSolutions = solutions.filter(s => 
+    s.timeDeviation < s.totalTime * 0.1
+  );
+  
+  // Sort by Pareto dominance
+  return validSolutions.sort((a, b) => 
+    (a.timeDeviation + a.balanceScore) - (b.timeDeviation + b.balanceScore)
+  )[0];
+}
+
+
+function dimensionWorkout(
+  exercise: HyroxExercise, 
+  multiplier: number
+): DimensionedWorkout {
+  const roundedAmount = multiplier * exercise.standardMeasure;
+  
   return {
-    rounds,
-    exercises,
-    totalTime  // This is now in minutes
+    name: exercise.name,
+    amountPerRound: roundedAmount,
+    unit: exercise.unit
+  };
+}
+
+
+export function generateHyroxWorkout(
+  selectedTimeBox: TimeBox,
+  selectedHyroxExercise: HyroxExercise,
+  percentageRaceDistance: number,
+  running: boolean
+): { 
+  selectedTimebox: typeof TIME_BOXES[0],
+  totalTimeRound: number,
+  exercises: Array<{
+    exercise: HyroxExercise,
+    multiplier: number
+  }>
+} {
+  const estimatedTimePerPrimaryExercise = timePerDistance(selectedHyroxExercise) * 
+    selectedHyroxExercise.competitionDistance * percentageRaceDistance;
+
+  const previousExercise = getPreviousOrRandomExercise(selectedHyroxExercise.id);
+  const nextExercise = getNextOrRandomExercise(selectedHyroxExercise.id, previousExercise.id);
+  
+  const initialExercises = running ? [
+    { exercise: previousExercise },
+    { exercise: nextExercise },
+    { exercise: RUNNING_EXERCISE }
+  ] : [
+    { exercise: previousExercise },
+    { exercise: nextExercise }
+  ];
+
+  const solutions = generateWorkoutSolutions(
+    initialExercises,
+    selectedTimeBox.value,
+    estimatedTimePerPrimaryExercise,
+    selectedTimeBox.max_rounds
+  );
+  
+  const optimal = selectOptimalSolution(solutions);
+  
+  const exercises = initialExercises.map((ex, i) => ({
+    ...ex,
+    multiplier: optimal.multipliers[i] * optimal.rounds
+  }));
+
+  const dimensionedExercises = exercises.map(({exercise, multiplier}) => 
+    dimensionWorkout(exercise, multiplier, optimal.rounds)
+  );
+  
+  return {
+    selectedTimebox: selectedTimeBox,
+    totalTimeRound: optimal.totalTime / 60,
+    workout: dimensionedExercises,
+    rounds: optimal.rounds
   };
 }
