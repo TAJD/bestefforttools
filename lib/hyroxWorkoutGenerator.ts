@@ -1,19 +1,15 @@
 import { 
   HyroxExercise, 
-  SupplementaryExercise, 
-  WorkoutParams, 
-  GeneratedWorkout,
-  WorkoutExercise,
+  DimensionedExercise,
   WorkoutSolution,
-  DimensionedWorkout,
   TimeBox,
   HyroxWorkout
 } from '../types/hyrox';
 
 export const TIME_BOXES: TimeBox[] = [
-  { value: 30, label: '30 minutes', max_rounds: 6 },
-  { value: 45, label: '45 minutes', max_rounds: 8 },
-  { value: 60, label: '60 minutes', max_rounds: 12 },
+  { value: 20, label: '20 minutes', max_rounds: 6 },
+  { value: 30, label: '30 minutes', max_rounds: 8 },
+  { value: 40, label: '40 minutes', max_rounds: 12 },
 ] as const;
 
 export const HYROX_EXERCISES: HyroxExercise[] = [
@@ -23,7 +19,8 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     timePerStandardMeasure: 20, 
     unit: 'distance', 
     standardMeasure: 100,
-    competitionDistance: 1000 
+    competitionDistance: 1000,
+    upperLimit: 10 
   },
   { 
     id: 2, 
@@ -31,7 +28,8 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     timePerStandardMeasure: 15, 
     unit: 'distance', 
     standardMeasure: 10,
-    competitionDistance: 50 
+    competitionDistance: 50,
+    upperLimit: 8
   },
   { 
     id: 3, 
@@ -39,7 +37,8 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     timePerStandardMeasure: 15, 
     unit: 'distance', 
     standardMeasure: 10,
-    competitionDistance: 50 
+    competitionDistance: 50,
+    upperLimit: 8
   },
   { 
     id: 4, 
@@ -47,7 +46,8 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     timePerStandardMeasure: 15, 
     unit: 'distance', 
     standardMeasure: 10,
-    competitionDistance: 80 
+    competitionDistance: 80,
+    upperLimit: 8
   },
   { 
     id: 5, 
@@ -55,7 +55,8 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     timePerStandardMeasure: 45, 
     unit: 'distance', 
     standardMeasure: 100,
-    competitionDistance: 1000 
+    competitionDistance: 1000,
+    upperLimit: 10
   },
   { 
     id: 6, 
@@ -63,7 +64,8 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     timePerStandardMeasure: 10, 
     unit: 'distance', 
     standardMeasure: 10,
-    competitionDistance: 100 
+    competitionDistance: 100,
+    upperLimit: 10
   },
   { 
     id: 7, 
@@ -71,7 +73,8 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     timePerStandardMeasure: 2, 
     unit: 'rep', 
     standardMeasure: 10,
-    competitionDistance: 100 
+    competitionDistance: 100,
+    upperLimit: 15
   },
   { 
     id: 8, 
@@ -79,7 +82,8 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     timePerStandardMeasure: 6, 
     unit: 'distance', 
     standardMeasure: 10,
-    competitionDistance: 200 
+    competitionDistance: 200,
+    upperLimit: 8
   },
 ];
 
@@ -89,7 +93,8 @@ const RUNNING_EXERCISE: HyroxExercise = {
   timePerStandardMeasure: 7, 
   unit: 'distance',
   standardMeasure: 50, // 50m increments
-  competitionDistance: 1000
+  competitionDistance: 1000,
+  upperLimit: 15
 };
 
 function getPreviousOrRandomExercise(currentExerciseId: number): HyroxExercise {
@@ -135,56 +140,100 @@ function timePerDistance( exercise: HyroxExercise ): number {
 }
 
 function calculateRoundTime(
-  workout: { exercise: HyroxExercise; multiplier: number }[],
+  workout: Array<{ exercise: HyroxExercise; multiplier: number }>,
   estimatedTimePerPrimaryExercise: number
 ): number {
   return estimatedTimePerPrimaryExercise + workout.reduce((acc, { exercise, multiplier }) => {
-    return acc + timePerDistance(exercise) * exercise.competitionDistance * multiplier;
+    return acc + timePerDistance(exercise) * exercise.standardMeasure * multiplier;
   }, 0);
 }
 
-function addNoise(value: number, percentRange: number): number {
-  const noise = 1 + (Math.random() * 2 - 1) * (percentRange / 100);
-  return value * noise;
+function range(start: number, end: number, step: number = 1): number[] {
+  if (step === 0) throw new Error('Step cannot be zero');
+  const length = Math.floor((end - start) / step) + 1;
+  return Array.from({ length }, (_, i) => start + (i * step));
+}
+
+function objectiveFunction(
+  estimatedTimePerPrimaryExercise: number,
+  exercises: HyroxExercise[],
+  rounds: number,
+  multipliers: number[],
+  targetSeconds: number
+): WorkoutSolution {
+  const roundTime = calculateRoundTime(
+    exercises.map((exercise, i) => ({
+      exercise,
+      multiplier: multipliers[i]
+    })),
+    estimatedTimePerPrimaryExercise
+  );
+
+  const totalTime = roundTime * rounds;
+  const timeDeviation = Math.abs(totalTime - targetSeconds);
+  const balanceScore = calculateBalanceScore(multipliers);
+
+  console.log(`
+    ----------------------------------------
+    Workout Configuration:
+    - Rounds: ${rounds}
+    - Round time: ${roundTime}s
+    - Total Time: ${Math.round(totalTime)}s
+    - Target Time: ${targetSeconds}s
+    - Time Deviation: ${Math.round(timeDeviation)}s (${Math.round((timeDeviation/targetSeconds) * 100)}%)
+    - Balance Score: ${balanceScore.toFixed(2)}
+    - Multipliers: [${multipliers.join(', ')}]
+    ----------------------------------------
+    `);
+
+  
+  return {
+    rounds,
+    multipliers,
+    totalTime,
+    timeDeviation,
+    balanceScore
+  }
+}
+
+
+function iterateRanges(
+  ranges: number[][],
+  callback: (values: number[]) => void,
+  current: number[] = []
+) {
+  if (current.length === ranges.length) {
+    callback(current);
+    return;
+  }
+  
+  const currentRange = ranges[current.length];
+  for (const value of currentRange) {
+    iterateRanges(ranges, callback, [...current, value]);
+  }
 }
 
 function generateWorkoutSolutions(
-  exercises: Array<{exercise: HyroxExercise}>,
+  exercises: HyroxExercise[],
   targetTimeMinutes: number,
   estimatedTimePerPrimaryExercise: number,
   maxRounds: number
 ): WorkoutSolution[] {
   const solutions: WorkoutSolution[] = [];
   const targetSeconds = targetTimeMinutes * 60;
-  const multiplierSteps = [0.5, 1.0, 1.5];
-  
+  const exerciseRanges = exercises.map(exercise => range(1, exercise.upperLimit));
+
   for (let rounds = 1; rounds <= maxRounds; rounds++) {
-    for (const m1 of multiplierSteps) {
-      for (const m2 of multiplierSteps) {
-        for (const m3 of multiplierSteps) {
-          const multipliers = [m1, m2, m3];
-          const noisyMultipliers = multipliers.map(m => addNoise(m, 5));
-          const totalTime = calculateRoundTime(
-            exercises.map((ex, i) => ({
-              ...ex, 
-              multiplier: noisyMultipliers[i] * rounds
-            })),
-            addNoise(estimatedTimePerPrimaryExercise, 5)
-          );
-          
-          const timeDeviation = Math.abs(totalTime - targetSeconds);
-          const balanceScore = calculateBalanceScore(multipliers);
-          
-          solutions.push({
-            rounds,
-            multipliers,
-            totalTime,
-            timeDeviation,
-            balanceScore
-          });
-        }
-      }
-    }
+    iterateRanges(exerciseRanges, (multipliers) => {
+      const solution = objectiveFunction(
+        estimatedTimePerPrimaryExercise,
+        exercises,
+        rounds,
+        multipliers,
+        targetSeconds
+      );
+      solutions.push(solution);
+    });
   }
   
   return solutions;
@@ -211,7 +260,7 @@ function selectOptimalSolution(solutions: WorkoutSolution[]): WorkoutSolution {
 function dimensionWorkout(
   exercise: HyroxExercise, 
   multiplier: number
-): DimensionedWorkout {
+): DimensionedExercise {
   const roundedAmount = multiplier * exercise.standardMeasure;
   
   return {
@@ -244,7 +293,7 @@ export function generateHyroxTransitionWorkout(
   ];
 
   const solutions = generateWorkoutSolutions(
-    initialExercises,
+    initialExercises.map(({ exercise }) => exercise),
     selectedTimeBox.value,
     estimatedTimePerPrimaryExercise,
     selectedTimeBox.max_rounds
