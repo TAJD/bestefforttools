@@ -8,7 +8,7 @@ export const metadata = getSEOTags({
   title: 'Workouts',
   description: 'Generate workouts, WODs and warm ups.',
   openGraph: {
-    url: config.appUrl,
+    url: config.appUrl + '/workouts',
   },
   canonicalUrlRelative: '/workouts',
   keywords: [

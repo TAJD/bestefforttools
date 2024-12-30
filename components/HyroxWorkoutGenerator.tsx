@@ -7,6 +7,14 @@ import {
   generateHyroxTransitionWorkout,
 } from '../lib/hyroxWorkoutGenerator'
 import { HyroxExercise, TimeBox, HyroxWorkout, DimensionedExercise } from '../types/hyrox'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { Switch } from '@/components/ui/switch'
 
 const HyroxWorkoutGenerator: React.FC = () => {
   const [selectedExercise, setSelectedExercise] = useState<HyroxExercise>(HYROX_EXERCISES[0])
@@ -29,68 +37,91 @@ const HyroxWorkoutGenerator: React.FC = () => {
   return (
     <div className="mx-auto w-full max-w-2xl p-4">
       <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="block text-sm font-medium text-paynes dark:text-gray-200">
+              Select Hyrox Exercise
+            </label>
+            <Select
+              value={selectedExercise.id.toString()}
+              onValueChange={(val) =>
+                setSelectedExercise(
+                  HYROX_EXERCISES.find((ex) => ex.id === Number(val)) || HYROX_EXERCISES[0]
+                )
+              }
+            >
+              <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+                <SelectValue placeholder="Select Hyrox Exercise" />
+              </SelectTrigger>
+              <SelectContent className="rounded-lg border border-verdigris bg-powder">
+                {HYROX_EXERCISES.map((exercise) => (
+                  <SelectItem
+                    key={exercise.id}
+                    value={exercise.id.toString()}
+                    className="text-paynes"
+                  >
+                    {exercise.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-paynes dark:text-gray-200">
+              Select Duration
+            </label>
+            <Select
+              value={selectedTimeBox.value.toString()}
+              onValueChange={(val) =>
+                setSelectedTimeBox(
+                  TIME_BOXES.find((tb) => tb.value === Number(val)) || TIME_BOXES[0]
+                )
+              }
+            >
+              <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+                <SelectValue placeholder="Select Duration" />
+              </SelectTrigger>
+              <SelectContent className="rounded-lg border border-verdigris bg-powder">
+                {TIME_BOXES.map((timeBox) => (
+                  <SelectItem
+                    key={timeBox.value}
+                    value={timeBox.value.toString()}
+                    className="text-paynes"
+                  >
+                    {timeBox.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700">Select Hyrox Exercise</label>
-            <select
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-              value={selectedExercise.id}
-              onChange={(e) =>
-                setSelectedExercise(
-                  HYROX_EXERCISES.find((ex) => ex.id === Number(e.target.value)) ||
-                    HYROX_EXERCISES[0]
-                )
-              }
-            >
-              {HYROX_EXERCISES.map((exercise) => (
-                <option key={exercise.id} value={exercise.id}>
-                  {exercise.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700">Workout Duration</label>
-            <select
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-              value={selectedTimeBox.value}
-              onChange={(e) =>
-                setSelectedTimeBox(
-                  TIME_BOXES.find((tb) => tb.value === Number(e.target.value)) || TIME_BOXES[0]
-                )
-              }
-            >
-              {TIME_BOXES.map((timeBox) => (
-                <option key={timeBox.value} value={timeBox.value}>
-                  {timeBox.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-paynes dark:text-gray-200">
               Race Distance Percentage ({percentageRaceDistance}%)
             </label>
             <input
               type="range"
               min="10"
-              max="100"
+              max="150"
+              step="5"
               value={percentageRaceDistance}
               onChange={(e) => setPercentageRaceDistance(Number(e.target.value))}
               className="w-full"
             />
           </div>
 
-          <div className="flex items-center">
-            <input
-              type="checkbox"
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium text-paynes dark:text-gray-200">
+              Include Running
+            </label>
+            <Switch 
               checked={includeRunning}
-              onChange={(e) => setIncludeRunning(e.target.checked)}
-              className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+              onCheckedChange={setIncludeRunning}
+              className="w-20 rounded border p-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
             />
-            <label className="ml-2 block text-sm text-gray-700">Include Running</label>
           </div>
         </div>
 
@@ -103,8 +134,8 @@ const HyroxWorkoutGenerator: React.FC = () => {
       </form>
 
       {workout && (
-        <div className="mt-8 rounded-lg bg-white p-4 shadow">
-          <h2 className="mb-4 text-lg font-semibold">Generated Workout</h2>
+        <div className="mt-8 space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
+          <h2 className="text-lg font-bold dark:text-white">Generated Workout</h2>
           <div className="space-y-2">
             <p>Approximate time: {workout.totalTimeRound.toFixed(1)} minutes</p>
             <p>Rounds: {workout.rounds}</p>

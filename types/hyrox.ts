@@ -21,7 +21,7 @@ export interface SupplementaryExercise {
 export interface WorkoutParams {
   focusExercise: HyroxExercise
   includeRunning: boolean
-  timePeriod: number // in minutes
+  timePeriod: number
   isDevelopment: boolean
 }
 

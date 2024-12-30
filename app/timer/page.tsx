@@ -7,7 +7,7 @@ export const metadata = getSEOTags({
   title: 'Timer',
   description: 'Rounds, EMOM, AMRAP and Tabata timers.',
   openGraph: {
-    url: config.appUrl,
+    url: config.appUrl + '/timer',
   },
   canonicalUrlRelative: '/timer',
   keywords: [
