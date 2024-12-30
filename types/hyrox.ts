@@ -7,6 +7,7 @@ export interface HyroxExercise {
   unit: Unit
   standardMeasure: number
   competitionDistance: number
+  upperLimit: number // number of standardMeasures in a single session
 }
 
 export interface SupplementaryExercise {
@@ -21,14 +22,14 @@ export interface WorkoutParams {
   focusExercise: HyroxExercise
   includeRunning: boolean
   timePeriod: number // in minutes
-  isDevelopment: boolean // true for development, false for transition
+  isDevelopment: boolean 
 }
 
 export interface WorkoutExercise {
   exercise: HyroxExercise | SupplementaryExercise
   units: number
   estimatedTime: number
-  actualUnits: number // Added field for actual distance/reps
+  actualUnits: number 
 }
 
 export interface GeneratedWorkout {
@@ -58,7 +59,6 @@ export interface TimeBox {
 }
 
 export type HyroxWorkout = {
-  selectedTimebox: TimeBox
   totalTimeRound: number
   exercises: DimensionedExercise[]
   rounds: number
