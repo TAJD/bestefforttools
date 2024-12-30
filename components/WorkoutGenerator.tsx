@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useCallback } from 'react'
 import * as Icons from 'lucide-react'
 
 import {
@@ -49,41 +49,44 @@ const WorkoutGenerator: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const generateNewWorkout = useCallback(async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
-    setError(null)
+  const generateNewWorkout = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault()
+      setIsLoading(true)
+      setError(null)
 
-    const config = {
-      focus,
-      type,
-      targetTime: type === 'totalreps' ? targetTime : targetTime * 60,
-      availableEquipment: selectedEquipment,
-    }
-
-    try {
-      const response = await fetch('/api/workouts', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(config),
-      })
-
-      if (!response.ok) {
-        throw new Error('Failed to generate workout')
+      const config = {
+        focus,
+        type,
+        targetTime: type === 'totalreps' ? targetTime : targetTime * 60,
+        availableEquipment: selectedEquipment,
       }
 
-      const data = await response.json()
-      console.log('Generated workout:', data)
-      setWorkout(data)
-    } catch (err) {
-      setError('Failed to generate workout. Please try again.')
-      console.error('Error generating workout:', err)
-    } finally {
-      setIsLoading(false)
-    }
-  }, [focus, type, targetTime, selectedEquipment])
+      try {
+        const response = await fetch('/api/workouts', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(config),
+        })
+
+        if (!response.ok) {
+          throw new Error('Failed to generate workout')
+        }
+
+        const data = await response.json()
+        console.log('Generated workout:', data)
+        setWorkout(data)
+      } catch (err) {
+        setError('Failed to generate workout. Please try again.')
+        console.error('Error generating workout:', err)
+      } finally {
+        setIsLoading(false)
+      }
+    },
+    [focus, type, targetTime, selectedEquipment]
+  )
 
   return (
     <div className="rounded-xl bg-white p-4 shadow-lg dark:bg-gray-800">
@@ -179,7 +182,7 @@ const WorkoutGenerator: React.FC = () => {
 
       <button
         onClick={generateNewWorkout}
-        className="mb-4 w-full rounded-lg px-4 py-2 bg-paynes text-powder hover:bg-paynes/90 focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
+        className="mb-4 w-full rounded-lg bg-paynes px-4 py-2 text-powder hover:bg-paynes/90 focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
       >
         Generate Workout
       </button>

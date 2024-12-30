@@ -22,14 +22,14 @@ export interface WorkoutParams {
   focusExercise: HyroxExercise
   includeRunning: boolean
   timePeriod: number // in minutes
-  isDevelopment: boolean 
+  isDevelopment: boolean
 }
 
 export interface WorkoutExercise {
   exercise: HyroxExercise | SupplementaryExercise
   units: number
   estimatedTime: number
-  actualUnits: number 
+  actualUnits: number
 }
 
 export interface GeneratedWorkout {
