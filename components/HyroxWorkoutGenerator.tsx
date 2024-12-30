@@ -19,6 +19,7 @@ import { Switch } from '@/components/ui/switch'
 const HyroxWorkoutGenerator: React.FC = () => {
   const [selectedExercise, setSelectedExercise] = useState<HyroxExercise>(HYROX_EXERCISES[0])
   const [selectedTimeBox, setSelectedTimeBox] = useState<TimeBox>(TIME_BOXES[0])
+  const [selectedRestPeriod, setSelectedRestPeriod] = useState<number>(60)
   const [percentageRaceDistance, setPercentageRaceDistance] = useState<number>(50)
   const [includeRunning, setIncludeRunning] = useState<boolean>(false)
   const [workout, setWorkout] = useState<HyroxWorkout | null>(null)
@@ -29,6 +30,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
       selectedTimeBox,
       selectedExercise,
       percentageRaceDistance / 100,
+      selectedRestPeriod,
       includeRunning
     )
     setWorkout(generatedWorkout)
@@ -95,6 +97,31 @@ const HyroxWorkoutGenerator: React.FC = () => {
               </SelectContent>
             </Select>
           </div>
+
+          <div>
+            <label className="block text-sm font-medium text-paynes dark:text-gray-200">
+              Select Rest Period (seconds)
+            </label>
+            <Select
+              value={selectedRestPeriod.toString()}
+              onValueChange={(val) => setSelectedRestPeriod(Number(val))}
+            >
+              <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+                <SelectValue placeholder="Select Rest Period" />
+              </SelectTrigger>
+              <SelectContent className="rounded-lg border border-verdigris bg-powder">
+                {[30, 45, 60, 75, 90, 105, 120].map((period) => (
+                  <SelectItem
+                    key={period}
+                    value={period.toString()}
+                    className="text-paynes"
+                  >
+                    {period} seconds
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
         <div className="space-y-4">
@@ -135,10 +162,9 @@ const HyroxWorkoutGenerator: React.FC = () => {
 
       {workout && (
         <div className="mt-8 space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
-          <h2 className="text-lg font-bold dark:text-white">Generated Workout</h2>
           <div className="space-y-2">
-            <p>Approximate time: {workout.totalTimeRound.toFixed(1)} minutes</p>
             <p>Rounds: {workout.rounds}</p>
+            <p>Rest Period: {selectedRestPeriod} seconds</p>
             <div className="mt-4">
               <h3 className="mb-2 font-medium">Exercises per Round:</h3>
               <ul className="list-disc pl-5">

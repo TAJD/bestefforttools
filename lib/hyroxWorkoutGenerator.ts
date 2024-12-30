@@ -221,7 +221,7 @@ function generateWorkoutSolutions(
   exercises: HyroxExercise[],
   targetTimeMinutes: number,
   estimatedTimePerPrimaryExercise: number,
-  maxRounds: number
+  maxRounds: number,
 ): WorkoutSolution[] {
   const solutions: WorkoutSolution[] = []
   const targetSeconds = targetTimeMinutes * 60
@@ -272,6 +272,7 @@ export function generateHyroxTransitionWorkout(
   selectedTimeBox: TimeBox,
   selectedHyroxExercise: HyroxExercise,
   percentageRaceDistance: number,
+  restPeriodRound: number,
   running: boolean
 ): HyroxWorkout {
   const estimatedTimePerPrimaryExercise =
@@ -289,7 +290,7 @@ export function generateHyroxTransitionWorkout(
   const solutions = generateWorkoutSolutions(
     initialExercises.map(({ exercise }) => exercise),
     selectedTimeBox.value,
-    estimatedTimePerPrimaryExercise,
+    estimatedTimePerPrimaryExercise + restPeriodRound,
     selectedTimeBox.max_rounds
   )
 
