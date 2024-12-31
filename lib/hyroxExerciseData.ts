@@ -4,7 +4,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 1,
     name: 'SkiErg',
-    timePerStandardMeasure: 20,
+    timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 100,
     competitionDistance: 1000,
@@ -13,7 +13,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 2,
     name: 'Sled Push',
-    timePerStandardMeasure: 15,
+    timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 10,
     competitionDistance: 50,
@@ -22,7 +22,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 3,
     name: 'Sled Pull',
-    timePerStandardMeasure: 15,
+    timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 10,
     competitionDistance: 50,
@@ -31,7 +31,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 4,
     name: 'Burpee Broad Jumps',
-    timePerStandardMeasure: 15,
+    timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 10,
     competitionDistance: 80,
@@ -49,7 +49,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 6,
     name: 'Lunges',
-    timePerStandardMeasure: 10,
+    timePerStandardMeasure: 20,
     unit: 'distance',
     standardMeasure: 10,
     competitionDistance: 100,
@@ -58,7 +58,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 7,
     name: 'Wall Balls',
-    timePerStandardMeasure: 2,
+    timePerStandardMeasure: 4,
     unit: 'rep',
     standardMeasure: 10,
     competitionDistance: 100,
@@ -67,7 +67,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 8,
     name: 'Farmers Carry',
-    timePerStandardMeasure: 6,
+    timePerStandardMeasure: 12,
     unit: 'distance',
     standardMeasure: 10,
     competitionDistance: 200,
@@ -78,7 +78,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
 export const RUNNING_EXERCISE: HyroxExercise = {
   id: 9,
   name: 'Running',
-  timePerStandardMeasure: 7,
+  timePerStandardMeasure: 10,
   unit: 'distance',
   standardMeasure: 50, // 50m increments
   competitionDistance: 1000,

@@ -19,7 +19,7 @@ export interface Exercise {
   timePerStandardMeasure: number
   minUnits?: number
   maxUnits?: number
-  icon: string // Changed from LucideIcon to string
+  icon: string
   equipment?: Equipment
 }
 
@@ -32,7 +32,7 @@ export interface WorkoutGenConfig {
   focus: WorkoutFocus
   targetTime: number // in seconds
   type: WorkoutType
-  availableEquipment: Equipment[] // Add this line
+  availableEquipment: Equipment[]
 }
 
 export interface WorkoutMovement {
