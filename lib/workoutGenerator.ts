@@ -1,10 +1,6 @@
-import {
-  Exercise,
-  EXERCISES,
-  WorkoutMovement,
-  WorkoutGenConfig,
-  GeneratedWorkout,
-} from './workoutConstants'
+import { EXERCISES } from './workoutConstants'
+
+import { Exercise, WorkoutMovement, WorkoutGenConfig, GeneratedWorkout } from '../types/workouts'
 
 export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   const selectUniqueExercises = (exercises: Exercise[], count: number) => {

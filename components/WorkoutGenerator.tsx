@@ -3,13 +3,9 @@
 import React, { useState, useCallback } from 'react'
 import * as Icons from 'lucide-react'
 
-import {
-  WorkoutFocus,
-  WorkoutType,
-  GeneratedWorkout,
-  WORKOUT_CONFIG,
-  Equipment,
-} from '@/lib/workoutConstants'
+import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
+
+import { Equipment, WorkoutFocus, WorkoutType, GeneratedWorkout } from '@/types/workouts'
 
 import {
   Select,

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { generateWorkout } from '@/lib/workoutGenerator'
-import { WorkoutGenConfig } from '@/lib/workoutConstants'
+import { WorkoutGenConfig } from '@/types/workouts'
 
 export async function POST(request: Request) {
   try {

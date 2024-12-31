@@ -25,5 +25,5 @@ export const navigationItems: NavigationItem[] = [
     href: '/hyroxworkouts',
     label: 'Hyrox Workouts',
     description: 'Generate workouts for your next HYROX competition.',
-  }
+  },
 ]

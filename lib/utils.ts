@@ -4,3 +4,9 @@ import { twMerge } from 'tailwind-merge'
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
+
+export const debugLog = (message: string) => {
+  if (process.env.NODE_ENV === 'development') {
+    console.log(message)
+  }
+}

@@ -1,11 +1,9 @@
 'use client'
 
 import React, { useState } from 'react'
-import {
-  HYROX_EXERCISES,
-  TIME_BOXES,
-  generateHyroxTransitionWorkout,
-} from '../lib/hyroxWorkoutGenerator'
+
+import { HYROX_EXERCISES, TIME_BOXES } from '@/lib/hyroxExerciseData'
+
 import { HyroxExercise, TimeBox, HyroxWorkout, DimensionedExercise } from '../types/hyrox'
 import {
   Select,
@@ -24,16 +22,34 @@ const HyroxWorkoutGenerator: React.FC = () => {
   const [includeRunning, setIncludeRunning] = useState<boolean>(false)
   const [workout, setWorkout] = useState<HyroxWorkout | null>(null)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const generatedWorkout = generateHyroxTransitionWorkout(
+    const config = {
       selectedTimeBox,
       selectedExercise,
-      percentageRaceDistance / 100,
+      percentageRaceDistance: percentageRaceDistance / 100,
       selectedRestPeriod,
-      includeRunning
-    )
-    setWorkout(generatedWorkout)
+      includeRunning,
+    }
+
+    try {
+      const response = await fetch('/api/hyroxworkouts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(config),
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to generate workout')
+      }
+
+      const data = await response.json()
+      setWorkout(data)
+    } catch (err) {
+      console.error('Error generating workout:', err)
+    }
   }
 
   return (
@@ -111,11 +127,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
               </SelectTrigger>
               <SelectContent className="rounded-lg border border-verdigris bg-powder">
                 {[30, 45, 60, 75, 90, 105, 120].map((period) => (
-                  <SelectItem
-                    key={period}
-                    value={period.toString()}
-                    className="text-paynes"
-                  >
+                  <SelectItem key={period} value={period.toString()} className="text-paynes">
                     {period} seconds
                   </SelectItem>
                 ))}
@@ -144,10 +156,10 @@ const HyroxWorkoutGenerator: React.FC = () => {
             <label className="text-sm font-medium text-paynes dark:text-gray-200">
               Include Running
             </label>
-            <Switch 
+            <Switch
               checked={includeRunning}
               onCheckedChange={setIncludeRunning}
-              className="w-20 rounded border p-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              className="w-20 rounded border bg-paynes p-2 text-sm text-white dark:border-gray-600 dark:bg-gray-700 dark:text-white"
             />
           </div>
         </div>
@@ -163,10 +175,9 @@ const HyroxWorkoutGenerator: React.FC = () => {
       {workout && (
         <div className="mt-8 space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
           <div className="space-y-2">
-            <p>Rounds: {workout.rounds}</p>
-            <p>Rest Period: {selectedRestPeriod} seconds</p>
+            <p>{workout.rounds} rounds, do:</p>
+
             <div className="mt-4">
-              <h3 className="mb-2 font-medium">Exercises per Round:</h3>
               <ul className="list-disc pl-5">
                 {workout.exercises.map((exercise: DimensionedExercise, index: number) => (
                   <li key={index}>
@@ -176,6 +187,10 @@ const HyroxWorkoutGenerator: React.FC = () => {
                 ))}
               </ul>
             </div>
+            <p>
+              Then rest <strong>{selectedRestPeriod} seconds</strong> before starting the next
+              round.
+            </p>
           </div>
         </div>
       )}
