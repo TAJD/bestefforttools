@@ -1,0 +1,65 @@
+export type Unit = 'distance' | 'rep'
+
+export interface HyroxExercise {
+  id: number
+  name: string
+  timePerStandardMeasure: number
+  unit: Unit
+  standardMeasure: number
+  competitionDistance: number
+  upperLimit: number // number of standardMeasures in a single session
+}
+
+export interface SupplementaryExercise {
+  id: number
+  hyroxExerciseId: number
+  name: string
+  timePerStandardMeasure: number
+  unit: Unit
+}
+
+export interface WorkoutParams {
+  focusExercise: HyroxExercise
+  includeRunning: boolean
+  timePeriod: number
+  isDevelopment: boolean
+}
+
+export interface WorkoutExercise {
+  exercise: HyroxExercise | SupplementaryExercise
+  units: number
+  estimatedTime: number
+  actualUnits: number
+}
+
+export interface GeneratedWorkout {
+  rounds: number
+  exercises: WorkoutExercise[]
+  totalTime: number
+}
+
+export interface WorkoutSolution {
+  rounds: number
+  multipliers: number[]
+  totalTime: number
+  timeDeviation: number
+  balanceScore: number
+}
+
+export interface DimensionedExercise {
+  name: string
+  amountPerRound: number
+  unit: 'distance' | 'rep'
+}
+
+export interface TimeBox {
+  value: number
+  label: string
+  max_rounds: number
+}
+
+export type HyroxWorkout = {
+  totalTimeRound: number
+  exercises: DimensionedExercise[]
+  rounds: number
+}

@@ -1,10 +1,6 @@
-import {
-  Exercise,
-  EXERCISES,
-  WorkoutMovement,
-  WorkoutGenConfig,
-  GeneratedWorkout,
-} from './workoutConstants'
+import { EXERCISES } from './workoutConstants'
+
+import { Exercise, WorkoutMovement, WorkoutGenConfig, GeneratedWorkout } from '../types/workouts'
 
 export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   const selectUniqueExercises = (exercises: Exercise[], count: number) => {
@@ -54,7 +50,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
 
     // Calculate estimated time
     const estimatedTime = movements.reduce(
-      (total, movement) => total + movement.units * movement.exercise.timePerUnit,
+      (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
       0
     )
 
@@ -91,7 +87,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
 
   // Calculate time per round
   const timePerRound = movements.reduce(
-    (total, movement) => total + movement.units * movement.exercise.timePerUnit,
+    (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
     0
   )
 

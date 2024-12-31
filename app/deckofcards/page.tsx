@@ -8,7 +8,7 @@ export const metadata = getSEOTags({
   title: 'Deck of Cards Workout Generator',
   description: 'Generate workouts using a deck of cards.',
   openGraph: {
-    url: config.appUrl,
+    url: config.appUrl + '/deckofcards',
   },
   canonicalUrlRelative: '/deckofcards',
   keywords: [

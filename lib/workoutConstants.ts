@@ -1,34 +1,7 @@
-// Remove lucide-react imports
+import {
+  Exercise,
+} from '@/types/workouts'
 
-export type WorkoutFocus = 'total' | 'lower' | 'upper'
-export type WorkoutType = 'couplet' | 'triplet' | 'totalreps'
-export type ExerciseModality = 'time' | 'reps' | 'calories'
-export type Equipment =
-  | 'Dumbbell'
-  | 'Kettlebell'
-  | 'Barbell'
-  | 'Body weight'
-  | 'Assault bike'
-  | 'Rower'
-  | 'Ski-erg'
-  | 'Medicine ball'
-  | 'Roller'
-
-export interface Exercise {
-  name: string
-  type: WorkoutFocus[]
-  modality: ExerciseModality
-  timePerUnit: number
-  minUnits?: number
-  maxUnits?: number
-  icon: string // Changed from LucideIcon to string
-  equipment?: Equipment
-}
-
-export interface TimeOption {
-  value: number
-  label: string
-}
 
 export const WORKOUT_CONFIG = {
   focusOptions: [
@@ -69,7 +42,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Push-ups',
     type: ['upper', 'total'],
     modality: 'reps',
-    timePerUnit: 2,
+    timePerStandardMeasure: 2,
     minUnits: 5,
     maxUnits: 20,
     icon: 'arrow-down-up',
@@ -79,7 +52,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Bicep Curls',
     type: ['upper'],
     modality: 'reps',
-    timePerUnit: 2,
+    timePerStandardMeasure: 2,
     minUnits: 8,
     maxUnits: 20,
     icon: 'dumbbell',
@@ -89,7 +62,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Squats',
     type: ['lower', 'total'],
     modality: 'reps',
-    timePerUnit: 2,
+    timePerStandardMeasure: 2,
     minUnits: 10,
     maxUnits: 30,
     icon: 'dumbbell',
@@ -99,7 +72,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Burpees',
     type: ['total', 'upper', 'lower'],
     modality: 'reps',
-    timePerUnit: 8,
+    timePerStandardMeasure: 8,
     minUnits: 5,
     maxUnits: 15,
     icon: 'arrow-down-up',
@@ -109,7 +82,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Rower',
     type: ['total', 'upper', 'lower'],
     modality: 'calories',
-    timePerUnit: 6,
+    timePerStandardMeasure: 6,
     minUnits: 8,
     maxUnits: 20,
     icon: 'waves',
@@ -119,7 +92,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Assault Bike',
     type: ['total', 'upper', 'lower'],
     modality: 'calories',
-    timePerUnit: 5,
+    timePerStandardMeasure: 5,
     minUnits: 8,
     maxUnits: 20,
     icon: 'bike',
@@ -129,7 +102,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Ski-erg',
     type: ['total', 'upper'],
     modality: 'calories',
-    timePerUnit: 5,
+    timePerStandardMeasure: 5,
     minUnits: 8,
     maxUnits: 20,
     icon: 'mountain-snow',
@@ -139,7 +112,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Kettlebell Swings',
     type: ['total', 'upper', 'lower'],
     modality: 'reps',
-    timePerUnit: 4,
+    timePerStandardMeasure: 4,
     minUnits: 6,
     maxUnits: 12,
     icon: 'dumbbell',
@@ -149,7 +122,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Box Jumps',
     type: ['total', 'lower'],
     modality: 'reps',
-    timePerUnit: 5,
+    timePerStandardMeasure: 5,
     minUnits: 5,
     maxUnits: 15,
     icon: 'arrow-down-up',
@@ -159,7 +132,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Wall Balls',
     type: ['total', 'lower'],
     modality: 'reps',
-    timePerUnit: 4,
+    timePerStandardMeasure: 4,
     minUnits: 5,
     maxUnits: 15,
     icon: 'arrow-down-up',
@@ -169,7 +142,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Dumbbell Snatch',
     type: ['upper', 'total'],
     modality: 'reps',
-    timePerUnit: 3,
+    timePerStandardMeasure: 3,
     minUnits: 5,
     maxUnits: 15,
     icon: 'dumbbell',
@@ -179,7 +152,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Lunges',
     type: ['lower', 'total'],
     modality: 'reps',
-    timePerUnit: 3,
+    timePerStandardMeasure: 3,
     minUnits: 10,
     maxUnits: 20,
     icon: 'arrow-down-up',
@@ -189,7 +162,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Kettlebell cleans',
     type: ['upper', 'total'],
     modality: 'reps',
-    timePerUnit: 3,
+    timePerStandardMeasure: 3,
     minUnits: 5,
     maxUnits: 8,
     icon: 'dumbbell',
@@ -199,7 +172,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Goblet Squats',
     type: ['lower', 'total'],
     modality: 'reps',
-    timePerUnit: 4,
+    timePerStandardMeasure: 4,
     minUnits: 5,
     maxUnits: 12,
     icon: 'dumbbell',
@@ -209,7 +182,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Roll outs',
     type: ['upper', 'total', 'lower'],
     modality: 'reps',
-    timePerUnit: 10,
+    timePerStandardMeasure: 10,
     minUnits: 2,
     maxUnits: 5,
     icon: 'arrow-down-up',
@@ -219,7 +192,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Rows',
     type: ['upper'],
     modality: 'reps',
-    timePerUnit: 3,
+    timePerStandardMeasure: 3,
     minUnits: 5,
     maxUnits: 12,
     icon: 'dumbbell',
@@ -229,7 +202,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Push Press',
     type: ['upper'],
     modality: 'reps',
-    timePerUnit: 3,
+    timePerStandardMeasure: 3,
     minUnits: 5,
     maxUnits: 12,
     icon: 'dumbbell',
@@ -239,7 +212,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Deadlifts',
     type: ['lower', 'total'],
     modality: 'reps',
-    timePerUnit: 4,
+    timePerStandardMeasure: 4,
     minUnits: 5,
     maxUnits: 12,
     icon: 'dumbbell',
@@ -249,7 +222,7 @@ export const EXERCISES: Exercise[] = [
     name: 'Thrusters',
     type: ['total', 'upper', 'lower'],
     modality: 'reps',
-    timePerUnit: 4,
+    timePerStandardMeasure: 4,
     minUnits: 5,
     maxUnits: 12,
     icon: 'dumbbell',
@@ -259,28 +232,10 @@ export const EXERCISES: Exercise[] = [
     name: 'Mountain climbers',
     type: ['total'],
     modality: 'reps',
-    timePerUnit: 2,
+    timePerStandardMeasure: 2,
     minUnits: 10,
     maxUnits: 20,
     icon: 'arrow-down-up',
     equipment: 'Body weight',
   },
 ]
-
-export interface WorkoutGenConfig {
-  focus: WorkoutFocus
-  targetTime: number // in seconds
-  type: WorkoutType
-  availableEquipment: Equipment[] // Add this line
-}
-
-export interface WorkoutMovement {
-  exercise: Exercise
-  units: number
-}
-
-export interface GeneratedWorkout {
-  movements: WorkoutMovement[]
-  rounds: number
-  estimatedTime: number
-}

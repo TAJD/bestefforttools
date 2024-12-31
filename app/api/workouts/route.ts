@@ -1,12 +1,11 @@
 import { NextResponse } from 'next/server'
 import { generateWorkout } from '@/lib/workoutGenerator'
-import { WorkoutGenConfig } from '@/lib/workoutConstants'
+import { WorkoutGenConfig } from '@/types/workouts'
 
 export async function POST(request: Request) {
   try {
     const config: WorkoutGenConfig = await request.json()
 
-    // Validate required fields
     if (!config.focus || !config.type || !config.targetTime || !config.availableEquipment) {
       throw new Error('Missing required fields')
     }

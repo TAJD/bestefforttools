@@ -21,4 +21,9 @@ export const navigationItems: NavigationItem[] = [
     label: 'Deck of Cards Workout',
     description: 'Turn a deck of cards into an exciting workout routine.',
   },
+  {
+    href: '/hyroxworkouts',
+    label: 'Hyrox Workouts',
+    description: 'Generate workouts for your next HYROX competition.',
+  },
 ]
