@@ -1,125 +1,51 @@
 'use client'
 
-import React, { useState, useEffect, useRef } from 'react'
-import { Play, Pause, RotateCcw, Timer, Repeat2, Clock, Bell } from 'lucide-react'
+import React, { useState, useEffect } from 'react'
+import { Play, Pause, RotateCcw, Timer, Repeat2, Clock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-
-// Update notification helper with better error handling
-const requestNotificationPermission = async () => {
-  try {
-    if (!('Notification' in window)) {
-      console.log('Notifications not supported')
-      return false
-    }
-
-    if (Notification.permission === 'granted') return true
-    if (Notification.permission === 'denied') return false
-
-    const permission = await Notification.requestPermission()
-    return permission === 'granted'
-  } catch (error) {
-    console.log('Error requesting notification permission:', error)
-    return false
-  }
-}
-
-const sendNotification = async (title: string, options?: NotificationOptions) => {
-  try {
-    // Check if we have permission right before sending
-    if (!('Notification' in window)) {
-      console.log('Notifications not supported')
-      return
-    }
-
-    // Double check permission status
-    if (Notification.permission === 'granted') {
-      // Create and show the notification
-      const notification = new Notification(title, {
-        ...options,
-        // Add required notification options
-        badge: '/icon-192.png',
-        requireInteraction: true,
-        silent: false,
-      })
-
-      // Log success
-      console.log('Notification sent:', title)
-
-      // Optional: Handle notification events
-      notification.onclick = () => {
-        window.focus()
-        notification.close()
-      }
-    } else {
-      console.log('Notification permission not granted')
-    }
-  } catch (error) {
-    console.error('Error sending notification:', error)
-  }
-}
 
 // Custom hook for handling timer logic
 const useTimer = (initialTime: number) => {
   const [time, setTime] = useState(initialTime)
   const [isRunning, setIsRunning] = useState(false)
-  const intervalRef = useRef<NodeJS.Timeout | null>(null)
 
-  const notifyTimeUp = async () => {
-    try {
-      // First try to vibrate
-      if ('vibrate' in navigator) {
-        navigator.vibrate([200, 100, 200])
+  // Remove client-side intervalRef and logic
+
+  useEffect(() => {
+    navigator.serviceWorker.controller?.postMessage({ type: 'START_TIMER', payload: { initialTime } })
+  }, [])
+
+  useEffect(() => {
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      if (event.data.type === 'TIMER_UPDATE') {
+        setTime(event.data.time)
       }
+    })
+  }, [])
 
-      // Then send notification
-      await sendNotification('Timer Complete!', {
-        body: 'Your workout timer has finished',
-        icon: '/icon-192.png',
-      })
-    } catch (error) {
-      console.error('Error in notifyTimeUp:', error)
-    }
-  }
-
+  // Adjust start/stop/reset to just post messages
   const startTimer = () => {
-    if (!isRunning) {
-      setIsRunning(true)
-      intervalRef.current = setInterval(() => {
-        setTime((prevTime) => {
-          if (prevTime <= 0) {
-            stopTimer()
-            // Make sure to call notifyTimeUp after stopping the timer
-            setTimeout(notifyTimeUp, 100)
-            return 0
-          }
-          return prevTime - 1
-        })
-      }, 1000)
-    }
+    navigator.serviceWorker.controller?.postMessage({ type: 'START_TIMER', payload: { initialTime } })
+    setIsRunning(true)
   }
 
   const stopTimer = () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current)
-      intervalRef.current = null
-    }
+    navigator.serviceWorker.controller?.postMessage({ type: 'STOP_TIMER' })
     setIsRunning(false)
   }
 
   const resetTimer = () => {
-    stopTimer()
+    navigator.serviceWorker.controller?.postMessage({ type: 'RESET_TIMER', payload: { initialTime } })
     setTime(initialTime)
+    setIsRunning(false)
   }
 
-  useEffect(() => {
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current)
-      }
-    }
-  }, [])
+  const setTimeInWorker = (newTime: number) => {
+    setTime(newTime)
+    navigator.serviceWorker.controller?.postMessage({ type: 'SET_TIME', payload: { time: newTime } })
+  }
 
-  return { time, isRunning, startTimer, stopTimer, resetTimer, setTime }
+  return { time, isRunning, startTimer, stopTimer, resetTimer, setTime: setTimeInWorker }
 }
 
 // Formatter for time display
@@ -133,7 +59,6 @@ const formatTime = (seconds: number) => {
 const generateTimeOptions = (maxMinutes: number = 60): { value: number; label: string }[] => {
   const options: { value: number; label: string }[] = []
 
-  // Add second options (15s intervals up to 45s)
   for (let i = 15; i <= 45; i += 15) {
     options.push({ value: i, label: `${i} sec` })
   }
@@ -193,8 +118,7 @@ const TimerControls: React.FC<{
   onStop: () => void
   onReset: () => void
   isRunning: boolean
-  onNotificationToggle: () => void
-}> = ({ onStart, onStop, onReset, isRunning, onNotificationToggle }) => (
+}> = ({ onStart, onStop, onReset, isRunning }) => (
   <div className="flex space-x-4">
     <Button variant="outline" onClick={onStart} disabled={isRunning}>
       <Play />
@@ -204,9 +128,6 @@ const TimerControls: React.FC<{
     </Button>
     <Button variant="outline" onClick={onReset}>
       <RotateCcw />
-    </Button>
-    <Button variant="outline" onClick={onNotificationToggle}>
-      <Bell />
     </Button>
   </div>
 )
@@ -276,7 +197,6 @@ const RepCounter: React.FC<{
 const WorkoutTimerApp: React.FC = () => {
   const [timerMode, setTimerMode] = useState<'simple' | 'rounds' | 'emom' | 'tabata'>('simple')
 
-  // Simple Timer State
   const simpleTimer = useTimer(60)
 
   // Rounds Timer State
@@ -284,7 +204,6 @@ const WorkoutTimerApp: React.FC = () => {
   const [currentRound, setCurrentRound] = useState(0)
   const roundTimer = useTimer(60)
 
-  // Updated EMOM Timer State
   const [emomRounds, setEmomRounds] = useState(10)
   const [emomWorkTime, setEmomWorkTime] = useState(45)
   const [emomRestTime, setEmomRestTime] = useState(15)
@@ -305,14 +224,17 @@ const WorkoutTimerApp: React.FC = () => {
   // Add rep counter state
   const [repCount, setRepCount] = useState(0)
 
-  // Request notification permission on mount
   useEffect(() => {
-    const checkNotificationPermission = async () => {}
-    checkNotificationPermission()
-  }, [])
+    navigator.serviceWorker
+    .register("/timer.js")
+    .then((registration) =>
+      console.log(
+        "Service Worker registration successful with scope: ",
+        registration.scope,
+      ),
+    )
+    .catch((err) => console.log("Service Worker registration failed: ", err));
 
-  // Updated EMOM Timer Logic
-  useEffect(() => {
     if (timerMode === 'emom' && emomTimer.isRunning) {
       if (emomTimer.time <= 0) {
         if (isEmomWorkPeriod) {
@@ -443,7 +365,6 @@ const WorkoutTimerApp: React.FC = () => {
         onStop={timer.stopTimer}
         onReset={resetHandler}
         isRunning={timer.isRunning}
-        onNotificationToggle={requestNotificationPermission}
       />
       <div className="mt-4 grid w-full gap-4 sm:grid-cols-2 md:grid-cols-3">{settings}</div>
     </div>
