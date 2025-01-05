@@ -12,7 +12,10 @@ const useTimer = (initialTime: number) => {
   // Remove client-side intervalRef and logic
 
   useEffect(() => {
-    navigator.serviceWorker.controller?.postMessage({ type: 'START_TIMER', payload: { initialTime } })
+    navigator.serviceWorker.controller?.postMessage({
+      type: 'START_TIMER',
+      payload: { initialTime },
+    })
   }, [])
 
   useEffect(() => {
@@ -25,7 +28,10 @@ const useTimer = (initialTime: number) => {
 
   // Adjust start/stop/reset to just post messages
   const startTimer = () => {
-    navigator.serviceWorker.controller?.postMessage({ type: 'START_TIMER', payload: { initialTime } })
+    navigator.serviceWorker.controller?.postMessage({
+      type: 'START_TIMER',
+      payload: { initialTime },
+    })
     setIsRunning(true)
   }
 
@@ -35,14 +41,20 @@ const useTimer = (initialTime: number) => {
   }
 
   const resetTimer = () => {
-    navigator.serviceWorker.controller?.postMessage({ type: 'RESET_TIMER', payload: { initialTime } })
+    navigator.serviceWorker.controller?.postMessage({
+      type: 'RESET_TIMER',
+      payload: { initialTime },
+    })
     setTime(initialTime)
     setIsRunning(false)
   }
 
   const setTimeInWorker = (newTime: number) => {
     setTime(newTime)
-    navigator.serviceWorker.controller?.postMessage({ type: 'SET_TIME', payload: { time: newTime } })
+    navigator.serviceWorker.controller?.postMessage({
+      type: 'SET_TIME',
+      payload: { time: newTime },
+    })
   }
 
   return { time, isRunning, startTimer, stopTimer, resetTimer, setTime: setTimeInWorker }
@@ -226,14 +238,11 @@ const WorkoutTimerApp: React.FC = () => {
 
   useEffect(() => {
     navigator.serviceWorker
-    .register("/timer.js")
-    .then((registration) =>
-      console.log(
-        "Service Worker registration successful with scope: ",
-        registration.scope,
-      ),
-    )
-    .catch((err) => console.log("Service Worker registration failed: ", err));
+      .register('/timer.js')
+      .then((registration) =>
+        console.log('Service Worker registration successful with scope: ', registration.scope)
+      )
+      .catch((err) => console.log('Service Worker registration failed: ', err))
 
     if (timerMode === 'emom' && emomTimer.isRunning) {
       if (emomTimer.time <= 0) {
