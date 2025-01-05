@@ -28,7 +28,8 @@
     "**/*.tsx",
     "app/.next/types/**/*.ts",
     "next-env.d.ts",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    "public/timer.js"
   ],
   "exclude": ["node_modules"]
 }

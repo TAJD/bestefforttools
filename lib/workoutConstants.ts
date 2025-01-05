@@ -1,7 +1,4 @@
-import {
-  Exercise,
-} from '@/types/workouts'
-
+import { Exercise } from '@/types/workouts'
 
 export const WORKOUT_CONFIG = {
   focusOptions: [
