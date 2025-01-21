@@ -20,6 +20,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react'
 
 const iconMap: Record<string, Icons.LucideIcon> = {
   'arrow-down-up': Icons.ArrowDownUp,
+  'arrow-left-right': Icons.ArrowLeftRight,
   dumbbell: Icons.Dumbbell,
   waves: Icons.Waves,
   bike: Icons.Bike,
