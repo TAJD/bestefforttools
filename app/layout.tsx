@@ -1,16 +1,10 @@
-import { Lato } from 'next/font/google'
+import localFont from 'next/font/local';
 import './globals.css'
 import { Footer } from '@/components/Footer'
 import Header from '@/components/Header'
 import { Toaster } from '@/components/ui/toaster'
 import config from '@/config'
 import { getSEOTags } from '@/lib/seo'
-
-const geistSans = Lato({
-  weight: '400',
-  variable: '--font-lato-sans',
-  subsets: ['latin'],
-})
 
 export const metadata = getSEOTags({
   title: config.appTitle,
@@ -21,6 +15,8 @@ export const metadata = getSEOTags({
   canonicalUrlRelative: '/',
 })
 
+const optimaFont = localFont({ src: './fonts/OPTIMA.woff'});
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -28,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} flex min-h-screen flex-col antialiased`}>
+      <body className={`${optimaFont.className} flex min-h-screen flex-col antialiased`}>
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

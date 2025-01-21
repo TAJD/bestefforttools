@@ -11,12 +11,10 @@ export default function Home() {
         </h1>
         <div className="mb-8 rounded-xl border border-verdigris bg-powder p-4 text-lg text-paynes shadow-md">
           <p>
-            This site is about creating impactful tools that help you push your performance. Whether
-            you need flexible workout timers or personalized workout plans, these tools are designed
-            to help you do your best.
+            This site provides simple tools for generating workouts that enable you to push your performance. Whether you need a quick warmup, WOD, finisher or Hyrox training session, this website has got you covered.
           </p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-1">
           {navigationItems.map((item) => (
             <HomeCard key={item.href} {...item} />
           ))}

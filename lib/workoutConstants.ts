@@ -31,6 +31,7 @@ export const WORKOUT_CONFIG = {
     { value: 'Ski-erg', label: 'Ski Erg' },
     { value: 'Medicine ball', label: 'Medicine Ball' },
     { value: 'Roller', label: 'Roller' },
+    { value: 'Bands', label: 'Bands' },
   ],
 } as const
 
@@ -44,6 +45,15 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 20,
     icon: 'arrow-down-up',
     equipment: 'Body weight',
+  },
+  {
+    name: 'Band pull aparts',
+    type: ['upper'],
+    modality: 'reps',
+    timePerStandardMeasure: 2,
+    minUnits: 10,
+    maxUnits: 20,
+    icon: 'arrow-left-right',
   },
   {
     name: 'Bicep Curls',
@@ -156,7 +166,7 @@ export const EXERCISES: Exercise[] = [
     equipment: 'Body weight',
   },
   {
-    name: 'Kettlebell cleans',
+    name: 'Kettlebell Cleans',
     type: ['upper', 'total'],
     modality: 'reps',
     timePerStandardMeasure: 3,

@@ -21,6 +21,9 @@ export const metadata = getSEOTags({
     'Workout',
     'WOD',
     'Warm up',
+    'Warm up generator',
+    'Tactical warm up generator',
+    'HIIT workout',
     'Crossfit',
     'Crossfit workout',
     'Crossfit WOD',
@@ -37,6 +40,7 @@ export const metadata = getSEOTags({
     'Free workout generator',
     'Free warm up generator',
     'Workout generator',
+    'Free workouts',
   ],
 })
 
