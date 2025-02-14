@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="bg-verdigris p-4 text-center shadow-inner">
       <div className="flex flex-col items-center gap-4">
         <p className="text-gray-900 dark:text-gray-100">
-          © 2024 Thomas Dickson. All rights reserved.
+          © 2024-{new Date().getFullYear()} Thomas Dickson. All rights reserved.
         </p>
         <div className="flex gap-4">
           <Button
