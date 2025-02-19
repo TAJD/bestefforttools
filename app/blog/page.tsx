@@ -4,6 +4,7 @@ import matter from 'gray-matter';
 import Link from 'next/link';
 import { Card } from "../../components/ui/card";
 import { PageTitle } from "../../components/ui/page-title";
+import { Button } from "../../components/ui/button";
 
 interface PostData {
   slug: string;
@@ -49,12 +50,16 @@ export default async function BlogPage() {
       {/* Hero Blog Post */}
       <Card className="p-6">
         <PageTitle title={heroPost.title} />
-        <p className="text-sm text-gray-500">{new Date(heroPost.date || "1970-01-01").toLocaleDateString()}</p>
+        <p className="text-sm text-gray-500">
+          {new Date(heroPost.date || "1970-01-01").toLocaleDateString("en-GB")}
+        </p>
         <p>{heroPost.excerpt}</p>
         {heroPost.summary && (
           <p className="italic text-base">{heroPost.summary}</p>
         )}
-        <Link href={`/blog/${heroPost.slug}`}>Read More</Link>
+        <Button asChild className="mt-4">
+          <Link href={`/blog/${heroPost.slug}`} className="text-white">Read More</Link>
+        </Button>
       </Card>
       {/* Grid of Other Blog Posts */}
       {otherPosts.length > 0 && (
@@ -62,12 +67,16 @@ export default async function BlogPage() {
           {otherPosts.map((post) => (
             <Card key={post.slug} className="p-4">
               <h2 className="text-lg font-bold">{post.title}</h2>
-              <p className="text-sm text-gray-500">{new Date(post.date || "1970-01-01").toLocaleDateString()}</p>
+              <p className="text-sm text-gray-500">
+                {new Date(post.date || "1970-01-01").toLocaleDateString("en-GB")}
+              </p>
               <p>{post.excerpt}</p>
               {post.summary && (
                 <p className="italic text-base">{post.summary}</p>
               )}
-              <Link href={`/blog/${post.slug}`}>Read More</Link>
+              <Button asChild className="mt-4">
+                <Link href={`/blog/${post.slug}`} className="text-white">Read More</Link>
+              </Button>
             </Card>
           ))}
         </div>
