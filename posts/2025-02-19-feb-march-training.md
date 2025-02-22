@@ -6,7 +6,7 @@ summary: "My approach to training in February and March 2025. I'm focusing on lo
 
 This is my approach to training for the rest of February and March. 
 
-I'm currently under the weather which gives me the opportunity to write this up, so whilst I'm here I'll capture as much information as possible.
+Although I'm not feeling my best, I'm taking this opportunity to capture my training plan in detail.
 
 # Goal
 
@@ -20,13 +20,13 @@ I lean on having the first two meals relatively locked in every day.
 
 1. Overnight oats - approx 100g oats, some nuts and a scoop of whey.
 1. Some sort of chilli or bolognese with rice.
-2. Something different in the evening but not straying far from decent protein source and well rounded meal.
+1. Something different in the evening but not straying far from decent protein source and well rounded meal.
 
 Likely a bit more at the weekends, but things tend to be fine so long as I avoid having more than a glass of wine or a beer.
 
 # Training
 
-This is the fun part.
+Planning and executing on workouts is the fun part, as we all know.
 
 Every day I need to probably average in around 8.5-10k steps.
 
@@ -48,12 +48,12 @@ Before each workout I warm up through mobilising different areas.
 
 From this list:
 
+- Cat cows. I sometimes begin with cat-cows to gently activate my back muscles.
 - Band pull aparts
 - Band around the worlds
 - Kneeling halos
 - Windmills
 - Glute march
-- Cat cows, I might do this first if I need to wake up my back.
 - Bird dogs
 - Pallof press
 - Cossack squats
@@ -76,7 +76,7 @@ These are the exercises I'm working from:
 
 ## Hypertrophy and conditioning
 
-I'm grouping hypertrophy and conditioning together primarly because I'm working out with kettlebells at home, and it's challenging to do neither with them.
+I'm grouping hypertrophy and conditioning together primarily because I'm working out with kettlebells at home and they tend to hit both areas.
 
 I'm hitting either the Armour Building Complex that was authored by Dan John. Here's [the workout](https://youtu.be/d3BRqcsEkh4?si=Sm_Zip_xsDbYObJx) and here's a [great early article by him](https://archive.t-nation.com/training/armor-building/) on it and related training methods.
 
