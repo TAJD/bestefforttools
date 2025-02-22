@@ -21,4 +21,9 @@ export const navigationItems: NavigationItem[] = [
     label: 'Deck of Cards Workout Generator',
     description: 'Create a random "deck of cards" workout from four selected exercises. Add a bit of uncertainty into your training!',
   },
+  {
+    href: '/blog',
+    label: 'Blog',
+    description: 'Read about my thoughts on training, programming, and other fitness related topics.',
+  }
 ]
