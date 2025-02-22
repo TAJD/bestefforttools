@@ -25,6 +25,19 @@ body {
   .text-light-white {
     color: rgba(255, 255, 255, 0.8);
   }
+  h1 {
+    @apply text-4xl font-bold mb-4;
+  }
+  h2 {
+    @apply text-3xl font-semibold mb-3;
+  }
+
+  a {
+    @apply text-primary;
+  }
+  a:hover {
+    @apply text-primary-hover;
+  }
 }
 
 @layer base {
@@ -39,5 +52,21 @@ body {
   }
   .text-dark-foreground {
     color: var(--dark-foreground);
+  }
+}
+
+@layer components {
+  .prose ul {
+    @apply list-disc ml-5;
+  }
+  .prose ol {
+    @apply list-decimal ml-5;
+  }
+  .prose p {
+    @apply mb-4;  /* adds spacing below each paragraph */
+  }
+  .prose ul + h2,
+  .prose ol + h2 {
+    @apply mt-8;
   }
 }
