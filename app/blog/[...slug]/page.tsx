@@ -17,7 +17,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const contentHtml = processedContent.toString();
   
   return (
-    <div className="p-20">
+      <div className="blog-container mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
       <Card className="p-6">
         <PageTitle title={data.title} />
         <p className="text-sm text-gray-500 mb-4">{new Date(data.date || "1970-01-01").toLocaleDateString('en-GB')}</p>

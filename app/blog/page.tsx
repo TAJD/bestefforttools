@@ -46,14 +46,12 @@ export default async function BlogPage() {
   const [heroPost, ...otherPosts] = posts;
 
   return (
-    <div className="container mx-auto py-8 px-8 space-y-8">
-      {/* Hero Blog Post */}
+    <div className="blog-container mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
       <Card className="p-6">
         <PageTitle title={heroPost.title} />
         <p className="text-sm text-gray-500">
           {new Date(heroPost.date || "1970-01-01").toLocaleDateString("en-GB")}
         </p>
-        <p>{heroPost.excerpt}</p>
         {heroPost.summary && (
           <p className="italic text-base">{heroPost.summary}</p>
         )}
@@ -61,7 +59,6 @@ export default async function BlogPage() {
           <Link href={`/blog/${heroPost.slug}`} className="text-white">Read More</Link>
         </Button>
       </Card>
-      {/* Grid of Other Blog Posts */}
       {otherPosts.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {otherPosts.map((post) => (
@@ -70,7 +67,6 @@ export default async function BlogPage() {
               <p className="text-sm text-gray-500">
                 {new Date(post.date || "1970-01-01").toLocaleDateString("en-GB")}
               </p>
-              <p>{post.excerpt}</p>
               {post.summary && (
                 <p className="italic text-base">{post.summary}</p>
               )}
