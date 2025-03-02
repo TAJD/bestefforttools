@@ -63,7 +63,14 @@ body {
     @apply ml-5 list-decimal;
   }
   .prose p {
-    @apply mb-4; /* adds spacing below each paragraph */
+    @apply mb-4;
+  }
+  .prose ul li,
+  .prose ol li {
+    @apply mb-2; 
+  }
+  .prose h1 {
+    @apply mb-6; 
   }
   .prose ul + h2,
   .prose ol + h2 {
