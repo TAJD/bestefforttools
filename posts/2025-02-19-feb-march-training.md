@@ -1,20 +1,20 @@
 ---
-title: "February and March training plan 2025"
-date: "2025-02-19"
+title: 'February and March training plan 2025'
+date: '2025-02-19'
 summary: "My approach to training in February and March 2025. I'm focusing on losing weight, rehabbing shoulder and getting after it."
 ---
 
-This is my approach to training for the rest of February and March. 
+This is my approach to training for the rest of February and March.
 
 Although I'm not feeling my best, I'm taking this opportunity to capture my training plan in detail.
 
 # Goal
 
 I want to lose 2.5kg over the next 5 weeks.
- 
+
 # Plan
 
-Get my healthy eating habits going, weigh (nearly) every day to calibrate myself and train hard and have fun. 
+Get my healthy eating habits going, weigh (nearly) every day to calibrate myself and train hard and have fun.
 
 I lean on having the first two meals relatively locked in every day.
 
@@ -40,7 +40,7 @@ For my workouts I'm alternating over a few options:
 
 ## Warm ups
 
-Before each workout I warm up through mobilising different areas. 
+Before each workout I warm up through mobilising different areas.
 
 1. Lower body
 1. Core activation

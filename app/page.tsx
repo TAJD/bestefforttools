@@ -11,7 +11,9 @@ export default function Home() {
         </h1>
         <div className="mb-8 rounded-xl border border-verdigris bg-powder p-4 text-lg text-paynes shadow-md">
           <p>
-            This site provides simple tools for generating workouts that enable you to push your performance. Whether you need a quick warmup, WOD, finisher or Hyrox training session, this website has got you covered.
+            This site provides simple tools for generating workouts that enable you to push your
+            performance. Whether you need a quick warmup, WOD, finisher or Hyrox training session,
+            this website has got you covered.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-1">
