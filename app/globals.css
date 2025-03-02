@@ -26,10 +26,10 @@ body {
     color: rgba(255, 255, 255, 0.8);
   }
   h1 {
-    @apply text-4xl font-bold mb-4;
+    @apply mb-4 text-4xl font-bold;
   }
   h2 {
-    @apply text-3xl font-semibold mb-3;
+    @apply mb-3 text-3xl font-semibold;
   }
 
   a {
@@ -57,13 +57,20 @@ body {
 
 @layer components {
   .prose ul {
-    @apply list-disc ml-5;
+    @apply ml-5 list-disc;
   }
   .prose ol {
-    @apply list-decimal ml-5;
+    @apply ml-5 list-decimal;
   }
   .prose p {
-    @apply mb-4;  /* adds spacing below each paragraph */
+    @apply mb-4;
+  }
+  .prose ul li,
+  .prose ol li {
+    @apply mb-2; 
+  }
+  .prose h1 {
+    @apply mb-6; 
   }
   .prose ul + h2,
   .prose ol + h2 {

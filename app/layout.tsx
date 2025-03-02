@@ -1,4 +1,4 @@
-import localFont from 'next/font/local';
+import localFont from 'next/font/local'
 import './globals.css'
 import { Footer } from '@/components/Footer'
 import Header from '@/components/Header'
@@ -15,7 +15,7 @@ export const metadata = getSEOTags({
   canonicalUrlRelative: '/',
 })
 
-const optimaFont = localFont({ src: './fonts/OPTIMA.woff'});
+const optimaFont = localFont({ src: './fonts/OPTIMA.woff' })
 
 export default function RootLayout({
   children,
