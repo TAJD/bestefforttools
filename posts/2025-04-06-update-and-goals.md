@@ -6,11 +6,11 @@ summary: "Recovered from the latest illness, I'm now setting sights on hyrox amo
 
 ## Previous week(s)
 
-I've been pretty drained from some sort of flu-ey virus-ey thing that's been going around over the previous few weeks. I've been still been remaining relatively focused on diet and getting in 10000 steps, however anything outside of that has been a struggle. On the positive side I've pretty much met the goals that I set from the 16/03 update - apart from the workout goals.
+I've been pretty drained from some sort of flu-like virus that's been going around over the previous few weeks. I've still remained relatively focused on diet and getting in 10,000 steps, however anything outside of that has been a struggle. On the positive side, I've pretty much met the goals that I set from the 16/03 update - apart from the workout goals.
 
-I've been using my whoop to benchmark my life so far. I suspect it's calibrated to me whilst I'm ill which should hopefully see me make some good progress in the next few weeks. I'm specifically interested in using it's heart rate monitor to help hold me accountable when working out as well has help plan rest.
+I've been using my Whoop to benchmark my life so far. I suspect it's calibrated to me while I'm ill, which should hopefully see me make some good progress in the next few weeks. I'm specifically interested in using its heart rate monitor to help hold me accountable when working out as well as help plan rest.
 
-I got in a short gym workout on Saturday and a late afternoon run this Sunday in the falling sunlight.
+I managed to complete a short gym workout on Saturday and a late afternoon run this Sunday in the falling sunlight.
 
 ## This week
 
@@ -25,7 +25,7 @@ Strength base building, pick from:
 
 - Leg press/Zercher squat/Hex deadlift
 - Overhead press, Dip
-- Weighted lunges/Romainian deadlifts
+- Weighted lunges/Romanian deadlifts
 - Leg raises, Windmills
 - Lateral pull downs, single arm pull down
 
