@@ -1,8 +1,6 @@
 import { MetadataRoute } from 'next'
 import config from '@/config'
 
-import { getAllPosts } from '@/lib/blog'
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     {
@@ -27,13 +25,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]
 
-  const posts = await getAllPosts()
-
-  const postRoutes = posts.map((post) => ({
-    url: `${config.appUrl}/blog/${post.slug}`,
-    lastModified: post.date ? new Date(post.date) : new Date(),
-    changeFrequency: 'weekly' as const,
-  }))
-
-  return [...staticRoutes, ...postRoutes]
+  return staticRoutes
 }

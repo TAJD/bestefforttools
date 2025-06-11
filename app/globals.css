@@ -76,7 +76,4 @@ body {
   .prose ol + h2 {
     @apply mt-8;
   }
-  .blog-container {
-    @apply mx-auto max-w-4xl;
-  }
 }
