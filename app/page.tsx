@@ -1,5 +1,6 @@
 import { JsonLdSchema } from '@/components/JsonLdSchema'
 import { HomeCard } from '@/components/HomeCard'
+import { QuickStartGuide } from '@/components/QuickStartGuide'
 import { navigationItems } from '@/config/navigation'
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
             this website has got you covered.
           </p>
         </div>
+        <QuickStartGuide />
         <div className="grid gap-4 sm:grid-cols-1">
           {navigationItems.map((item) => (
             <HomeCard key={item.href} {...item} />
