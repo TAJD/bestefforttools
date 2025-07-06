@@ -217,11 +217,51 @@ function dimensionWorkout(exercise: HyroxExercise, multiplier: number): Dimensio
   }
 }
 
+function findOptimalRestPeriod(
+  exercises: HyroxExercise[],
+  targetTimeMinutes: number,
+  estimatedTimePerPrimaryExercise: number,
+  maxRounds: number
+): number {
+  const MIN_REST = 30
+  const MAX_REST = 200
+  const REST_STEP = 10
+
+  let bestRestPeriod = MIN_REST
+  let bestScore = Infinity
+
+  for (let restPeriod = MIN_REST; restPeriod <= MAX_REST; restPeriod += REST_STEP) {
+    const solutions = generateWorkoutSolutions(
+      exercises,
+      targetTimeMinutes,
+      estimatedTimePerPrimaryExercise + restPeriod,
+      maxRounds
+    )
+
+    if (solutions.length === 0) continue
+
+    const optimalSolution = selectOptimalSolution(solutions)
+    if (!optimalSolution) continue
+
+    // Score based on time deviation and balance, with preference for moderate rest periods
+    const timeScore = optimalSolution.timeDeviation / (targetTimeMinutes * 60)
+    const balanceScore = optimalSolution.balanceScore / exercises.length
+    const restScore = Math.abs(restPeriod - 90) / 100 // Prefer rest periods around 90 seconds
+    const totalScore = timeScore + balanceScore + restScore * 0.2
+
+    if (totalScore < bestScore) {
+      bestScore = totalScore
+      bestRestPeriod = restPeriod
+    }
+  }
+
+  return bestRestPeriod
+}
+
 export function generateHyroxGenericWorkout(
   selectedTimeBox: TimeBox,
   exerciseCount: number,
   availableExercises: HyroxExercise[],
-  restPeriodRound: number,
   running: boolean
 ): HyroxWorkout {
   // Select random exercises from available pool
@@ -237,10 +277,18 @@ export function generateHyroxGenericWorkout(
     ? [...selectedExercises.map((exercise) => ({ exercise })), { exercise: RUNNING_EXERCISE }]
     : selectedExercises.map((exercise) => ({ exercise }))
 
+  // Find optimal rest period between 30-200 seconds
+  const optimalRestPeriod = findOptimalRestPeriod(
+    initialExercises.map(({ exercise }) => exercise),
+    selectedTimeBox.value,
+    averageTimePerExercise,
+    selectedTimeBox.max_rounds
+  )
+
   const solutions = generateWorkoutSolutions(
     initialExercises.map(({ exercise }) => exercise),
     selectedTimeBox.value,
-    averageTimePerExercise + restPeriodRound,
+    averageTimePerExercise + optimalRestPeriod,
     selectedTimeBox.max_rounds
   )
 
@@ -260,6 +308,7 @@ export function generateHyroxGenericWorkout(
     totalTimeRound: optimalSolution.totalTime / 60,
     exercises: dimensionedExercises,
     rounds: optimalSolution.rounds,
+    restPeriod: optimalRestPeriod,
   }
 }
 
@@ -267,7 +316,6 @@ export function generateHyroxTransitionWorkout(
   selectedTimeBox: TimeBox,
   selectedHyroxExercise: HyroxExercise,
   percentageRaceDistance: number,
-  restPeriodRound: number,
   running: boolean,
   strictTransitions: boolean = true
 ): HyroxWorkout {
@@ -294,10 +342,18 @@ export function generateHyroxTransitionWorkout(
       ]
     : [{ exercise: selectedExercises[0] }, { exercise: selectedExercises[1] }]
 
+  // Find optimal rest period between 30-200 seconds
+  const optimalRestPeriod = findOptimalRestPeriod(
+    initialExercises.map(({ exercise }) => exercise),
+    selectedTimeBox.value,
+    estimatedTimePerPrimaryExercise,
+    selectedTimeBox.max_rounds
+  )
+
   const solutions = generateWorkoutSolutions(
     initialExercises.map(({ exercise }) => exercise),
     selectedTimeBox.value,
-    estimatedTimePerPrimaryExercise + restPeriodRound,
+    estimatedTimePerPrimaryExercise + optimalRestPeriod,
     selectedTimeBox.max_rounds
   )
 
@@ -323,5 +379,6 @@ export function generateHyroxTransitionWorkout(
     totalTimeRound: optimalSolution.totalTime / 60,
     exercises: [primaryExercise, ...dimensionedExercises],
     rounds: optimalSolution.rounds,
+    restPeriod: optimalRestPeriod,
   }
 }

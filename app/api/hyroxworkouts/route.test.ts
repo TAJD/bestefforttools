@@ -30,6 +30,7 @@ describe('Hyrox Workout API Route', () => {
       ],
       rounds: 3,
       totalTimeRound: 30,
+      restPeriod: 90,
     }
 
     vi.mocked(generateHyroxTransitionWorkout).mockReturnValue(mockWorkout)
@@ -40,7 +41,6 @@ describe('Hyrox Workout API Route', () => {
         selectedTimeBox: MOCK_TIME_BOXES[0],
         selectedExercise: MOCK_HYROX_EXERCISES[0],
         percentageRaceDistance: 0.5,
-        selectedRestPeriod: 60,
         includeRunning: false,
         strictTransitions: true,
       }),
@@ -78,7 +78,6 @@ describe('Hyrox Workout API Route', () => {
         selectedTimeBox: MOCK_TIME_BOXES[0],
         selectedExercise: MOCK_HYROX_EXERCISES[0],
         percentageRaceDistance: 0.5,
-        selectedRestPeriod: 60,
         includeRunning: false,
         strictTransitions: true,
       }),

@@ -62,4 +62,5 @@ export type HyroxWorkout = {
   totalTimeRound: number
   exercises: DimensionedExercise[]
   rounds: number
+  restPeriod: number
 }

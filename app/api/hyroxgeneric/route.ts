@@ -12,7 +12,6 @@ export async function POST(request: Request) {
       !config.availableExercises ||
       !Array.isArray(config.availableExercises) ||
       config.availableExercises.length === 0 ||
-      config.selectedRestPeriod == null ||
       config.includeRunning == null
     ) {
       throw new Error('Missing required fields')
@@ -22,7 +21,6 @@ export async function POST(request: Request) {
       config.selectedTimeBox as TimeBox,
       config.exerciseCount,
       config.availableExercises as HyroxExercise[],
-      config.selectedRestPeriod,
       config.includeRunning
     )
 
