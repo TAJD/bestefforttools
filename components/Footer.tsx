@@ -1,16 +1,16 @@
-import React from 'react';
+import React from 'react'
 
 interface FooterProps {
   /** The URL to link to for the company/creator link */
-  companyUrl?: string;
+  companyUrl?: string
   /** The text to display for the company/creator link */
-  companyName?: string;
+  companyName?: string
   /** Whether to show the copyright notice */
-  showCopyright?: boolean;
+  showCopyright?: boolean
   /** Custom copyright text (if not provided, uses current year + "All rights reserved") */
-  copyrightText?: string;
+  copyrightText?: string
   /** Additional CSS classes to apply to the footer */
-  className?: string;
+  className?: string
 }
 
 /**
@@ -18,36 +18,34 @@ interface FooterProps {
  * Designed to stick to the bottom of the page when used with flexbox layout.
  */
 export const Footer: React.FC<FooterProps> = ({
-  companyUrl = "https://verdient.co.uk/",
-  companyName = "A Verdient creation",
+  companyUrl = 'https://verdient.co.uk/',
+  companyName = 'A Verdient creation',
   showCopyright = true,
   copyrightText,
-  className = ""
+  className = '',
 }) => {
-  const currentYear = new Date().getFullYear();
-  const defaultCopyright = `© ${currentYear} All rights reserved`;
-  
+  const currentYear = new Date().getFullYear()
+  const defaultCopyright = `© ${currentYear} All rights reserved`
+
   return (
-    <footer className={`bg-gray-900 text-white py-6 mt-12 ${className}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <footer className={`mt-12 bg-gray-900 py-6 text-white ${className}`}>
+      <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <p className="text-sm">
-          <a 
+          <a
             href={companyUrl}
-            target="_blank" 
+            target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-400 hover:text-blue-300 transition-colors duration-200 font-medium"
+            className="font-medium text-blue-400 transition-colors duration-200 hover:text-blue-300"
           >
             {companyName}
           </a>
         </p>
         {showCopyright && (
-          <p className="text-xs text-gray-400 mt-2">
-            {copyrightText || defaultCopyright}
-          </p>
+          <p className="mt-2 text-xs text-gray-400">{copyrightText || defaultCopyright}</p>
         )}
       </div>
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   root: true,
   parser: '@typescript-eslint/parser',
   env: {
@@ -19,7 +19,7 @@ module.exports = {
   ],
   parserOptions: {
     project: true,
-    tsconfigRootDir: __dirname,
+    tsconfigRootDir: import.meta.dirname,
   },
   rules: {
     'prettier/prettier': 'warn',

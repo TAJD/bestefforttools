@@ -23,13 +23,13 @@ const classListMock = {
 describe('Dark Mode Integration', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    
+
     // Reset localStorage mock
     Object.defineProperty(window, 'localStorage', {
       value: localStorageMock,
       writable: true,
     })
-    
+
     // Reset classList mock
     Object.defineProperty(document.documentElement, 'classList', {
       value: classListMock,
@@ -39,7 +39,7 @@ describe('Dark Mode Integration', () => {
     // Mock window.matchMedia for system theme detection
     Object.defineProperty(window, 'matchMedia', {
       writable: true,
-      value: vi.fn().mockImplementation(query => ({
+      value: vi.fn().mockImplementation((query) => ({
         matches: query === '(prefers-color-scheme: dark)',
         media: query,
         onchange: null,
@@ -72,7 +72,7 @@ describe('Dark Mode Integration', () => {
 
   it('should apply system theme by default', async () => {
     // Mock system dark theme preference
-    window.matchMedia = vi.fn().mockImplementation(query => ({
+    window.matchMedia = vi.fn().mockImplementation((query) => ({
       matches: query === '(prefers-color-scheme: dark)',
       media: query,
       onchange: null,
@@ -92,7 +92,7 @@ describe('Dark Mode Integration', () => {
 
   it('should switch to dark theme when dark option is selected', async () => {
     const user = userEvent.setup()
-    
+
     render(<TestApp defaultTheme="light" />)
 
     // Wait for theme toggle to be available
@@ -104,18 +104,21 @@ describe('Dark Mode Integration', () => {
     // Wait for dropdown to appear and find dark option
     const darkOption = await screen.findByText('Dark', {}, { timeout: 5000 })
     expect(darkOption).toBeInTheDocument()
-    
+
     await user.click(darkOption)
 
     // Verify the dropdown closes after selection
-    await waitFor(() => {
-      expect(screen.queryByText('Dark')).not.toBeInTheDocument()
-    }, { timeout: 3000 })
+    await waitFor(
+      () => {
+        expect(screen.queryByText('Dark')).not.toBeInTheDocument()
+      },
+      { timeout: 3000 }
+    )
   })
 
   it('should switch to light theme when light option is selected', async () => {
     const user = userEvent.setup()
-    
+
     render(<TestApp defaultTheme="dark" />)
 
     const toggleButton = await screen.findByRole('button', {}, { timeout: 5000 })
@@ -125,18 +128,21 @@ describe('Dark Mode Integration', () => {
 
     const lightOption = await screen.findByText('Light', {}, { timeout: 5000 })
     expect(lightOption).toBeInTheDocument()
-    
+
     await user.click(lightOption)
 
     // Verify the dropdown closes after selection
-    await waitFor(() => {
-      expect(screen.queryByText('Light')).not.toBeInTheDocument()
-    }, { timeout: 3000 })
+    await waitFor(
+      () => {
+        expect(screen.queryByText('Light')).not.toBeInTheDocument()
+      },
+      { timeout: 3000 }
+    )
   })
 
   it('should persist theme preference in localStorage', async () => {
     const user = userEvent.setup()
-    
+
     render(<TestApp />)
 
     const toggleButton = await screen.findByRole('button', {}, { timeout: 5000 })
@@ -146,13 +152,16 @@ describe('Dark Mode Integration', () => {
 
     const darkOption = await screen.findByText('Dark', {}, { timeout: 5000 })
     expect(darkOption).toBeInTheDocument()
-    
+
     await user.click(darkOption)
 
     // Verify the dropdown closes after selection
-    await waitFor(() => {
-      expect(screen.queryByText('Dark')).not.toBeInTheDocument()
-    }, { timeout: 3000 })
+    await waitFor(
+      () => {
+        expect(screen.queryByText('Dark')).not.toBeInTheDocument()
+      },
+      { timeout: 3000 }
+    )
   })
 
   it('should load persisted theme from localStorage', () => {
@@ -196,7 +205,7 @@ describe('Dark Mode Integration', () => {
 
   it('should show correct theme options in dropdown', async () => {
     const user = userEvent.setup()
-    
+
     render(<TestApp />)
 
     const toggleButton = await screen.findByRole('button', {}, { timeout: 5000 })
@@ -216,7 +225,7 @@ describe('Dark Mode Integration', () => {
 
   it('should have opaque dropdown background for both themes', async () => {
     const user = userEvent.setup()
-    
+
     render(<TestApp />)
 
     const toggleButton = await screen.findByRole('button', {}, { timeout: 5000 })
@@ -226,7 +235,7 @@ describe('Dark Mode Integration', () => {
 
     // Wait for dropdown options to appear
     await screen.findByText('Light', {}, { timeout: 5000 })
-    
+
     // Check that the dropdown content is present (even if we can't verify exact styling in tests)
     expect(screen.getByText('Light')).toBeInTheDocument()
     expect(screen.getByText('Dark')).toBeInTheDocument()

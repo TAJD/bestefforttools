@@ -13,13 +13,15 @@
 
 ## **🟡 Exercise Database Analysis**
 
-**Current State**: 
+**Current State**:
+
 - **21 exercises** for general workouts
 - **8 exercises** for HYROX
 - **No exercise instructions** or form guidance
 - **Basic categorization** (upper/lower/total)
 
 **Issues**:
+
 - Missing beginner-friendly exercises
 - No exercise descriptions
 - No difficulty progression
@@ -32,18 +34,20 @@
 ### **Phase 2: Enhanced WOD Generator**
 
 **Add HYROX-Only Mode to WOD Generator**:
+
 - **Toggle switch** to use only HYROX exercises
 - **Maintain existing workout structure** (couplet/triplet/total reps)
 - **Use HYROX exercise database** instead of general exercises
 - **Proper scaling** for HYROX exercise timing
 
 **Implementation**:
+
 ```typescript
 // Add to WorkoutGenerator component
 const [useHyroxExercises, setUseHyroxExercises] = useState(false)
 
 // Modified workout generation
-const availableExercises = useHyroxExercises 
+const availableExercises = useHyroxExercises
   ? convertHyroxToWorkoutExercises(HYROX_EXERCISES)
   : filterExercises(EXERCISES)
 ```
@@ -51,12 +55,14 @@ const availableExercises = useHyroxExercises
 ### **Phase 3: Relaxed HYROX Generator**
 
 **Remove Transitional Exercise Constraint**:
+
 - **Add toggle** for "strict transitions" vs "any exercises"
 - **When relaxed**: Allow selection from full HYROX exercise pool
 - **Maintain optimization algorithm** for workout balance
 - **Keep existing UI** but expand exercise selection logic
 
 **Implementation**:
+
 ```typescript
 // Modified exercise selection in hyroxWorkoutGenerator.ts
 function selectExercises(
@@ -67,7 +73,7 @@ function selectExercises(
     // Current logic: previous + next exercises
     return [
       getPreviousOrRandomExercise(selectedExercise.id),
-      getNextOrRandomExercise(selectedExercise.id, previousExercise.id)
+      getNextOrRandomExercise(selectedExercise.id, previousExercise.id),
     ]
   } else {
     // New logic: any 2 exercises from pool
@@ -79,6 +85,7 @@ function selectExercises(
 ### **Phase 4: Exercise Database Enhancement**
 
 **Expand Exercise Database (50+ exercises)**:
+
 - **Bodyweight**: Add planks, jump squats, pike push-ups, tricep dips
 - **Beginner variants**: Wall push-ups, assisted squats, modified burpees
 - **Advanced variants**: Pistol squats, handstand push-ups, muscle-ups
@@ -86,6 +93,7 @@ function selectExercises(
 - **Cardio**: Bear crawls, high knees, jumping jacks, shadow boxing
 
 **Add Exercise Metadata**:
+
 ```typescript
 interface Exercise {
   // Current fields +
@@ -105,14 +113,15 @@ Tutorials on how to use the apps.
 
 Explainers on the different workout types.
 
-
 ### **Phase 6: User Guidance System**
 
 **Exercise Instructions**:
+
 - **Expandable cards** with form cues
 - **Visual indicators** for difficulty
 
 **Workout Guidance**:
+
 - **Warm-up suggestions** based on workout focus
 - **Cool-down stretches** recommendation
 - **Intensity scaling** options (50%/75%/100%/125%)
@@ -120,6 +129,7 @@ Explainers on the different workout types.
 ### **Phase 7: Database Integration Options**
 
 **What you CAN'T do without a database**:
+
 - User workout history
 - Personal records tracking
 - Custom exercise creation
@@ -129,6 +139,7 @@ Explainers on the different workout types.
 - Personalized recommendations
 
 **What you CAN do with static data**:
+
 - Expanded exercise library
 - Exercise instructions/videos
 - Difficulty progression
@@ -136,6 +147,7 @@ Explainers on the different workout types.
 - Workout variations
 
 **Database Recommendations**:
+
 1. **Supabase** - PostgreSQL, auth, real-time, generous free tier
 2. **PlanetScale** - Serverless MySQL, great DX
 3. **Railway** - Simple deployment, database included
@@ -144,18 +156,21 @@ Explainers on the different workout types.
 ### **Phase 8: Monetization Strategy**
 
 **Ad Integration Options**:
+
 1. **Google AdSense** - Easy setup, moderate revenue
 2. **Carbon Ads** - Developer-focused, clean design
 3. **Ezoic** - AI-optimized ad placement
 4. **Direct sponsors** - Fitness equipment brands
 
 **Ad Placement Strategy**:
+
 - **Between workout sections** (non-intrusive)
 - **After workout generation** (natural break)
 - **Banner ads** in sidebar (desktop)
 - **Native ads** in exercise lists
 
 **Revenue Optimization**:
+
 - **Affiliate links** for equipment recommendations
 - **Premium features** (workout history, analytics)
 - **Sponsored exercises** (brand partnerships)
@@ -163,12 +178,11 @@ Explainers on the different workout types.
 ## **Technical Implementation Details**
 
 ### **HYROX-Only WOD Generator**:
+
 ```typescript
 // lib/hyroxToWorkoutConverter.ts
-export function convertHyroxToWorkoutExercises(
-  hyroxExercises: HyroxExercise[]
-): Exercise[] {
-  return hyroxExercises.map(hyroxEx => ({
+export function convertHyroxToWorkoutExercises(hyroxExercises: HyroxExercise[]): Exercise[] {
+  return hyroxExercises.map((hyroxEx) => ({
     name: hyroxEx.name,
     type: ['total'], // HYROX exercises are typically full-body
     modality: hyroxEx.unit === 'rep' ? 'reps' : 'distance',
@@ -182,6 +196,7 @@ export function convertHyroxToWorkoutExercises(
 ```
 
 ### **Relaxed HYROX Generator**:
+
 ```typescript
 // Modified generateHyroxTransitionWorkout function
 export function generateHyroxTransitionWorkout(
@@ -201,11 +216,8 @@ export function generateHyroxTransitionWorkout(
   // ... rest of function
 }
 
-function selectRandomHyroxExercises(
-  excludeId: number,
-  count: number
-): HyroxExercise[] {
-  const available = HYROX_EXERCISES.filter(ex => ex.id !== excludeId)
+function selectRandomHyroxExercises(excludeId: number, count: number): HyroxExercise[] {
+  const available = HYROX_EXERCISES.filter((ex) => ex.id !== excludeId)
   const shuffled = [...available].sort(() => Math.random() - 0.5)
   return shuffled.slice(0, count)
 }
@@ -216,6 +228,7 @@ function selectRandomHyroxExercises(
 ### **Bodyweight Exercises**
 
 **Upper Body**:
+
 - Push-ups (chest, shoulders, triceps)
   - Easier: Wall push-ups, knee push-ups
   - Harder: Diamond push-ups, decline push-ups, single-arm push-ups
@@ -233,6 +246,7 @@ function selectRandomHyroxExercises(
   - Harder: Single-arm plank, plank with leg lifts
 
 **Lower Body**:
+
 - Jump squats (quads, glutes, calves)
   - Easier: Regular squats
   - Harder: Single-leg jump squats, weighted jump squats
@@ -250,6 +264,7 @@ function selectRandomHyroxExercises(
   - Harder: Single-leg bridges, hip thrusts
 
 **Total Body**:
+
 - Burpees (full body)
   - Easier: Step-back burpees, half burpees
   - Harder: Burpee box jumps, burpee pull-ups
@@ -269,6 +284,7 @@ function selectRandomHyroxExercises(
 ### **Strength Training Exercises**
 
 **Dumbbell Exercises**:
+
 - Dumbbell chest press (chest, shoulders, triceps)
   - Easier: Incline chest press
   - Harder: Single-arm chest press, decline chest press
@@ -286,6 +302,7 @@ function selectRandomHyroxExercises(
   - Harder: Single-arm tricep extensions
 
 **Kettlebell Exercises**:
+
 - Kettlebell swings (glutes, hamstrings, core)
   - Easier: Goblet squats
   - Harder: Single-arm swings, American swings
@@ -300,6 +317,7 @@ function selectRandomHyroxExercises(
   - Harder: Goblet squat pulses
 
 **Barbell Exercises**:
+
 - Barbell squats (quads, glutes, core)
   - Easier: Goblet squats
   - Harder: Front squats, overhead squats
@@ -314,6 +332,7 @@ function selectRandomHyroxExercises(
   - Harder: Pendlay rows, T-bar rows
 
 ### **Cardio Exercises**:
+
 - High-intensity intervals (full body cardio)
   - Easier: Low-intensity steady state
   - Harder: Tabata intervals
@@ -328,6 +347,7 @@ function selectRandomHyroxExercises(
   - Harder: Speed shadow boxing with footwork
 
 ### **Mobility and Recovery**:
+
 - Dynamic stretches (mobility, warm-up)
   - Easier: Static stretches
   - Harder: Dynamic stretches with resistance
@@ -339,6 +359,7 @@ function selectRandomHyroxExercises(
   - Harder: Loaded activation exercises
 
 ## **Priority Order**:
+
 1. **Fix dark mode** (1-2 days)
 2. **Add tutorial system** (3-4 days)
 3. **Implement HYROX-only WOD generator** (2-3 days)

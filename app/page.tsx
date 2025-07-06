@@ -6,10 +6,10 @@ export default function Home() {
   return (
     <>
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
-        <h1 className="mb-8 rounded-xl border border-verdigris bg-celeste p-4 text-3xl font-bold text-paynes shadow-md dark:bg-gray-800 dark:border-gray-700 dark:text-white">
+        <h1 className="mb-8 rounded-xl border border-verdigris bg-celeste p-4 text-3xl font-bold text-paynes shadow-md dark:border-gray-700 dark:bg-gray-800 dark:text-white">
           Best effort tools
         </h1>
-        <div className="mb-8 rounded-xl border border-verdigris bg-powder p-4 text-lg text-paynes shadow-md dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">
+        <div className="mb-8 rounded-xl border border-verdigris bg-powder p-4 text-lg text-paynes shadow-md dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
           <p>
             This site provides simple tools for generating workouts that enable you to push your
             performance. Whether you need a quick warmup, WOD, finisher or Hyrox training session,

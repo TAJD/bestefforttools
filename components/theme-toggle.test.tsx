@@ -46,7 +46,7 @@ describe('ThemeToggle', () => {
 
   it('shows theme options when clicked', async () => {
     const user = userEvent.setup()
-    
+
     render(
       <ThemeToggleWrapper>
         <ThemeToggle />
@@ -65,7 +65,7 @@ describe('ThemeToggle', () => {
 
   it('calls setTheme with "light" when Light option is clicked', async () => {
     const user = userEvent.setup()
-    
+
     render(
       <ThemeToggleWrapper>
         <ThemeToggle />
@@ -87,7 +87,7 @@ describe('ThemeToggle', () => {
 
   it('calls setTheme with "dark" when Dark option is clicked', async () => {
     const user = userEvent.setup()
-    
+
     render(
       <ThemeToggleWrapper>
         <ThemeToggle />
@@ -109,7 +109,7 @@ describe('ThemeToggle', () => {
 
   it('calls setTheme with "system" when System option is clicked', async () => {
     const user = userEvent.setup()
-    
+
     render(
       <ThemeToggleWrapper>
         <ThemeToggle />
@@ -143,7 +143,7 @@ describe('ThemeToggle', () => {
 
   it('has proper dropdown styling for light/dark themes', async () => {
     const user = userEvent.setup()
-    
+
     render(
       <ThemeToggleWrapper>
         <ThemeToggle />
@@ -169,7 +169,7 @@ describe('ThemeToggle', () => {
     // Should show sun icon for light theme (default)
     const sunIcon = document.querySelector('.lucide-sun')
     const moonIcon = document.querySelector('.lucide-moon')
-    
+
     expect(sunIcon).toBeInTheDocument()
     expect(moonIcon).toBeInTheDocument()
   })

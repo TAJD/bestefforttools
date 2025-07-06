@@ -76,10 +76,10 @@ body {
   }
   .prose ul li,
   .prose ol li {
-    @apply mb-2; 
+    @apply mb-2;
   }
   .prose h1 {
-    @apply mb-6; 
+    @apply mb-6;
   }
   .prose ul + h2,
   .prose ol + h2 {

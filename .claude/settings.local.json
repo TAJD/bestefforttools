@@ -4,7 +4,8 @@
       "Bash(git add:*)",
       "Bash(pnpm lint:*)",
       "Bash(pnpm build:*)",
-      "Bash(pnpm test:*)"
+      "Bash(pnpm test:*)",
+      "Bash(find:*)"
     ],
     "deny": []
   }

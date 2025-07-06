@@ -19,7 +19,7 @@ Iterate over these workouts:
 - Strength base building
 - Hyrox focused
 - Run
-- Swim 
+- Swim
 
 Strength base building, pick from:
 
@@ -32,4 +32,3 @@ Strength base building, pick from:
 Hyrox - generate workouts using the apps on this website.
 
 Run and swim - both just about getting out there and doing something.
-

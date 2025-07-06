@@ -23,7 +23,7 @@ export default function Header() {
 
   return (
     <div className="flex items-center justify-between bg-verdigris p-4 shadow-md dark:bg-paynes">
-      <div className="flex items-center justify-center flex-1">
+      <div className="flex flex-1 items-center justify-center">
         <DropdownMenu>
           <DropdownMenuTrigger className="text-white md:hidden">Menu</DropdownMenuTrigger>
           <DropdownMenuContent className="flex flex-col items-center bg-white dark:bg-gray-800">
@@ -43,7 +43,7 @@ export default function Header() {
                 <NavigationMenuItem key={href}>
                   <Link href={href} legacyBehavior passHref>
                     <NavigationMenuLink
-                      className={`rounded-lg border border-gray-200 p-2 ${navigationMenuTriggerStyle()} bg-white text-gray-900 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700 ${pathname === href ? 'ring-2 ring-gray-900 dark:ring-gray-100' : ''}`}
+                      className={`rounded-lg border border-gray-200 p-2 ${navigationMenuTriggerStyle()} bg-white text-gray-900 hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 ${pathname === href ? 'ring-2 ring-gray-900 dark:ring-gray-100' : ''}`}
                     >
                       {label}
                     </NavigationMenuLink>

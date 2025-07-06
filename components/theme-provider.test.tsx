@@ -50,10 +50,7 @@ describe('ThemeProvider', () => {
 
   it('passes through additional props', () => {
     render(
-      <ThemeProvider
-        attribute="class"
-        defaultTheme="light"
-      >
+      <ThemeProvider attribute="class" defaultTheme="light">
         <div>Test Content</div>
       </ThemeProvider>
     )
