@@ -195,14 +195,14 @@ describe('TutorialLauncher', () => {
   it('should render tutorial launcher button', () => {
     render(<TutorialLauncher />)
 
-    expect(screen.getByRole('button', { name: /take interactive tour/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /tutorial/i })).toBeInTheDocument()
   })
 
   it('should open tutorial when button is clicked', async () => {
     const user = userEvent.setup()
     render(<TutorialLauncher />)
 
-    const launchButton = screen.getByRole('button', { name: /take interactive tour/i })
+    const launchButton = screen.getByRole('button', { name: /tutorial/i })
     await user.click(launchButton)
 
     expect(screen.getByText('Welcome to Workout Generator!')).toBeInTheDocument()
@@ -212,7 +212,7 @@ describe('TutorialLauncher', () => {
     const user = userEvent.setup()
     render(<TutorialLauncher />)
 
-    const launchButton = screen.getByRole('button', { name: /take interactive tour/i })
+    const launchButton = screen.getByRole('button', { name: /tutorial/i })
     await user.click(launchButton)
 
     // Tutorial should be open
@@ -246,7 +246,7 @@ describe('TutorialLauncher', () => {
   it('should have proper accessibility attributes', () => {
     render(<TutorialLauncher />)
 
-    const launchButton = screen.getByRole('button', { name: /take interactive tour/i })
+    const launchButton = screen.getByRole('button', { name: /tutorial/i })
     expect(launchButton).toBeInTheDocument()
     expect(launchButton).toHaveAttribute('type', 'button')
   })
