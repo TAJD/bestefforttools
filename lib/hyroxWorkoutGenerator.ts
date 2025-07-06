@@ -50,6 +50,21 @@ function getNextOrRandomExercise(
   return availableExercises[Math.floor(Math.random() * availableExercises.length)]
 }
 
+function selectRandomExercises(
+  exercises: HyroxExercise[],
+  selectedExerciseId: number,
+  count: number
+): HyroxExercise[] {
+  // Get all exercises except the selected one
+  const availableExercises = exercises.filter((ex) => ex.id !== selectedExerciseId)
+  
+  // Shuffle the available exercises
+  const shuffled = [...availableExercises].sort(() => Math.random() - 0.5)
+  
+  // Return the first 'count' exercises
+  return shuffled.slice(0, count)
+}
+
 function timePerDistance(exercise: HyroxExercise): number {
   return exercise.timePerStandardMeasure / exercise.standardMeasure
 }
@@ -185,19 +200,29 @@ export function generateHyroxTransitionWorkout(
   selectedHyroxExercise: HyroxExercise,
   percentageRaceDistance: number,
   restPeriodRound: number,
-  running: boolean
+  running: boolean,
+  strictTransitions: boolean = true
 ): HyroxWorkout {
   const estimatedTimePerPrimaryExercise =
     timePerDistance(selectedHyroxExercise) *
     selectedHyroxExercise.competitionDistance *
     percentageRaceDistance
 
-  const previousExercise = getPreviousOrRandomExercise(selectedHyroxExercise.id)
-  const nextExercise = getNextOrRandomExercise(selectedHyroxExercise.id, previousExercise.id)
+  let selectedExercises: HyroxExercise[]
+  
+  if (strictTransitions) {
+    // Current logic: previous + next exercises
+    const previousExercise = getPreviousOrRandomExercise(selectedHyroxExercise.id)
+    const nextExercise = getNextOrRandomExercise(selectedHyroxExercise.id, previousExercise.id)
+    selectedExercises = [previousExercise, nextExercise]
+  } else {
+    // New logic: any 2 exercises from pool
+    selectedExercises = selectRandomExercises(HYROX_EXERCISES, selectedHyroxExercise.id, 2)
+  }
 
   const initialExercises = running
-    ? [{ exercise: previousExercise }, { exercise: nextExercise }, { exercise: RUNNING_EXERCISE }]
-    : [{ exercise: previousExercise }, { exercise: nextExercise }]
+    ? [{ exercise: selectedExercises[0] }, { exercise: selectedExercises[1] }, { exercise: RUNNING_EXERCISE }]
+    : [{ exercise: selectedExercises[0] }, { exercise: selectedExercises[1] }]
 
   const solutions = generateWorkoutSolutions(
     initialExercises.map(({ exercise }) => exercise),

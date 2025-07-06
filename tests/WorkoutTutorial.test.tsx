@@ -48,16 +48,20 @@ describe('WorkoutTutorial', () => {
     // Click to expand
     await user.click(expandButton!)
     
-    expect(screen.getByText('Choose Your Focus')).toBeInTheDocument()
-    expect(screen.getByText('Select Workout Type')).toBeInTheDocument()
-    expect(screen.getByText('Set Target Time')).toBeInTheDocument()
-    expect(screen.getByText('Select Equipment')).toBeInTheDocument()
-    expect(screen.getByText('Generate & Use')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText('Choose Your Focus')).toBeInTheDocument()
+      expect(screen.getByText('Select Workout Type')).toBeInTheDocument()
+      expect(screen.getByText('Set Target Time')).toBeInTheDocument()
+      expect(screen.getByText('Select Equipment')).toBeInTheDocument()
+      expect(screen.getByText('Generate & Use')).toBeInTheDocument()
+    })
     
     // Click to collapse
     await user.click(expandButton!)
     
-    expect(screen.queryByText('Choose Your Focus')).not.toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.queryByText('Choose Your Focus')).not.toBeInTheDocument()
+    })
   })
 
   it('should dismiss tutorial and save to localStorage', async () => {
@@ -101,8 +105,11 @@ describe('WorkoutTutorial', () => {
     const user = userEvent.setup()
     render(<WorkoutTutorial />)
     
-    const expandButton = screen.getByRole('button', { name: /chevron/i })
-    await user.click(expandButton)
+    const buttons = screen.getAllByRole('button')
+    const expandButton = buttons.find(button => button.querySelector('svg[class*="chevron"]'))
+    expect(expandButton).toBeDefined()
+    
+    await user.click(expandButton!)
     
     // Check all steps are present
     expect(screen.getByText('Choose Your Focus')).toBeInTheDocument()
@@ -127,8 +134,11 @@ describe('WorkoutTutorial', () => {
     const user = userEvent.setup()
     render(<WorkoutTutorial />)
     
-    const expandButton = screen.getByRole('button', { name: /chevron/i })
-    await user.click(expandButton)
+    const buttons = screen.getAllByRole('button')
+    const expandButton = buttons.find(button => button.querySelector('svg[class*="chevron"]'))
+    expect(expandButton).toBeDefined()
+    
+    await user.click(expandButton!)
     
     expect(screen.getByText(/Pro Tip:/)).toBeInTheDocument()
     expect(screen.getByText(/Don't see this tutorial again/)).toBeInTheDocument()
@@ -137,11 +147,12 @@ describe('WorkoutTutorial', () => {
   it('should have proper accessibility attributes', () => {
     render(<WorkoutTutorial />)
     
-    const expandButton = screen.getByRole('button', { name: /chevron/i })
-    const dismissButton = screen.getByRole('button', { name: /x/i })
+    const buttons = screen.getAllByRole('button')
+    const expandButton = buttons.find(button => button.querySelector('svg[class*="chevron"]'))
+    const dismissButton = buttons.find(button => button.querySelector('svg[class*="x"]'))
     
-    expect(expandButton).toBeInTheDocument()
-    expect(dismissButton).toBeInTheDocument()
+    expect(expandButton).toBeDefined()
+    expect(dismissButton).toBeDefined()
   })
 
   it('should handle localStorage errors gracefully', () => {

@@ -42,6 +42,7 @@ describe('Hyrox Workout API Route', () => {
         percentageRaceDistance: 0.5,
         selectedRestPeriod: 60,
         includeRunning: false,
+        strictTransitions: true,
       }),
     })
 
@@ -79,6 +80,7 @@ describe('Hyrox Workout API Route', () => {
         percentageRaceDistance: 0.5,
         selectedRestPeriod: 60,
         includeRunning: false,
+        strictTransitions: true,
       }),
     })
 

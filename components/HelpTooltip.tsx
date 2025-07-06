@@ -26,8 +26,9 @@ export const HelpTooltip: React.FC<HelpTooltipProps> = ({ content, children }) =
   }
 
   const handleClick = () => {
-    setIsClicked(!isClicked)
-    setIsVisible(!isVisible)
+    const newClickedState = !isClicked
+    setIsClicked(newClickedState)
+    setIsVisible(newClickedState)
   }
 
   return (

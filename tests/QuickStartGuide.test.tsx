@@ -107,7 +107,10 @@ describe('QuickStartGuide', () => {
     
     // Check that the start button has the correct classes
     const startButton = screen.getByRole('link', { name: /start creating workouts/i })
-    expect(startButton).toHaveClass('bg-green-600', 'hover:bg-green-700', 'text-white')
+    const buttonElement = startButton.querySelector('button')
+    expect(buttonElement).toHaveClass('bg-green-600')
+    expect(buttonElement).toHaveClass('hover:bg-green-700')
+    expect(buttonElement).toHaveClass('text-white')
   })
 
   it('should toggle chevron icon direction', async () => {

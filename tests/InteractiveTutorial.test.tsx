@@ -87,8 +87,11 @@ describe('InteractiveTutorial', () => {
     const onClose = vi.fn()
     render(<InteractiveTutorial isOpen={true} onClose={onClose} />)
     
-    const closeButton = screen.getByRole('button', { name: /x/i })
-    await user.click(closeButton)
+    const buttons = screen.getAllByRole('button')
+    const closeButton = buttons.find(button => button.querySelector('svg[class*="x"]'))
+    expect(closeButton).toBeDefined()
+    
+    await user.click(closeButton!)
     
     await waitFor(() => {
       expect(onClose).toHaveBeenCalled()
@@ -135,6 +138,7 @@ describe('InteractiveTutorial', () => {
 
   it('should show progress bar correctly', async () => {
     const user = userEvent.setup()
+    const onClose = vi.fn()
     render(<InteractiveTutorial isOpen={true} onClose={onClose} />)
     
     // Check initial progress (step 1)
@@ -215,8 +219,11 @@ describe('TutorialLauncher', () => {
     expect(screen.getByText('Welcome to Workout Generator!')).toBeInTheDocument()
     
     // Close tutorial
-    const closeButton = screen.getByRole('button', { name: /x/i })
-    await user.click(closeButton)
+    const buttons = screen.getAllByRole('button')
+    const closeButton = buttons.find(button => button.querySelector('svg[class*="x"]'))
+    expect(closeButton).toBeDefined()
+    
+    await user.click(closeButton!)
     
     await waitFor(() => {
       expect(screen.queryByText('Welcome to Workout Generator!')).not.toBeInTheDocument()

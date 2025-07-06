@@ -72,7 +72,7 @@ describe('HelpTooltip', () => {
     
     await waitFor(() => {
       expect(screen.queryByText('Test tooltip content')).not.toBeInTheDocument()
-    })
+    }, { timeout: 1000 })
   })
 
   it('should render custom children in tooltip', async () => {

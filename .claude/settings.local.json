@@ -6,7 +6,8 @@
       "Bash(pnpm build:*)",
       "Bash(pnpm test:*)",
       "Bash(find:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(pnpm check:*)"
     ],
     "deny": []
   }

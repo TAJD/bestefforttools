@@ -11,7 +11,8 @@ export async function POST(request: Request) {
       !config.selectedExercise ||
       config.percentageRaceDistance == null ||
       !config.selectedRestPeriod == null ||
-      config.includeRunning == null
+      config.includeRunning == null ||
+      config.strictTransitions == null
     ) {
       throw new Error('Missing required fields')
     }
@@ -21,7 +22,8 @@ export async function POST(request: Request) {
       config.selectedExercise as HyroxExercise,
       config.percentageRaceDistance,
       config.selectedRestPeriod,
-      config.includeRunning
+      config.includeRunning,
+      config.strictTransitions
     )
 
     return NextResponse.json(workout)
