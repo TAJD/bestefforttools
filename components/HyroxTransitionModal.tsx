@@ -22,7 +22,6 @@ interface HyroxTransitionModalProps {
 export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOpen, onClose }) => {
   const [selectedExercise, setSelectedExercise] = useState<HyroxExercise>(HYROX_EXERCISES[0])
   const [selectedTimeBox, setSelectedTimeBox] = useState<TimeBox>(TIME_BOXES[0])
-  const [selectedRestPeriod, setSelectedRestPeriod] = useState<number>(60)
   const [percentageRaceDistance, setPercentageRaceDistance] = useState<number>(50)
   const [includeRunning, setIncludeRunning] = useState<boolean>(false)
   const [workout, setWorkout] = useState<HyroxWorkout | null>(null)
@@ -36,7 +35,6 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
       selectedTimeBox,
       selectedExercise,
       percentageRaceDistance: percentageRaceDistance / 100,
-      selectedRestPeriod,
       includeRunning,
       strictTransitions: true, // Always true for transition workouts
     }
@@ -67,7 +65,6 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
     setWorkout(null)
     setSelectedExercise(HYROX_EXERCISES[0])
     setSelectedTimeBox(TIME_BOXES[0])
-    setSelectedRestPeriod(60)
     setPercentageRaceDistance(50)
     setIncludeRunning(false)
   }
@@ -140,27 +137,6 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
                 </SelectContent>
               </Select>
             </div>
-
-            <div>
-              <label className="block text-sm font-medium text-paynes dark:text-gray-200">
-                Select Rest Period (seconds)
-              </label>
-              <Select
-                value={selectedRestPeriod.toString()}
-                onValueChange={(val) => setSelectedRestPeriod(Number(val))}
-              >
-                <SelectTrigger className="h-12 w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
-                  <SelectValue placeholder="Select Rest Period" />
-                </SelectTrigger>
-                <SelectContent className="rounded-lg border border-verdigris bg-powder">
-                  {[30, 45, 60, 75, 90, 105, 120].map((period) => (
-                    <SelectItem key={period} value={period.toString()} className="text-paynes">
-                      {period} seconds
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
           </div>
 
           <div className="space-y-4">
@@ -227,10 +203,6 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
                   ))}
                 </ul>
               </div>
-              <p>
-                Then rest <strong>{selectedRestPeriod} seconds</strong> before starting the next
-                round.
-              </p>
             </div>
           </div>
         )}

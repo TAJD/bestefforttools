@@ -10,7 +10,6 @@ export async function POST(request: Request) {
       !config.selectedTimeBox ||
       !config.selectedExercise ||
       config.percentageRaceDistance == null ||
-      !config.selectedRestPeriod == null ||
       config.includeRunning == null ||
       config.strictTransitions == null
     ) {
@@ -21,7 +20,6 @@ export async function POST(request: Request) {
       config.selectedTimeBox as TimeBox,
       config.selectedExercise as HyroxExercise,
       config.percentageRaceDistance,
-      config.selectedRestPeriod,
       config.includeRunning,
       config.strictTransitions
     )
