@@ -17,45 +17,52 @@ const tutorialSteps: TutorialStep[] = [
   {
     id: 'welcome',
     title: 'Welcome to Workout Generator!',
-    content: "Let's take a quick tour to show you how to create your perfect workout in just a few steps.",
-    action: 'Get Started'
+    content:
+      "Let's take a quick tour to show you how to create your perfect workout in just a few steps.",
+    action: 'Get Started',
   },
   {
     id: 'focus',
     title: 'Step 1: Choose Your Focus',
-    content: 'Select what you want to train today. Pick Upper Body for arms and chest, Lower Body for legs, Full Body for everything, or Cardio for heart-pumping exercises.',
-    target: 'focus-select'
+    content:
+      'Select what you want to train today. Pick Upper Body for arms and chest, Lower Body for legs, Full Body for everything, or Cardio for heart-pumping exercises.',
+    target: 'focus-select',
   },
   {
     id: 'type',
     title: 'Step 2: Select Workout Type',
-    content: 'Choose your workout style. WOD is intense and challenging, Warm-up is gentle preparation, Finisher is short and punishing, Strength builds muscle.',
-    target: 'type-select'
+    content:
+      'Choose your workout style. WOD is intense and challenging, Warm-up is gentle preparation, Finisher is short and punishing, Strength builds muscle.',
+    target: 'type-select',
   },
   {
     id: 'time',
     title: 'Step 3: Set Your Time',
-    content: 'How long do you want to train? Pick based on your schedule - even 10 minutes can be effective!',
-    target: 'time-select'
+    content:
+      'How long do you want to train? Pick based on your schedule - even 10 minutes can be effective!',
+    target: 'time-select',
   },
   {
     id: 'equipment',
     title: 'Step 4: Available Equipment',
-    content: 'Tell us what equipment you have access to. No equipment? No problem! Bodyweight workouts are incredibly effective.',
-    target: 'equipment-section'
+    content:
+      'Tell us what equipment you have access to. No equipment? No problem! Bodyweight workouts are incredibly effective.',
+    target: 'equipment-section',
   },
   {
     id: 'generate',
     title: 'Step 5: Generate Your Workout',
-    content: 'Hit the generate button and get your personalized workout! You can generate new workouts anytime for variety.',
-    target: 'generate-button'
+    content:
+      'Hit the generate button and get your personalized workout! You can generate new workouts anytime for variety.',
+    target: 'generate-button',
   },
   {
     id: 'complete',
-    title: 'You\'re All Set!',
-    content: 'Now you know how to create amazing workouts. Remember, consistency is key - come back regularly for new challenges!',
-    action: 'Start Working Out'
-  }
+    title: "You're All Set!",
+    content:
+      'Now you know how to create amazing workouts. Remember, consistency is key - come back regularly for new challenges!',
+    action: 'Start Working Out',
+  },
 ]
 
 interface InteractiveTutorialProps {
@@ -113,8 +120,10 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm">
-      <div className={`transition-all duration-300 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
-        <Card className="w-full max-w-md mx-4 bg-white dark:bg-gray-800 border-2 border-blue-200 dark:border-blue-700">
+      <div
+        className={`transition-all duration-300 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
+      >
+        <Card className="mx-4 w-full max-w-md border-2 border-blue-200 bg-white dark:border-blue-700 dark:bg-gray-800">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -123,10 +132,10 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
                   {currentStepData.title}
                 </CardTitle>
               </div>
-              <Button 
+              <Button
                 type="button"
-                variant="ghost" 
-                size="sm" 
+                variant="ghost"
+                size="sm"
                 onClick={handleClose}
                 className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
               >
@@ -138,42 +147,52 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+            <p className="leading-relaxed text-gray-700 dark:text-gray-300">
               {currentStepData.content}
             </p>
-            
-            <div className="flex justify-between items-center pt-4">
+
+            <div className="flex items-center justify-between pt-4">
               <div className="flex gap-2">
                 {!isFirstStep && (
                   <Button type="button" variant="outline" onClick={handlePrevious} size="sm">
-                    <ChevronLeft className="h-4 w-4 mr-1" />
+                    <ChevronLeft className="mr-1 h-4 w-4" />
                     Previous
                   </Button>
                 )}
-                <Button type="button" variant="ghost" onClick={handleSkip} size="sm" className="text-gray-500">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleSkip}
+                  size="sm"
+                  className="text-gray-500"
+                >
                   Skip Tutorial
                 </Button>
               </div>
-              
-              <Button type="button" onClick={handleNext} className="bg-blue-600 hover:bg-blue-700 text-white">
+
+              <Button
+                type="button"
+                onClick={handleNext}
+                className="bg-blue-600 text-white hover:bg-blue-700"
+              >
                 {isLastStep ? (
                   currentStepData.action || 'Finish'
                 ) : (
                   <>
                     {currentStepData.action || 'Next'}
-                    <ChevronRight className="h-4 w-4 ml-1" />
+                    <ChevronRight className="ml-1 h-4 w-4" />
                   </>
                 )}
               </Button>
             </div>
-            
+
             <div className="flex gap-1 pt-2">
               {tutorialSteps.map((_, index) => (
                 <div
                   key={index}
                   className={`h-2 flex-1 rounded-full transition-colors ${
-                    index <= currentStep 
-                      ? 'bg-blue-600 dark:bg-blue-400' 
+                    index <= currentStep
+                      ? 'bg-blue-600 dark:bg-blue-400'
                       : 'bg-gray-200 dark:bg-gray-600'
                   }`}
                 />
@@ -212,22 +231,19 @@ export const TutorialLauncher: React.FC = () => {
   return (
     <>
       <div className="mb-4 flex justify-end">
-        <Button 
+        <Button
           type="button"
-          variant="outline" 
-          size="sm" 
+          variant="outline"
+          size="sm"
           onClick={handleStartTutorial}
-          className="text-blue-600 border-blue-300 hover:bg-blue-50 dark:text-blue-400 dark:border-blue-600 dark:hover:bg-blue-950"
+          className="border-blue-300 text-blue-600 hover:bg-blue-50 dark:border-blue-600 dark:text-blue-400 dark:hover:bg-blue-950"
         >
-          <Play className="h-4 w-4 mr-2" />
+          <Play className="mr-2 h-4 w-4" />
           Take Interactive Tour
         </Button>
       </div>
-      
-      <InteractiveTutorial 
-        isOpen={showTutorial} 
-        onClose={handleCloseTutorial}
-      />
+
+      <InteractiveTutorial isOpen={showTutorial} onClose={handleCloseTutorial} />
     </>
   )
 }

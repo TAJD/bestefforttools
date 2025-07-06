@@ -11,26 +11,26 @@ const quickStartSteps = [
     icon: Target,
     title: 'Choose Your Focus',
     description: 'Select muscle groups or training style',
-    example: 'Full Body for compound movements'
+    example: 'Full Body for compound movements',
   },
   {
     icon: Play,
     title: 'Pick Workout Type',
     description: 'WOD, Warm-up, Finisher, or Strength',
-    example: 'WOD for high-intensity training'
+    example: 'WOD for high-intensity training',
   },
   {
     icon: Timer,
     title: 'Set Time',
     description: 'Choose workout duration',
-    example: '20 minutes for a quick session'
+    example: '20 minutes for a quick session',
   },
   {
     icon: Dumbbell,
     title: 'Select Equipment',
     description: 'Check what you have available',
-    example: 'Bodyweight only or full gym'
-  }
+    example: 'Bodyweight only or full gym',
+  },
 ]
 
 export const QuickStartGuide: React.FC = () => {
@@ -48,10 +48,10 @@ export const QuickStartGuide: React.FC = () => {
               New here? Get started in 4 simple steps
             </CardDescription>
           </div>
-          <Button 
+          <Button
             type="button"
-            variant="ghost" 
-            size="sm" 
+            variant="ghost"
+            size="sm"
             onClick={() => setIsExpanded(!isExpanded)}
             className="text-green-700 dark:text-green-300"
           >
@@ -63,14 +63,17 @@ export const QuickStartGuide: React.FC = () => {
         <CardContent>
           <div className="grid gap-4 sm:grid-cols-2">
             {quickStartSteps.map((step, index) => (
-              <div key={index} className="flex items-start gap-3 p-3 rounded-lg bg-green-100 dark:bg-green-900">
+              <div
+                key={index}
+                className="flex items-start gap-3 rounded-lg bg-green-100 p-3 dark:bg-green-900"
+              >
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-600 text-white">
                   <step.icon className="h-4 w-4" />
                 </div>
                 <div className="flex-1">
                   <h4 className="font-semibold text-green-900 dark:text-green-100">{step.title}</h4>
                   <p className="text-sm text-green-700 dark:text-green-300">{step.description}</p>
-                  <p className="text-xs text-green-600 dark:text-green-400 mt-1">
+                  <p className="mt-1 text-xs text-green-600 dark:text-green-400">
                     e.g., {step.example}
                   </p>
                 </div>
@@ -79,8 +82,8 @@ export const QuickStartGuide: React.FC = () => {
           </div>
           <div className="mt-6 text-center">
             <Link href="/workouts">
-              <Button className="bg-green-600 hover:bg-green-700 text-white">
-                <Play className="h-4 w-4 mr-2" />
+              <Button className="bg-green-600 text-white hover:bg-green-700">
+                <Play className="mr-2 h-4 w-4" />
                 Start Creating Workouts
               </Button>
             </Link>

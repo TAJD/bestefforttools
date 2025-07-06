@@ -171,9 +171,9 @@ const HyroxWorkoutGenerator: React.FC = () => {
                 Strict Transitions
               </label>
               <span className="text-xs text-gray-600 dark:text-gray-400">
-                {strictTransitions 
-                  ? "Uses adjacent exercises (previous/next)" 
-                  : "Uses any exercises from the pool"}
+                {strictTransitions
+                  ? 'Uses adjacent exercises (previous/next)'
+                  : 'Uses any exercises from the pool'}
               </span>
             </div>
             <Switch

@@ -21,8 +21,8 @@ const tutorialSteps: TutorialStep[] = [
       'Upper Body: Chest, shoulders, arms, and back exercises',
       'Lower Body: Legs, glutes, and lower body power movements',
       'Full Body: Compound movements that work multiple muscle groups',
-      'Cardio: High-intensity cardiovascular exercises'
-    ]
+      'Cardio: High-intensity cardiovascular exercises',
+    ],
   },
   {
     id: 'type',
@@ -32,8 +32,8 @@ const tutorialSteps: TutorialStep[] = [
       'WOD (Workout of the Day): High-intensity structured workout',
       'Warm-up: Light exercises to prepare your body',
       'Finisher: Short, intense exercises to end your session',
-      'Strength: Focus on building muscle and power'
-    ]
+      'Strength: Focus on building muscle and power',
+    ],
   },
   {
     id: 'time',
@@ -42,8 +42,8 @@ const tutorialSteps: TutorialStep[] = [
     details: [
       'Short (10-15 min): Quick sessions for busy schedules',
       'Medium (20-30 min): Standard workout duration',
-      'Long (45+ min): Extended training sessions'
-    ]
+      'Long (45+ min): Extended training sessions',
+    ],
   },
   {
     id: 'equipment',
@@ -52,8 +52,8 @@ const tutorialSteps: TutorialStep[] = [
     details: [
       'Check only the equipment you have access to',
       'The workout will be generated using only selected equipment',
-      'More equipment options = more exercise variety'
-    ]
+      'More equipment options = more exercise variety',
+    ],
   },
   {
     id: 'generate',
@@ -63,9 +63,9 @@ const tutorialSteps: TutorialStep[] = [
       'Click "Generate Workout" to create your personalized routine',
       'Follow the exercises in order with specified reps/time',
       'Rest as needed between exercises',
-      'Generate a new workout anytime for variety'
-    ]
-  }
+      'Generate a new workout anytime for variety',
+    ],
+  },
 ]
 
 export const WorkoutTutorial: React.FC = () => {
@@ -101,14 +101,14 @@ export const WorkoutTutorial: React.FC = () => {
   if (isDismissed) {
     return (
       <div className="mb-4">
-        <Button 
+        <Button
           type="button"
-          variant="outline" 
-          size="sm" 
+          variant="outline"
+          size="sm"
           onClick={() => setIsDismissed(false)}
           className="text-sm"
         >
-          <HelpCircle className="h-4 w-4 mr-2" />
+          <HelpCircle className="mr-2 h-4 w-4" />
           Show Tutorial
         </Button>
       </div>
@@ -126,19 +126,19 @@ export const WorkoutTutorial: React.FC = () => {
             </CardTitle>
           </div>
           <div className="flex items-center gap-2">
-            <Button 
+            <Button
               type="button"
-              variant="ghost" 
-              size="sm" 
+              variant="ghost"
+              size="sm"
               onClick={handleToggle}
               className="text-blue-700 dark:text-blue-300"
             >
               {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </Button>
-            <Button 
+            <Button
               type="button"
-              variant="ghost" 
-              size="sm" 
+              variant="ghost"
+              size="sm"
               onClick={handleDismiss}
               className="text-blue-700 dark:text-blue-300"
             >
@@ -155,17 +155,17 @@ export const WorkoutTutorial: React.FC = () => {
           <div className="space-y-4">
             {tutorialSteps.map((step, index) => (
               <div key={step.id} className="border-l-2 border-blue-300 pl-4 dark:border-blue-700">
-                <div className="flex items-center gap-2 mb-2">
+                <div className="mb-2 flex items-center gap-2">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
                     {index + 1}
                   </span>
                   <h3 className="font-semibold text-blue-900 dark:text-blue-100">{step.title}</h3>
                 </div>
-                <p className="text-blue-800 dark:text-blue-200 mb-2">{step.description}</p>
-                <ul className="text-sm text-blue-700 dark:text-blue-300 space-y-1">
+                <p className="mb-2 text-blue-800 dark:text-blue-200">{step.description}</p>
+                <ul className="space-y-1 text-sm text-blue-700 dark:text-blue-300">
                   {step.details.map((detail, detailIndex) => (
                     <li key={detailIndex} className="flex items-start gap-2">
-                      <span className="text-blue-500 mt-1">•</span>
+                      <span className="mt-1 text-blue-500">•</span>
                       <span>{detail}</span>
                     </li>
                   ))}
@@ -173,10 +173,11 @@ export const WorkoutTutorial: React.FC = () => {
               </div>
             ))}
           </div>
-          <div className="mt-6 p-4 bg-blue-100 rounded-lg dark:bg-blue-900">
+          <div className="mt-6 rounded-lg bg-blue-100 p-4 dark:bg-blue-900">
             <p className="text-sm text-blue-800 dark:text-blue-200">
-              <strong>Pro Tip:</strong> Don&apos;t see this tutorial again? Click the X button to dismiss it permanently, 
-              or use the &quot;Show Tutorial&quot; button to bring it back anytime.
+              <strong>Pro Tip:</strong> Don&apos;t see this tutorial again? Click the X button to
+              dismiss it permanently, or use the &quot;Show Tutorial&quot; button to bring it back
+              anytime.
             </p>
           </div>
         </CardContent>

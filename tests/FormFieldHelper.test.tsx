@@ -18,7 +18,7 @@ describe('FormFieldHelper', () => {
         <input type="text" />
       </FormFieldHelper>
     )
-    
+
     expect(screen.getByText('Test Label')).toBeInTheDocument()
     expect(screen.getByRole('textbox')).toBeInTheDocument()
   })
@@ -30,10 +30,10 @@ describe('FormFieldHelper', () => {
         <input type="text" />
       </FormFieldHelper>
     )
-    
+
     const helpButton = screen.getByRole('button')
     await user.hover(helpButton)
-    
+
     expect(screen.getByText('This is helpful text')).toBeInTheDocument()
   })
 
@@ -46,7 +46,7 @@ describe('FormFieldHelper', () => {
         </select>
       </FormFieldHelper>
     )
-    
+
     expect(screen.getByRole('combobox')).toBeInTheDocument()
     expect(screen.getByText('Option 1')).toBeInTheDocument()
     expect(screen.getByText('Option 2')).toBeInTheDocument()
@@ -61,7 +61,7 @@ describe('FormFieldHelper', () => {
         </div>
       </FormFieldHelper>
     )
-    
+
     expect(screen.getByText('Complex Field')).toBeInTheDocument()
     expect(screen.getByPlaceholderText('Text input')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Button' })).toBeInTheDocument()
@@ -73,7 +73,7 @@ describe('FormFieldHelper', () => {
         <input type="text" />
       </FormFieldHelper>
     )
-    
+
     const label = screen.getByText('Test Label')
     expect(label).toHaveClass('text-sm', 'font-medium')
   })
@@ -84,7 +84,7 @@ describe('FormFieldHelper', () => {
         <input type="text" />
       </FormFieldHelper>
     )
-    
+
     expect(screen.getByRole('textbox')).toBeInTheDocument()
     expect(screen.getByRole('button')).toBeInTheDocument()
   })
@@ -96,10 +96,10 @@ describe('FormFieldHelper', () => {
         <input type="text" />
       </FormFieldHelper>
     )
-    
+
     const helpButton = screen.getByRole('button')
     await user.hover(helpButton)
-    
+
     // Should still render but with empty help text
     expect(screen.getByText('Test Label')).toBeInTheDocument()
   })
@@ -115,7 +115,7 @@ describe('WorkoutFormHelpers', () => {
 
   it('should have proper focus configuration', () => {
     const focusHelper = WorkoutFormHelpers.focus
-    
+
     expect(focusHelper.label).toBe('Workout Focus')
     expect(focusHelper.helpText).toContain('Choose which muscle groups')
     expect(focusHelper.helpText).toContain('Upper Body')
@@ -126,7 +126,7 @@ describe('WorkoutFormHelpers', () => {
 
   it('should have proper type configuration', () => {
     const typeHelper = WorkoutFormHelpers.type
-    
+
     expect(typeHelper.label).toBe('Workout Type')
     expect(typeHelper.helpText).toContain('Select the style and intensity')
     expect(typeHelper.helpText).toContain('WOD')
@@ -137,7 +137,7 @@ describe('WorkoutFormHelpers', () => {
 
   it('should have proper time configuration', () => {
     const timeHelper = WorkoutFormHelpers.time
-    
+
     expect(timeHelper.label).toBe('Target Time')
     expect(timeHelper.helpText).toContain('Choose how long you want')
     expect(timeHelper.helpText).toContain('10-15 min')
@@ -147,7 +147,7 @@ describe('WorkoutFormHelpers', () => {
 
   it('should have proper equipment configuration', () => {
     const equipmentHelper = WorkoutFormHelpers.equipment
-    
+
     expect(equipmentHelper.label).toBe('Available Equipment')
     expect(equipmentHelper.helpText).toContain('Select only the equipment you have')
     expect(equipmentHelper.helpText).toContain('workout will be generated')
@@ -156,21 +156,21 @@ describe('WorkoutFormHelpers', () => {
   })
 
   it('should have all helpers with non-empty labels', () => {
-    Object.values(WorkoutFormHelpers).forEach(helper => {
+    Object.values(WorkoutFormHelpers).forEach((helper) => {
       expect(helper.label).toBeTruthy()
       expect(helper.label.length).toBeGreaterThan(0)
     })
   })
 
   it('should have all helpers with non-empty help text', () => {
-    Object.values(WorkoutFormHelpers).forEach(helper => {
+    Object.values(WorkoutFormHelpers).forEach((helper) => {
       expect(helper.helpText).toBeTruthy()
       expect(helper.helpText.length).toBeGreaterThan(0)
     })
   })
 
   it('should have descriptive and helpful text content', () => {
-    Object.values(WorkoutFormHelpers).forEach(helper => {
+    Object.values(WorkoutFormHelpers).forEach((helper) => {
       // Each help text should be descriptive (at least 20 characters)
       expect(helper.helpText.length).toBeGreaterThan(20)
       // Should contain actionable language

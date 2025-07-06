@@ -55,12 +55,13 @@ function selectRandomExercises(
   selectedExerciseId: number,
   count: number
 ): HyroxExercise[] {
-  // Get all exercises except the selected one
-  const availableExercises = exercises.filter((ex) => ex.id !== selectedExerciseId)
-  
+  // Get all exercises except the selected one (if selectedExerciseId is -1, use all exercises)
+  const availableExercises =
+    selectedExerciseId === -1 ? exercises : exercises.filter((ex) => ex.id !== selectedExerciseId)
+
   // Shuffle the available exercises
   const shuffled = [...availableExercises].sort(() => Math.random() - 0.5)
-  
+
   // Return the first 'count' exercises
   return shuffled.slice(0, count)
 }
@@ -179,12 +180,16 @@ function selectOptimalSolution(solutions: WorkoutSolution[]): WorkoutSolution {
   // Filter solutions within 25% of target time (relaxed from 10%)
   const validSolutions = solutions.filter((s) => s.timeDeviation < s.totalTime * 0.25)
 
-  debugLog(`Generated ${solutions.length} total solutions`)
-  debugLog(`Found ${validSolutions.length} valid solutions (within 25% of target)`)
+  if (process.env.NODE_ENV === 'development') {
+    debugLog(`Generated ${solutions.length} total solutions`)
+    debugLog(`Found ${validSolutions.length} valid solutions (within 25% of target)`)
+  }
 
   // If no valid solutions, fall back to best available solution
   if (validSolutions.length === 0) {
-    debugLog('No valid solutions found, using best available solution by time deviation')
+    if (process.env.NODE_ENV === 'development') {
+      debugLog('No valid solutions found, using best available solution by time deviation')
+    }
     return solutions.sort((a, b) => a.timeDeviation - b.timeDeviation)[0]
   }
 
@@ -193,7 +198,11 @@ function selectOptimalSolution(solutions: WorkoutSolution[]): WorkoutSolution {
     (a, b) => a.timeDeviation + a.balanceScore - (b.timeDeviation + b.balanceScore)
   )[0]
 
-  debugLog(`Selected optimal solution: ${Math.round(optimal.totalTime/60)}min (${Math.round((optimal.timeDeviation / (optimal.totalTime - optimal.timeDeviation)) * 100)}% deviation)`)
+  if (process.env.NODE_ENV === 'development') {
+    debugLog(
+      `Selected optimal solution: ${Math.round(optimal.totalTime / 60)}min (${Math.round((optimal.timeDeviation / (optimal.totalTime - optimal.timeDeviation)) * 100)}% deviation)`
+    )
+  }
 
   return optimal
 }
@@ -205,6 +214,52 @@ function dimensionWorkout(exercise: HyroxExercise, multiplier: number): Dimensio
     name: exercise.name,
     amountPerRound: roundedAmount,
     unit: exercise.unit,
+  }
+}
+
+export function generateHyroxGenericWorkout(
+  selectedTimeBox: TimeBox,
+  exerciseCount: number,
+  availableExercises: HyroxExercise[],
+  restPeriodRound: number,
+  running: boolean
+): HyroxWorkout {
+  // Select random exercises from available pool
+  const selectedExercises = selectRandomExercises(availableExercises, -1, exerciseCount)
+
+  // Calculate estimated time per exercise (average across all exercises)
+  const averageTimePerExercise =
+    selectedExercises.reduce((acc, exercise) => {
+      return acc + timePerDistance(exercise) * exercise.standardMeasure
+    }, 0) / selectedExercises.length
+
+  const initialExercises = running
+    ? [...selectedExercises.map((exercise) => ({ exercise })), { exercise: RUNNING_EXERCISE }]
+    : selectedExercises.map((exercise) => ({ exercise }))
+
+  const solutions = generateWorkoutSolutions(
+    initialExercises.map(({ exercise }) => exercise),
+    selectedTimeBox.value,
+    averageTimePerExercise + restPeriodRound,
+    selectedTimeBox.max_rounds
+  )
+
+  const optimalSolution = selectOptimalSolution(solutions) || {
+    rounds: 1,
+    multipliers: Array(initialExercises.length).fill(1.0),
+    totalTime: selectedTimeBox.value * 60,
+    timeDeviation: 0,
+    balanceScore: 0,
+  }
+
+  const dimensionedExercises = initialExercises.map((ex, i) =>
+    dimensionWorkout(ex.exercise, optimalSolution.multipliers[i])
+  )
+
+  return {
+    totalTimeRound: optimalSolution.totalTime / 60,
+    exercises: dimensionedExercises,
+    rounds: optimalSolution.rounds,
   }
 }
 
@@ -222,19 +277,21 @@ export function generateHyroxTransitionWorkout(
     percentageRaceDistance
 
   let selectedExercises: HyroxExercise[]
-  
+
   if (strictTransitions) {
-    // Current logic: previous + next exercises
     const previousExercise = getPreviousOrRandomExercise(selectedHyroxExercise.id)
     const nextExercise = getNextOrRandomExercise(selectedHyroxExercise.id, previousExercise.id)
     selectedExercises = [previousExercise, nextExercise]
   } else {
-    // New logic: any 2 exercises from pool
     selectedExercises = selectRandomExercises(HYROX_EXERCISES, selectedHyroxExercise.id, 2)
   }
 
   const initialExercises = running
-    ? [{ exercise: selectedExercises[0] }, { exercise: selectedExercises[1] }, { exercise: RUNNING_EXERCISE }]
+    ? [
+        { exercise: selectedExercises[0] },
+        { exercise: selectedExercises[1] },
+        { exercise: RUNNING_EXERCISE },
+      ]
     : [{ exercise: selectedExercises[0] }, { exercise: selectedExercises[1] }]
 
   const solutions = generateWorkoutSolutions(
@@ -246,7 +303,7 @@ export function generateHyroxTransitionWorkout(
 
   const optimalSolution = selectOptimalSolution(solutions) || {
     rounds: 1,
-    multipliers: Array(initialExercises.length).fill(1.0), // Fixed: removed +1
+    multipliers: Array(initialExercises.length).fill(1.0),
     totalTime: selectedTimeBox.value * 60,
     timeDeviation: 0,
     balanceScore: 0,
