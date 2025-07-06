@@ -29,7 +29,6 @@
 
 ---
 
-
 ## 📝 **Content Strategy for SEO**
 
 ### **A. Workout Template Library**
