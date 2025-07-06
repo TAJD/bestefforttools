@@ -6,8 +6,6 @@
 
 body {
   font-family: 'Lato', Arial, Helvetica, sans-serif;
-  background-color: #fcfffd;
-  color: #5d737e;
 }
 
 @layer base {
@@ -20,6 +18,17 @@ body {
     --accent-hover: #9cecea;
     --muted: #daffef;
     --muted-foreground: #5d737e;
+    --border: #64b6ac;
+  }
+  .dark {
+    --background: #1a1a1a;
+    --foreground: #e5e5e5;
+    --primary: #64b6ac;
+    --primary-hover: #52a198;
+    --accent: #2a2a2a;
+    --accent-hover: #3a3a3a;
+    --muted: #2a2a2a;
+    --muted-foreground: #b0b0b0;
     --border: #64b6ac;
   }
   .text-light-white {
@@ -67,10 +76,10 @@ body {
   }
   .prose ul li,
   .prose ol li {
-    @apply mb-2; 
+    @apply mb-2;
   }
   .prose h1 {
-    @apply mb-6; 
+    @apply mb-6;
   }
   .prose ul + h2,
   .prose ol + h2 {

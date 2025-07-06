@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm build:*)",
+      "Bash(pnpm test:*)",
+      "Bash(find:*)",
+      "Bash(git commit:*)",
+      "Bash(pnpm check:*)",
+      "Bash(curl:*)"
+    ],
+    "deny": []
+  }
+}

@@ -20,6 +20,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
   const [selectedRestPeriod, setSelectedRestPeriod] = useState<number>(60)
   const [percentageRaceDistance, setPercentageRaceDistance] = useState<number>(50)
   const [includeRunning, setIncludeRunning] = useState<boolean>(false)
+  const [strictTransitions, setStrictTransitions] = useState<boolean>(true)
   const [workout, setWorkout] = useState<HyroxWorkout | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -30,6 +31,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
       percentageRaceDistance: percentageRaceDistance / 100,
       selectedRestPeriod,
       includeRunning,
+      strictTransitions,
     }
 
     try {
@@ -87,7 +89,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
 
           <div>
             <label className="block text-sm font-medium text-paynes dark:text-gray-200">
-              Select Duration
+              Target Duration
             </label>
             <Select
               value={selectedTimeBox.value.toString()}
@@ -98,7 +100,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
               }
             >
               <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
-                <SelectValue placeholder="Select Duration" />
+                <SelectValue placeholder="Select Target Duration" />
               </SelectTrigger>
               <SelectContent className="rounded-lg border border-verdigris bg-powder">
                 {TIME_BOXES.map((timeBox) => (
@@ -159,6 +161,24 @@ const HyroxWorkoutGenerator: React.FC = () => {
             <Switch
               checked={includeRunning}
               onCheckedChange={setIncludeRunning}
+              className="w-20 rounded border bg-paynes p-2 text-sm text-white dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+            />
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div className="flex flex-col">
+              <label className="text-sm font-medium text-paynes dark:text-gray-200">
+                Strict Transitions
+              </label>
+              <span className="text-xs text-gray-600 dark:text-gray-400">
+                {strictTransitions
+                  ? 'Uses adjacent exercises (previous/next)'
+                  : 'Uses any exercises from the pool'}
+              </span>
+            </div>
+            <Switch
+              checked={strictTransitions}
+              onCheckedChange={setStrictTransitions}
               className="w-20 rounded border bg-paynes p-2 text-sm text-white dark:border-gray-600 dark:bg-gray-700 dark:text-white"
             />
           </div>
