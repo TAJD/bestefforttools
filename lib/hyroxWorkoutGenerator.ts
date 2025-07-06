@@ -176,13 +176,26 @@ function calculateBalanceScore(multipliers: number[]): number {
 }
 
 function selectOptimalSolution(solutions: WorkoutSolution[]): WorkoutSolution {
-  // Filter solutions within 10% of target time
-  const validSolutions = solutions.filter((s) => s.timeDeviation < s.totalTime * 0.1)
+  // Filter solutions within 25% of target time (relaxed from 10%)
+  const validSolutions = solutions.filter((s) => s.timeDeviation < s.totalTime * 0.25)
 
-  // Sort by Pareto dominance
-  return validSolutions.sort(
+  debugLog(`Generated ${solutions.length} total solutions`)
+  debugLog(`Found ${validSolutions.length} valid solutions (within 25% of target)`)
+
+  // If no valid solutions, fall back to best available solution
+  if (validSolutions.length === 0) {
+    debugLog('No valid solutions found, using best available solution by time deviation')
+    return solutions.sort((a, b) => a.timeDeviation - b.timeDeviation)[0]
+  }
+
+  // Sort by Pareto dominance: minimize both time deviation and balance score
+  const optimal = validSolutions.sort(
     (a, b) => a.timeDeviation + a.balanceScore - (b.timeDeviation + b.balanceScore)
   )[0]
+
+  debugLog(`Selected optimal solution: ${Math.round(optimal.totalTime/60)}min (${Math.round((optimal.timeDeviation / (optimal.totalTime - optimal.timeDeviation)) * 100)}% deviation)`)
+
+  return optimal
 }
 
 function dimensionWorkout(exercise: HyroxExercise, multiplier: number): DimensionedExercise {
@@ -233,7 +246,7 @@ export function generateHyroxTransitionWorkout(
 
   const optimalSolution = selectOptimalSolution(solutions) || {
     rounds: 1,
-    multipliers: Array(initialExercises.length + 1).fill(1.0),
+    multipliers: Array(initialExercises.length).fill(1.0), // Fixed: removed +1
     totalTime: selectedTimeBox.value * 60,
     timeDeviation: 0,
     balanceScore: 0,

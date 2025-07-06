@@ -89,7 +89,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
 
           <div>
             <label className="block text-sm font-medium text-paynes dark:text-gray-200">
-              Select Duration
+              Target Duration
             </label>
             <Select
               value={selectedTimeBox.value.toString()}
@@ -100,7 +100,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
               }
             >
               <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
-                <SelectValue placeholder="Select Duration" />
+                <SelectValue placeholder="Select Target Duration" />
               </SelectTrigger>
               <SelectContent className="rounded-lg border border-verdigris bg-powder">
                 {TIME_BOXES.map((timeBox) => (
