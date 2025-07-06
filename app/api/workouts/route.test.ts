@@ -97,4 +97,98 @@ describe('Workout API Route', () => {
     const response = await POST(request)
     expect(response.status).toBe(500)
   })
+
+  it('should generate a 21-15-9 workout successfully', async () => {
+    const mockWorkout = {
+      movements: [
+        {
+          exercise: {
+            name: 'Thrusters',
+            type: ['total'],
+            modality: 'reps',
+            icon: 'dumbbell',
+          },
+          units: 21,
+        },
+        {
+          exercise: {
+            name: 'Burpees',
+            type: ['total'],
+            modality: 'reps',
+            icon: 'arrow-down-up',
+          },
+          units: 21,
+        },
+      ],
+      rounds: 3,
+      estimatedTime: 600,
+    }
+
+    vi.mocked(generateWorkout).mockReturnValue(mockWorkout)
+
+    const request = new Request('http://localhost:3000/api/workouts', {
+      method: 'POST',
+      body: JSON.stringify({
+        focus: 'total',
+        type: '21-15-9',
+        targetTime: 600,
+        availableEquipment: ['Dumbbell', 'Body weight'],
+      }),
+    })
+
+    const response = await POST(request)
+    const data = await response.json()
+
+    expect(response.status).toBe(200)
+    expect(data).toEqual(mockWorkout)
+    expect(generateWorkout).toHaveBeenCalledWith({
+      focus: 'total',
+      type: '21-15-9',
+      targetTime: 600,
+      availableEquipment: ['Dumbbell', 'Body weight'],
+    })
+  })
+
+  it('should handle 21-15-9 workout with any targetTime value (time is ignored)', async () => {
+    const mockWorkout = {
+      movements: [
+        {
+          exercise: {
+            name: 'Squats',
+            type: ['total'],
+            modality: 'reps',
+            icon: 'dumbbell',
+          },
+          units: 21,
+        },
+      ],
+      rounds: 3,
+      estimatedTime: 300,
+    }
+
+    vi.mocked(generateWorkout).mockReturnValue(mockWorkout)
+
+    // targetTime should be ignored for 21-15-9, but API should still accept it
+    const request = new Request('http://localhost:3000/api/workouts', {
+      method: 'POST',
+      body: JSON.stringify({
+        focus: 'total',
+        type: '21-15-9',
+        targetTime: 999999, // Large number that would normally be invalid
+        availableEquipment: ['Body weight'],
+      }),
+    })
+
+    const response = await POST(request)
+    const data = await response.json()
+
+    expect(response.status).toBe(200)
+    expect(data.rounds).toBe(3) // Should always be 3 for 21-15-9
+    expect(generateWorkout).toHaveBeenCalledWith({
+      focus: 'total',
+      type: '21-15-9',
+      targetTime: 999999,
+      availableEquipment: ['Body weight'],
+    })
+  })
 })

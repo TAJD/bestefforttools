@@ -1,5 +1,5 @@
 export type WorkoutFocus = 'total' | 'lower' | 'upper'
-export type WorkoutType = 'couplet' | 'triplet' | 'totalreps'
+export type WorkoutType = 'couplet' | 'triplet' | 'totalreps' | '21-15-9'
 export type ExerciseModality = 'time' | 'reps' | 'calories'
 export type Equipment =
   | 'Dumbbell'
@@ -12,6 +12,7 @@ export type Equipment =
   | 'Medicine ball'
   | 'Roller'
   | 'Bands'
+  | 'Sandbag'
 
 export interface Exercise {
   name: string
@@ -21,7 +22,7 @@ export interface Exercise {
   minUnits?: number
   maxUnits?: number
   icon: string
-  equipment?: Equipment
+  equipment?: Equipment | Equipment[]
 }
 
 export interface TimeOption {

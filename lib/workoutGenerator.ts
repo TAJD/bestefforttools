@@ -22,8 +22,53 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
       (ex) =>
         ex.type.includes(config.focus) &&
         (config.availableEquipment.length === 0 || // If no equipment selected, show all
-          (ex.equipment && config.availableEquipment.includes(ex.equipment)))
+          (ex.equipment &&
+            (Array.isArray(ex.equipment)
+              ? ex.equipment.some((eq) => config.availableEquipment.includes(eq))
+              : config.availableEquipment.includes(ex.equipment))))
     )
+  }
+
+  if (config.type === '21-15-9') {
+    const availableExercises = filterExercises(
+      EXERCISES.filter((ex) => ex.modality === 'reps' && (ex.maxUnits || 20) >= 21)
+    )
+
+    // Select 2-3 exercises for 21-15-9 format
+    const numExercises = Math.min(
+      Math.floor(Math.random() * 2) + 2, // 2-3 exercises
+      availableExercises.length
+    )
+
+    const selectedExercises = selectUniqueExercises(availableExercises, numExercises)
+
+    // Create movements with fixed rep schemes: 21, 15, 9
+    const movements: WorkoutMovement[] = selectedExercises.map((exercise) => ({
+      exercise,
+      units: 21, // Start with 21 reps per exercise
+    }))
+
+    // Calculate estimated time for all three rounds (21, 15, 9)
+    const timePerRound21 = movements.reduce(
+      (total, movement) => total + 21 * movement.exercise.timePerStandardMeasure,
+      0
+    )
+    const timePerRound15 = movements.reduce(
+      (total, movement) => total + 15 * movement.exercise.timePerStandardMeasure,
+      0
+    )
+    const timePerRound9 = movements.reduce(
+      (total, movement) => total + 9 * movement.exercise.timePerStandardMeasure,
+      0
+    )
+
+    const estimatedTime = timePerRound21 + timePerRound15 + timePerRound9
+
+    return {
+      movements,
+      rounds: 3, // Always 3 rounds for 21-15-9
+      estimatedTime,
+    }
   }
 
   if (config.type === 'totalreps') {
