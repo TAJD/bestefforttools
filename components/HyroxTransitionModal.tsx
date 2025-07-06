@@ -137,7 +137,6 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
                 </SelectContent>
               </Select>
             </div>
-
           </div>
 
           <div className="space-y-4">
@@ -204,9 +203,6 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
                   ))}
                 </ul>
               </div>
-              <p>
-                Rest periods are automatically randomized between 30-120 seconds for optimal training variation.
-              </p>
             </div>
           </div>
         )}

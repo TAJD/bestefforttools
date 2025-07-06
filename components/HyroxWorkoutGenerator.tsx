@@ -113,7 +113,6 @@ const HyroxWorkoutGenerator: React.FC = () => {
               </SelectContent>
             </Select>
           </div>
-
         </div>
 
         <div className="space-y-4">

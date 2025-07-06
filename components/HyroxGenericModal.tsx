@@ -163,7 +163,6 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
               </Select>
             </div>
 
-
             <div className="flex items-center justify-between py-2">
               <label className="text-sm font-medium text-paynes dark:text-gray-200">
                 Include Running
@@ -269,7 +268,8 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
                 </ul>
               </div>
               <p>
-                Rest periods are automatically randomized between 30-120 seconds for optimal training variation.
+                Rest periods are automatically randomized between 30-120 seconds for optimal
+                training variation.
               </p>
             </div>
           </div>

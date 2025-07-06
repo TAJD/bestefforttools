@@ -205,11 +205,15 @@ export function solveWithGeneticAlgorithm(
     }, 0)
   const totalTime = roundTime * finalBest.rounds
 
+  // Calculate the actual balance score
+  const avg = finalBest.multipliers.reduce((a, b) => a + b, 0) / finalBest.multipliers.length
+  const balanceScore = finalBest.multipliers.reduce((acc, m) => acc + Math.abs(m - avg), 0)
+
   return {
     rounds: finalBest.rounds,
     multipliers: finalBest.multipliers,
     totalTime: totalTime,
     timeDeviation: Math.abs(totalTime - targetSeconds),
-    balanceScore: 0, // Can be recalculated if needed
+    balanceScore: balanceScore,
   }
 }

@@ -1,9 +1,4 @@
-import {
-  HyroxExercise,
-  DimensionedExercise,
-  TimeBox,
-  HyroxWorkout,
-} from '../types/hyrox'
+import { HyroxExercise, DimensionedExercise, TimeBox, HyroxWorkout } from '../types/hyrox'
 
 import { HYROX_EXERCISES, RUNNING_EXERCISE } from './hyroxExerciseData'
 import { fisherYatesShuffle } from './utils'
@@ -78,8 +73,6 @@ function generateRestPeriod(): number {
   const steps = (maxRest - minRest) / increment
   return minRest + Math.floor(Math.random() * (steps + 1)) * increment
 }
-
-
 
 function dimensionWorkout(exercise: HyroxExercise, multiplier: number): DimensionedExercise {
   const roundedAmount = multiplier * exercise.standardMeasure

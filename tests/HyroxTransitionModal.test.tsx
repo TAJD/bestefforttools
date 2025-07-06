@@ -158,7 +158,6 @@ describe('HyroxTransitionModal', () => {
 
     expect(screen.getByText('Select HYROX Exercise')).toBeInTheDocument()
     expect(screen.getByText('Target Duration')).toBeInTheDocument()
-    expect(screen.getByText('Select Rest Period (seconds)')).toBeInTheDocument()
     expect(screen.getByText('Race Distance Percentage (50%)')).toBeInTheDocument()
     expect(screen.getByText('Include Running')).toBeInTheDocument()
   })
