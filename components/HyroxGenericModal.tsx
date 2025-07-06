@@ -237,7 +237,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
               disabled={isLoading || selectedExercises.length === 0}
               className="h-12 flex-1 rounded-lg bg-paynes px-4 py-2 text-powder hover:bg-paynes/90 focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
             >
-              {isLoading ? 'Generating...' : 'Generate Generic Workout'}
+              {isLoading ? 'Generating...' : 'Generate Workout'}
             </Button>
             {workout && (
               <Button

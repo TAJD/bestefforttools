@@ -22,7 +22,10 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
       (ex) =>
         ex.type.includes(config.focus) &&
         (config.availableEquipment.length === 0 || // If no equipment selected, show all
-          (ex.equipment && config.availableEquipment.includes(ex.equipment)))
+          (ex.equipment &&
+            (Array.isArray(ex.equipment)
+              ? ex.equipment.some((eq) => config.availableEquipment.includes(eq))
+              : config.availableEquipment.includes(ex.equipment))))
     )
   }
 

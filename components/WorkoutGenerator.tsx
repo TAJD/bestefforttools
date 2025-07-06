@@ -37,7 +37,7 @@ const WorkoutGenerator: React.FC = () => {
     WORKOUT_CONFIG.focusOptions[0].value as WorkoutFocus
   )
   const [type, setType] = useState<WorkoutType>(WORKOUT_CONFIG.typeOptions[0].value as WorkoutType)
-  const [targetTime, setTargetTime] = useState(WORKOUT_CONFIG.timeOptions[1].value)
+  const [targetTime, setTargetTime] = useState<number>(WORKOUT_CONFIG.timeOptions[1].value)
   const [workout, setWorkout] = useState<GeneratedWorkout | null>(null)
   const [selectedEquipment, setSelectedEquipment] = useState<Equipment[]>(
     WORKOUT_CONFIG.equipmentOptions.map((option) => option.value)

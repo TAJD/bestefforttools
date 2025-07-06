@@ -173,3 +173,85 @@ Double check how the sitemap is being generated - add SEO content to increase th
 - Shadow boxing (arms, cardio)
   - Easier: Slow shadow boxing
   - Harder: Speed shadow boxing with footwork
+
+## Sharable workout links
+
+Based on my analysis, here's how I would implement shareable workout links:
+
+Architecture Overview
+
+Data Storage: Use Vercel Blob Storage to persist workout data with unique IDs
+URL Structure: yourdomain.com/shared/[workoutId]
+Fallback: Store generation parameters to allow regeneration if needed
+
+Required Implementation Components
+
+1. Data Model & Types
+
+// types/sharing.ts
+interface ShareableWorkout {
+id: string
+createdAt: Date
+workoutType: 'standard' | 'hyrox-transition' | 'hyrox-generic' | 'deck-of-cards'
+generationConfig: WorkoutGenConfig | HyroxTransitionConfig | HyroxGenericConfig
+workout: GeneratedWorkout
+metadata?: {
+title?: string
+description?: string
+tags?: string[]
+}
+}
+
+2. API Endpoints
+
+- POST /api/share/workout - Create shareable workout, store in Blob, return share URL
+- GET /api/share/workout/[id] - Retrieve shared workout by ID
+- GET /api/share/workout/[id]/stats - Get sharing stats (optional)
+
+3. Blob Storage Integration
+
+// lib/workoutStorage.ts
+import { put, get } from '@vercel/blob'
+
+export async function saveWorkoutForSharing(workout: ShareableWorkout) {
+const blob = await put(`workouts/${workout.id}.json`, JSON.stringify(workout), {
+access: 'public',
+contentType: 'application/json'
+})
+return blob.url
+}
+
+4. UI Components
+
+- Share Button - Add to workout results with copy-to-clipboard functionality
+- Shared Workout Viewer - Read-only workout display at /shared/[id]
+- Share Modal - Optional title/description before sharing
+
+5. URL Structure & Routing
+
+- Route: app/shared/[id]/page.tsx - Server-side fetch shared workout
+- Generate Links: /shared/abc123 format for clean URLs
+
+Key Implementation Details
+
+Randomness Solution: Store both generation config AND final workout result to handle randomness
+Lightweight Storage: ~1-5KB per workout, cost-effective for Blob storage
+Public Access: Blob storage with public read access for fast retrieval
+Error Handling: Graceful fallback if shared workout not found
+
+● Update Todos
+⎿ ☒ Analyze current workout generation system and data structures
+☒ Design workout sharing data model and API endpoints
+☒ Plan Vercel Blob storage integration for workout persistence
+☒ Design UI components for share functionality
+☒ Plan URL structure and routing for shared workouts
+
+● The implementation would require:
+
+- Vercel Blob Storage setup
+- 3 new API endpoints
+- 1 new page route
+- 2-3 UI components
+- Type definitions for sharing
+
+Total estimated storage cost: ~$0.15 per 1000 shared workouts with Vercel Blob pricing.

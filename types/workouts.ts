@@ -12,6 +12,7 @@ export type Equipment =
   | 'Medicine ball'
   | 'Roller'
   | 'Bands'
+  | 'Sandbag'
 
 export interface Exercise {
   name: string
@@ -21,7 +22,7 @@ export interface Exercise {
   minUnits?: number
   maxUnits?: number
   icon: string
-  equipment?: Equipment
+  equipment?: Equipment | Equipment[]
 }
 
 export interface TimeOption {

@@ -116,7 +116,7 @@ describe('HyroxGenericModal', () => {
     await user.click(selectNoneButton)
 
     // Try to generate workout
-    const generateButton = screen.getByRole('button', { name: /generate generic workout/i })
+    const generateButton = screen.getByRole('button', { name: /Generate Workout/i })
     expect(generateButton).toBeDisabled()
   })
 
@@ -135,7 +135,7 @@ describe('HyroxGenericModal', () => {
     await user.click(sledPushCheckbox)
 
     // Try to generate with 3 exercises (default) when only 2 are selected
-    const generateButton = screen.getByRole('button', { name: /generate generic workout/i })
+    const generateButton = screen.getByRole('button', { name: /Generate Workout/i })
     await user.click(generateButton)
 
     expect(alertSpy).toHaveBeenCalledWith('Cannot select 3 exercises from 2 available exercises')
@@ -147,7 +147,7 @@ describe('HyroxGenericModal', () => {
     const user = userEvent.setup()
     render(<HyroxGenericModal isOpen={true} onClose={() => {}} />)
 
-    const generateButton = screen.getByRole('button', { name: /generate generic workout/i })
+    const generateButton = screen.getByRole('button', { name: /Generate Workout/i })
     await user.click(generateButton)
 
     await waitFor(() => {
@@ -167,7 +167,7 @@ describe('HyroxGenericModal', () => {
     const user = userEvent.setup()
     render(<HyroxGenericModal isOpen={true} onClose={() => {}} />)
 
-    const generateButton = screen.getByRole('button', { name: /generate generic workout/i })
+    const generateButton = screen.getByRole('button', { name: /Generate Workout/i })
     await user.click(generateButton)
 
     await waitFor(() => {
@@ -186,7 +186,7 @@ describe('HyroxGenericModal', () => {
 
     render(<HyroxGenericModal isOpen={true} onClose={() => {}} />)
 
-    const generateButton = screen.getByRole('button', { name: /generate generic workout/i })
+    const generateButton = screen.getByRole('button', { name: /Generate Workout/i })
     await user.click(generateButton)
 
     expect(screen.getByText('Generating...')).toBeInTheDocument()
@@ -219,7 +219,7 @@ describe('HyroxGenericModal', () => {
     render(<HyroxGenericModal isOpen={true} onClose={() => {}} />)
 
     // Generate a workout first
-    const generateButton = screen.getByRole('button', { name: /generate generic workout/i })
+    const generateButton = screen.getByRole('button', { name: /Generate Workout/i })
     await user.click(generateButton)
 
     await waitFor(() => {
@@ -241,7 +241,7 @@ describe('HyroxGenericModal', () => {
 
     render(<HyroxGenericModal isOpen={true} onClose={() => {}} />)
 
-    const generateButton = screen.getByRole('button', { name: /generate generic workout/i })
+    const generateButton = screen.getByRole('button', { name: /Generate Workout/i })
     await user.click(generateButton)
 
     await waitFor(() => {
