@@ -11,7 +11,10 @@
     "build": "next build",
     "test": "vitest run",
     "test:cov": "vitest run --coverage",
-    "check": "pnpm run lint && pnpm run test && pnpm run build"
+    "check": "pnpm run lint && pnpm run test && pnpm run build",
+    "build:scripts": "tsc --project scripts/tsconfig.json",
+    "postbuild:scripts": "ren scripts\\dist\\generate-test-workouts.js generate-test-workouts.cjs",
+    "generate-workouts": "pnpm run build:scripts && pnpm run postbuild:scripts && node scripts/dist/generate-test-workouts.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
@@ -58,6 +61,8 @@
     "postcss": "^8",
     "prettier": "^3.4.2",
     "tailwindcss": "^3.4.1",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
     "typescript": "^5",
     "vitest": "^2.1.8"
   }
