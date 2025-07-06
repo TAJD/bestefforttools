@@ -24,34 +24,44 @@ This is a Next.js 15 fitness app called "Best Effort Tools" that generates rando
 
 ### Specialized HYROX System
 
-- **HYROX Generator**: Specialized component (`components/HyroxWorkoutGenerator.tsx`) for HYROX-specific workouts
+- **HYROX Transition Modal**: Specialized component (`components/HyroxTransitionModal.tsx`) for race-specific transition training
+- **HYROX Generic Modal**: Flexible component (`components/HyroxGenericModal.tsx`) for custom HYROX workout combinations
 - **HYROX Engine**: Complex optimization algorithm in `lib/hyroxWorkoutGenerator.ts` that uses mathematical optimization to create balanced workouts matching target times
+- **Genetic Algorithm**: Advanced optimization system (`lib/geneticAlgorithm.ts`) for population-based workout generation with fitness scoring
 - **HYROX Database**: Competition-specific exercise data in `lib/hyroxExerciseData.ts`
 
 ### API Layer
 
 - **Workout API**: `/api/workouts/route.ts` - RESTful endpoint for generating standard workouts
-- **HYROX API**: `/api/hyroxworkouts/route.ts` - Specialized endpoint for HYROX workout generation
-- Both APIs include comprehensive test coverage in corresponding `.test.ts` files
+- **HYROX Transition API**: `/api/hyroxworkouts/route.ts` - Specialized endpoint for HYROX transition workouts
+- **HYROX Generic API**: `/api/hyroxgeneric/route.ts` - Endpoint for custom HYROX workout combinations
+- All APIs include comprehensive test coverage in corresponding `.test.ts` files
 
 ### Additional Features
 
 - **Deck of Cards**: Alternative workout generator (`components/DeckOfCardsWorkoutGenerator.tsx`) using card-based exercise selection
-- **Feedback System**: User feedback collection via `/api/feedback/route.ts`
-- **SEO Optimization**: Structured data, sitemaps, and SEO utilities in `lib/seo.ts`
+- **Feedback System**: User feedback collection via `/api/feedback/route.ts` with Notion integration
+- **SEO Optimization**: Comprehensive SEO system with structured data (`lib/structuredData.ts`), page-specific configs (`lib/seoConfigs.ts`), and utilities (`lib/seo.ts`)
+- **Interactive Tutorial System**: Multi-step guided tours (`components/InteractiveTutorial.tsx`) with progress tracking and localStorage integration
+- **Help System**: Context-sensitive help tooltips (`components/HelpTooltip.tsx`) with click-to-pin functionality
+- **Quick Start Guide**: Collapsible educational content (`components/QuickStartGuide.tsx`) for new users
 
 ### Technical Stack
 
 - **Frontend**: Next.js 15 with App Router, React 19, TypeScript
 - **Styling**: Tailwind CSS with custom color palette, shadcn/ui components
-- **Forms**: React Hook Form with Zod validation
-- **Testing**: Vitest with React Testing Library
+- **Theme System**: Complete dark/light mode implementation with next-themes and system preference detection
+- **Forms**: React Hook Form with Zod validation, enhanced with `FormFieldHelper.tsx`
+- **Testing**: Vitest with React Testing Library, comprehensive test coverage including API routes
 - **Fonts**: Custom Optima font family loaded via next/font
+- **Optimization**: Genetic algorithms for advanced workout generation and balancing
 
 ### Key Configuration
 
 - **Config**: Centralized app configuration in `config.ts`
 - **Navigation**: Menu structure defined in `config/navigation.ts`
 - **Types**: TypeScript definitions split into domain-specific files (`types/workouts.ts`, `types/hyrox.ts`, etc.)
+- **SEO Config**: Page-specific SEO configurations in `lib/seoConfigs.ts`
+- **Structured Data**: Comprehensive schema markup in `lib/structuredData.ts`
 
-The app emphasizes responsive design and provides three distinct workout generation modes: standard workouts, HYROX training, and deck-of-cards style workouts.
+The app emphasizes responsive design and provides three distinct workout generation modes: standard workouts, HYROX training (with both transition and generic modes), and deck-of-cards style workouts. Advanced features include genetic algorithm optimization, comprehensive tutorial systems, and extensive SEO infrastructure for content marketing.
