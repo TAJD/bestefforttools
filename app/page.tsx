@@ -2,6 +2,9 @@ import { JsonLdSchema } from '@/components/JsonLdSchema'
 import { HomeCard } from '@/components/HomeCard'
 import { QuickStartGuide } from '@/components/QuickStartGuide'
 import { navigationItems } from '@/config/navigation'
+import { seoConfigs } from '@/lib/seoConfigs'
+
+export const metadata = seoConfigs.home
 
 export default function Home() {
   return (

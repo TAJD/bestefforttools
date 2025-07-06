@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next'
 import config from '@/config'
+import { EXERCISE_LIBRARY } from '@/lib/exerciseData'
+import { WORKOUT_TEMPLATES } from '@/lib/workoutTemplates'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
@@ -7,23 +9,61 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${config.appUrl}`,
       lastModified: new Date(),
       changeFrequency: 'weekly' as const,
+      priority: 1.0,
     },
     {
       url: `${config.appUrl}/workouts`,
       lastModified: new Date(),
       changeFrequency: 'weekly' as const,
+      priority: 0.9,
     },
     {
-      url: `${config.appUrl}/timer`,
+      url: `${config.appUrl}/hyroxworkouts`,
       lastModified: new Date(),
       changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${config.appUrl}/exercises`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
+      url: `${config.appUrl}/workout-templates`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
     },
     {
       url: `${config.appUrl}/deckofcards`,
       lastModified: new Date(),
       changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    },
+    {
+      url: `${config.appUrl}/timer`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
     },
   ]
 
-  return staticRoutes
+  // Add individual exercise pages
+  const exercisePages = EXERCISE_LIBRARY.map((exercise) => ({
+    url: `${config.appUrl}/exercises/${exercise.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }))
+
+  // Add workout template pages
+  const templatePages = WORKOUT_TEMPLATES.map((template) => ({
+    url: `${config.appUrl}/workout-templates/${template.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }))
+
+  return [...staticRoutes, ...exercisePages, ...templatePages]
 }
