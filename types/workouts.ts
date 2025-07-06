@@ -1,5 +1,5 @@
 export type WorkoutFocus = 'total' | 'lower' | 'upper'
-export type WorkoutType = 'couplet' | 'triplet' | 'totalreps'
+export type WorkoutType = 'couplet' | 'triplet' | 'totalreps' | '21-15-9'
 export type ExerciseModality = 'time' | 'reps' | 'calories'
 export type Equipment =
   | 'Dumbbell'

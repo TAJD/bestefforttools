@@ -88,7 +88,13 @@ const WorkoutGenerator: React.FC = () => {
   return (
     <div className="rounded-xl bg-white p-4 shadow-lg dark:bg-gray-800">
       <div className="mb-4 grid gap-4 sm:grid-cols-3">
-        <Select value={focus} onValueChange={(val) => setFocus(val as WorkoutFocus)}>
+        <Select
+          value={focus}
+          onValueChange={(val) => {
+            setFocus(val as WorkoutFocus)
+            setWorkout(null)
+          }}
+        >
           <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
             <SelectValue placeholder="Select Focus" />
           </SelectTrigger>
@@ -101,7 +107,22 @@ const WorkoutGenerator: React.FC = () => {
           </SelectContent>
         </Select>
 
-        <Select value={type} onValueChange={(val) => setType(val as WorkoutType)}>
+        <Select
+          value={type}
+          onValueChange={(val) => {
+            const newType = val as WorkoutType
+            setType(newType)
+            // Update targetTime based on new workout type
+            if (newType === 'totalreps') {
+              setTargetTime(WORKOUT_CONFIG.totalRepsOptions[0].value)
+            } else if (newType === '21-15-9') {
+              setTargetTime(WORKOUT_CONFIG.timeOptions[1].value) // Time doesn't matter for 21-15-9, but set a reasonable default
+            } else {
+              setTargetTime(WORKOUT_CONFIG.timeOptions[1].value)
+            }
+            setWorkout(null)
+          }}
+        >
           <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
             <SelectValue placeholder="Select Workout Type" className="" />
           </SelectTrigger>
@@ -114,9 +135,22 @@ const WorkoutGenerator: React.FC = () => {
           </SelectContent>
         </Select>
 
-        <Select value={targetTime.toString()} onValueChange={(val) => setTargetTime(Number(val))}>
-          <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
-            <SelectValue placeholder="Select Time/Reps" />
+        <Select
+          value={targetTime.toString()}
+          onValueChange={(val) => {
+            setTargetTime(Number(val))
+            setWorkout(null)
+          }}
+          disabled={type === '21-15-9'}
+        >
+          <SelectTrigger
+            className={`w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700 ${
+              type === '21-15-9' ? 'cursor-not-allowed opacity-50' : ''
+            }`}
+          >
+            <SelectValue
+              placeholder={type === '21-15-9' ? 'Fixed rep scheme (21-15-9)' : 'Select Time/Reps'}
+            />
           </SelectTrigger>
           <SelectContent className="rounded-lg border border-verdigris bg-powder">
             {type === 'totalreps'
@@ -165,6 +199,7 @@ const WorkoutGenerator: React.FC = () => {
                           ? [...prev, equipment.value]
                           : prev.filter((item) => item !== equipment.value)
                       )
+                      setWorkout(null)
                     }}
                   />
                   <label htmlFor={equipment.value} className="text-sm">
@@ -200,22 +235,44 @@ const WorkoutGenerator: React.FC = () => {
             <div className="text-lg font-bold dark:text-white">
               {type === 'totalreps'
                 ? `Complete ${targetTime} total reps/calories:`
-                : `${workout.rounds} Rounds For Time:`}
+                : type === '21-15-9'
+                  ? '21-15-9 For Time:'
+                  : `${workout.rounds} Rounds For Time:`}
             </div>
-            <ul className="space-y-2">
-              {workout.movements.map((movement, index) => {
-                const isCalories = movement.exercise.modality === 'calories'
-                const unit = isCalories ? 'calories' : 'reps'
-                return (
-                  <li key={index} className="flex items-center gap-3 dark:text-gray-200">
-                    <IconComponent iconName={movement.exercise.icon} />
-                    <span>
-                      {movement.units} {unit} {movement.exercise.name}
-                    </span>
-                  </li>
-                )
-              })}
-            </ul>
+            {type === '21-15-9' ? (
+              <div className="space-y-4">
+                {[21, 15, 9].map((repCount, roundIndex) => (
+                  <div key={roundIndex} className="space-y-2">
+                    <div className="text-md font-semibold dark:text-gray-300">
+                      Round {roundIndex + 1}: {repCount} reps each
+                    </div>
+                    <ul className="ml-4 space-y-1">
+                      {workout.movements.map((movement, index) => (
+                        <li key={index} className="flex items-center gap-3 dark:text-gray-200">
+                          <IconComponent iconName={movement.exercise.icon} />
+                          <span>{movement.exercise.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <ul className="space-y-2">
+                {workout.movements.map((movement, index) => {
+                  const isCalories = movement.exercise.modality === 'calories'
+                  const unit = isCalories ? 'calories' : 'reps'
+                  return (
+                    <li key={index} className="flex items-center gap-3 dark:text-gray-200">
+                      <IconComponent iconName={movement.exercise.icon} />
+                      <span>
+                        {movement.units} {unit} {movement.exercise.name}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
             <div className="text-sm text-gray-600 dark:text-gray-400">
               Estimated time: {Math.round(workout.estimatedTime / 60)} minutes
             </div>
