@@ -27,57 +27,9 @@
 
 ## **💡 Focused Improvement Plan**
 
-### **Phase 1: Fix Dark Mode (Immediate)**
+### **Phase 1: Fix Dark Mode (Immediate)** DONE
 
-1. **Install theme system**:
-   ```bash
-   pnpm add next-themes
-   ```
-
-2. **Add theme provider** to `app/layout.tsx`
-
-3. **Create theme toggle component** with proper persistence
-
-4. **Audit and fix dark mode styles** across all components
-
-5. **Add system theme detection** (respects user's OS preference)
-
-### **Phase 2: Tutorial System**
-
-**Add Interactive Tutorials**:
-- **Feature walkthroughs** for each workout generator
-- **Step-by-step guides** with tooltips and highlights
-- **Video demonstrations** or animated guides
-- **First-time user onboarding** flow
-
-**Tutorial Implementation**:
-```typescript
-// components/Tutorial.tsx
-interface TutorialStep {
-  target: string
-  title: string
-  content: string
-  placement: 'top' | 'bottom' | 'left' | 'right'
-}
-
-const WORKOUT_GENERATOR_TUTORIAL: TutorialStep[] = [
-  {
-    target: '#focus-selector',
-    title: 'Choose Your Focus',
-    content: 'Select which muscle groups you want to target in your workout.',
-    placement: 'bottom'
-  },
-  // ... more steps
-]
-```
-
-**Tutorial Features**:
-- **Progress indicators** showing current step
-- **Skip/replay options** for returning users
-- **Context-sensitive help** tooltips
-- **Tutorial completion tracking**
-
-### **Phase 3: Enhanced WOD Generator**
+### **Phase 2: Enhanced WOD Generator**
 
 **Add HYROX-Only Mode to WOD Generator**:
 - **Toggle switch** to use only HYROX exercises
@@ -96,7 +48,7 @@ const availableExercises = useHyroxExercises
   : filterExercises(EXERCISES)
 ```
 
-### **Phase 4: Relaxed HYROX Generator**
+### **Phase 3: Relaxed HYROX Generator**
 
 **Remove Transitional Exercise Constraint**:
 - **Add toggle** for "strict transitions" vs "any exercises"
@@ -124,7 +76,7 @@ function selectExercises(
 }
 ```
 
-### **Phase 5: Exercise Database Enhancement**
+### **Phase 4: Exercise Database Enhancement**
 
 **Expand Exercise Database (50+ exercises)**:
 - **Bodyweight**: Add planks, jump squats, pike push-ups, tricep dips
@@ -146,6 +98,13 @@ interface Exercise {
   videoUrl?: string
 }
 ```
+
+### **Phase 5: Tutorials and Guides**
+
+Tutorials on how to use the apps.
+
+Explainers on the different workout types.
+
 
 ### **Phase 6: User Guidance System**
 
@@ -202,60 +161,6 @@ interface Exercise {
 - **Sponsored exercises** (brand partnerships)
 
 ## **Technical Implementation Details**
-
-### **Dark Mode Fix**:
-```typescript
-// providers/theme-provider.tsx
-'use client'
-import { ThemeProvider } from 'next-themes'
-
-export function Providers({ children }: { children: React.ReactNode }) {
-  return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      {children}
-    </ThemeProvider>
-  )
-}
-```
-
-### **Tutorial System**:
-```typescript
-// hooks/useTutorial.ts
-export function useTutorial(tutorialId: string) {
-  const [isActive, setIsActive] = useState(false)
-  const [currentStep, setCurrentStep] = useState(0)
-  const [hasCompleted, setHasCompleted] = useState(false)
-
-  useEffect(() => {
-    const completed = localStorage.getItem(`tutorial-${tutorialId}`)
-    setHasCompleted(completed === 'true')
-  }, [tutorialId])
-
-  const startTutorial = () => {
-    setIsActive(true)
-    setCurrentStep(0)
-  }
-
-  const nextStep = () => {
-    setCurrentStep(prev => prev + 1)
-  }
-
-  const completeTutorial = () => {
-    setIsActive(false)
-    setHasCompleted(true)
-    localStorage.setItem(`tutorial-${tutorialId}`, 'true')
-  }
-
-  return {
-    isActive,
-    currentStep,
-    hasCompleted,
-    startTutorial,
-    nextStep,
-    completeTutorial
-  }
-}
-```
 
 ### **HYROX-Only WOD Generator**:
 ```typescript
