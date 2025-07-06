@@ -70,6 +70,15 @@ function timePerDistance(exercise: HyroxExercise): number {
   return exercise.timePerStandardMeasure / exercise.standardMeasure
 }
 
+function generateRestPeriod(): number {
+  // Generate rest period between 30-120 seconds in increments of 15
+  const minRest = 30
+  const maxRest = 120
+  const increment = 15
+  const steps = (maxRest - minRest) / increment
+  return minRest + Math.floor(Math.random() * (steps + 1)) * increment
+}
+
 
 
 function dimensionWorkout(exercise: HyroxExercise, multiplier: number): DimensionedExercise {
@@ -86,9 +95,9 @@ export function generateHyroxGenericWorkout(
   selectedTimeBox: TimeBox,
   exerciseCount: number,
   availableExercises: HyroxExercise[],
-  restPeriodRound: number,
   running: boolean
 ): HyroxWorkout {
+  const restPeriodRound = generateRestPeriod()
   // Select random exercises from available pool
   const selectedExercises = selectRandomExercises(availableExercises, -1, exerciseCount)
 
@@ -124,10 +133,10 @@ export function generateHyroxTransitionWorkout(
   selectedTimeBox: TimeBox,
   selectedHyroxExercise: HyroxExercise,
   percentageRaceDistance: number,
-  restPeriodRound: number,
   running: boolean,
   strictTransitions: boolean = true
 ): HyroxWorkout {
+  const restPeriodRound = generateRestPeriod()
   const estimatedTimePerPrimaryExercise =
     timePerDistance(selectedHyroxExercise) *
     selectedHyroxExercise.competitionDistance *

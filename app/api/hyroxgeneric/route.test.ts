@@ -44,7 +44,6 @@ describe('Generic HYROX Workout API Route', () => {
         selectedTimeBox: MOCK_TIME_BOXES[0],
         exerciseCount: 3,
         availableExercises: MOCK_HYROX_EXERCISES.slice(0, 5),
-        selectedRestPeriod: 60,
         includeRunning: false,
       }),
     })
@@ -59,7 +58,6 @@ describe('Generic HYROX Workout API Route', () => {
       MOCK_TIME_BOXES[0],
       3,
       MOCK_HYROX_EXERCISES.slice(0, 5),
-      60,
       false
     )
   })
@@ -72,7 +70,6 @@ describe('Generic HYROX Workout API Route', () => {
       body: JSON.stringify({
         selectedTimeBox: MOCK_TIME_BOXES[0],
         availableExercises: MOCK_HYROX_EXERCISES.slice(0, 3),
-        selectedRestPeriod: 60,
         includeRunning: false,
         // exerciseCount missing
       }),
@@ -96,7 +93,6 @@ describe('Generic HYROX Workout API Route', () => {
         selectedTimeBox: MOCK_TIME_BOXES[0],
         exerciseCount: 3,
         availableExercises: [], // Empty array
-        selectedRestPeriod: 60,
         includeRunning: false,
       }),
     })
@@ -140,7 +136,6 @@ describe('Generic HYROX Workout API Route', () => {
         selectedTimeBox: MOCK_TIME_BOXES[0],
         exerciseCount: 3,
         availableExercises: MOCK_HYROX_EXERCISES.slice(0, 5),
-        selectedRestPeriod: 60,
         includeRunning: false,
       }),
     })
@@ -161,7 +156,6 @@ describe('Generic HYROX Workout API Route', () => {
       selectedTimeBox: MOCK_TIME_BOXES[0],
       exerciseCount: 3,
       availableExercises: MOCK_HYROX_EXERCISES.slice(0, 3),
-      selectedRestPeriod: 60,
       includeRunning: false,
     }
 
@@ -170,7 +164,6 @@ describe('Generic HYROX Workout API Route', () => {
       'selectedTimeBox',
       'exerciseCount',
       'availableExercises',
-      'selectedRestPeriod',
       'includeRunning',
     ]
 

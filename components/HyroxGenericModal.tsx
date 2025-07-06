@@ -22,7 +22,6 @@ interface HyroxGenericModalProps {
 
 export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, onClose }) => {
   const [selectedTimeBox, setSelectedTimeBox] = useState<TimeBox>(TIME_BOXES[0])
-  const [selectedRestPeriod, setSelectedRestPeriod] = useState<number>(60)
   const [exerciseCount, setExerciseCount] = useState<number>(3)
   const [includeRunning, setIncludeRunning] = useState<boolean>(false)
   const [selectedExercises, setSelectedExercises] = useState<number[]>(
@@ -62,7 +61,6 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
       selectedTimeBox,
       exerciseCount,
       availableExercises,
-      selectedRestPeriod,
       includeRunning,
     }
 
@@ -91,7 +89,6 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
   const handleReset = () => {
     setWorkout(null)
     setSelectedTimeBox(TIME_BOXES[0])
-    setSelectedRestPeriod(60)
     setExerciseCount(3)
     setIncludeRunning(false)
     setSelectedExercises(HYROX_EXERCISES.slice(0, 4).map((ex) => ex.id))
@@ -166,26 +163,6 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
               </Select>
             </div>
 
-            <div>
-              <label className="block text-sm font-medium text-paynes dark:text-gray-200">
-                Rest Period (seconds)
-              </label>
-              <Select
-                value={selectedRestPeriod.toString()}
-                onValueChange={(val) => setSelectedRestPeriod(Number(val))}
-              >
-                <SelectTrigger className="h-12 w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
-                  <SelectValue placeholder="Select Rest Period" />
-                </SelectTrigger>
-                <SelectContent className="rounded-lg border border-verdigris bg-powder">
-                  {[30, 45, 60, 75, 90, 105, 120].map((period) => (
-                    <SelectItem key={period} value={period.toString()} className="text-paynes">
-                      {period} seconds
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
 
             <div className="flex items-center justify-between py-2">
               <label className="text-sm font-medium text-paynes dark:text-gray-200">
@@ -292,8 +269,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
                 </ul>
               </div>
               <p>
-                Then rest <strong>{selectedRestPeriod} seconds</strong> before starting the next
-                round.
+                Rest periods are automatically randomized between 30-120 seconds for optimal training variation.
               </p>
             </div>
           </div>

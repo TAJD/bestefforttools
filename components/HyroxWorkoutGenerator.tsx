@@ -17,7 +17,6 @@ import { Switch } from '@/components/ui/switch'
 const HyroxWorkoutGenerator: React.FC = () => {
   const [selectedExercise, setSelectedExercise] = useState<HyroxExercise>(HYROX_EXERCISES[0])
   const [selectedTimeBox, setSelectedTimeBox] = useState<TimeBox>(TIME_BOXES[0])
-  const [selectedRestPeriod, setSelectedRestPeriod] = useState<number>(60)
   const [percentageRaceDistance, setPercentageRaceDistance] = useState<number>(50)
   const [includeRunning, setIncludeRunning] = useState<boolean>(false)
   const [strictTransitions, setStrictTransitions] = useState<boolean>(true)
@@ -29,7 +28,6 @@ const HyroxWorkoutGenerator: React.FC = () => {
       selectedTimeBox,
       selectedExercise,
       percentageRaceDistance: percentageRaceDistance / 100,
-      selectedRestPeriod,
       includeRunning,
       strictTransitions,
     }
@@ -116,26 +114,6 @@ const HyroxWorkoutGenerator: React.FC = () => {
             </Select>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-paynes dark:text-gray-200">
-              Select Rest Period (seconds)
-            </label>
-            <Select
-              value={selectedRestPeriod.toString()}
-              onValueChange={(val) => setSelectedRestPeriod(Number(val))}
-            >
-              <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
-                <SelectValue placeholder="Select Rest Period" />
-              </SelectTrigger>
-              <SelectContent className="rounded-lg border border-verdigris bg-powder">
-                {[30, 45, 60, 75, 90, 105, 120].map((period) => (
-                  <SelectItem key={period} value={period.toString()} className="text-paynes">
-                    {period} seconds
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
         </div>
 
         <div className="space-y-4">
@@ -207,10 +185,6 @@ const HyroxWorkoutGenerator: React.FC = () => {
                 ))}
               </ul>
             </div>
-            <p>
-              Then rest <strong>{selectedRestPeriod} seconds</strong> before starting the next
-              round.
-            </p>
           </div>
         </div>
       )}
