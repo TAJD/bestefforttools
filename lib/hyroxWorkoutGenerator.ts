@@ -7,7 +7,7 @@ import {
 } from '../types/hyrox'
 
 import { HYROX_EXERCISES, RUNNING_EXERCISE } from './hyroxExerciseData'
-import { debugLog } from './utils'
+import { debugLog, fisherYatesShuffle } from './utils'
 
 function getPreviousOrRandomExercise(currentExerciseId: number): HyroxExercise {
   const currentIndex = HYROX_EXERCISES.findIndex((ex) => ex.id === currentExerciseId)
@@ -60,7 +60,7 @@ function selectRandomExercises(
     selectedExerciseId === -1 ? exercises : exercises.filter((ex) => ex.id !== selectedExerciseId)
 
   // Shuffle the available exercises
-  const shuffled = [...availableExercises].sort(() => Math.random() - 0.5)
+  const shuffled = fisherYatesShuffle(availableExercises)
 
   // Return the first 'count' exercises
   return shuffled.slice(0, count)

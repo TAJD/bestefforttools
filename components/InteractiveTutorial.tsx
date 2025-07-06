@@ -239,7 +239,7 @@ export const TutorialLauncher: React.FC = () => {
           className="border-blue-300 text-blue-600 hover:bg-blue-50 dark:border-blue-600 dark:text-blue-400 dark:hover:bg-blue-950"
         >
           <Play className="mr-2 h-4 w-4" />
-          Take Interactive Tour
+          Tutorial
         </Button>
       </div>
 
