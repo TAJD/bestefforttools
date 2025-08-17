@@ -83,9 +83,10 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
 
     const selectedExercises = selectUniqueExercises(availableExercises, numExercises)
 
-    // Fix: Ensure reps add up exactly to target
-    const baseRepsPerExercise = Math.floor(config.targetTime / selectedExercises.length)
-    const remainingReps = config.targetTime % selectedExercises.length
+    // For totalreps, targetTime is actually the total rep count, not time
+    const totalRepsTarget = config.targetTime
+    const baseRepsPerExercise = Math.floor(totalRepsTarget / selectedExercises.length)
+    const remainingReps = totalRepsTarget % selectedExercises.length
 
     const movements: WorkoutMovement[] = selectedExercises.map((exercise, index) => ({
       exercise,
@@ -106,7 +107,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     }
   }
 
-  // For couplet/triplet workouts
+  // For couplet/triplet workouts - targetTime is in seconds
   const availableExercises = filterExercises(EXERCISES)
 
   // Check if we have enough exercises
@@ -121,8 +122,8 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     Math.min(numExercises, availableExercises.length)
   )
 
-  // Generate movements with random units (reps/cals)
-  const movements: WorkoutMovement[] = selectedExercises.map((exercise) => ({
+  // Start with reasonable reps for each exercise
+  let movements: WorkoutMovement[] = selectedExercises.map((exercise) => ({
     exercise,
     units: Math.floor(
       Math.random() * ((exercise.maxUnits || 20) - (exercise.minUnits || 5)) +
@@ -130,16 +131,60 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     ),
   }))
 
-  // Calculate time per round
-  const timePerRound = movements.reduce(
+  // Calculate initial time per round
+  let timePerRound = movements.reduce(
     (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
     0
   )
 
-  // Calculate optimal number of rounds
-  const rounds = Math.max(3, Math.floor(config.targetTime / timePerRound))
-
-  // Estimate total time
+  // Iterative optimization to hit target time
+  let bestRounds = 3
+  let bestMovements = movements
+  let bestTimeDiff = Infinity
+  
+  // Try different round counts and rep adjustments
+  for (let tryRounds = 3; tryRounds <= 15; tryRounds++) {
+    const targetTimePerRound = config.targetTime / tryRounds
+    const scaleFactor = targetTimePerRound / timePerRound
+    
+    // Adjust reps to fit this round count
+    const adjustedMovements = movements.map((movement) => ({
+      exercise: movement.exercise,
+      units: Math.max(
+        movement.exercise.minUnits || 5,
+        Math.min(
+          movement.exercise.maxUnits || 25,
+          Math.round(movement.units * scaleFactor)
+        )
+      ),
+    }))
+    
+    // Calculate time for this configuration
+    const adjustedTimePerRound = adjustedMovements.reduce(
+      (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
+      0
+    )
+    
+    const totalTime = adjustedTimePerRound * tryRounds
+    const timeDiff = Math.abs(totalTime - config.targetTime)
+    
+    // Keep the best configuration
+    if (timeDiff < bestTimeDiff) {
+      bestTimeDiff = timeDiff
+      bestRounds = tryRounds
+      bestMovements = adjustedMovements
+    }
+  }
+  
+  // Use the best configuration found
+  movements = bestMovements
+  const rounds = bestRounds
+  
+  // Calculate final time
+  timePerRound = movements.reduce(
+    (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
+    0
+  )
   const estimatedTime = timePerRound * rounds
 
   return {
