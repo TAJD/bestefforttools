@@ -10,7 +10,10 @@
       "Bash(pnpm check:*)",
       "Bash(curl:*)",
       "Bash(pnpm run:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(node:*)",
+      "Bash(rm:*)",
+      "Bash(grep:*)"
     ],
     "deny": []
   }

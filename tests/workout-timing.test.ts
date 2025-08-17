@@ -276,7 +276,7 @@ describe('Workout Generation Timing Logic', () => {
       expect(workout.estimatedTime).toBeGreaterThan(0)
       expect(workout.movements.length).toBe(3)
       expect(workout.rounds).toBeGreaterThanOrEqual(3)
-      
+
       // Should be closer to target than before optimization improvements
       // Allow significant variance since target may be mathematically impossible
       expect(workout.estimatedTime).toBeLessThan(600) // Under 10 minutes
@@ -324,7 +324,7 @@ describe('Workout Generation Timing Logic', () => {
       // Test case that reproduces the edge case where optimization fails
       // This targets scenarios where initial timePerRound is very low, causing
       // scaleFactor to become extremely large and generate overly long workouts
-      
+
       const config: WorkoutGenConfig = {
         focus: 'upper',
         type: 'couplet',
@@ -356,7 +356,7 @@ describe('Workout Generation Timing Logic', () => {
       // Test case for exercises like Burpees (8 sec) that might cause constraint conflicts
       const config: WorkoutGenConfig = {
         focus: 'total',
-        type: 'couplet', 
+        type: 'couplet',
         targetTime: 240, // 4 minutes - short target with high-time exercises
         availableEquipment: ['Body weight'],
       }
@@ -369,7 +369,7 @@ describe('Workout Generation Timing Logic', () => {
       // Check that rep counts are reasonable for high-time exercises
       workout.movements.forEach((movement) => {
         const estimatedMovementTime = movement.units * movement.exercise.timePerStandardMeasure
-        // Each movement should be reasonable but allow for optimization constraints  
+        // Each movement should be reasonable but allow for optimization constraints
         const totalMovementTime = estimatedMovementTime * workout.rounds
         expect(totalMovementTime).toBeLessThan(config.targetTime * 1.5) // Allow up to 150% per movement
       })
@@ -378,8 +378,8 @@ describe('Workout Generation Timing Logic', () => {
     it('should enforce minimum 4-minute workout duration', () => {
       // Test that workouts below 4 minutes are automatically adjusted to 4 minutes
       const belowMinimumTargets = [60, 120, 180] // 1, 2, 3 minutes - all below minimum
-      
-      belowMinimumTargets.forEach(targetTime => {
+
+      belowMinimumTargets.forEach((targetTime) => {
         const config: WorkoutGenConfig = {
           ...baseConfig,
           type: 'couplet',
@@ -392,7 +392,7 @@ describe('Workout Generation Timing Logic', () => {
         expect(workout.estimatedTime).toBeGreaterThanOrEqual(240) // 4 minutes minimum
         expect(workout.movements.length).toBe(2)
         expect(workout.rounds).toBeGreaterThanOrEqual(3)
-        
+
         // Should be reasonably close to 4 minutes since that's the minimum target
         expect(workout.estimatedTime).toBeLessThan(480) // Should not exceed 8 minutes for a 4-minute target
       })
