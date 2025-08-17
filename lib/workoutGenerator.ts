@@ -235,8 +235,8 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   )
   let estimatedTime = timePerRound * rounds
 
-  // Final safety check: ensure non-totalreps workouts meet 4-minute minimum
-  if (config.type !== 'totalreps' && estimatedTime < 240) {
+  // Final safety check: ensure couplet/triplet workouts meet 4-minute minimum
+  if (estimatedTime < 240) {
     // Add an extra round to meet minimum time requirement
     const additionalRounds = Math.ceil((240 - estimatedTime) / timePerRound)
     rounds = rounds + additionalRounds
