@@ -141,33 +141,30 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   let bestRounds = 3
   let bestMovements = movements
   let bestTimeDiff = Infinity
-  
+
   // Try different round counts and rep adjustments
   for (let tryRounds = 3; tryRounds <= 15; tryRounds++) {
     const targetTimePerRound = config.targetTime / tryRounds
     const scaleFactor = targetTimePerRound / timePerRound
-    
+
     // Adjust reps to fit this round count
     const adjustedMovements = movements.map((movement) => ({
       exercise: movement.exercise,
       units: Math.max(
         movement.exercise.minUnits || 5,
-        Math.min(
-          movement.exercise.maxUnits || 25,
-          Math.round(movement.units * scaleFactor)
-        )
+        Math.min(movement.exercise.maxUnits || 25, Math.round(movement.units * scaleFactor))
       ),
     }))
-    
+
     // Calculate time for this configuration
     const adjustedTimePerRound = adjustedMovements.reduce(
       (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
       0
     )
-    
+
     const totalTime = adjustedTimePerRound * tryRounds
     const timeDiff = Math.abs(totalTime - config.targetTime)
-    
+
     // Keep the best configuration
     if (timeDiff < bestTimeDiff) {
       bestTimeDiff = timeDiff
@@ -175,11 +172,11 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
       bestMovements = adjustedMovements
     }
   }
-  
+
   // Use the best configuration found
   movements = bestMovements
   const rounds = bestRounds
-  
+
   // Calculate final time
   timePerRound = movements.reduce(
     (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
