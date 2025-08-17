@@ -262,6 +262,25 @@ describe('Workout Generation Timing Logic', () => {
       expect(workout.rounds).toBeGreaterThanOrEqual(3)
     })
 
+    it('should handle impossible short time targets gracefully', () => {
+      const config: WorkoutGenConfig = {
+        ...baseConfig,
+        type: 'triplet',
+        targetTime: 60, // 1 minute - likely impossible with min constraints
+      }
+
+      const workout = generateWorkout(config)
+
+      // Should still generate a valid workout, even if it can't hit the exact target
+      expect(workout.estimatedTime).toBeGreaterThan(0)
+      expect(workout.movements.length).toBe(3)
+      expect(workout.rounds).toBeGreaterThanOrEqual(3)
+      
+      // Should be closer to target than before optimization improvements
+      // Allow significant variance since target may be mathematically impossible
+      expect(workout.estimatedTime).toBeLessThan(600) // Under 10 minutes
+    })
+
     it('should handle very long time targets', () => {
       const config: WorkoutGenConfig = {
         ...baseConfig,
@@ -298,6 +317,90 @@ describe('Workout Generation Timing Logic', () => {
           expect(equipment).toBe('Body weight')
         }
       })
+    })
+
+    it('should not generate excessively long workouts due to scale factor issues', () => {
+      // Test case that reproduces the edge case where optimization fails
+      // This targets scenarios where initial timePerRound is very low, causing
+      // scaleFactor to become extremely large and generate overly long workouts
+      
+      const config: WorkoutGenConfig = {
+        focus: 'upper',
+        type: 'couplet',
+        targetTime: 300, // 5 minutes
+        availableEquipment: ['Body weight'], // Forces low timePerStandardMeasure exercises
+      }
+
+      // Generate multiple workouts to catch the edge case
+      for (let i = 0; i < 10; i++) {
+        const workout = generateWorkout(config)
+
+        // The algorithm should never generate workouts more than 3x the target time
+        const maxAcceptableTime = config.targetTime * 3 // 15 minutes max for 5 min target
+        expect(workout.estimatedTime).toBeLessThan(maxAcceptableTime)
+
+        // Should be reasonably close to target
+        const tolerance = config.targetTime * 0.5 // 50% tolerance
+        expect(Math.abs(workout.estimatedTime - config.targetTime)).toBeLessThan(tolerance)
+
+        // Verify constraints are respected
+        workout.movements.forEach((movement) => {
+          expect(movement.units).toBeGreaterThanOrEqual(movement.exercise.minUnits || 5)
+          expect(movement.units).toBeLessThanOrEqual(movement.exercise.maxUnits || 25)
+        })
+      }
+    })
+
+    it('should handle exercises with high timePerStandardMeasure values', () => {
+      // Test case for exercises like Burpees (8 sec) that might cause constraint conflicts
+      const config: WorkoutGenConfig = {
+        focus: 'total',
+        type: 'couplet', 
+        targetTime: 240, // 4 minutes - short target with high-time exercises
+        availableEquipment: ['Body weight'],
+      }
+
+      const workout = generateWorkout(config)
+
+      // Should not exceed target by more than 100%
+      expect(workout.estimatedTime).toBeLessThan(config.targetTime * 2)
+
+      // Check that rep counts make sense for high-time exercises
+      workout.movements.forEach((movement) => {
+        const estimatedMovementTime = movement.units * movement.exercise.timePerStandardMeasure
+        // Each movement shouldn't take more than 80% of total target time per round
+        const timePerRound = estimatedMovementTime * workout.rounds
+        expect(timePerRound).toBeLessThan(config.targetTime * 0.8)
+      })
+    })
+
+    it('should handle round count limitations properly', () => {
+      // Test case for scenarios where 3-15 round range might be insufficient
+      const config: WorkoutGenConfig = {
+        focus: 'total',
+        type: 'triplet',
+        targetTime: 60, // Very short 1-minute target
+        availableEquipment: ['Body weight'],
+      }
+
+      const workout = generateWorkout(config)
+
+      // Even with constraints, should produce reasonable output
+      expect(workout.estimatedTime).toBeGreaterThan(0)
+      expect(workout.rounds).toBeGreaterThanOrEqual(3)
+      expect(workout.rounds).toBeLessThanOrEqual(15)
+
+      // This is the problematic case - very short targets with min constraints cause issues
+      // The algorithm can't go below minUnits, so with 3 rounds minimum, very short targets
+      // become impossible to hit accurately. We should expect this limitation.
+      const minPossibleTime = 3 * (5 + 10 + 5) * 2 // 3 rounds × (min units for 3 exercises) × 2s average
+      console.log(`Minimum possible time for this config: ${minPossibleTime}s, Target: ${config.targetTime}s`)
+      
+      // For extremely short targets, we expect the algorithm to be limited by constraints
+      // So we'll use a more reasonable tolerance that accounts for this mathematical limitation
+      const minConstraintTime = 120 // 2 minutes is roughly the minimum for a 3-exercise triplet
+      const reasonableMaxTime = Math.max(config.targetTime * 4, minConstraintTime * 2) // Allow 4 minutes max
+      expect(workout.estimatedTime).toBeLessThan(reasonableMaxTime)
     })
   })
 })

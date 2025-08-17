@@ -137,22 +137,44 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     0
   )
 
+  // Calculate minimum possible time based on exercise constraints
+  const minPossibleTimePerRound = movements.reduce(
+    (total, movement) => total + (movement.exercise.minUnits || 5) * movement.exercise.timePerStandardMeasure,
+    0
+  )
+  const minPossibleTotalTime = minPossibleTimePerRound * 3 // minimum 3 rounds
+
   // Iterative optimization to hit target time
   let bestRounds = 3
   let bestMovements = movements
   let bestTimeDiff = Infinity
 
+  // Determine round range based on target time and constraints
+  const maxRounds = Math.min(25, Math.max(15, Math.ceil(config.targetTime / (minPossibleTimePerRound * 0.5))))
+  
   // Try different round counts and rep adjustments
-  for (let tryRounds = 3; tryRounds <= 15; tryRounds++) {
+  for (let tryRounds = 3; tryRounds <= maxRounds; tryRounds++) {
     const targetTimePerRound = config.targetTime / tryRounds
+    
+    // Skip if target time per round is impossible given minimum constraints
+    if (targetTimePerRound < minPossibleTimePerRound * 0.8) {
+      continue
+    }
+    
     const scaleFactor = targetTimePerRound / timePerRound
+    
+    // Prevent extreme scale factors that lead to poor results
+    const clampedScaleFactor = Math.max(0.3, Math.min(3.0, scaleFactor))
 
     // Adjust reps to fit this round count
     const adjustedMovements = movements.map((movement) => ({
       exercise: movement.exercise,
       units: Math.max(
         movement.exercise.minUnits || 5,
-        Math.min(movement.exercise.maxUnits || 25, Math.round(movement.units * scaleFactor))
+        Math.min(
+          movement.exercise.maxUnits || 25, 
+          Math.round(movement.units * clampedScaleFactor)
+        )
       ),
     }))
 
@@ -170,6 +192,27 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
       bestTimeDiff = timeDiff
       bestRounds = tryRounds
       bestMovements = adjustedMovements
+    }
+  }
+  
+  // If no good solution found and target is very short, try with maximum rounds and minimum reps
+  if (bestTimeDiff > config.targetTime * 0.5 && config.targetTime < minPossibleTotalTime) {
+    const fallbackRounds = Math.min(maxRounds, Math.ceil(minPossibleTotalTime / minPossibleTimePerRound))
+    const fallbackMovements = movements.map((movement) => ({
+      exercise: movement.exercise,
+      units: movement.exercise.minUnits || 5,
+    }))
+    
+    const fallbackTimePerRound = fallbackMovements.reduce(
+      (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
+      0
+    )
+    const fallbackTotalTime = fallbackTimePerRound * fallbackRounds
+    const fallbackTimeDiff = Math.abs(fallbackTotalTime - config.targetTime)
+    
+    if (fallbackTimeDiff < bestTimeDiff) {
+      bestRounds = fallbackRounds
+      bestMovements = fallbackMovements
     }
   }
 
