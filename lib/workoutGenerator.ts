@@ -3,6 +3,10 @@ import { EXERCISES } from './workoutConstants'
 import { Exercise, WorkoutMovement, WorkoutGenConfig, GeneratedWorkout } from '../types/workouts'
 
 export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
+  // Enforce minimum workout time of 4 minutes (240 seconds) for non-totalreps workouts
+  if (config.type !== 'totalreps' && config.targetTime < 240) {
+    config = { ...config, targetTime: 240 }
+  }
   const selectUniqueExercises = (exercises: Exercise[], count: number) => {
     const available = [...exercises]
     const selected: Exercise[] = []
@@ -218,14 +222,22 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
 
   // Use the best configuration found
   movements = bestMovements
-  const rounds = bestRounds
+  let rounds = bestRounds
 
   // Calculate final time
   timePerRound = movements.reduce(
     (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
     0
   )
-  const estimatedTime = timePerRound * rounds
+  let estimatedTime = timePerRound * rounds
+  
+  // Final safety check: ensure non-totalreps workouts meet 4-minute minimum
+  if (config.type !== 'totalreps' && estimatedTime < 240) {
+    // Add an extra round to meet minimum time requirement
+    const additionalRounds = Math.ceil((240 - estimatedTime) / timePerRound)
+    rounds = rounds + additionalRounds
+    estimatedTime = timePerRound * rounds
+  }
 
   return {
     movements,
