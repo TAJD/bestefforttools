@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { WORKOUT_TEMPLATES } from '@/lib/workoutTemplates'
 import { getSEOTags } from '@/lib/seo'
 import { PageTitle } from '@/components/ui/page-title'
@@ -27,6 +28,7 @@ export default function WorkoutTemplatesPage() {
 
   return (
     <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
+      <Breadcrumbs items={[{ label: 'Workout Templates', href: '/workout-templates' }]} />
       <PageTitle title="Workout Templates" />
 
       <div className="mb-8 rounded-xl border border-verdigris bg-powder p-6 text-paynes shadow-md dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
@@ -118,12 +120,12 @@ export default function WorkoutTemplatesPage() {
           time, and equipment.
         </p>
         <div className="flex flex-col justify-center gap-4 sm:flex-row">
-          <Link href="/workouts">
+          <Link href="/workout-generator">
             <button className="rounded-lg bg-paynes px-6 py-3 text-powder transition-colors hover:bg-paynes/90">
               Generate Custom Workout
             </button>
           </Link>
-          <Link href="/hyroxworkouts">
+          <Link href="/hyrox-workout-generator">
             <button className="rounded-lg bg-verdigris px-6 py-3 text-powder transition-colors hover:bg-verdigris/90">
               HYROX Training
             </button>

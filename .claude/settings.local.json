@@ -14,7 +14,10 @@
       "Bash(node:*)",
       "Bash(rm:*)",
       "Bash(grep:*)",
-      "Bash(npx tsc:*)"
+      "Bash(npx tsc:*)",
+      "Bash(gh issue view 28 --repo TAJD/bestefforttools --json title,body,labels,state,author,createdAt,updatedAt,comments)",
+      "Bash(git checkout -b seo-improvements-issue-28)",
+      "Bash(pnpm format)"
     ],
     "deny": []
   }

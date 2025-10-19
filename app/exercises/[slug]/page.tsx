@@ -246,7 +246,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ slug:
             Use our free workout generator to create custom routines featuring this exercise.
           </p>
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <Link href="/workouts">
+            <Link href="/workout-generator">
               <button className="rounded-lg bg-powder px-6 py-3 text-paynes transition-colors hover:bg-powder/90">
                 Generate Workout
               </button>

@@ -83,7 +83,7 @@ describe('QuickStartGuide', () => {
 
     const startButton = screen.getByRole('link', { name: /start creating workouts/i })
     expect(startButton).toBeInTheDocument()
-    expect(startButton).toHaveAttribute('href', '/workouts')
+    expect(startButton).toHaveAttribute('href', '/workout-generator')
   })
 
   it('should have proper step icons', async () => {

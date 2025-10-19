@@ -11,15 +11,15 @@ export interface Config {
 }
 
 const config: Config = {
-  appTitle: 'Best Effort Tools - Free Workout Generator',
+  appTitle: 'Free Workout Generator | WOD, Hyrox & CrossFit Training Plans',
   appDescription:
-    'Create custom workouts, HYROX training plans, and fitness routines in seconds. Free workout generator with 100+ exercises. Perfect for gym, home, or competition prep.',
+    'Generate custom workouts in seconds. Free WOD generator with 100+ exercises for CrossFit, Hyrox, functional fitness. Perfect for gym, home, or competition prep.',
   appUrl: 'https://bestefforttools.com',
   domainName: 'bestefforttools.com',
   seo: {
-    title: 'Best Effort Tools - Free Workout Generator',
+    title: 'Free Workout Generator | WOD, Hyrox & CrossFit Training Plans',
     description:
-      'Create custom workouts, HYROX training plans, and fitness routines in seconds. Free workout generator with 100+ exercises. Perfect for gym, home, or competition prep.',
+      'Generate custom workouts in seconds. Free WOD generator with 100+ exercises for CrossFit, Hyrox, functional fitness. Perfect for gym, home, or competition prep.',
     url: 'https://bestefforttools.com',
   },
 }

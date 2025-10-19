@@ -3,17 +3,18 @@ import { getSEOTags } from './seo'
 // Page-specific SEO configurations with targeted keywords
 export const seoConfigs = {
   home: getSEOTags({
-    title: 'Free Workout Generator | Custom Fitness Plans | Best Effort Tools',
+    title: 'Free Workout Generator | WOD, Hyrox & CrossFit Training Plans',
     description:
-      'Create custom workouts, HYROX training plans, and fitness routines in seconds. Free workout generator with 100+ exercises. Perfect for gym, home, or competition prep.',
+      'Generate custom workouts in seconds. Free WOD generator with 100+ exercises for CrossFit, Hyrox, functional fitness. Perfect for gym, home, or competition prep.',
     keywords: [
       'workout generator',
-      'fitness app',
+      'WOD generator',
+      'CrossFit',
+      'HYROX training',
       'custom workouts',
       'exercise planner',
-      'HYROX training',
+      'functional fitness',
       'free fitness tool',
-      'WOD generator',
     ],
     canonicalUrlRelative: '/',
   }),
@@ -30,7 +31,7 @@ export const seoConfigs = {
       'exercise planner',
       'fitness tool',
     ],
-    canonicalUrlRelative: '/workouts',
+    canonicalUrlRelative: '/workout-generator',
   }),
 
   hyroxworkouts: getSEOTags({
@@ -46,7 +47,7 @@ export const seoConfigs = {
       'HYROX exercises',
       'race training',
     ],
-    canonicalUrlRelative: '/hyroxworkouts',
+    canonicalUrlRelative: '/hyrox-workout-generator',
   }),
 
   deckofcards: getSEOTags({
