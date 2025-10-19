@@ -33,6 +33,7 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
     {
       title: 'Company',
       links: [
+        { label: 'About', href: '/about' },
         { label: 'Feedback', href: '/feedback' },
         {
           label: 'Verdient',

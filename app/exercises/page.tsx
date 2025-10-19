@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { EXERCISE_LIBRARY, EXERCISE_CATEGORIES } from '@/lib/exerciseData'
 import { EXERCISES } from '@/lib/workoutConstants'
 import { getSEOTags } from '@/lib/seo'
@@ -53,6 +54,7 @@ export default function ExercisesPage() {
 
   return (
     <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
+      <Breadcrumbs items={[{ label: 'Exercises', href: '/exercises' }]} />
       <PageTitle title="Exercise Library" />
 
       <div className="mb-8 rounded-xl border border-verdigris bg-powder p-6 text-paynes shadow-md dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
