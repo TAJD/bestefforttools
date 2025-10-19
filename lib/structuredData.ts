@@ -9,23 +9,20 @@ export const websiteStructuredData = {
   alternateName: 'Free Workout Generator',
   url: config.appUrl,
   description:
-    'Create custom workouts, HYROX training plans, and fitness routines in seconds. Free workout generator with 100+ exercises.',
+    'Generate custom workouts in seconds. Free WOD generator with 100+ exercises for CrossFit, Hyrox, functional fitness.',
   applicationCategory: 'HealthApplication',
+  applicationSubCategory: 'Fitness & Nutrition',
   operatingSystem: 'Web Browser',
+  browserRequirements: 'Requires JavaScript. Requires HTML5.',
+  inLanguage: 'en-GB',
+  countriesSupported: ['GB', 'US', 'CA', 'AU', 'NZ', 'IE'],
   offers: {
     '@type': 'Offer',
     price: '0',
-    priceCurrency: 'USD',
+    priceCurrency: 'GBP',
     availability: 'https://schema.org/InStock',
   },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '1247',
-    bestRating: '5',
-    worstRating: '1',
-  },
-  features: [
+  featureList: [
     'Custom workout generation',
     'HYROX training plans',
     'Exercise library with 100+ exercises',
@@ -33,7 +30,19 @@ export const websiteStructuredData = {
     'Time-based workouts',
     'WOD generator',
     'Deck of cards workouts',
+    'CrossFit workout generator',
   ],
+  potentialAction: {
+    '@type': 'UseAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${config.appUrl}/workout-generator`,
+      actionPlatform: [
+        'http://schema.org/DesktopWebPlatform',
+        'http://schema.org/MobileWebPlatform',
+      ],
+    },
+  },
   creator: {
     '@type': 'Organization',
     name: 'Best Effort Tools',
@@ -51,22 +60,61 @@ export const organizationStructuredData = {
   '@type': 'Organization',
   name: 'Best Effort Tools',
   url: config.appUrl,
-  logo: `${config.appUrl}/dumbell.png`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${config.appUrl}/dumbell.png`,
+    width: '1200',
+    height: '1200',
+  },
   description: 'Free fitness tools for workout generation and training planning',
   founder: {
     '@type': 'Person',
     name: 'Best Effort Tools Team',
   },
   foundingDate: '2024',
-  areaServed: 'Worldwide',
+  areaServed: {
+    '@type': 'Place',
+    name: 'Worldwide',
+  },
   knowsAbout: [
     'Fitness',
     'Workout Planning',
     'HYROX Training',
     'Exercise Programming',
     'Functional Fitness',
+    'CrossFit',
+    'WOD Programming',
   ],
 }
+
+export const softwareApplicationStructuredData = (params: {
+  name: string
+  description: string
+  url: string
+  category: string
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: params.name,
+  description: params.description,
+  url: params.url,
+  applicationCategory: 'HealthApplication',
+  applicationSubCategory: params.category,
+  operatingSystem: 'Web Browser',
+  browserRequirements: 'Requires JavaScript. Requires HTML5.',
+  inLanguage: 'en-GB',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'GBP',
+    availability: 'https://schema.org/InStock',
+  },
+  creator: {
+    '@type': 'Organization',
+    name: 'Best Effort Tools',
+    url: config.appUrl,
+  },
+})
 
 export const breadcrumbStructuredData = (items: Array<{ name: string; url: string }>) => ({
   '@context': 'https://schema.org',

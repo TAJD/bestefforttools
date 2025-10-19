@@ -81,7 +81,7 @@ export const QuickStartGuide: React.FC = () => {
             ))}
           </div>
           <div className="mt-6 text-center">
-            <Link href="/workouts">
+            <Link href="/workout-generator">
               <Button className="bg-green-600 text-white hover:bg-green-700">
                 <Play className="mr-2 h-4 w-4" />
                 Start Creating Workouts

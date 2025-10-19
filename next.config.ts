@@ -20,6 +20,22 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['lucide-react'],
   },
 
+  // SEO redirects for URL structure improvements
+  async redirects() {
+    return [
+      {
+        source: '/workouts',
+        destination: '/workout-generator',
+        permanent: true,
+      },
+      {
+        source: '/hyroxworkouts',
+        destination: '/hyrox-workout-generator',
+        permanent: true,
+      },
+    ]
+  },
+
   // Headers for performance and SEO
   async headers() {
     return [

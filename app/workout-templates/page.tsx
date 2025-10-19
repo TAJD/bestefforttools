@@ -118,12 +118,12 @@ export default function WorkoutTemplatesPage() {
           time, and equipment.
         </p>
         <div className="flex flex-col justify-center gap-4 sm:flex-row">
-          <Link href="/workouts">
+          <Link href="/workout-generator">
             <button className="rounded-lg bg-paynes px-6 py-3 text-powder transition-colors hover:bg-paynes/90">
               Generate Custom Workout
             </button>
           </Link>
-          <Link href="/hyroxworkouts">
+          <Link href="/hyrox-workout-generator">
             <button className="rounded-lg bg-verdigris px-6 py-3 text-powder transition-colors hover:bg-verdigris/90">
               HYROX Training
             </button>

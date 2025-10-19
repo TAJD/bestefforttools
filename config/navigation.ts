@@ -7,13 +7,13 @@ export const navigationItems: NavigationItem[] = [
     description: '',
   },
   {
-    href: '/workouts',
+    href: '/workout-generator',
     label: 'Workout Generator',
     description:
       'Easily create a warm up, WOD or quick workout plan. Choose the focus, type, time, equipment and exercises to generate a workout that fits your needs. New users can follow the step-by-step tutorial or take an interactive tour.',
   },
   {
-    href: '/hyroxworkouts',
+    href: '/hyrox-workout-generator',
     label: 'Hyrox Workout Generator',
     description:
       'Generate workouts to train for your next Hyrox competition. These workouts are focused on improving one of the Hyrox events and transitioning before and after.',
