@@ -32,7 +32,8 @@ function getCategoryFromType(type: string[]): string {
 }
 
 // Helper to get equipment as array
-function getEquipmentArray(equipment: string | string[]): string[] {
+function getEquipmentArray(equipment: string | string[] | undefined): string[] {
+  if (!equipment) return ['Bodyweight']
   return Array.isArray(equipment) ? equipment : [equipment]
 }
 
