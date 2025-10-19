@@ -60,8 +60,9 @@ export default function ExercisesPage() {
 
       <div className="mb-8 rounded-xl border border-verdigris bg-powder p-6 text-paynes shadow-md dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
         <p className="mb-4 text-lg">
-          Browse our library of {totalExerciseCount} exercises. Detailed guides available for select exercises with
-          instructions, form tips, and variations. All exercises are used in our workout generators.
+          Browse our library of {totalExerciseCount} exercises. Detailed guides available for select
+          exercises with instructions, form tips, and variations. All exercises are used in our
+          workout generators.
         </p>
         <div className="flex flex-wrap gap-2">
           {EXERCISE_CATEGORIES.map((category) => (
@@ -136,10 +137,7 @@ export default function ExercisesPage() {
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {basicExercises.map((exercise) => (
-              <Card
-                key={exercise.name}
-                className="border-gray-200 dark:border-gray-700"
-              >
+              <Card key={exercise.name} className="border-gray-200 dark:border-gray-700">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-base text-paynes dark:text-gray-200">
                     {exercise.name}

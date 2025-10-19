@@ -26,19 +26,19 @@ export default function AboutPage() {
       icon: Target,
       title: 'Accessibility',
       description:
-        'Fitness tools should be free and available to everyone, regardless of budget or location. We believe quality workout programming shouldn\'t be behind a paywall.',
+        "Fitness tools should be free and available to everyone, regardless of budget or location. We believe quality workout programming shouldn't be behind a paywall.",
     },
     {
       icon: Zap,
       title: 'Simplicity',
       description:
-        'Great workouts don\'t need to be complicated. Our tools are designed to generate effective training in seconds, removing the paralysis of choice.',
+        "Great workouts don't need to be complicated. Our tools are designed to generate effective training in seconds, removing the paralysis of choice.",
     },
     {
       icon: Heart,
       title: 'Community',
       description:
-        'We\'re built by athletes, for athletes. Every feature is designed based on real needs from the CrossFit, HYROX, and functional fitness communities.',
+        "We're built by athletes, for athletes. Every feature is designed based on real needs from the CrossFit, HYROX, and functional fitness communities.",
     },
     {
       icon: Users,
@@ -122,9 +122,7 @@ export default function AboutPage() {
         <h2 className="mb-4 text-2xl font-bold text-paynes dark:text-white">What We Offer</h2>
         <div className="space-y-4">
           <div>
-            <h3 className="mb-2 font-semibold text-paynes dark:text-gray-200">
-              Workout Generator
-            </h3>
+            <h3 className="mb-2 font-semibold text-paynes dark:text-gray-200">Workout Generator</h3>
             <p className="text-sm text-gray-700 dark:text-gray-300">
               Create custom WODs, warm-ups, strength sessions, and finishers tailored to your time,
               equipment, and focus area. Supports bodyweight-only to full gym setups.
@@ -140,18 +138,14 @@ export default function AboutPage() {
             </p>
           </div>
           <div>
-            <h3 className="mb-2 font-semibold text-paynes dark:text-gray-200">
-              Exercise Library
-            </h3>
+            <h3 className="mb-2 font-semibold text-paynes dark:text-gray-200">Exercise Library</h3>
             <p className="text-sm text-gray-700 dark:text-gray-300">
               Detailed guides for 100+ exercises with instructions, form tips, common mistakes, and
               variations for all fitness levels.
             </p>
           </div>
           <div>
-            <h3 className="mb-2 font-semibold text-paynes dark:text-gray-200">
-              Workout Templates
-            </h3>
+            <h3 className="mb-2 font-semibold text-paynes dark:text-gray-200">Workout Templates</h3>
             <p className="text-sm text-gray-700 dark:text-gray-300">
               Pre-designed workout templates for various goals and fitness levels, ready to use or
               customize.

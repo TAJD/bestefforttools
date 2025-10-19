@@ -15,13 +15,16 @@ const faqData: FAQItem[] = [
     answer: (
       <>
         Creating a WOD (Workout of the Day) is simple: go to our{' '}
-        <Link href="/workout-generator" className="text-blue-600 hover:underline dark:text-blue-400">
+        <Link
+          href="/workout-generator"
+          className="text-blue-600 hover:underline dark:text-blue-400"
+        >
           Workout Generator
         </Link>
-        , select &quot;WOD&quot; as your workout type, choose your focus area (e.g., full body, upper body), set
-        your available time, and select your equipment. Click generate and you&apos;ll receive a
-        professional WOD with exercises, reps, and format. All WODs are randomized to keep training
-        fresh and challenging.
+        , select &quot;WOD&quot; as your workout type, choose your focus area (e.g., full body,
+        upper body), set your available time, and select your equipment. Click generate and
+        you&apos;ll receive a professional WOD with exercises, reps, and format. All WODs are
+        randomized to keep training fresh and challenging.
       </>
     ),
   },
@@ -38,7 +41,7 @@ const faqData: FAQItem[] = [
   {
     question: 'Is Best Effort Tools free to use?',
     answer:
-      'Yes, Best Effort Tools is completely free to use with no subscriptions, hidden fees, or premium tiers. All features including the workout generator, HYROX training plans, deck of cards workouts, and exercise library are available at no cost. You don\'t even need to create an account - just visit the site and start generating workouts immediately.',
+      "Yes, Best Effort Tools is completely free to use with no subscriptions, hidden fees, or premium tiers. All features including the workout generator, HYROX training plans, deck of cards workouts, and exercise library are available at no cost. You don't even need to create an account - just visit the site and start generating workouts immediately.",
   },
   {
     question: 'What equipment do I need?',
@@ -66,10 +69,7 @@ export const HomepageFAQ: React.FC = () => {
       </h2>
       <div className="space-y-4">
         {faqData.map((faq, index) => (
-          <div
-            key={index}
-            className="rounded-lg border border-gray-200 dark:border-gray-700"
-          >
+          <div key={index} className="rounded-lg border border-gray-200 dark:border-gray-700">
             <button
               onClick={() => toggleFAQ(index)}
               className="flex w-full items-center justify-between p-4 text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-700"

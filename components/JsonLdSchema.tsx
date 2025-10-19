@@ -23,7 +23,7 @@ const homepageFAQs = [
   {
     question: 'Is Best Effort Tools free to use?',
     answer:
-      'Yes, Best Effort Tools is completely free to use with no subscriptions, hidden fees, or premium tiers. All features including the workout generator, HYROX training plans, deck of cards workouts, and exercise library are available at no cost. You don\'t even need to create an account - just visit the site and start generating workouts immediately.',
+      "Yes, Best Effort Tools is completely free to use with no subscriptions, hidden fees, or premium tiers. All features including the workout generator, HYROX training plans, deck of cards workouts, and exercise library are available at no cost. You don't even need to create an account - just visit the site and start generating workouts immediately.",
   },
   {
     question: 'What equipment do I need?',

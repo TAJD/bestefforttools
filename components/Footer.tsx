@@ -45,7 +45,9 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
   ]
 
   return (
-    <footer className={`mt-12 border-t border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900 ${className}`}>
+    <footer
+      className={`mt-12 border-t border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900 ${className}`}
+    >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Main Footer Content */}
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">

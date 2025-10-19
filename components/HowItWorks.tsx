@@ -7,7 +7,7 @@ export const HowItWorks: React.FC = () => {
       icon: Target,
       title: 'Choose Your Goals',
       description:
-        'Select your workout focus, whether it\'s full body training, specific muscle groups, or competition prep for events like HYROX. Pick from WODs, warm-ups, strength sessions, or finishers.',
+        "Select your workout focus, whether it's full body training, specific muscle groups, or competition prep for events like HYROX. Pick from WODs, warm-ups, strength sessions, or finishers.",
     },
     {
       icon: Settings,
