@@ -17,7 +17,21 @@
       "Bash(npx tsc:*)",
       "Bash(gh issue view 28 --repo TAJD/bestefforttools --json title,body,labels,state,author,createdAt,updatedAt,comments)",
       "Bash(git checkout -b seo-improvements-issue-28)",
-      "Bash(pnpm format)"
+      "Bash(pnpm format)",
+      "Bash(claude:*)",
+      "Bash(pnpm update:*)",
+      "WebFetch(domain:bestefforttools.com)",
+      "WebSearch",
+      "Bash(pnpm add:*)",
+      "Bash(git checkout:*)",
+      "Bash(mkdir:*)",
+      "Bash(cat:*)",
+      "WebFetch(domain:schema.org)",
+      "WebFetch(domain:developers.google.com)",
+      "Bash(done)",
+      "Bash(xargs -I {} sh -c 'echo \"\"\"\"=== {} ===\"\"\"\" && head -5 \"\"\"\"{}\"\"\"\"')",
+      "Bash(git fetch:*)",
+      "Bash(gh pr create:*)"
     ],
     "deny": []
   }
