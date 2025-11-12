@@ -1,0 +1,177 @@
+import fs from 'fs'
+import path from 'path'
+import matter from 'gray-matter'
+import readingTime from 'reading-time'
+
+export interface BlogPost {
+  slug: string
+  title: string
+  description: string
+  date: string
+  author: string
+  category: string
+  tags: string[]
+  image?: string
+  readingTime: string
+  content: string
+}
+
+export interface BlogPostMetadata {
+  slug: string
+  title: string
+  description: string
+  date: string
+  author: string
+  category: string
+  tags: string[]
+  image?: string
+  readingTime: string
+}
+
+const contentDirectory = path.join(process.cwd(), 'content/blog')
+
+/**
+ * Get all blog posts with full content
+ */
+export function getAllPosts(): BlogPost[] {
+  // Check if directory exists
+  if (!fs.existsSync(contentDirectory)) {
+    return []
+  }
+
+  const fileNames = fs.readdirSync(contentDirectory)
+  const allPosts = fileNames
+    .filter((fileName) => fileName.endsWith('.mdx') || fileName.endsWith('.md'))
+    .map((fileName) => {
+      const slug = fileName.replace(/\.(mdx|md)$/, '')
+      return getPostBySlug(slug)
+    })
+    .filter((post): post is BlogPost => post !== null)
+
+  // Sort by date descending
+  return allPosts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+}
+
+/**
+ * Get metadata for all blog posts (without content)
+ */
+export function getAllPostsMetadata(): BlogPostMetadata[] {
+  const posts = getAllPosts()
+  return posts.map(
+    ({ slug, title, description, date, author, category, tags, image, readingTime }) => ({
+      slug,
+      title,
+      description,
+      date,
+      author,
+      category,
+      tags,
+      image,
+      readingTime,
+    })
+  )
+}
+
+/**
+ * Get a single blog post by slug
+ */
+export function getPostBySlug(slug: string): BlogPost | null {
+  try {
+    const fullPath = path.join(contentDirectory, `${slug}.mdx`)
+    const fallbackPath = path.join(contentDirectory, `${slug}.md`)
+
+    let fileContents: string
+    if (fs.existsSync(fullPath)) {
+      fileContents = fs.readFileSync(fullPath, 'utf8')
+    } else if (fs.existsSync(fallbackPath)) {
+      fileContents = fs.readFileSync(fallbackPath, 'utf8')
+    } else {
+      return null
+    }
+
+    const { data, content } = matter(fileContents)
+    const stats = readingTime(content)
+
+    return {
+      slug,
+      title: data.title || '',
+      description: data.description || '',
+      date: data.date || new Date().toISOString(),
+      author: data.author || 'Best Effort Tools',
+      category: data.category || 'Fitness',
+      tags: data.tags || [],
+      image: data.image,
+      readingTime: stats.text,
+      content,
+    }
+  } catch (error) {
+    console.error(`Error reading post ${slug}:`, error)
+    return null
+  }
+}
+
+/**
+ * Get all unique categories from blog posts
+ */
+export function getAllCategories(): string[] {
+  const posts = getAllPosts()
+  const categories = new Set(posts.map((post) => post.category))
+  return Array.from(categories).sort()
+}
+
+/**
+ * Get all unique tags from blog posts
+ */
+export function getAllTags(): string[] {
+  const posts = getAllPosts()
+  const tags = new Set(posts.flatMap((post) => post.tags))
+  return Array.from(tags).sort()
+}
+
+/**
+ * Get posts by category
+ */
+export function getPostsByCategory(category: string): BlogPostMetadata[] {
+  const allPosts = getAllPostsMetadata()
+  return allPosts.filter((post) => post.category === category)
+}
+
+/**
+ * Get posts by tag
+ */
+export function getPostsByTag(tag: string): BlogPostMetadata[] {
+  const allPosts = getAllPostsMetadata()
+  return allPosts.filter((post) => post.tags.includes(tag))
+}
+
+/**
+ * Get related posts based on tags and category
+ */
+export function getRelatedPosts(currentSlug: string, limit = 3): BlogPostMetadata[] {
+  const currentPost = getPostBySlug(currentSlug)
+  if (!currentPost) return []
+
+  const allPosts = getAllPostsMetadata().filter((post) => post.slug !== currentSlug)
+
+  // Score posts by relevance
+  const scoredPosts = allPosts.map((post) => {
+    let score = 0
+
+    // Same category gets high score
+    if (post.category === currentPost.category) {
+      score += 10
+    }
+
+    // Shared tags increase score
+    const sharedTags = post.tags.filter((tag) => currentPost.tags.includes(tag))
+    score += sharedTags.length * 3
+
+    return { post, score }
+  })
+
+  // Sort by score and return top N
+  return scoredPosts
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((item) => item.post)
+}

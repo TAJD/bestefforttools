@@ -31,5 +31,5 @@
     ".next/types/**/*.ts",
     "public/timer.js"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "**/*.test.ts", "**/*.test.tsx", "tests"]
 }

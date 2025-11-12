@@ -24,4 +24,10 @@ export const navigationItems: NavigationItem[] = [
     description:
       'Create a random "deck of cards" workout from four selected exercises. Add a bit of uncertainty into your training!',
   },
+  {
+    href: '/blog',
+    label: 'Blog',
+    description:
+      'Expert fitness guides, HYROX training tips, CrossFit WOD strategies, and workout programming advice for athletes of all levels.',
+  },
 ]

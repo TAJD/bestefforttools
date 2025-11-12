@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import config from '@/config'
 import { EXERCISE_LIBRARY } from '@/lib/exerciseData'
 import { WORKOUT_TEMPLATES } from '@/lib/workoutTemplates'
+import { getAllPostsMetadata } from '@/lib/blog'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
@@ -53,6 +54,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.5,
     },
+    {
+      url: `${config.appUrl}/blog`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    },
   ]
 
   // Add individual exercise pages
@@ -71,5 +78,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  return [...staticRoutes, ...exercisePages, ...templatePages]
+  // Add blog post pages
+  const blogPosts = getAllPostsMetadata()
+  const blogPages = blogPosts.map((post) => ({
+    url: `${config.appUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+
+  return [...staticRoutes, ...exercisePages, ...templatePages, ...blogPages]
 }
