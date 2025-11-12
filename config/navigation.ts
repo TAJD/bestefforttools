@@ -25,6 +25,12 @@ export const navigationItems: NavigationItem[] = [
       'Create a random "deck of cards" workout from four selected exercises. Add a bit of uncertainty into your training!',
   },
   {
+    href: '/core-activation',
+    label: 'Core Activation',
+    description:
+      'Daily core activation exercises targeting different movement patterns. Get 3 exercises from distinct modalities - choose between conventional exercises or yoga poses.',
+  },
+  {
     href: '/blog',
     label: 'Blog',
     description:

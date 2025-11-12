@@ -78,6 +78,23 @@ export const seoConfigs = {
     ],
     canonicalUrlRelative: '/timer',
   }),
+
+  coreActivation: getSEOTags({
+    title: 'Core Activation Exercises | Daily Core Warmup Generator',
+    description:
+      'Daily core activation exercises targeting rotation, anti-rotation, flexion, extension, and lateral movements. Choose between conventional exercises or yoga poses for complete core engagement.',
+    keywords: [
+      'core activation',
+      'core warmup',
+      'core exercises',
+      'yoga core',
+      'anti-rotation exercises',
+      'core stability',
+      'functional core training',
+      'daily core routine',
+    ],
+    canonicalUrlRelative: '/core-activation',
+  }),
 }
 
 // Dynamic SEO configs for future content pages

@@ -54,6 +54,7 @@ One of the most overlooked aspects of HYROX is the transition - going from a 1km
 #### How It Works
 
 1. **Select Target Station** - Choose which HYROX exercise to focus on:
+
    - SkiErg (1000m)
    - Sled Push (50m)
    - Sled Pull (50m)
@@ -64,6 +65,7 @@ One of the most overlooked aspects of HYROX is the transition - going from a 1km
    - Wall Balls (100 reps men, 75 reps women)
 
 2. **Choose Time Box** - Set your target workout duration:
+
    - 10 minutes - Quick, intense focus
    - 15 minutes - Standard training session
    - 20 minutes - Extended endurance work
@@ -71,6 +73,7 @@ One of the most overlooked aspects of HYROX is the transition - going from a 1km
    - 30 minutes - Race simulation length
 
 3. **Set Race Distance Percentage** - What % of race distance per round?
+
    - 25% - Shorter intervals, more rounds
    - 50% - Balanced approach (most common)
    - 75% - Longer intervals, fewer rounds
@@ -84,6 +87,7 @@ One of the most overlooked aspects of HYROX is the transition - going from a 1km
 #### Example Output
 
 **Transition Workout - SkiErg Focus**
+
 ```
 Target Time: 15 minutes
 Exercise: SkiErg
@@ -100,6 +104,7 @@ Estimated time: 14:30
 ```
 
 **Use Cases:**
+
 - Week 1-4 of training cycle (building base)
 - Identifying weak stations
 - Practicing race-specific pacing
@@ -112,11 +117,13 @@ Estimated time: 14:30
 #### How It Works
 
 1. **Select Multiple Exercises** - Choose which HYROX stations to include:
+
    - Select 2-4 exercises (or all 8!)
    - Mix different movement patterns
    - Target specific weaknesses
 
 2. **Set Exercise Count** - How many exercises per round?
+
    - 2 exercises - Couplet format
    - 3 exercises - Triplet format
    - 4+ exercises - Chipper/complex format
@@ -128,6 +135,7 @@ Estimated time: 14:30
 #### Example Output
 
 **Generic HYROX Workout**
+
 ```
 Target Time: 20 minutes
 Exercises Selected: SkiErg, Sled Push, Rowing, Wall Balls
@@ -144,6 +152,7 @@ Repeat for max rounds.
 ```
 
 **Use Cases:**
+
 - Mid-training cycle variation
 - Combining complementary stations
 - Building general HYROX fitness
@@ -161,6 +170,7 @@ Unlike simple random generators, our tool uses mathematical optimization:
 4. **Round Optimization** - Balances total volume across time domain
 
 **Example Calculation:**
+
 ```
 Target: 15 minutes
 Exercise: SkiErg (30 seconds per 100m)
@@ -173,11 +183,13 @@ Result: 6 × 500m = 3000m total SkiErg
 ### Why This Matters
 
 **Traditional approach:** "Do 3 rounds of SkiErg 300m"
+
 - Arbitrary distances
 - No consideration of time
 - Doesn't match race intensity
 
 **Optimized approach:** "6 rounds of 500m in 15 minutes"
+
 - Calculated to hit time domain exactly
 - Mirrors race percentages
 - Consistent intensity throughout
@@ -191,6 +203,7 @@ Result: 6 × 500m = 3000m total SkiErg
 **Goal:** Learn movements, build base endurance
 
 **Generator Settings:**
+
 - Mode: Transition Training
 - Time Box: 10-15 minutes
 - Distance %: 25-50%
@@ -198,6 +211,7 @@ Result: 6 × 500m = 3000m total SkiErg
 - Frequency: 2-3x per week, rotating through all 8 stations
 
 **Sample Week:**
+
 - Monday: SkiErg transition (10 min)
 - Wednesday: Sled Push transition (12 min)
 - Friday: Rowing transition (15 min)
@@ -207,6 +221,7 @@ Result: 6 × 500m = 3000m total SkiErg
 **Goal:** Increase volume, practice combinations
 
 **Generator Settings:**
+
 - Mode: Mix both modes
 - Time Box: 15-20 minutes
 - Distance %: 50-75%
@@ -214,6 +229,7 @@ Result: 6 × 500m = 3000m total SkiErg
 - Frequency: 3-4x per week
 
 **Sample Week:**
+
 - Monday: Generic workout (SkiErg, Sled, Burpees - 20 min)
 - Tuesday: Run focus
 - Thursday: Transition workout (Wall Balls - 75% - 15 min)
@@ -224,6 +240,7 @@ Result: 6 × 500m = 3000m total SkiErg
 **Goal:** Race simulation, full distances
 
 **Generator Settings:**
+
 - Mode: Primarily Transition Training
 - Time Box: 20-30 minutes
 - Distance %: 75-100%
@@ -231,6 +248,7 @@ Result: 6 × 500m = 3000m total SkiErg
 - Frequency: 4-5x per week
 
 **Sample Week:**
+
 - Monday: Full distance station (100% - 25 min)
 - Wednesday: Generic chipper (6 exercises - 30 min)
 - Friday: Weak station focus (100% - 20 min)
@@ -245,17 +263,20 @@ Reduce volume, maintain intensity. Use generator for quick 10-minute sessions at
 ### SkiErg (1000m)
 
 **Generator Settings:**
+
 - Distance %: 50% (500m rounds)
 - Time Box: 15-20 minutes
 - Include running: Yes
 
 **Focus Points:**
+
 - Consistent pacing (don't sprint first round)
 - Engage core and lats
 - Practice breathing rhythm
 - Transition quickly from running
 
 **Scaling:**
+
 - Beginner: 25% distance, 10 minutes
 - Intermediate: 50% distance, 15 minutes
 - Advanced: 75-100% distance, 20+ minutes
@@ -263,11 +284,13 @@ Reduce volume, maintain intensity. Use generator for quick 10-minute sessions at
 ### Sled Push/Pull (50m each)
 
 **Generator Settings:**
+
 - Distance %: 100% (practice full distance)
 - Time Box: 10-15 minutes
 - Include running: Yes
 
 **Focus Points:**
+
 - Low body position
 - Explosive drive
 - Quick transitions between runs
@@ -278,11 +301,13 @@ Reduce volume, maintain intensity. Use generator for quick 10-minute sessions at
 ### Burpee Broad Jumps (80m)
 
 **Generator Settings:**
+
 - Distance %: 50% (40m rounds)
 - Time Box: 15-20 minutes
 - Include running: Critical
 
 **Focus Points:**
+
 - Consistent jump distance
 - Don't pause between reps
 - Maintain form when fatigued
@@ -293,11 +318,13 @@ Reduce volume, maintain intensity. Use generator for quick 10-minute sessions at
 ### Rowing (1000m)
 
 **Generator Settings:**
+
 - Distance %: 50-75% (500-750m)
 - Time Box: 15-20 minutes
 - Include running: Yes
 
 **Focus Points:**
+
 - Damper setting (3-5 for most)
 - Stroke rate consistency
 - Strong leg drive
@@ -306,11 +333,13 @@ Reduce volume, maintain intensity. Use generator for quick 10-minute sessions at
 ### Farmers Carry (200m)
 
 **Generator Settings:**
+
 - Distance %: 50% (100m rounds)
 - Time Box: 15 minutes
 - Include running: Optional
 
 **Focus Points:**
+
 - Grip strength priority
 - Tall posture
 - Short, quick steps
@@ -321,11 +350,13 @@ Reduce volume, maintain intensity. Use generator for quick 10-minute sessions at
 ### Sandbag Lunges (100m)
 
 **Generator Settings:**
+
 - Distance %: 50-75% (50-75m)
 - Time Box: 20 minutes
 - Include running: Yes
 
 **Focus Points:**
+
 - Knee tracking over toe
 - Consistent lunge length
 - Back knee touches ground each rep
@@ -336,11 +367,13 @@ Reduce volume, maintain intensity. Use generator for quick 10-minute sessions at
 ### Wall Balls (100/75 reps)
 
 **Generator Settings:**
+
 - Distance %: 50% (50 reps / 37 reps)
 - Time Box: 15 minutes
 - Include running: Yes
 
 **Focus Points:**
+
 - Hip drive, not arms
 - Catch ball, absorb, immediately throw
 - Target accuracy
@@ -367,6 +400,7 @@ Reduce volume, maintain intensity. Use generator for quick 10-minute sessions at
 **The Problem:** Always using 25% or 100% - missing the sweet spot.
 
 **The Solution:**
+
 - Early training: 25-50%
 - Mid-training: 50-75%
 - Late training: 75-100%
@@ -377,6 +411,7 @@ Reduce volume, maintain intensity. Use generator for quick 10-minute sessions at
 **The Problem:** Generating random workouts without recording times or progress.
 
 **The Solution:**
+
 - Screenshot each workout
 - Log your time
 - Note how you felt
@@ -387,6 +422,7 @@ Reduce volume, maintain intensity. Use generator for quick 10-minute sessions at
 **The Problem:** Generating 30-minute workouts daily leads to overtraining.
 
 **The Solution:**
+
 - 2-3 generator workouts per week
 - Balance with strength work
 - Include recovery sessions
@@ -399,6 +435,7 @@ The workout generator is **one tool** in your training arsenal. Complete HYROX p
 ### Weekly Training Structure
 
 **Example Week:**
+
 - Monday: Strength work + Generator workout (15 min transition)
 - Tuesday: Easy run (5-8km)
 - Wednesday: Rest or mobility
@@ -428,21 +465,25 @@ The workout generator is **one tool** in your training arsenal. Complete HYROX p
 ### Best Effort Tools HYROX Generator vs Others
 
 **Free & No Login**
+
 - Most HYROX tools require paid subscriptions
 - Ours is completely free forever
 - No email required, instant access
 
 **Time-Based Optimization**
+
 - Our algorithm calculates precise distances
 - Most tools use arbitrary numbers
 - Ensures workouts hit your target time
 
 **Two Distinct Modes**
+
 - Transition-specific training
 - Generic combinations
 - Most tools only offer one approach
 
 **Race Distance Scaling**
+
 - Percentage-based progression
 - Matches actual race demands
 - Scientific approach to volume
@@ -454,12 +495,14 @@ The workout generator is **one tool** in your training arsenal. Complete HYROX p
 Create repeatable tests using consistent settings:
 
 **Benchmark #1: SkiErg Test**
+
 - Transition mode
 - SkiErg, 50% distance
 - 15 minutes, running included
 - Test every 4 weeks
 
 **Benchmark #2: Mixed Endurance**
+
 - Generic mode
 - All 8 exercises, 4 per round
 - 20 minutes
@@ -468,6 +511,7 @@ Create repeatable tests using consistent settings:
 ### Weakness Cycles
 
 **4-Week Sled Focus:**
+
 - Week 1: Sled Push transition, 25%, 10 min
 - Week 2: Sled Pull transition, 50%, 15 min
 - Week 3: Sled Push + Pull generic, 50%, 20 min
@@ -476,15 +520,18 @@ Create repeatable tests using consistent settings:
 ### Race Simulation Protocol
 
 **8 Weeks Out:**
+
 - Generate transition workouts for all 8 stations
 - 50% distance, 15 minutes each
 - One per week
 
 **4 Weeks Out:**
+
 - Increase to 75% distance
 - Add running to all
 
 **2 Weeks Out:**
+
 - One full simulation (outside generator)
 - Taper with 25% distances
 
@@ -493,6 +540,7 @@ Create repeatable tests using consistent settings:
 ### For Complete Beginners
 
 **Week 1 Plan:**
+
 1. Generate SkiErg transition (10 min, 25%, no running)
 2. Generate Rowing transition (10 min, 25%, no running)
 3. Generate Wall Balls transition (10 min, 25%, no running)
@@ -502,6 +550,7 @@ Create repeatable tests using consistent settings:
 ### For Experienced CrossFitters
 
 **Week 1 Plan:**
+
 1. Generic workout (SkiErg, Row, Burpees - 20 min with running)
 2. Transition workout focusing on weakest station (75%, 20 min)
 3. Full 8-exercise generic (30 min)
@@ -511,6 +560,7 @@ Create repeatable tests using consistent settings:
 ### For Current HYROX Athletes
 
 **Use the generator to:**
+
 - Fill programming gaps
 - Practice specific weak stations
 - Add race simulations to your plan
@@ -521,6 +571,7 @@ Create repeatable tests using consistent settings:
 Stop guessing at your HYROX training. Let the [HYROX Workout Generator](/hyrox-workout-generator) create scientifically optimized workouts that match your goals, timeline, and weaknesses.
 
 **Start now:**
+
 1. Visit the [HYROX Workout Generator](/hyrox-workout-generator)
 2. Choose your mode (Transition or Generic)
 3. Set your parameters
@@ -532,6 +583,7 @@ Whether you're training for your first HYROX or chasing a sub-60 minute time, pr
 ---
 
 **Related Resources:**
+
 - [Free Workout Generator](/workout-generator) - General functional fitness programming
 - [Deck of Cards Generator](/deckofcards) - Add variety to your training
-- [Exercise Database](/exercises) - Full movement library
+- [Core Activation](/core-activation) - Daily core warmup exercises

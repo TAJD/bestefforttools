@@ -21,19 +21,19 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
         { label: 'Workout Generator', href: '/workout-generator' },
         { label: 'HYROX Training', href: '/hyrox-workout-generator' },
         { label: 'Deck of Cards', href: '/deckofcards' },
+        { label: 'Core Activation', href: '/core-activation' },
       ],
     },
     {
       title: 'Resources',
       links: [
-        { label: 'Exercise Library', href: '/exercises' },
-        { label: 'Workout Templates', href: '/workout-templates' },
+        { label: 'Blog', href: '/blog' },
+        { label: 'About', href: '/about' },
       ],
     },
     {
       title: 'Company',
       links: [
-        { label: 'About', href: '/about' },
         { label: 'Feedback', href: '/feedback' },
         {
           label: 'Verdient',
