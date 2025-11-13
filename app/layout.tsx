@@ -4,6 +4,7 @@ import { Footer } from '@/components/Footer'
 import Header from '@/components/Header'
 import { Toaster } from '@/components/ui/toaster'
 import { ThemeProvider } from '@/components/theme-provider'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import config from '@/config'
 import { getSEOTags } from '@/lib/seo'
 
@@ -36,6 +37,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <Toaster />
+          <SpeedInsights />
         </ThemeProvider>
       </body>
     </html>
