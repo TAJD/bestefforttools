@@ -61,7 +61,7 @@ export default async function TagPage({ params }: TagPageProps) {
           </h1>
         </div>
         <p className="text-xl text-gray-600 dark:text-gray-400">
-          {posts.length} {posts.length === 1 ? 'post' : 'posts'} tagged with "{originalTag}"
+          {posts.length} {posts.length === 1 ? 'post' : 'posts'} tagged with &quot;{originalTag}&quot;
         </p>
       </div>
 
