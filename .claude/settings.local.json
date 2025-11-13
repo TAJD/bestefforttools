@@ -31,7 +31,9 @@
       "Bash(done)",
       "Bash(xargs -I {} sh -c 'echo \"\"\"\"=== {} ===\"\"\"\" && head -5 \"\"\"\"{}\"\"\"\"')",
       "Bash(git fetch:*)",
-      "Bash(gh pr create:*)"
+      "Bash(gh pr create:*)",
+      "Bash(timeout 15 pnpm dev:*)",
+      "Bash(pnpm i:*)"
     ],
     "deny": []
   }

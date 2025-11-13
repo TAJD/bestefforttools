@@ -7,6 +7,7 @@ import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
 import { Calendar, Clock, User, ArrowLeft, Tag } from 'lucide-react'
+import YouTubeEmbed from '@/components/YouTubeEmbed'
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -162,7 +163,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         )}
 
         {/* Article Content */}
-        <div className="prose prose-lg dark:prose-invert mb-10 max-w-none">
+        <div className="prose prose-lg mb-10 max-w-none dark:prose-invert">
           <MDXRemote
             source={post.content}
             options={{
@@ -170,6 +171,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 remarkPlugins: [remarkGfm],
                 rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
               },
+            }}
+            components={{
+              YouTubeEmbed,
             }}
           />
         </div>
