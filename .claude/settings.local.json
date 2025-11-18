@@ -33,7 +33,10 @@
       "Bash(git fetch:*)",
       "Bash(gh pr create:*)",
       "Bash(timeout 15 pnpm dev:*)",
-      "Bash(pnpm i:*)"
+      "Bash(pnpm i:*)",
+      "WebFetch(domain:www.goruck.com)",
+      "WebFetch(domain:ruck.beer)",
+      "WebFetch(domain:wodwell.com)"
     ],
     "deny": []
   }
