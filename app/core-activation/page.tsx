@@ -2,12 +2,27 @@ import React from 'react'
 import CoreActivation from '@/components/CoreActivation'
 import { PageTitle } from '@/components/ui/page-title'
 import { seoConfigs } from '@/lib/seoConfigs'
+import { softwareApplicationStructuredData } from '@/lib/structuredData'
+import config from '@/config'
 
 export const metadata = seoConfigs.coreActivation
 
+const structuredData = softwareApplicationStructuredData({
+  name: 'Core Activation Tool',
+  description:
+    'Daily core exercises targeting different movement patterns. 3 exercises from distinct modality categories for comprehensive core engagement.',
+  url: `${config.appUrl}/core-activation`,
+  category: 'Core Training',
+})
+
 export default function CoreActivationPage() {
   return (
-    <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
       <PageTitle title="Core Activation" />
 
       {/* Description */}
@@ -47,6 +62,7 @@ export default function CoreActivationPage() {
           </p>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   )
 }

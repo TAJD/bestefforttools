@@ -2,16 +2,40 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { getAllPostsMetadata, getAllCategories } from '@/lib/blog'
 import { Calendar, Clock, Tag } from 'lucide-react'
+import config from '@/config'
+
+const PAGE_URL = `${config.appUrl}/blog`
+const OG_IMAGE = `${config.appUrl}/dumbell.png`
 
 export const metadata: Metadata = {
-  title: 'Blog | Best Effort Tools',
+  title: 'Fitness Blog - Training Guides & Workout Tips | Best Effort Tools',
   description:
-    'Expert fitness guides, HYROX training tips, CrossFit WOD strategies, and workout programming advice for athletes of all levels.',
+    'Expert fitness guides, HYROX training tips, CrossFit WOD strategies, and workout programming advice for athletes.',
+  alternates: {
+    canonical: PAGE_URL,
+  },
   openGraph: {
-    title: 'Fitness Blog | Best Effort Tools',
+    title: 'Fitness Blog - Training Guides & Workout Tips',
     description:
       'Expert fitness guides, HYROX training tips, CrossFit WOD strategies, and workout programming advice.',
+    url: PAGE_URL,
+    siteName: 'Best Effort Tools',
     type: 'website',
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: 'Best Effort Tools Fitness Blog',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Fitness Blog - Training Guides & Workout Tips',
+    description:
+      'Expert fitness guides, HYROX training tips, CrossFit WOD strategies, and workout programming advice.',
+    images: [OG_IMAGE],
   },
 }
 

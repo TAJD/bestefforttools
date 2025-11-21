@@ -3,10 +3,12 @@ import { PageTitle } from '@/components/ui/page-title'
 import config from '@/config'
 import { getSEOTags } from '@/lib/seo'
 import DeckOfCardsWorkoutGenerator from '@/components/DeckOfCardsWorkoutGenerator'
+import { softwareApplicationStructuredData } from '@/lib/structuredData'
 
 export const metadata = getSEOTags({
-  title: 'Deck of Cards Workout Generator',
-  description: 'Generate workouts using a deck of cards.',
+  title: 'Deck of Cards Workout Generator - Random Card Workouts',
+  description:
+    'Create unpredictable workouts with a virtual deck of cards. Assign exercises to suits and let chance determine your reps.',
   openGraph: {
     url: config.appUrl + '/deckofcards',
   },
@@ -40,9 +42,21 @@ export const metadata = getSEOTags({
   ],
 })
 
+const structuredData = softwareApplicationStructuredData({
+  name: 'Deck of Cards Workout Generator',
+  description:
+    'Create unpredictable workouts with a virtual deck of cards. Assign exercises to suits and let chance determine your reps.',
+  url: `${config.appUrl}/deckofcards`,
+  category: 'Fitness Games',
+})
+
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
         <PageTitle title="Deck of Cards Workout Generator" />
         <DeckOfCardsWorkoutGenerator />

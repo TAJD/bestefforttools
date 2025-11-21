@@ -4,11 +4,12 @@ import { getSEOTags } from '@/lib/seo'
 import { PageTitle } from '@/components/ui/page-title'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { Target, Zap, Heart, Users } from 'lucide-react'
+import { organizationStructuredData } from '@/lib/structuredData'
 
 export const metadata = getSEOTags({
   title: 'About Best Effort Tools | Free Workout Generator',
   description:
-    'Learn about Best Effort Tools - the free workout generator built for CrossFit, HYROX, and functional fitness athletes. Our mission, values, and commitment to the fitness community.',
+    'Learn about Best Effort Tools - free workout generator for CrossFit, HYROX, and functional fitness athletes.',
   keywords: [
     'about best effort tools',
     'workout generator',
@@ -49,7 +50,12 @@ export default function AboutPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-[95%] space-y-8 py-8 sm:max-w-4xl">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationStructuredData) }}
+      />
+      <div className="mx-auto max-w-[95%] space-y-8 py-8 sm:max-w-4xl">
       <Breadcrumbs items={[{ label: 'About', href: '/about' }]} />
       <PageTitle title="About Best Effort Tools" />
 
@@ -209,6 +215,7 @@ export default function AboutPage() {
           </button>
         </Link>
       </section>
-    </div>
+      </div>
+    </>
   )
 }

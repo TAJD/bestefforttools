@@ -12,7 +12,9 @@
     "test": "vitest run",
     "test:cov": "vitest run --coverage",
     "format:check": "prettier --check .",
-    "check": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build"
+    "check": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build",
+    "seo": "npx tsx scripts/analyze-seo.ts",
+    "seo:live": "npx tsx scripts/analyze-seo-live.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
