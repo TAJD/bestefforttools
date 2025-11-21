@@ -12,6 +12,60 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `pnpm test:cov` - Run tests with coverage
 - `pnpm check` - Run all checks (lint, test, build) sequentially
 
+## SEO Analysis Tools
+
+The project includes custom SEO analysis tools for auditing blog posts and live pages.
+
+### Local Blog Analysis
+
+```bash
+pnpm seo [slug]
+```
+
+Analyzes blog posts from local MDX files in `content/blog/`. Runs 32 checks across 7 categories:
+
+- **Meta**: Title length, description length, keywords
+- **Content**: Word count, heading structure, internal/external links, image alt text
+- **Structure**: Slug format, URL structure
+- **Technical**: Canonical URLs, sitemap inclusion, robots.txt, broken links
+- **Social**: OpenGraph readiness, Twitter Card readiness
+- **Schema**: BlogPosting schema, breadcrumb schema, FAQ/HowTo opportunities
+- **Readability**: Sentence length, paragraph length, passive voice usage
+
+Examples:
+
+```bash
+pnpm seo                    # Analyze all blog posts
+pnpm seo work-capacity      # Analyze specific post by slug
+```
+
+### Live Site Analysis
+
+```bash
+pnpm seo:live [url]
+```
+
+Fetches and analyzes live pages from the deployed site via sitemap.xml. Validates actual rendered HTML including:
+
+- Meta tags and OpenGraph tags from HTTP responses
+- JSON-LD structured data presence
+- Canonical URL correctness
+- HTTP status codes (catches 404s)
+
+Examples:
+
+```bash
+pnpm seo:live                           # Analyze all pages from sitemap
+pnpm seo:live https://bestefforttools.com/blog/work-capacity  # Analyze specific URL
+```
+
+### SEO Configuration
+
+- **Page SEO configs**: `lib/seoConfigs.ts` - Keywords and metadata per page
+- **Structured data**: `lib/structuredData.ts` - JSON-LD schema generators
+- **SEO utilities**: `lib/seo.ts` - Core SEO tag generation
+- **Analyzer engine**: `lib/seoAnalyzer.ts` - All 32 SEO check functions
+
 ## Architecture Overview
 
 This is a Next.js 15 fitness app called "Best Effort Tools" that generates randomized workouts. The architecture follows Next.js App Router patterns with these key components:

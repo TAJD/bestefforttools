@@ -8,6 +8,7 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
+import config from '../config'
 
 // ============================================================================
 // Types & Interfaces
@@ -144,7 +145,7 @@ function extractLinks(content: string): { text: string; url: string; isInternal:
   while ((match = linkRegex.exec(content)) !== null) {
     const url = match[2]
     const isInternal =
-      url.startsWith('/') || url.startsWith('#') || url.includes('bestefforttools.com')
+      url.startsWith('/') || url.startsWith('#') || url.includes(new URL(config.appUrl).hostname)
     links.push({
       text: match[1],
       url,
@@ -344,37 +345,6 @@ function checkHeadingStructure(content: string): SEOCheckResult {
     message: `Good heading structure (${h2Count} H2 headings)`,
     value: h2Count,
     target: `${minH2Count}+`,
-  }
-}
-
-function checkHeadingHierarchy(content: string): SEOCheckResult {
-  const headings = extractHeadings(content)
-  let prevLevel = 1 // Start from title level
-  let hasSkippedLevels = false
-
-  for (const heading of headings) {
-    if (heading.level > prevLevel + 1) {
-      hasSkippedLevels = true
-      break
-    }
-    prevLevel = heading.level
-  }
-
-  if (hasSkippedLevels) {
-    return {
-      name: 'Heading Hierarchy',
-      category: 'structure',
-      score: 'warning',
-      message: 'Heading levels are skipped (e.g., H2 to H4)',
-      suggestion: 'Maintain proper heading hierarchy (H2 → H3 → H4) for accessibility and SEO.',
-    }
-  }
-
-  return {
-    name: 'Heading Hierarchy',
-    category: 'structure',
-    score: 'pass',
-    message: 'Heading hierarchy is properly structured',
   }
 }
 
@@ -1002,7 +972,7 @@ function checkTwitterCardReadiness(
 // ============================================================================
 
 function checkCanonicalUrlFormat(slug: string): SEOCheckResult {
-  const expectedUrl = `https://bestefforttools.com/blog/${slug}`
+  const expectedUrl = `${config.appUrl}/blog/${slug}`
 
   // Check for problematic characters in slug
   const hasUppercase = /[A-Z]/.test(slug)
@@ -1204,77 +1174,6 @@ function checkBrokenInternalLinks(content: string): SEOCheckResult {
   }
 }
 
-function checkDuplicateContent(title: string, description: string, slug: string): SEOCheckResult {
-  const contentDir = path.join(process.cwd(), 'content', 'blog')
-  if (!fs.existsSync(contentDir)) {
-    return {
-      name: 'Duplicate Content',
-      category: 'technical',
-      score: 'pass',
-      message: 'No other posts to compare',
-    }
-  }
-
-  const files = fs.readdirSync(contentDir).filter((f) => f.endsWith('.mdx') || f.endsWith('.md'))
-  const duplicates: string[] = []
-
-  for (const file of files) {
-    const fileSlug = file.replace(/\.mdx?$/, '')
-    if (fileSlug === slug) continue
-
-    const filePath = path.join(contentDir, file)
-    const fileContent = fs.readFileSync(filePath, 'utf-8')
-    const { data } = matter(fileContent)
-
-    // Check for similar titles (Levenshtein distance or simple similarity)
-    const titleSimilarity = calculateSimilarity(
-      title.toLowerCase(),
-      (data.title || '').toLowerCase()
-    )
-    const descSimilarity = calculateSimilarity(
-      description.toLowerCase(),
-      (data.description || '').toLowerCase()
-    )
-
-    if (titleSimilarity > 0.8) {
-      duplicates.push(`Similar title to "${data.title}"`)
-    }
-    if (descSimilarity > 0.8) {
-      duplicates.push(`Similar description to post "${fileSlug}"`)
-    }
-  }
-
-  if (duplicates.length > 0) {
-    return {
-      name: 'Duplicate Content',
-      category: 'technical',
-      score: 'warning',
-      message: `Potential duplicates found`,
-      suggestion: duplicates[0],
-    }
-  }
-
-  return {
-    name: 'Duplicate Content',
-    category: 'technical',
-    score: 'pass',
-    message: 'No duplicate content detected',
-  }
-}
-
-// Simple similarity calculation (Jaccard similarity on words)
-function calculateSimilarity(str1: string, str2: string): number {
-  const words1 = new Set(str1.split(/\s+/).filter((w) => w.length > 3))
-  const words2 = new Set(str2.split(/\s+/).filter((w) => w.length > 3))
-
-  if (words1.size === 0 || words2.size === 0) return 0
-
-  const intersection = new Set([...words1].filter((w) => words2.has(w)))
-  const union = new Set([...words1, ...words2])
-
-  return intersection.size / union.size
-}
-
 // ============================================================================
 // Schema/Structured Data Check Functions
 // ============================================================================
@@ -1425,6 +1324,583 @@ function checkHowToSchema(content: string): SEOCheckResult {
 }
 
 // ============================================================================
+// Enhanced SEO Checks (v2)
+// ============================================================================
+
+/**
+ * 1. Heading Hierarchy Validation
+ * Ensures headings follow proper H2 > H3 > H4 nesting without skipping levels
+ */
+export function checkHeadingHierarchy(content: string): SEOCheckResult {
+  const headings = extractHeadings(content)
+
+  if (headings.length === 0) {
+    return {
+      name: 'Heading Hierarchy',
+      category: 'structure',
+      score: 'warning',
+      message: 'No headings found in content',
+      suggestion: 'Add H2 and H3 headings to structure your content.',
+    }
+  }
+
+  // Filter out H1s (should be handled by page title)
+  const contentHeadings = headings.filter((h) => h.level >= 2)
+
+  if (contentHeadings.length === 0) {
+    return {
+      name: 'Heading Hierarchy',
+      category: 'structure',
+      score: 'warning',
+      message: 'No H2-H6 headings found in content',
+      suggestion: 'Add H2 headings to structure your content sections.',
+    }
+  }
+
+  // Check if first heading is not H2
+  if (contentHeadings[0].level > 2) {
+    return {
+      name: 'Heading Hierarchy',
+      category: 'structure',
+      score: 'warning',
+      message: `Content starts with H${contentHeadings[0].level} instead of H2`,
+      suggestion: 'Start content sections with H2 headings.',
+      value: `H${contentHeadings[0].level}`,
+      target: 'H2',
+    }
+  }
+
+  // Check for skipped levels
+  let previousLevel = 1 // Start from H1 (the page title)
+  for (const heading of contentHeadings) {
+    if (heading.level > previousLevel + 1) {
+      return {
+        name: 'Heading Hierarchy',
+        category: 'structure',
+        score: 'fail',
+        message: `Heading level skipped: H${previousLevel} to H${heading.level}`,
+        suggestion: `Don't skip heading levels. Use H${previousLevel + 1} before H${heading.level}.`,
+        value: `"${heading.text}"`,
+      }
+    }
+    previousLevel = heading.level
+  }
+
+  return {
+    name: 'Heading Hierarchy',
+    category: 'structure',
+    score: 'pass',
+    message: 'Heading hierarchy is properly structured',
+    value: `${contentHeadings.length} headings`,
+  }
+}
+
+/**
+ * 2. Content Freshness Check
+ * Evaluates if content is still fresh based on publication date
+ */
+export function checkContentFreshness(dateString: string): SEOCheckResult {
+  const publishDate = new Date(dateString)
+
+  if (isNaN(publishDate.getTime())) {
+    return {
+      name: 'Content Freshness',
+      category: 'content',
+      score: 'warning',
+      message: 'Invalid date format',
+      suggestion: 'Use ISO date format (YYYY-MM-DD).',
+    }
+  }
+
+  const now = new Date()
+  const monthsOld = Math.floor((now.getTime() - publishDate.getTime()) / (1000 * 60 * 60 * 24 * 30))
+
+  if (monthsOld <= 6) {
+    return {
+      name: 'Content Freshness',
+      category: 'content',
+      score: 'pass',
+      message: `Content is ${monthsOld} months old - fresh`,
+      value: `${monthsOld} months`,
+    }
+  }
+
+  if (monthsOld <= 12) {
+    return {
+      name: 'Content Freshness',
+      category: 'content',
+      score: 'warning',
+      message: `Content is ${monthsOld} months old - consider updating`,
+      suggestion: 'Review and update content to keep it relevant.',
+      value: `${monthsOld} months`,
+      target: '< 6 months',
+    }
+  }
+
+  return {
+    name: 'Content Freshness',
+    category: 'content',
+    score: 'fail',
+    message: `Content is ${monthsOld} months old - stale`,
+    suggestion: 'Content over 12 months old should be reviewed and refreshed.',
+    value: `${monthsOld} months`,
+    target: '< 12 months',
+  }
+}
+
+/**
+ * 3. Duplicate Content Detection
+ * Checks if title or description matches other posts
+ */
+export function checkDuplicateContent(
+  currentSlug: string,
+  title: string,
+  description: string,
+  allPosts: Array<{ slug: string; title: string; description: string }>
+): SEOCheckResult {
+  const otherPosts = allPosts.filter((p) => p.slug !== currentSlug)
+
+  // Check for exact title match
+  const duplicateTitle = otherPosts.find((p) => p.title.toLowerCase() === title.toLowerCase())
+  if (duplicateTitle) {
+    return {
+      name: 'Duplicate Content',
+      category: 'content',
+      score: 'fail',
+      message: `Duplicate title found in "${duplicateTitle.slug}"`,
+      suggestion: 'Each post should have a unique title.',
+      value: title,
+    }
+  }
+
+  // Check for exact description match
+  const duplicateDesc = otherPosts.find(
+    (p) => p.description.toLowerCase() === description.toLowerCase()
+  )
+  if (duplicateDesc) {
+    return {
+      name: 'Duplicate Content',
+      category: 'content',
+      score: 'fail',
+      message: `Duplicate description found in "${duplicateDesc.slug}"`,
+      suggestion: 'Each post should have a unique description.',
+      value: description,
+    }
+  }
+
+  // Check for similar titles (> 80% similarity)
+  for (const post of otherPosts) {
+    const similarity = calculateSimilarity(title.toLowerCase(), post.title.toLowerCase())
+    if (similarity > 0.8) {
+      return {
+        name: 'Duplicate Content',
+        category: 'content',
+        score: 'warning',
+        message: `Title very similar to "${post.slug}" (${Math.round(similarity * 100)}% match)`,
+        suggestion: 'Consider making titles more distinct.',
+        value: `${Math.round(similarity * 100)}%`,
+        target: '< 80%',
+      }
+    }
+  }
+
+  return {
+    name: 'Duplicate Content',
+    category: 'content',
+    score: 'pass',
+    message: 'Title and description are unique',
+  }
+}
+
+/**
+ * Calculate string similarity using Levenshtein distance
+ */
+function calculateSimilarity(str1: string, str2: string): number {
+  const longer = str1.length > str2.length ? str1 : str2
+  const shorter = str1.length > str2.length ? str2 : str1
+
+  if (longer.length === 0) return 1.0
+
+  const editDistance = levenshteinDistance(longer, shorter)
+  return (longer.length - editDistance) / longer.length
+}
+
+function levenshteinDistance(str1: string, str2: string): number {
+  const matrix: number[][] = []
+
+  for (let i = 0; i <= str1.length; i++) {
+    matrix[i] = [i]
+  }
+  for (let j = 0; j <= str2.length; j++) {
+    matrix[0][j] = j
+  }
+
+  for (let i = 1; i <= str1.length; i++) {
+    for (let j = 1; j <= str2.length; j++) {
+      const cost = str1[i - 1] === str2[j - 1] ? 0 : 1
+      matrix[i][j] = Math.min(
+        matrix[i - 1][j] + 1,
+        matrix[i][j - 1] + 1,
+        matrix[i - 1][j - 1] + cost
+      )
+    }
+  }
+
+  return matrix[str1.length][str2.length]
+}
+
+/**
+ * 4. Keyword Density Analysis
+ * Checks if target keywords appear at optimal frequency (1-3%)
+ */
+export function checkKeywordDensity(content: string, keywords: string[]): SEOCheckResult {
+  const plainText = content
+    .replace(/[#*_`\[\]()]/g, '')
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+
+  const wordCount = plainText.split(/\s+/).filter((w) => w.length > 0).length
+
+  if (wordCount === 0) {
+    return {
+      name: 'Keyword Density',
+      category: 'content',
+      score: 'warning',
+      message: 'No content to analyze',
+    }
+  }
+
+  let totalKeywordOccurrences = 0
+  const keywordCounts: Record<string, number> = {}
+
+  for (const keyword of keywords) {
+    const regex = new RegExp(keyword.toLowerCase(), 'gi')
+    const matches = plainText.match(regex) || []
+    keywordCounts[keyword] = matches.length
+    totalKeywordOccurrences += matches.length * keyword.split(/\s+/).length
+  }
+
+  const density = (totalKeywordOccurrences / wordCount) * 100
+
+  if (density < 0.5) {
+    return {
+      name: 'Keyword Density',
+      category: 'content',
+      score: 'warning',
+      message: `Keyword density is low (${density.toFixed(1)}%)`,
+      suggestion: 'Include target keywords more naturally in your content.',
+      value: `${density.toFixed(1)}%`,
+      target: '1-3%',
+    }
+  }
+
+  if (density > 4) {
+    return {
+      name: 'Keyword Density',
+      category: 'content',
+      score: 'warning',
+      message: `Keyword density is high (${density.toFixed(1)}%) - potential stuffing`,
+      suggestion: 'Reduce keyword repetition to avoid over-optimization.',
+      value: `${density.toFixed(1)}%`,
+      target: '1-3%',
+    }
+  }
+
+  return {
+    name: 'Keyword Density',
+    category: 'content',
+    score: 'pass',
+    message: `Keyword density is optimal (${density.toFixed(1)}%)`,
+    value: `${density.toFixed(1)}%`,
+    target: '1-3%',
+  }
+}
+
+/**
+ * 5. Structured Data Validation
+ * Validates JSON-LD schema against required fields
+ */
+export function checkStructuredDataValidation(
+  schema: Record<string, unknown> | null,
+  expectedType: string
+): SEOCheckResult {
+  if (!schema) {
+    return {
+      name: 'Structured Data Validation',
+      category: 'schema',
+      score: 'fail',
+      message: 'No structured data found',
+      suggestion: `Add ${expectedType} JSON-LD schema to the page.`,
+    }
+  }
+
+  const schemaRequirements: Record<string, { required: string[]; recommended: string[] }> = {
+    BlogPosting: {
+      required: ['@type', 'headline', 'author', 'datePublished'],
+      recommended: ['description', 'image', 'dateModified', 'publisher'],
+    },
+    SoftwareApplication: {
+      required: ['@type', 'name', 'applicationCategory'],
+      recommended: ['operatingSystem', 'offers', 'aggregateRating'],
+    },
+    Organization: {
+      required: ['@type', 'name', 'url'],
+      recommended: ['logo', 'description', 'sameAs'],
+    },
+    FAQPage: {
+      required: ['@type', 'mainEntity'],
+      recommended: [],
+    },
+    HowTo: {
+      required: ['@type', 'name', 'step'],
+      recommended: ['description', 'totalTime', 'image'],
+    },
+  }
+
+  const requirements = schemaRequirements[expectedType]
+  if (!requirements) {
+    return {
+      name: 'Structured Data Validation',
+      category: 'schema',
+      score: 'pass',
+      message: `Schema type ${expectedType} validated (no specific rules)`,
+    }
+  }
+
+  // Check required fields
+  const missingRequired = requirements.required.filter((field) => {
+    if (field === '@type') return schema['@type'] !== expectedType
+    return !schema[field]
+  })
+
+  if (missingRequired.length > 0) {
+    return {
+      name: 'Structured Data Validation',
+      category: 'schema',
+      score: 'fail',
+      message: `${expectedType} schema missing required fields: ${missingRequired.join(', ')}`,
+      suggestion: `Add the missing fields to your ${expectedType} schema.`,
+      value: missingRequired.join(', '),
+    }
+  }
+
+  // Check recommended fields
+  const missingRecommended = requirements.recommended.filter((field) => !schema[field])
+
+  if (missingRecommended.length > 0) {
+    return {
+      name: 'Structured Data Validation',
+      category: 'schema',
+      score: 'warning',
+      message: `${expectedType} schema missing recommended fields: ${missingRecommended.join(', ')}`,
+      suggestion: `Consider adding ${missingRecommended.join(', ')} for better rich results.`,
+      value: `${requirements.required.length}/${requirements.required.length} required`,
+    }
+  }
+
+  return {
+    name: 'Structured Data Validation',
+    category: 'schema',
+    score: 'pass',
+    message: `${expectedType} schema is complete with all required and recommended fields`,
+    value: 'All fields present',
+  }
+}
+
+/**
+ * 6. Image Optimization Checks
+ * Analyzes images for alt text, file size, and format
+ */
+export function checkImageOptimization(
+  images: Array<{ src: string; alt: string; size?: number }>
+): SEOCheckResult {
+  if (images.length === 0) {
+    return {
+      name: 'Image Optimization',
+      category: 'content',
+      score: 'pass',
+      message: 'No images to analyze',
+    }
+  }
+
+  const issues: string[] = []
+  const suggestions: string[] = []
+
+  // Check for missing alt text
+  const missingAlt = images.filter((img) => !img.alt || img.alt.trim() === '')
+  if (missingAlt.length > 0) {
+    issues.push(`${missingAlt.length} image(s) missing alt text`)
+  }
+
+  // Check for large images (> 500KB)
+  const largeImages = images.filter((img) => img.size && img.size > 500000)
+  if (largeImages.length > 0) {
+    issues.push(`${largeImages.length} image(s) are large (>500KB)`)
+    suggestions.push('Compress large images to improve page load speed.')
+  }
+
+  // Check for non-WebP images
+  const nonWebP = images.filter((img) => {
+    const ext = img.src.split('.').pop()?.toLowerCase()
+    return ext && !['webp', 'avif', 'svg'].includes(ext)
+  })
+  if (nonWebP.length > 0) {
+    suggestions.push(
+      `Consider converting ${nonWebP.length} image(s) to WebP format for better compression.`
+    )
+  }
+
+  if (issues.length > 0) {
+    return {
+      name: 'Image Optimization',
+      category: 'content',
+      score: 'warning',
+      message: issues.join('; '),
+      suggestion: suggestions.join(' '),
+      value: `${images.length} images analyzed`,
+    }
+  }
+
+  return {
+    name: 'Image Optimization',
+    category: 'content',
+    score: 'pass',
+    message: `All ${images.length} image(s) are optimized`,
+    suggestion: suggestions.length > 0 ? suggestions.join(' ') : undefined,
+    value: `${images.length} images`,
+  }
+}
+
+/**
+ * 7. Internal Link Structure Analysis
+ * Evaluates internal linking and identifies broken links
+ */
+export function checkInternalLinkStructure(
+  links: Array<{ url: string; text: string }>,
+  sitePages: string[],
+  currentPage: string,
+  siteUrl: string = config.appUrl
+): SEOCheckResult {
+  const siteHostname = new URL(siteUrl).hostname
+  const internalLinks = links.filter(
+    (link) => link.url.startsWith('/') || link.url.includes(siteHostname)
+  )
+
+  if (internalLinks.length < 2) {
+    return {
+      name: 'Internal Link Structure',
+      category: 'structure',
+      score: 'warning',
+      message: `Only ${internalLinks.length} internal link(s) - too few`,
+      suggestion: 'Add more internal links to related content (aim for 3-5).',
+      value: internalLinks.length,
+      target: '3-5 links',
+    }
+  }
+
+  // Check for broken internal links
+  const brokenLinks = internalLinks.filter((link) => {
+    const linkPath = link.url.replace(siteUrl, '')
+    return !sitePages.includes(linkPath) && linkPath !== currentPage
+  })
+
+  if (brokenLinks.length > 0) {
+    return {
+      name: 'Internal Link Structure',
+      category: 'structure',
+      score: 'warning',
+      message: `${brokenLinks.length} potentially broken internal link(s)`,
+      suggestion: `Check these links: ${brokenLinks.map((l) => l.url).join(', ')}`,
+      value: brokenLinks.length,
+    }
+  }
+
+  // Suggest linking to important pages not yet linked
+  const linkedPaths = new Set(internalLinks.map((l) => l.url.replace(siteUrl, '')))
+  const importantPages = [
+    '/workout-generator',
+    '/hyrox-workout-generator',
+    '/deckofcards',
+    '/core-activation',
+  ]
+  const unlinkedImportant = importantPages.filter((p) => !linkedPaths.has(p) && p !== currentPage)
+
+  return {
+    name: 'Internal Link Structure',
+    category: 'structure',
+    score: 'pass',
+    message: `${internalLinks.length} internal links found`,
+    suggestion:
+      unlinkedImportant.length > 0
+        ? `Consider linking to: ${unlinkedImportant.join(', ')}`
+        : undefined,
+    value: internalLinks.length,
+  }
+}
+
+/**
+ * 8. Featured Snippet Opportunity Detection
+ * Identifies opportunities for list, definition, or table snippets
+ */
+export function checkFeaturedSnippetOpportunity(content: string, title: string): SEOCheckResult {
+  const opportunities: string[] = []
+
+  // Check for "how to" content (list snippet opportunity)
+  const howToPattern = /\b(how to|steps to|guide to)\b/i
+  const hasHowTo = howToPattern.test(title) || howToPattern.test(content)
+
+  // Check for numbered/bulleted lists
+  const numberedLists = content.match(/^\d+\.\s+.+$/gm) || []
+  const bulletLists = content.match(/^[-*]\s+.+$/gm) || []
+  const hasLists = numberedLists.length >= 3 || bulletLists.length >= 3
+
+  if (hasHowTo && hasLists) {
+    opportunities.push('list snippet (how-to with steps)')
+  } else if (hasHowTo) {
+    opportunities.push('list snippet opportunity - add numbered steps')
+  }
+
+  // Check for "what is" content (definition snippet opportunity)
+  const whatIsPattern = /\b(what is|what are|definition of)\b/i
+  const hasDefinition = whatIsPattern.test(title) || whatIsPattern.test(content)
+
+  // Check for concise definitions (40-60 word paragraphs after "what is")
+  if (hasDefinition) {
+    opportunities.push('definition snippet')
+  }
+
+  // Check for comparison content (table snippet opportunity)
+  const comparisonPattern = /\b(vs\.?|versus|compared to|comparison)\b/i
+  const hasComparison = comparisonPattern.test(title) || comparisonPattern.test(content)
+  const hasTable = /\|.+\|.+\|/m.test(content)
+
+  if (hasComparison && hasTable) {
+    opportunities.push('table snippet (comparison table found)')
+  } else if (hasComparison) {
+    opportunities.push('table snippet opportunity - add comparison table')
+  }
+
+  if (opportunities.length > 0) {
+    return {
+      name: 'Featured Snippet Opportunity',
+      category: 'content',
+      score: 'pass',
+      message: `Detected: ${opportunities.join(', ')}`,
+      value: opportunities.length,
+    }
+  }
+
+  return {
+    name: 'Featured Snippet Opportunity',
+    category: 'content',
+    score: 'warning',
+    message: 'No clear featured snippet structure found',
+    suggestion:
+      'Add structured content like numbered lists, definitions, or comparison tables to target featured snippets.',
+  }
+}
+
+// ============================================================================
 // Main Analysis Function
 // ============================================================================
 
@@ -1459,7 +1935,7 @@ export function analyzeBlogPost(post: BlogPostData): SEOAnalysisReport {
     checkSitemapInclusion(),
     checkRobotsTxt(),
     checkBrokenInternalLinks(post.content),
-    checkDuplicateContent(post.title, post.description, post.slug),
+    checkDuplicateContent(post.slug, post.title, post.description, getAllPostsMetadata()),
 
     // Social checks
     checkFeaturedImage(post.image),
@@ -1575,6 +2051,38 @@ export function getAllBlogSlugs(): string[] {
     .readdirSync(contentDir)
     .filter((file) => file.endsWith('.mdx') || file.endsWith('.md'))
     .map((file) => file.replace(/\.mdx?$/, ''))
+}
+
+/**
+ * Load minimal metadata for all posts (used for duplicate detection)
+ */
+function getAllPostsMetadata(): Array<{
+  slug: string
+  title: string
+  description: string
+}> {
+  const contentDir = path.join(process.cwd(), 'content', 'blog')
+
+  if (!fs.existsSync(contentDir)) {
+    return []
+  }
+
+  const files = fs
+    .readdirSync(contentDir)
+    .filter((file) => file.endsWith('.mdx') || file.endsWith('.md'))
+
+  return files.map((file) => {
+    const slug = file.replace(/\.mdx?$/, '')
+    const filePath = path.join(contentDir, file)
+    const fileContent = fs.readFileSync(filePath, 'utf-8')
+    const { data } = matter(fileContent)
+
+    return {
+      slug,
+      title: data.title || '',
+      description: data.description || '',
+    }
+  })
 }
 
 export function analyzeAllBlogPosts(): SEOAnalysisReport[] {

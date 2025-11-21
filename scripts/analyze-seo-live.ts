@@ -81,8 +81,7 @@ interface ExtractedMetadata {
 // ============================================================================
 
 const DEFAULT_SITE = 'https://bestefforttools.com'
-const USER_AGENT =
-  'Mozilla/5.0 (compatible; SEOAnalyzer/1.0; +https://bestefforttools.com)'
+const USER_AGENT = 'Mozilla/5.0 (compatible; SEOAnalyzer/1.0; +https://bestefforttools.com)'
 const REQUEST_TIMEOUT = 10000
 const CONCURRENT_REQUESTS = 3
 
@@ -133,10 +132,7 @@ function parseArgs(): CLIOptions {
 // Fetching Utilities
 // ============================================================================
 
-async function fetchWithTimeout(
-  url: string,
-  timeout: number = REQUEST_TIMEOUT
-): Promise<Response> {
+async function fetchWithTimeout(url: string, timeout: number = REQUEST_TIMEOUT): Promise<Response> {
   const controller = new AbortController()
   const timeoutId = setTimeout(() => controller.abort(), timeout)
 
@@ -331,8 +327,7 @@ function extractMetadata(
   while ((linkMatch = linkRegex.exec(html)) !== null) {
     const href = linkMatch[1]
     const text = decodeHtmlEntities(linkMatch[2].trim())
-    const isInternal =
-      href.startsWith('/') || href.startsWith(baseUrl) || href.startsWith('#')
+    const isInternal = href.startsWith('/') || href.startsWith(baseUrl) || href.startsWith('#')
     metadata.links.push({ href, text, isInternal })
   }
 
@@ -621,9 +616,7 @@ function checkJsonLd(metadata: ExtractedMetadata, url: string): SEOCheckResult {
     }
   }
 
-  const types = metadata.jsonLd
-    .map((item) => item['@type'] as string)
-    .filter(Boolean)
+  const types = metadata.jsonLd.map((item) => item['@type'] as string).filter(Boolean)
 
   // Check for blog-specific schemas on blog pages
   const isBlogPage = url.includes('/blog/')
@@ -1046,7 +1039,9 @@ async function analyzeWithConcurrency(
     }
   }
 
-  const workers = Array(concurrency).fill(null).map(() => worker())
+  const workers = Array(concurrency)
+    .fill(null)
+    .map(() => worker())
   await Promise.all(workers)
 
   console.log('\r' + ' '.repeat(50) + '\r')
@@ -1088,9 +1083,7 @@ async function main(): Promise<void> {
 
   const pages = await analyzeWithConcurrency(urls, CONCURRENT_REQUESTS)
 
-  const averageScore = Math.round(
-    pages.reduce((sum, p) => sum + p.overallScore, 0) / pages.length
-  )
+  const averageScore = Math.round(pages.reduce((sum, p) => sum + p.overallScore, 0) / pages.length)
 
   const analysis: SiteAnalysis = {
     siteUrl: options.siteUrl,
