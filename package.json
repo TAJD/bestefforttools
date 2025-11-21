@@ -12,7 +12,9 @@
     "test": "vitest run",
     "test:cov": "vitest run --coverage",
     "format:check": "prettier --check .",
-    "check": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build"
+    "check": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build",
+    "seo": "npx tsx scripts/analyze-seo.ts",
+    "seo:live": "npx tsx scripts/analyze-seo-live.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
@@ -30,6 +32,7 @@
     "@radix-ui/react-switch": "^1.1.2",
     "@radix-ui/react-toast": "^1.2.4",
     "@types/mdx": "^2.0.13",
+    "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

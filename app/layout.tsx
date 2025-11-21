@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import config from '@/config'
 import { getSEOTags } from '@/lib/seo'
+import { Analytics } from '@vercel/analytics/next'
 
 export const metadata = getSEOTags({
   title: config.appTitle,
@@ -39,6 +40,7 @@ export default function RootLayout({
           <Toaster />
           <SpeedInsights />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )

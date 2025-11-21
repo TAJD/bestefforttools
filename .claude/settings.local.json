@@ -36,7 +36,9 @@
       "Bash(pnpm i:*)",
       "WebFetch(domain:www.goruck.com)",
       "WebFetch(domain:ruck.beer)",
-      "WebFetch(domain:wodwell.com)"
+      "WebFetch(domain:wodwell.com)",
+      "Bash(pnpm seo:*)",
+      "Bash(pnpm seo:live:*)"
     ],
     "deny": []
   }
