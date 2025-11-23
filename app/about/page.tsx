@@ -63,10 +63,10 @@ export default function AboutPage() {
         <section className="rounded-xl border border-verdigris bg-powder p-6 shadow-md dark:border-gray-700 dark:bg-gray-800">
           <h2 className="mb-4 text-2xl font-bold text-paynes dark:text-white">Our Mission</h2>
           <p className="mb-4 text-lg text-gray-700 dark:text-gray-300">
-            Iron Volume exists to make high-quality workout programming accessible to
-            everyone. Whether you&apos;re training for a HYROX competition, following CrossFit
-            methodology, or simply pursuing functional fitness, you deserve access to effective,
-            varied workouts without barriers.
+            Iron Volume exists to make high-quality workout programming accessible to everyone.
+            Whether you&apos;re training for a HYROX competition, following CrossFit methodology, or
+            simply pursuing functional fitness, you deserve access to effective, varied workouts
+            without barriers.
           </p>
           <p className="text-lg text-gray-700 dark:text-gray-300">
             We believe the best workout is the one you actually do. By removing the friction of
@@ -80,9 +80,9 @@ export default function AboutPage() {
           <h2 className="mb-4 text-2xl font-bold text-paynes dark:text-white">The Story</h2>
           <div className="space-y-4 text-gray-700 dark:text-gray-300">
             <p>
-              Iron Volume was born from a simple frustration: spending more time planning
-              workouts than actually training. As functional fitness athletes ourselves, we noticed
-              a pattern - the paradox of choice was preventing us from just getting started.
+              Iron Volume was born from a simple frustration: spending more time planning workouts
+              than actually training. As functional fitness athletes ourselves, we noticed a pattern
+              - the paradox of choice was preventing us from just getting started.
             </p>
             <p>
               We built the first version of the workout generator for personal use, helping us
@@ -97,8 +97,8 @@ export default function AboutPage() {
               community.
             </p>
             <p>
-              Today, Iron Volume generates thousands of workouts every week for athletes
-              training in gyms, at home, and everywhere in between. And it will always be free.
+              Today, Iron Volume generates thousands of workouts every week for athletes training in
+              gyms, at home, and everywhere in between. And it will always be free.
             </p>
           </div>
         </section>
@@ -170,10 +170,9 @@ export default function AboutPage() {
         <section className="rounded-xl border border-verdigris bg-white p-6 shadow-md dark:border-gray-700 dark:bg-gray-800">
           <h2 className="mb-4 text-2xl font-bold text-paynes dark:text-white">The Technology</h2>
           <p className="mb-4 text-gray-700 dark:text-gray-300">
-            Iron Volume is built with modern web technologies to ensure fast, reliable
-            performance across all devices. Our workout generation algorithms consider exercise
-            timing, equipment compatibility, and movement variety to create balanced, effective
-            routines.
+            Iron Volume is built with modern web technologies to ensure fast, reliable performance
+            across all devices. Our workout generation algorithms consider exercise timing,
+            equipment compatibility, and movement variety to create balanced, effective routines.
           </p>
           <p className="text-gray-700 dark:text-gray-300">
             For HYROX training, we use genetic algorithm optimization to generate workouts that

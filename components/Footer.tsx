@@ -52,9 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           {/* Brand Section */}
           <div className="col-span-2 md:col-span-1">
-            <h3 className="mb-4 text-lg font-bold text-paynes dark:text-white">
-              Iron Volume
-            </h3>
+            <h3 className="mb-4 text-lg font-bold text-paynes dark:text-white">Iron Volume</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
               Free workout generator for CrossFit, HYROX, and functional fitness training.
             </p>
