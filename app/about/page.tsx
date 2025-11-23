@@ -7,9 +7,9 @@ import { Target, Zap, Heart, Users } from 'lucide-react'
 import { organizationStructuredData } from '@/lib/structuredData'
 
 export const metadata = getSEOTags({
-  title: 'About Best Effort Tools | Free Workout Generator',
+  title: 'About Iron Volume | Free Workout Generator',
   description:
-    'Learn about Best Effort Tools - free workout generator for CrossFit, HYROX, and functional fitness athletes.',
+    'Learn about Iron Volume - free workout generator for CrossFit, HYROX, and functional fitness athletes.',
   keywords: [
     'about best effort tools',
     'workout generator',
@@ -57,16 +57,16 @@ export default function AboutPage() {
       />
       <div className="mx-auto max-w-[95%] space-y-8 py-8 sm:max-w-4xl">
         <Breadcrumbs items={[{ label: 'About', href: '/about' }]} />
-        <PageTitle title="About Best Effort Tools" />
+        <PageTitle title="About Iron Volume" />
 
         {/* Mission Statement */}
         <section className="rounded-xl border border-verdigris bg-powder p-6 shadow-md dark:border-gray-700 dark:bg-gray-800">
           <h2 className="mb-4 text-2xl font-bold text-paynes dark:text-white">Our Mission</h2>
           <p className="mb-4 text-lg text-gray-700 dark:text-gray-300">
-            Best Effort Tools exists to make high-quality workout programming accessible to
-            everyone. Whether you&apos;re training for a HYROX competition, following CrossFit
-            methodology, or simply pursuing functional fitness, you deserve access to effective,
-            varied workouts without barriers.
+            Iron Volume exists to make high-quality workout programming accessible to everyone.
+            Whether you&apos;re training for a HYROX competition, following CrossFit methodology, or
+            simply pursuing functional fitness, you deserve access to effective, varied workouts
+            without barriers.
           </p>
           <p className="text-lg text-gray-700 dark:text-gray-300">
             We believe the best workout is the one you actually do. By removing the friction of
@@ -80,9 +80,9 @@ export default function AboutPage() {
           <h2 className="mb-4 text-2xl font-bold text-paynes dark:text-white">The Story</h2>
           <div className="space-y-4 text-gray-700 dark:text-gray-300">
             <p>
-              Best Effort Tools was born from a simple frustration: spending more time planning
-              workouts than actually training. As functional fitness athletes ourselves, we noticed
-              a pattern - the paradox of choice was preventing us from just getting started.
+              Iron Volume was born from a simple frustration: spending more time planning workouts
+              than actually training. As functional fitness athletes ourselves, we noticed a pattern
+              - the paradox of choice was preventing us from just getting started.
             </p>
             <p>
               We built the first version of the workout generator for personal use, helping us
@@ -97,8 +97,8 @@ export default function AboutPage() {
               community.
             </p>
             <p>
-              Today, Best Effort Tools generates thousands of workouts every week for athletes
-              training in gyms, at home, and everywhere in between. And it will always be free.
+              Today, Iron Volume generates thousands of workouts every week for athletes training in
+              gyms, at home, and everywhere in between. And it will always be free.
             </p>
           </div>
         </section>
@@ -170,10 +170,9 @@ export default function AboutPage() {
         <section className="rounded-xl border border-verdigris bg-white p-6 shadow-md dark:border-gray-700 dark:bg-gray-800">
           <h2 className="mb-4 text-2xl font-bold text-paynes dark:text-white">The Technology</h2>
           <p className="mb-4 text-gray-700 dark:text-gray-300">
-            Best Effort Tools is built with modern web technologies to ensure fast, reliable
-            performance across all devices. Our workout generation algorithms consider exercise
-            timing, equipment compatibility, and movement variety to create balanced, effective
-            routines.
+            Iron Volume is built with modern web technologies to ensure fast, reliable performance
+            across all devices. Our workout generation algorithms consider exercise timing,
+            equipment compatibility, and movement variety to create balanced, effective routines.
           </p>
           <p className="text-gray-700 dark:text-gray-300">
             For HYROX training, we use genetic algorithm optimization to generate workouts that
@@ -189,21 +188,12 @@ export default function AboutPage() {
             We&apos;re always looking to improve and add features based on athlete feedback. Have an
             idea, found a bug, or just want to say hi?
           </p>
-          <div className="flex flex-col justify-center gap-4 sm:flex-row">
+          <div className="flex justify-center">
             <Link href="/feedback">
               <button className="rounded-lg bg-paynes px-6 py-3 text-powder transition-colors hover:bg-paynes/90">
                 Send Feedback
               </button>
             </Link>
-            <a
-              href="https://github.com/TAJD/bestefforttools"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button className="rounded-lg bg-verdigris px-6 py-3 text-powder transition-colors hover:bg-verdigris/90">
-                View on GitHub
-              </button>
-            </a>
           </div>
         </section>
 
@@ -213,7 +203,7 @@ export default function AboutPage() {
             Ready to Start Training?
           </h2>
           <p className="mb-6 text-gray-700 dark:text-gray-300">
-            Join thousands of athletes using Best Effort Tools to power their training.
+            Join thousands of athletes using Iron Volume to power their training.
           </p>
           <Link href="/workout-generator">
             <button className="rounded-lg bg-paynes px-8 py-4 text-lg text-powder transition-colors hover:bg-paynes/90">

@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'bestefforttools.com',
+        hostname: 'ironvolume.com',
       },
     ],
   },

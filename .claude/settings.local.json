@@ -20,7 +20,7 @@
       "Bash(pnpm format)",
       "Bash(claude:*)",
       "Bash(pnpm update:*)",
-      "WebFetch(domain:bestefforttools.com)",
+      "WebFetch(domain:ironvolume.com)",
       "WebSearch",
       "Bash(pnpm add:*)",
       "Bash(git checkout:*)",

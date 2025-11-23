@@ -31,9 +31,7 @@ export const WhoUsesThis: React.FC = () => {
 
   return (
     <section className="mb-12 rounded-xl border border-verdigris bg-white p-6 shadow-md dark:border-gray-700 dark:bg-gray-800">
-      <h2 className="mb-6 text-2xl font-bold text-paynes dark:text-white">
-        Who Uses Best Effort Tools
-      </h2>
+      <h2 className="mb-6 text-2xl font-bold text-paynes dark:text-white">Who Uses Iron Volume</h2>
       <div className="grid gap-6 sm:grid-cols-2">
         {audiences.map((audience, index) => (
           <div key={index} className="flex gap-4">

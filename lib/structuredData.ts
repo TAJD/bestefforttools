@@ -5,7 +5,7 @@ import config from '@/config'
 export const websiteStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'Best Effort Tools',
+  name: 'Iron Volume',
   alternateName: 'Free Workout Generator',
   url: config.appUrl,
   description:
@@ -45,12 +45,12 @@ export const websiteStructuredData = {
   },
   creator: {
     '@type': 'Organization',
-    name: 'Best Effort Tools',
+    name: 'Iron Volume',
     url: config.appUrl,
   },
   publisher: {
     '@type': 'Organization',
-    name: 'Best Effort Tools',
+    name: 'Iron Volume',
     url: config.appUrl,
   },
 }
@@ -58,7 +58,7 @@ export const websiteStructuredData = {
 export const organizationStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Best Effort Tools',
+  name: 'Iron Volume',
   url: config.appUrl,
   logo: {
     '@type': 'ImageObject',
@@ -69,7 +69,7 @@ export const organizationStructuredData = {
   description: 'Free fitness tools for workout generation and training planning',
   founder: {
     '@type': 'Person',
-    name: 'Best Effort Tools Team',
+    name: 'Iron Volume Team',
   },
   foundingDate: '2024',
   areaServed: {
@@ -111,7 +111,7 @@ export const softwareApplicationStructuredData = (params: {
   },
   creator: {
     '@type': 'Organization',
-    name: 'Best Effort Tools',
+    name: 'Iron Volume',
     url: config.appUrl,
   },
 })
@@ -152,7 +152,7 @@ export const workoutStructuredData = (workout: {
   })),
   creator: {
     '@type': 'Organization',
-    name: 'Best Effort Tools',
+    name: 'Iron Volume',
     url: config.appUrl,
   },
 })
@@ -177,7 +177,7 @@ export const exerciseStructuredData = (exercise: {
   instructions: exercise.instructions,
   creator: {
     '@type': 'Organization',
-    name: 'Best Effort Tools',
+    name: 'Iron Volume',
     url: config.appUrl,
   },
 })

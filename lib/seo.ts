@@ -41,7 +41,7 @@ export const getSEOTags = ({
           url: `https://${config.domainName}/dumbell.png`,
           width: 1200,
           height: 1200,
-          alt: 'Best Effort Tools - Free Workout Generator for CrossFit, HYROX, and Functional Fitness',
+          alt: 'Iron Volume - Free Workout Generator for CrossFit, HYROX, and Functional Fitness',
         },
       ],
       locale: 'en_US',

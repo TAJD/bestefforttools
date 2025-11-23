@@ -8,7 +8,7 @@ const PAGE_URL = `${config.appUrl}/blog`
 const OG_IMAGE = `${config.appUrl}/dumbell.png`
 
 export const metadata: Metadata = {
-  title: 'Fitness Blog - Training Guides & Workout Tips | Best Effort Tools',
+  title: 'Fitness Blog - Training Guides & Workout Tips | Iron Volume',
   description:
     'Expert fitness guides, HYROX training tips, CrossFit WOD strategies, and workout programming advice for athletes.',
   alternates: {
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
     description:
       'Expert fitness guides, HYROX training tips, CrossFit WOD strategies, and workout programming advice.',
     url: PAGE_URL,
-    siteName: 'Best Effort Tools',
+    siteName: 'Iron Volume',
     type: 'website',
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'Best Effort Tools Fitness Blog',
+        alt: 'Iron Volume Fitness Blog',
       },
     ],
   },

@@ -39,19 +39,19 @@ const faqData: FAQItem[] = [
       'Effective CrossFit warm-ups include dynamic movements like air squats, jumping jacks, mountain climbers, inchworms, and arm circles. Our warm-up generator creates 5-15 minute routines that prepare your body for intense training by increasing heart rate, mobilizing joints, and activating key muscle groups. Each warm-up is customized based on your main workout focus.',
   },
   {
-    question: 'Is Best Effort Tools free to use?',
+    question: 'Is Iron Volume free to use?',
     answer:
-      "Yes, Best Effort Tools is completely free to use with no subscriptions, hidden fees, or premium tiers. All features including the workout generator, HYROX training plans, deck of cards workouts, and exercise library are available at no cost. You don't even need to create an account - just visit the site and start generating workouts immediately.",
+      "Yes, Iron Volume is completely free to use with no subscriptions, hidden fees, or premium tiers. All features including the workout generator, HYROX training plans, deck of cards workouts, and exercise library are available at no cost. You don't even need to create an account - just visit the site and start generating workouts immediately.",
   },
   {
     question: 'What equipment do I need?',
     answer:
-      'You can use Best Effort Tools with any equipment level - from none at all to a full gym. Our equipment filter lets you select what you have available: bodyweight only, dumbbells, barbells, kettlebells, resistance bands, pull-up bars, rowing machines, and more. The workout generator will only include exercises you can perform with your selected equipment.',
+      'You can use Iron Volume with any equipment level - from none at all to a full gym. Our equipment filter lets you select what you have available: bodyweight only, dumbbells, barbells, kettlebells, resistance bands, pull-up bars, rowing machines, and more. The workout generator will only include exercises you can perform with your selected equipment.',
   },
   {
     question: 'Can I use this for home workouts?',
     answer:
-      'Absolutely! Best Effort Tools is perfect for home workouts. Select "bodyweight only" or add basic equipment like dumbbells or resistance bands. Many users train exclusively from home using our generator to create varied, effective routines without needing a gym membership.',
+      'Absolutely! Iron Volume is perfect for home workouts. Select "bodyweight only" or add basic equipment like dumbbells or resistance bands. Many users train exclusively from home using our generator to create varied, effective routines without needing a gym membership.',
   },
 ]
 

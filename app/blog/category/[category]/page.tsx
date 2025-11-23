@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const decodedCategory = decodeURIComponent(category)
 
   return {
-    title: `${decodedCategory} | Best Effort Tools Blog`,
+    title: `${decodedCategory} | Iron Volume Blog`,
     description: `All ${decodedCategory} blog posts. Expert fitness guides and training tips.`,
   }
 }
