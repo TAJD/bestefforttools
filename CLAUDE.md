@@ -56,7 +56,7 @@ Examples:
 
 ```bash
 pnpm seo:live                           # Analyze all pages from sitemap
-pnpm seo:live https://bestefforttools.com/blog/work-capacity  # Analyze specific URL
+pnpm seo:live https://ironvolume.com/blog/work-capacity  # Analyze specific URL
 ```
 
 ### SEO Configuration
@@ -68,7 +68,7 @@ pnpm seo:live https://bestefforttools.com/blog/work-capacity  # Analyze specific
 
 ## Architecture Overview
 
-This is a Next.js 15 fitness app called "Best Effort Tools" that generates randomized workouts. The architecture follows Next.js App Router patterns with these key components:
+This is a Next.js 15 fitness app called "Iron Volume" that generates randomized workouts. The architecture follows Next.js App Router patterns with these key components:
 
 ### Core Workout Generation System
 

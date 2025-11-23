@@ -14,13 +14,13 @@ const config: Config = {
   appTitle: 'Free Workout Generator | WOD, Hyrox & CrossFit Training Plans',
   appDescription:
     'Generate custom workouts in seconds. Free WOD generator with 100+ exercises for CrossFit, Hyrox, functional fitness. Perfect for gym, home, or competition prep.',
-  appUrl: 'https://bestefforttools.com',
-  domainName: 'bestefforttools.com',
+  appUrl: 'https://ironvolume.com',
+  domainName: 'ironvolume.com',
   seo: {
     title: 'Free Workout Generator | WOD, Hyrox & CrossFit Training Plans',
     description:
       'Generate custom workouts in seconds. Free WOD generator with 100+ exercises for CrossFit, Hyrox, functional fitness. Perfect for gym, home, or competition prep.',
-    url: 'https://bestefforttools.com',
+    url: 'https://ironvolume.com',
   },
 }
 

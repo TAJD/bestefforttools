@@ -6,7 +6,7 @@
  * Fetches actual HTML and validates real metadata, structured data, and more.
  *
  * Usage:
- *   pnpm seo:live                              # Analyze bestefforttools.com
+ *   pnpm seo:live                              # Analyze ironvolume.com
  *   pnpm seo:live https://example.com          # Analyze custom site
  *   pnpm seo:live --url https://example.com/page  # Analyze single URL
  *   pnpm seo:live --blog-only                  # Only analyze /blog pages
@@ -80,8 +80,8 @@ interface ExtractedMetadata {
 // Configuration
 // ============================================================================
 
-const DEFAULT_SITE = 'https://bestefforttools.com'
-const USER_AGENT = 'Mozilla/5.0 (compatible; SEOAnalyzer/1.0; +https://bestefforttools.com)'
+const DEFAULT_SITE = 'https://ironvolume.com'
+const USER_AGENT = 'Mozilla/5.0 (compatible; SEOAnalyzer/1.0; +https://ironvolume.com)'
 const REQUEST_TIMEOUT = 10000
 const CONCURRENT_REQUESTS = 3
 
@@ -998,7 +998,7 @@ ${colorize('Live Site SEO Analyzer', 'bold')}
 Analyze live web pages from a sitemap.
 
 ${colorize('Usage:', 'cyan')}
-  pnpm seo:live                              Analyze bestefforttools.com
+  pnpm seo:live                              Analyze ironvolume.com
   pnpm seo:live https://example.com          Analyze custom site
   pnpm seo:live --url https://example.com/p  Analyze single URL
   pnpm seo:live --blog-only                  Only analyze /blog pages
@@ -1012,7 +1012,7 @@ ${colorize('Options:', 'cyan')}
 
 ${colorize('Examples:', 'cyan')}
   pnpm seo:live --blog-only
-  pnpm seo:live --url https://bestefforttools.com/blog/work-capacity-training-complete-guide
+  pnpm seo:live --url https://ironvolume.com/blog/work-capacity-training-complete-guide
   pnpm seo:live https://example.com --json > report.json
 `)
 }

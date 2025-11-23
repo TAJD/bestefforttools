@@ -1,6 +1,5 @@
 import React from 'react'
 import Link from 'next/link'
-import { Github } from 'lucide-react'
 
 interface FooterProps {
   /** Additional CSS classes to apply to the footer */
@@ -54,22 +53,11 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
           {/* Brand Section */}
           <div className="col-span-2 md:col-span-1">
             <h3 className="mb-4 text-lg font-bold text-paynes dark:text-white">
-              Best Effort Tools
+              Iron Volume
             </h3>
-            <p className="mb-4 text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
               Free workout generator for CrossFit, HYROX, and functional fitness training.
             </p>
-            <div className="flex gap-4">
-              <a
-                href="https://github.com/TAJD/bestefforttools"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 transition-colors hover:text-paynes dark:text-gray-400 dark:hover:text-white"
-                aria-label="GitHub"
-              >
-                <Github className="h-5 w-5" />
-              </a>
-            </div>
           </div>
 
           {/* Footer Sections */}
@@ -111,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
         <div className="mt-12 border-t border-gray-200 pt-8 dark:border-gray-800">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              © {currentYear} Best Effort Tools. All rights reserved.
+              © {currentYear} Iron Volume. All rights reserved.
             </p>
             <p className="text-sm text-gray-600 dark:text-gray-400">
               Made with 💪 by{' '}

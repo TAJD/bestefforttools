@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const ogImage = post.image || DEFAULT_OG_IMAGE
 
   return {
-    title: `${post.title} | Best Effort Tools Blog`,
+    title: `${post.title} | Iron Volume Blog`,
     description: post.description,
     alternates: {
       canonical: pageUrl,
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       title: post.title,
       description: post.description,
       url: pageUrl,
-      siteName: 'Best Effort Tools',
+      siteName: 'Iron Volume',
       type: 'article',
       publishedTime: post.date,
       authors: [post.author],
@@ -93,22 +93,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     author: {
       '@type': 'Organization',
       name: post.author,
-      url: 'https://bestefforttools.com',
+      url: 'https://ironvolume.com',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Best Effort Tools',
-      url: 'https://bestefforttools.com',
+      name: 'Iron Volume',
+      url: 'https://ironvolume.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://bestefforttools.com/logo.png',
+        url: 'https://ironvolume.com/logo.png',
       },
     },
     keywords: post.tags.join(', '),
     articleSection: post.category,
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://bestefforttools.com/blog/${slug}`,
+      '@id': `https://ironvolume.com/blog/${slug}`,
     },
   }
 

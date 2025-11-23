@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
   const decodedTag = decodeURIComponent(tag)
 
   return {
-    title: `${decodedTag} Posts | Best Effort Tools Blog`,
+    title: `${decodedTag} Posts | Iron Volume Blog`,
     description: `All blog posts tagged with ${decodedTag}. Expert fitness guides and training tips.`,
   }
 }

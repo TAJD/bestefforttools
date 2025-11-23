@@ -2032,7 +2032,7 @@ export function loadBlogPost(slug: string): BlogPostData | null {
     title: data.title || '',
     description: data.description || '',
     date: data.date || '',
-    author: data.author || 'Best Effort Tools',
+    author: data.author || 'Iron Volume',
     category: data.category || '',
     tags: data.tags || [],
     image: data.image,

@@ -97,7 +97,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
       title: data.title || '',
       description: data.description || '',
       date: data.date || new Date().toISOString(),
-      author: data.author || 'Best Effort Tools',
+      author: data.author || 'Iron Volume',
       category: data.category || 'Fitness',
       tags: data.tags || [],
       image: data.image,

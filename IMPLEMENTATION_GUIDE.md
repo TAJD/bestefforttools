@@ -1,6 +1,6 @@
 # Implementation Guide for New Tools & Components
 
-This guide documents the patterns, conventions, and architecture used across Best Effort Tools. Follow these patterns when implementing new tools or components to maintain consistency.
+This guide documents the patterns, conventions, and architecture used across Iron Volume. Follow these patterns when implementing new tools or components to maintain consistency.
 
 ## Table of Contents
 
@@ -314,7 +314,7 @@ Add SEO config in `lib/seoConfigs.ts`:
 ```typescript
 export const seoConfigs = {
   toolName: getSEOTags({
-    title: 'Tool Name | Primary Keyword - Best Effort Tools',
+    title: 'Tool Name | Primary Keyword - Iron Volume',
     description: 'Compelling 150-160 character description with keywords.',
     keywords: ['primary keyword', 'secondary keyword', 'related term', 'long-tail keyword'],
     canonicalUrlRelative: '/tool-name',
