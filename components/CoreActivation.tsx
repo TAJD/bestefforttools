@@ -11,7 +11,7 @@ import {
 } from '@/lib/coreActivationGenerator'
 
 const CoreActivation: React.FC = () => {
-  const [exerciseType, setExerciseType] = useState<ExerciseType>('conventional')
+  const [exerciseType, setExerciseType] = useState<ExerciseType>('exercise')
   const [exercises, setExercises] = useState<CoreExercise[]>([])
   const [isRegenerating, setIsRegenerating] = useState(false)
 
@@ -34,7 +34,7 @@ const CoreActivation: React.FC = () => {
   }
 
   const handleTypeToggle = (checked: boolean) => {
-    setExerciseType(checked ? 'yoga' : 'conventional')
+    setExerciseType(checked ? 'yoga' : 'exercise')
   }
 
   return (
@@ -54,7 +54,7 @@ const CoreActivation: React.FC = () => {
           <Label
             htmlFor="exercise-type"
             className={`text-sm font-medium ${
-              exerciseType === 'conventional'
+              exerciseType === 'exercise'
                 ? 'text-paynes dark:text-gray-100'
                 : 'text-gray-400 dark:text-gray-500'
             }`}

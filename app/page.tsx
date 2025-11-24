@@ -15,7 +15,7 @@ export default function Home() {
     <>
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
         <h1 className="mb-8 rounded-xl border border-verdigris bg-celeste p-4 text-3xl font-bold text-paynes shadow-md dark:border-gray-700 dark:bg-gray-800 dark:text-white">
-          Best effort tools
+          Iron Volume
         </h1>
         <div className="mb-8 rounded-xl border border-verdigris bg-powder p-4 text-lg text-paynes shadow-md dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
           <p>
