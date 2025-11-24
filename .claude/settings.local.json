@@ -38,7 +38,12 @@
       "WebFetch(domain:ruck.beer)",
       "WebFetch(domain:wodwell.com)",
       "Bash(pnpm seo:*)",
-      "Bash(pnpm seo:live:*)"
+      "Bash(pnpm seo:live:*)",
+      "WebFetch(domain:www.yogajournal.com)",
+      "WebFetch(domain:www.yogabasics.com)",
+      "WebFetch(domain:www.tummee.com)",
+      "Bash(git restore:*)",
+      "Bash(git cherry-pick:*)"
     ],
     "deny": []
   }
