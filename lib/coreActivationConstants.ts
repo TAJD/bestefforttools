@@ -193,7 +193,7 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
       name: 'Head to Knee Pose',
       modality: 'Flexion',
       type: 'yoga',
-      yogaLink: 'https://en.wikipedia.org/wiki/Paschimottanasana',
+      yogaLink: 'https://en.wikipedia.org/wiki/Janusirsasana',
     },
   ],
 
