@@ -1,7 +1,7 @@
 import React from 'react'
 import WorkoutGenerator from '@/components/WorkoutGenerator'
 import { WorkoutTutorial } from '@/components/WorkoutTutorial'
-import { TutorialLauncher } from '@/components/InteractiveTutorial'
+import { TutorialLauncher } from '@/components/TutorialLauncher'
 import { PageTitle } from '@/components/ui/page-title'
 import { seoConfigs } from '@/lib/seoConfigs'
 import { softwareApplicationStructuredData } from '@/lib/structuredData'
