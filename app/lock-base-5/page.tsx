@@ -32,8 +32,8 @@ export default function LockBase5Page() {
         <div className="rounded-lg border border-verdigris bg-powder p-6 dark:border-gray-600 dark:bg-gray-800">
           <p className="text-lg leading-relaxed">
             Before you train, consider implementing Dr. Aaron Horschig&apos;s{' '}
-            <strong>&ldquo;Lock Base 5&rdquo;</strong> routine—a research-backed 8-minute core activation
-            sequence designed to wake up your deep core stabilizers and glutes.
+            <strong>&ldquo;Lock Base 5&rdquo;</strong> routine—a research-backed 8-minute core
+            activation sequence designed to wake up your deep core stabilizers and glutes.
           </p>
         </div>
 
@@ -93,9 +93,7 @@ export default function LockBase5Page() {
         </section>
 
         <section className="mt-8">
-          <h2 className="mb-4 text-2xl font-bold text-paynes dark:text-gray-100">
-            Why This Works
-          </h2>
+          <h2 className="mb-4 text-2xl font-bold text-paynes dark:text-gray-100">Why This Works</h2>
           <p className="text-gray-700 dark:text-gray-300">
             This routine systematically activates the deep core stabilizers and glutes,{' '}
             <strong>priming your nervous system for safe, effective training</strong>. By spending
@@ -121,9 +119,7 @@ export default function LockBase5Page() {
         </section>
 
         <div className="mt-8 rounded-lg border border-blue-200 bg-blue-50 p-6 dark:border-blue-800 dark:bg-blue-950">
-          <h3 className="mb-2 text-lg font-semibold text-blue-900 dark:text-blue-100">
-            Pro Tips
-          </h3>
+          <h3 className="mb-2 text-lg font-semibold text-blue-900 dark:text-blue-100">Pro Tips</h3>
           <ul className="list-disc space-y-2 pl-6 text-blue-800 dark:text-blue-200">
             <li>Perform this routine before every training session</li>
             <li>Focus on quality movement over speed</li>

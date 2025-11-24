@@ -204,4 +204,3 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
     </div>
   )
 }
-

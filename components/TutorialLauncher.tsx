@@ -11,7 +11,8 @@ interface InteractiveTutorialProps {
 
 export const TutorialLauncher: React.FC = () => {
   const [showTutorial, setShowTutorial] = useState(false)
-  const [TutorialComponent, setTutorialComponent] = useState<React.ComponentType<InteractiveTutorialProps> | null>(null)
+  const [TutorialComponent, setTutorialComponent] =
+    useState<React.ComponentType<InteractiveTutorialProps> | null>(null)
 
   useEffect(() => {
     try {
@@ -53,7 +54,9 @@ export const TutorialLauncher: React.FC = () => {
         </Button>
       </div>
 
-      {TutorialComponent && <TutorialComponent isOpen={showTutorial} onClose={handleCloseTutorial} />}
+      {TutorialComponent && (
+        <TutorialComponent isOpen={showTutorial} onClose={handleCloseTutorial} />
+      )}
     </>
   )
 }
