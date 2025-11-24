@@ -42,7 +42,8 @@
       "WebFetch(domain:www.yogajournal.com)",
       "WebFetch(domain:www.yogabasics.com)",
       "WebFetch(domain:www.tummee.com)",
-      "Bash(git restore:*)"
+      "Bash(git restore:*)",
+      "Bash(git cherry-pick:*)"
     ],
     "deny": []
   }
