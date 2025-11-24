@@ -30,7 +30,7 @@ export default function CoreActivationPage() {
           <p className="text-sm text-gray-700 dark:text-gray-300">
             Activate your core with daily exercises targeting different movement patterns. Each day
             presents 3 exercises from distinct modality categories, ensuring comprehensive core
-            engagement. Choose between conventional exercises or yoga poses.
+            engagement. Choose between exercises or yoga poses.
           </p>
         </div>
 

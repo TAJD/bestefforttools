@@ -166,7 +166,7 @@ export const seoConfigs = {
   coreActivation: getSEOTags({
     title: 'Core Activation Exercises | Daily Core Warmup Generator',
     description:
-      'Daily core activation exercises targeting rotation, anti-rotation, flexion, extension, and lateral movements. Choose between conventional exercises or yoga poses for complete core engagement.',
+      'Daily core activation exercises targeting rotation, anti-rotation, flexion, extension, and lateral movements. Choose between exercises or yoga poses for complete core engagement.',
     keywords: [
       // Primary keywords
       'core activation exercises',

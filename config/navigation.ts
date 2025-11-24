@@ -28,7 +28,7 @@ export const navigationItems: NavigationItem[] = [
     href: '/core-activation',
     label: 'Core Activation',
     description:
-      'Daily core activation exercises targeting different movement patterns. Get 3 exercises from distinct modalities - choose between conventional exercises or yoga poses.',
+      'Daily core activation exercises targeting different movement patterns. Get 3 exercises from distinct modalities - choose between exercises or yoga poses.',
   },
   {
     href: '/blog',

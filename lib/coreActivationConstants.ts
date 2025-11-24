@@ -3,11 +3,11 @@ import { CoreExercise, ModalityCategory } from '@/types/coreActivation'
 // Core activation exercise database
 export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
   Rotation: [
-    // Conventional exercises
-    { name: 'Russian Twists', modality: 'Rotation', type: 'conventional' },
-    { name: 'Seated Torso Rotations', modality: 'Rotation', type: 'conventional' },
-    { name: 'Standing Cable Rotations', modality: 'Rotation', type: 'conventional' },
-    { name: 'Medicine Ball Rotational Throws', modality: 'Rotation', type: 'conventional' },
+    // Exercises
+    { name: 'Russian Twists', modality: 'Rotation', type: 'exercise' },
+    { name: 'Seated Torso Rotations', modality: 'Rotation', type: 'exercise' },
+    { name: 'Standing Cable Rotations', modality: 'Rotation', type: 'exercise' },
+    { name: 'Medicine Ball Rotational Throws', modality: 'Rotation', type: 'exercise' },
     // Yoga poses
     {
       name: 'Revolved Triangle Pose',
@@ -30,11 +30,11 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
   ],
 
   'Anti-Rotation': [
-    // Conventional exercises
-    { name: 'Pallof Press', modality: 'Anti-Rotation', type: 'conventional' },
-    { name: 'Dead Bug', modality: 'Anti-Rotation', type: 'conventional' },
-    { name: 'Bird Dog', modality: 'Anti-Rotation', type: 'conventional' },
-    { name: 'Single-Arm Farmer Carry', modality: 'Anti-Rotation', type: 'conventional' },
+    // Exercises
+    { name: 'Pallof Press', modality: 'Anti-Rotation', type: 'exercise' },
+    { name: 'Dead Bug', modality: 'Anti-Rotation', type: 'exercise' },
+    { name: 'Bird Dog', modality: 'Anti-Rotation', type: 'exercise' },
+    { name: 'Single-Arm Farmer Carry', modality: 'Anti-Rotation', type: 'exercise' },
     // Yoga poses
     {
       name: 'Plank Pose',
@@ -57,10 +57,11 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
   ],
 
   'Lateral Flexion': [
-    // Conventional exercises
-    { name: 'Side Bends with Dumbbell', modality: 'Lateral Flexion', type: 'conventional' },
-    { name: 'Standing Side Crunches', modality: 'Lateral Flexion', type: 'conventional' },
-    { name: 'Windmills', modality: 'Lateral Flexion', type: 'conventional' },
+    // Exercises
+    { name: 'Side Bends with Dumbbell', modality: 'Lateral Flexion', type: 'exercise' },
+    { name: 'Standing Side Crunches', modality: 'Lateral Flexion', type: 'exercise' },
+    { name: 'Windmills', modality: 'Lateral Flexion', type: 'exercise' },
+    { name: 'Side Plank Dips', modality: 'Lateral Flexion', type: 'exercise' },
     // Yoga poses
     {
       name: 'Gate Pose',
@@ -89,14 +90,11 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
   ],
 
   'Anti-Lateral Flexion': [
-    // Conventional exercises
-    { name: 'Suitcase Carry', modality: 'Anti-Lateral Flexion', type: 'conventional' },
-    { name: 'Single-Arm Overhead Hold', modality: 'Anti-Lateral Flexion', type: 'conventional' },
-    {
-      name: 'Unilateral Farmer Carry',
-      modality: 'Anti-Lateral Flexion',
-      type: 'conventional',
-    },
+    // Exercises
+    { name: 'Suitcase Carry', modality: 'Anti-Lateral Flexion', type: 'exercise' },
+    { name: 'Single-Arm Overhead Hold', modality: 'Anti-Lateral Flexion', type: 'exercise' },
+    { name: 'Unilateral Farmer Carry', modality: 'Anti-Lateral Flexion', type: 'exercise' },
+    { name: 'Single-Arm Plank', modality: 'Anti-Lateral Flexion', type: 'exercise' },
     // Yoga poses
     {
       name: 'Mountain Pose',
@@ -119,9 +117,11 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
   ],
 
   Extension: [
-    // Conventional exercises
-    { name: 'Back Extensions', modality: 'Extension', type: 'conventional' },
-    { name: 'Superman Hold', modality: 'Extension', type: 'conventional' },
+    // Exercises
+    { name: 'Back Extensions', modality: 'Extension', type: 'exercise' },
+    { name: 'Superman Hold', modality: 'Extension', type: 'exercise' },
+    { name: 'Prone Cobra', modality: 'Extension', type: 'exercise' },
+    { name: 'Swimmers', modality: 'Extension', type: 'exercise' },
     // Yoga poses
     {
       name: 'Cobra Pose',
@@ -144,10 +144,11 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
   ],
 
   'Anti-Extension': [
-    // Conventional exercises
-    { name: 'Hollow Body Hold', modality: 'Anti-Extension', type: 'conventional' },
-    { name: 'Ab Wheel Rollout', modality: 'Anti-Extension', type: 'conventional' },
-    { name: 'Front Plank', modality: 'Anti-Extension', type: 'conventional' },
+    // Exercises
+    { name: 'Hollow Body Hold', modality: 'Anti-Extension', type: 'exercise' },
+    { name: 'Ab Wheel Rollout', modality: 'Anti-Extension', type: 'exercise' },
+    { name: 'Front Plank', modality: 'Anti-Extension', type: 'exercise' },
+    { name: 'Body Saw', modality: 'Anti-Extension', type: 'exercise' },
     // Yoga poses
     {
       name: 'Boat Pose',
@@ -170,12 +171,12 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
   ],
 
   Flexion: [
-    // Conventional exercises
-    { name: 'Crunches', modality: 'Flexion', type: 'conventional' },
-    { name: 'Sit-Ups', modality: 'Flexion', type: 'conventional' },
-    { name: 'Leg Raises', modality: 'Flexion', type: 'conventional' },
-    { name: 'V-Ups', modality: 'Flexion', type: 'conventional' },
-    { name: 'Toes to Bar', modality: 'Flexion', type: 'conventional' },
+    // Exercises
+    { name: 'Crunches', modality: 'Flexion', type: 'exercise' },
+    { name: 'Sit-Ups', modality: 'Flexion', type: 'exercise' },
+    { name: 'Leg Raises', modality: 'Flexion', type: 'exercise' },
+    { name: 'V-Ups', modality: 'Flexion', type: 'exercise' },
+    { name: 'Toes to Bar', modality: 'Flexion', type: 'exercise' },
     // Yoga poses
     {
       name: 'Standing Forward Bend',
@@ -198,13 +199,13 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
   ],
 
   'Anti-Flexion': [
-    // Conventional exercises
-    { name: 'Glute Bridges', modality: 'Anti-Flexion', type: 'conventional' },
-    { name: 'Hip Thrusts', modality: 'Anti-Flexion', type: 'conventional' },
-    { name: 'Romanian Deadlifts', modality: 'Anti-Flexion', type: 'conventional' },
-    { name: 'Good Mornings', modality: 'Anti-Flexion', type: 'conventional' },
-    { name: 'Reverse Hyperextensions', modality: 'Anti-Flexion', type: 'conventional' },
-    { name: 'Back Extensions', modality: 'Anti-Flexion', type: 'conventional' },
+    // Exercises
+    { name: 'Glute Bridges', modality: 'Anti-Flexion', type: 'exercise' },
+    { name: 'Hip Thrusts', modality: 'Anti-Flexion', type: 'exercise' },
+    { name: 'Romanian Deadlifts', modality: 'Anti-Flexion', type: 'exercise' },
+    { name: 'Good Mornings', modality: 'Anti-Flexion', type: 'exercise' },
+    { name: 'Reverse Hyperextensions', modality: 'Anti-Flexion', type: 'exercise' },
+    { name: 'Back Extensions', modality: 'Anti-Flexion', type: 'exercise' },
     // Yoga poses
     {
       name: 'Bridge Pose',
@@ -227,9 +228,12 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
   ],
 
   'Thoracic Mobility': [
-    // Conventional exercises
-    { name: 'Thoracic Rotations', modality: 'Thoracic Mobility', type: 'conventional' },
-    { name: 'Cat-Cow Stretch', modality: 'Thoracic Mobility', type: 'conventional' },
+    // Exercises
+    { name: 'Thoracic Rotations', modality: 'Thoracic Mobility', type: 'exercise' },
+    { name: 'Cat-Cow Stretch', modality: 'Thoracic Mobility', type: 'exercise' },
+    { name: 'Foam Roller Thoracic Extension', modality: 'Thoracic Mobility', type: 'exercise' },
+    { name: 'Prone Y-T-W Raises', modality: 'Thoracic Mobility', type: 'exercise' },
+    { name: 'Wall Slides', modality: 'Thoracic Mobility', type: 'exercise' },
     // Yoga poses
     {
       name: 'Thread the Needle',
@@ -252,12 +256,12 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
   ],
 
   'Bridge Work': [
-    // Conventional exercises
-    { name: 'Glute Bridge', modality: 'Bridge Work', type: 'conventional' },
-    { name: 'Single-Leg Bridge', modality: 'Bridge Work', type: 'conventional' },
-    { name: 'Hip Thrust', modality: 'Bridge Work', type: 'conventional' },
-    { name: 'Marching Bridge', modality: 'Bridge Work', type: 'conventional' },
-    { name: 'Elevated Bridge', modality: 'Bridge Work', type: 'conventional' },
+    // Exercises
+    { name: 'Glute Bridge', modality: 'Bridge Work', type: 'exercise' },
+    { name: 'Single-Leg Bridge', modality: 'Bridge Work', type: 'exercise' },
+    { name: 'Hip Thrust', modality: 'Bridge Work', type: 'exercise' },
+    { name: 'Marching Bridge', modality: 'Bridge Work', type: 'exercise' },
+    { name: 'Elevated Bridge', modality: 'Bridge Work', type: 'exercise' },
     // Yoga poses
     {
       name: 'Wheel Pose',

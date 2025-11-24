@@ -1,6 +1,6 @@
 // Core activation exercise types
 
-export type ExerciseType = 'conventional' | 'yoga'
+export type ExerciseType = 'exercise' | 'yoga'
 
 export type ModalityCategory =
   | 'Rotation'
