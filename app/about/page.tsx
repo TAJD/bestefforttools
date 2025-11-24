@@ -11,7 +11,7 @@ export const metadata = getSEOTags({
   description:
     'Learn about Iron Volume - free workout generator for CrossFit, HYROX, and functional fitness athletes.',
   keywords: [
-    'about best effort tools',
+    'iron volume',
     'workout generator',
     'fitness tools',
     'CrossFit',

@@ -5,7 +5,7 @@ import { getSEOTags } from '@/lib/seo'
 
 export const metadata = getSEOTags({
   title: 'Feedback',
-  description: 'Provide feedback on best effort tools.',
+  description: 'Provide feedback on Iron Volume.',
   openGraph: {
     url: config.appUrl,
   },
