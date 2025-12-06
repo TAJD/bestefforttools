@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { X, ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -72,14 +72,6 @@ interface InteractiveTutorialProps {
 
 export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen, onClose }) => {
   const [currentStep, setCurrentStep] = useState(0)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    if (isOpen) {
-      setIsVisible(true)
-      setCurrentStep(0)
-    }
-  }, [isOpen])
 
   const handleNext = () => {
     if (currentStep < tutorialSteps.length - 1) {
@@ -96,7 +88,7 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
   }
 
   const handleClose = () => {
-    setIsVisible(false)
+    setCurrentStep(0) // Reset to first step when closing
     setTimeout(() => {
       onClose()
     }, 300)
@@ -121,7 +113,7 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm">
       <div
-        className={`transition-all duration-300 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
+        className={`transition-all duration-300 ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
       >
         <Card className="mx-4 w-full max-w-md border-2 border-blue-200 bg-white dark:border-blue-700 dark:bg-gray-800">
           <CardHeader>

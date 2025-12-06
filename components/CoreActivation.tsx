@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useMemo } from 'react'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
 import { ExternalLink, RefreshCw } from 'lucide-react'
@@ -12,20 +12,21 @@ import {
 
 const CoreActivation: React.FC = () => {
   const [exerciseType, setExerciseType] = useState<ExerciseType>('exercise')
-  const [exercises, setExercises] = useState<CoreExercise[]>([])
+  const [regenerationKey, setRegenerationKey] = useState(0)
   const [isRegenerating, setIsRegenerating] = useState(false)
 
-  // Load daily exercises on mount and when type changes
-  useEffect(() => {
-    const dailyExercises = generateDailyCoreActivation(exerciseType)
-    setExercises(dailyExercises)
-  }, [exerciseType])
+  // Generate exercises based on type and regeneration key
+  const exercises = useMemo(() => {
+    if (regenerationKey === 0) {
+      return generateDailyCoreActivation(exerciseType)
+    }
+    return generateRandomCoreActivation(exerciseType)
+  }, [exerciseType, regenerationKey])
 
   // Handle manual regeneration
   const handleRegenerate = () => {
     setIsRegenerating(true)
-    const newExercises = generateRandomCoreActivation(exerciseType)
-    setExercises(newExercises)
+    setRegenerationKey((prev) => prev + 1)
 
     // Brief animation delay
     setTimeout(() => {

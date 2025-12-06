@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -13,15 +13,17 @@ import {
 } from '@/components/ui/dropdown-menu'
 
 export function ThemeToggle() {
-  const { setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const { setTheme, theme } = useTheme()
+  const [mounted] = useState(() => typeof window !== 'undefined')
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
+  // Render placeholder on server to avoid hydration mismatch
   if (!mounted) {
-    return null
+    return (
+      <Button variant="outline" size="icon" className="h-9 w-9">
+        <Sun className="h-[1.2rem] w-[1.2rem]" />
+        <span className="sr-only">Toggle theme</span>
+      </Button>
+    )
   }
 
   return (
