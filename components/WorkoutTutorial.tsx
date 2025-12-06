@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { ChevronDown, ChevronUp, HelpCircle, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -70,19 +70,18 @@ const tutorialSteps: TutorialStep[] = [
 
 export const WorkoutTutorial: React.FC = () => {
   const [isExpanded, setIsExpanded] = useState(false)
-  const [isDismissed, setIsDismissed] = useState(false)
-
-  useEffect(() => {
+  const [isDismissed, setIsDismissed] = useState(() => {
+    // Initialize from localStorage (only on client)
+    if (typeof window === 'undefined') return false
     try {
       const dismissed = localStorage.getItem('workoutTutorialDismissed')
-      if (dismissed === 'true') {
-        setIsDismissed(true)
-      }
+      return dismissed === 'true'
     } catch (error) {
       // Handle localStorage errors gracefully
       console.error('Error accessing localStorage:', error)
+      return false
     }
-  }, [])
+  })
 
   const handleDismiss = () => {
     setIsDismissed(true)
