@@ -118,4 +118,39 @@ This is a Next.js 15 fitness app called "Iron Volume" that generates randomized 
 - **SEO Config**: Page-specific SEO configurations in `lib/seoConfigs.ts`
 - **Structured Data**: Comprehensive schema markup in `lib/structuredData.ts`
 
+### UI Component Library
+
+The project uses shadcn/ui components with Radix UI primitives. All UI components are located in `components/ui/` and can be imported from a single barrel export:
+
+```typescript
+import { Button, Card, Dialog, Input, Select } from '@/components/ui'
+```
+
+**Available Components:**
+
+| Component | Description |
+|-----------|-------------|
+| `Badge` | Status indicators with variant support |
+| `Button` | Primary action element with variants (default, destructive, outline, secondary, ghost, link) |
+| `Card` | Container with CardHeader, CardTitle, CardDescription, CardContent, CardFooter |
+| `Checkbox` | Toggle input built on Radix UI |
+| `Dialog` | Modal dialogs with DialogTrigger, DialogContent, DialogHeader, DialogFooter |
+| `DropdownMenu` | Contextual menus with full keyboard navigation |
+| `Form` | React Hook Form integration with FormField, FormItem, FormLabel, FormControl, FormMessage |
+| `Input` | Text input field |
+| `Label` | Form label component |
+| `NavigationMenu` | Site navigation with dropdown support |
+| `PageTitle` | Styled page header component |
+| `Select` | Dropdown select with SelectTrigger, SelectContent, SelectItem |
+| `Switch` | Toggle switch input |
+| `Textarea` | Multi-line text input |
+| `Toast/Toaster` | Notification system |
+
+**Component Patterns:**
+
+- All components use `cn()` utility from `@/lib/utils` for className merging
+- Components support `className` prop for customization
+- Most components use `React.forwardRef` for ref forwarding
+- Variants are defined using `class-variance-authority` (cva)
+
 The app emphasizes responsive design and provides three distinct workout generation modes: standard workouts, HYROX training (with both transition and generic modes), and deck-of-cards style workouts. Advanced features include genetic algorithm optimization, comprehensive tutorial systems, and extensive SEO infrastructure for content marketing.
