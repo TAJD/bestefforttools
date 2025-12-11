@@ -1,9 +1,82 @@
-export const MOCK_TIME_BOXES = [
-  { label: '10 min', value: 10 },
-  { label: '20 min', value: 20 },
+import { HyroxExercise, TimeBox } from '@/types/hyrox'
+
+export const MOCK_TIME_BOXES: TimeBox[] = [
+  { label: '10 min', value: 10, max_rounds: 4 },
+  { label: '20 min', value: 20, max_rounds: 6 },
+  { label: '30 min', value: 30, max_rounds: 8 },
 ]
 
-export const MOCK_HYROX_EXERCISES = [
-  { id: 1, name: 'Sled Push', raceDistance: 100 },
-  { id: 2, name: 'Lunges', raceDistance: 200 },
+export const MOCK_HYROX_EXERCISES: HyroxExercise[] = [
+  {
+    id: 1,
+    name: 'SkiErg',
+    timePerStandardMeasure: 30,
+    unit: 'distance',
+    standardMeasure: 100,
+    competitionDistance: 1000,
+    upperLimit: 10,
+  },
+  {
+    id: 2,
+    name: 'Sled Push',
+    timePerStandardMeasure: 30,
+    unit: 'distance',
+    standardMeasure: 10,
+    competitionDistance: 50,
+    upperLimit: 8,
+  },
+  {
+    id: 3,
+    name: 'Sled Pull',
+    timePerStandardMeasure: 30,
+    unit: 'distance',
+    standardMeasure: 10,
+    competitionDistance: 50,
+    upperLimit: 8,
+  },
+  {
+    id: 4,
+    name: 'Burpee Broad Jumps',
+    timePerStandardMeasure: 30,
+    unit: 'distance',
+    standardMeasure: 10,
+    competitionDistance: 80,
+    upperLimit: 8,
+  },
+  {
+    id: 5,
+    name: 'Rowing',
+    timePerStandardMeasure: 45,
+    unit: 'distance',
+    standardMeasure: 100,
+    competitionDistance: 1000,
+    upperLimit: 10,
+  },
+  {
+    id: 6,
+    name: 'Lunges',
+    timePerStandardMeasure: 20,
+    unit: 'distance',
+    standardMeasure: 10,
+    competitionDistance: 100,
+    upperLimit: 10,
+  },
+  {
+    id: 7,
+    name: 'Wall Balls',
+    timePerStandardMeasure: 4,
+    unit: 'rep',
+    standardMeasure: 10,
+    competitionDistance: 100,
+    upperLimit: 15,
+  },
+  {
+    id: 8,
+    name: 'Farmers Carry',
+    timePerStandardMeasure: 12,
+    unit: 'distance',
+    standardMeasure: 10,
+    competitionDistance: 200,
+    upperLimit: 8,
+  },
 ]
