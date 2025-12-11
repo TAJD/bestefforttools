@@ -1,10 +1,11 @@
 'use client'
 
 import React, { useState } from 'react'
-import { ChevronDown, ChevronUp, Play, Target, Timer, Dumbbell } from 'lucide-react'
+import { ChevronDown, Play, Target, Timer, Dumbbell } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
+import { AnimateHeight, motion } from '@/components/animations'
 
 const quickStartSteps = [
   {
@@ -55,11 +56,16 @@ export const QuickStartGuide: React.FC = () => {
             onClick={() => setIsExpanded(!isExpanded)}
             className="text-green-700 dark:text-green-300"
           >
-            {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            <motion.div
+              animate={{ rotate: isExpanded ? 180 : 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <ChevronDown className="h-4 w-4" />
+            </motion.div>
           </Button>
         </div>
       </CardHeader>
-      {isExpanded && (
+      <AnimateHeight isOpen={isExpanded}>
         <CardContent>
           <div className="grid gap-4 sm:grid-cols-2">
             {quickStartSteps.map((step, index) => (
@@ -89,7 +95,7 @@ export const QuickStartGuide: React.FC = () => {
             </Link>
           </div>
         </CardContent>
-      )}
+      </AnimateHeight>
     </Card>
   )
 }

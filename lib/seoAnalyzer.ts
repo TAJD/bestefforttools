@@ -171,7 +171,7 @@ function extractImages(content: string): { alt: string; src: string }[] {
   return images
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+ 
 function calculateReadingTime(wordCount: number): number {
   return Math.ceil(wordCount / 200)
 }
