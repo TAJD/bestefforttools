@@ -1,11 +1,20 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { POST } from './route'
-import { generateHyroxGenericWorkout } from '@/lib/hyroxWorkoutGenerator'
+import {
+  generateHyroxGenericWorkout,
+  WorkoutValidationError,
+} from '@/lib/hyroxWorkoutGenerator'
 import { MOCK_HYROX_EXERCISES, MOCK_TIME_BOXES } from '../../../tests/mocks/exerciseData'
 
 // Mock the workout generator
 vi.mock('@/lib/hyroxWorkoutGenerator', () => ({
   generateHyroxGenericWorkout: vi.fn(),
+  WorkoutValidationError: class WorkoutValidationError extends Error {
+    constructor(message: string) {
+      super(message)
+      this.name = 'WorkoutValidationError'
+    }
+  },
 }))
 
 describe('Generic HYROX Workout API Route', () => {
@@ -34,6 +43,8 @@ describe('Generic HYROX Workout API Route', () => {
       ],
       rounds: 4,
       totalTimeRound: 25,
+      restPeriodSeconds: 60,
+      totalTimeWithRest: 29,
     }
 
     vi.mocked(generateHyroxGenericWorkout).mockReturnValue(mockWorkout)
@@ -62,9 +73,7 @@ describe('Generic HYROX Workout API Route', () => {
     )
   })
 
-  it('should handle missing exercise count', async () => {
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
+  it('should return 400 for missing exercise count', async () => {
     const request = new Request('http://localhost:3000/api/hyroxgeneric', {
       method: 'POST',
       body: JSON.stringify({
@@ -78,15 +87,12 @@ describe('Generic HYROX Workout API Route', () => {
     const response = await POST(request)
     const data = await response.json()
 
-    expect(response.status).toBe(500)
-    expect(data).toEqual({ error: 'Failed to generate generic HYROX workout' })
-
-    consoleSpy.mockRestore()
+    expect(response.status).toBe(400)
+    expect(data.error).toBe('exerciseCount is required')
+    expect(data.code).toBe('VALIDATION_ERROR')
   })
 
-  it('should handle empty available exercises', async () => {
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
+  it('should return 400 for empty available exercises', async () => {
     const request = new Request('http://localhost:3000/api/hyroxgeneric', {
       method: 'POST',
       body: JSON.stringify({
@@ -100,15 +106,12 @@ describe('Generic HYROX Workout API Route', () => {
     const response = await POST(request)
     const data = await response.json()
 
-    expect(response.status).toBe(500)
-    expect(data).toEqual({ error: 'Failed to generate generic HYROX workout' })
-
-    consoleSpy.mockRestore()
+    expect(response.status).toBe(400)
+    expect(data.error).toBe('availableExercises must contain at least one exercise')
+    expect(data.code).toBe('VALIDATION_ERROR')
   })
 
-  it('should handle invalid JSON payload', async () => {
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
+  it('should return 400 for invalid JSON payload', async () => {
     const request = new Request('http://localhost:3000/api/hyroxgeneric', {
       method: 'POST',
       body: 'invalid json',
@@ -117,13 +120,12 @@ describe('Generic HYROX Workout API Route', () => {
     const response = await POST(request)
     const data = await response.json()
 
-    expect(response.status).toBe(500)
-    expect(data).toEqual({ error: 'Failed to generate generic HYROX workout' })
-
-    consoleSpy.mockRestore()
+    expect(response.status).toBe(400)
+    expect(data.error).toBe('Invalid JSON in request body')
+    expect(data.code).toBe('PARSE_ERROR')
   })
 
-  it('should handle generator errors', async () => {
+  it('should return 500 for generator errors', async () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
 
     vi.mocked(generateHyroxGenericWorkout).mockImplementation(() => {
@@ -144,14 +146,13 @@ describe('Generic HYROX Workout API Route', () => {
     const data = await response.json()
 
     expect(response.status).toBe(500)
-    expect(data).toEqual({ error: 'Failed to generate generic HYROX workout' })
+    expect(data.error).toBe('Failed to generate generic HYROX workout')
+    expect(data.code).toBe('INTERNAL_ERROR')
 
     consoleSpy.mockRestore()
   })
 
-  it('should validate required fields comprehensively', async () => {
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-
+  it('should validate each required field individually', async () => {
     const baseConfig = {
       selectedTimeBox: MOCK_TIME_BOXES[0],
       exerciseCount: 3,
@@ -159,15 +160,14 @@ describe('Generic HYROX Workout API Route', () => {
       includeRunning: false,
     }
 
-    // Test missing each required field
     const fieldsToTest = [
-      'selectedTimeBox',
-      'exerciseCount',
-      'availableExercises',
-      'includeRunning',
+      { field: 'selectedTimeBox', error: 'selectedTimeBox is required' },
+      { field: 'exerciseCount', error: 'exerciseCount is required' },
+      { field: 'availableExercises', error: 'availableExercises is required' },
+      { field: 'includeRunning', error: 'includeRunning is required' },
     ]
 
-    for (const field of fieldsToTest) {
+    for (const { field, error } of fieldsToTest) {
       const config = { ...baseConfig }
       delete config[field as keyof typeof config]
 
@@ -179,10 +179,66 @@ describe('Generic HYROX Workout API Route', () => {
       const response = await POST(request)
       const data = await response.json()
 
-      expect(response.status).toBe(500)
-      expect(data).toEqual({ error: 'Failed to generate generic HYROX workout' })
+      expect(response.status).toBe(400)
+      expect(data.error).toBe(error)
+      expect(data.code).toBe('VALIDATION_ERROR')
     }
+  })
 
-    consoleSpy.mockRestore()
+  it('should return 400 for zero exercise count', async () => {
+    const request = new Request('http://localhost:3000/api/hyroxgeneric', {
+      method: 'POST',
+      body: JSON.stringify({
+        selectedTimeBox: MOCK_TIME_BOXES[0],
+        exerciseCount: 0,
+        availableExercises: MOCK_HYROX_EXERCISES.slice(0, 3),
+        includeRunning: false,
+      }),
+    })
+
+    const response = await POST(request)
+    const data = await response.json()
+
+    expect(response.status).toBe(400)
+    expect(data.error).toBe('exerciseCount must be greater than 0')
+    expect(data.code).toBe('VALIDATION_ERROR')
+  })
+
+  it('should return 400 for non-array availableExercises', async () => {
+    const request = new Request('http://localhost:3000/api/hyroxgeneric', {
+      method: 'POST',
+      body: JSON.stringify({
+        selectedTimeBox: MOCK_TIME_BOXES[0],
+        exerciseCount: 3,
+        availableExercises: 'not an array',
+        includeRunning: false,
+      }),
+    })
+
+    const response = await POST(request)
+    const data = await response.json()
+
+    expect(response.status).toBe(400)
+    expect(data.error).toBe('availableExercises must be an array')
+    expect(data.code).toBe('VALIDATION_ERROR')
+  })
+
+  it('should return 400 for non-number exerciseCount', async () => {
+    const request = new Request('http://localhost:3000/api/hyroxgeneric', {
+      method: 'POST',
+      body: JSON.stringify({
+        selectedTimeBox: MOCK_TIME_BOXES[0],
+        exerciseCount: 'three',
+        availableExercises: MOCK_HYROX_EXERCISES.slice(0, 3),
+        includeRunning: false,
+      }),
+    })
+
+    const response = await POST(request)
+    const data = await response.json()
+
+    expect(response.status).toBe(400)
+    expect(data.error).toBe('exerciseCount must be a valid number')
+    expect(data.code).toBe('VALIDATION_ERROR')
   })
 })

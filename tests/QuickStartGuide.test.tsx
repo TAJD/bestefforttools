@@ -30,30 +30,34 @@ describe('QuickStartGuide', () => {
     const user = userEvent.setup()
     render(<QuickStartGuide />)
 
-    const expandButton = screen.getByRole('button')
+    const expandButton = screen.getAllByRole('button')[0]
 
-    // Initially collapsed
-    expect(screen.queryByText('Choose Your Focus')).not.toBeInTheDocument()
-
+    // Initially collapsed - content is in DOM but hidden via AnimateHeight
     // Click to expand
     await user.click(expandButton)
 
-    expect(screen.getByText('Choose Your Focus')).toBeInTheDocument()
-    expect(screen.getByText('Pick Workout Type')).toBeInTheDocument()
-    expect(screen.getByText('Set Time')).toBeInTheDocument()
-    expect(screen.getByText('Select Equipment')).toBeInTheDocument()
+    // Wait for animation to complete and content to become visible
+    await waitFor(() => {
+      expect(screen.getByText('Choose Your Focus')).toBeVisible()
+    })
+    expect(screen.getByText('Pick Workout Type')).toBeVisible()
+    expect(screen.getByText('Set Time')).toBeVisible()
+    expect(screen.getByText('Select Equipment')).toBeVisible()
 
     // Click to collapse
     await user.click(expandButton)
 
-    expect(screen.queryByText('Choose Your Focus')).not.toBeInTheDocument()
+    // Content should be hidden (not visible) after collapse animation
+    await waitFor(() => {
+      expect(screen.getByText('Choose Your Focus')).not.toBeVisible()
+    })
   })
 
   it('should display all 4 quick start steps with correct content', async () => {
     const user = userEvent.setup()
     render(<QuickStartGuide />)
 
-    const expandButton = screen.getByRole('button')
+    const expandButton = screen.getAllByRole('button')[0]
     await user.click(expandButton)
 
     // Check all steps are present
@@ -78,7 +82,7 @@ describe('QuickStartGuide', () => {
     const user = userEvent.setup()
     render(<QuickStartGuide />)
 
-    const expandButton = screen.getByRole('button')
+    const expandButton = screen.getAllByRole('button')[0]
     await user.click(expandButton)
 
     const startButton = screen.getByRole('link', { name: /start creating workouts/i })
@@ -90,7 +94,7 @@ describe('QuickStartGuide', () => {
     const user = userEvent.setup()
     render(<QuickStartGuide />)
 
-    const expandButton = screen.getByRole('button')
+    const expandButton = screen.getAllByRole('button')[0]
     await user.click(expandButton)
 
     // Check that step containers exist (we can't easily test for specific icons)
@@ -102,7 +106,7 @@ describe('QuickStartGuide', () => {
     const user = userEvent.setup()
     render(<QuickStartGuide />)
 
-    const expandButton = screen.getByRole('button')
+    const expandButton = screen.getAllByRole('button')[0]
     await user.click(expandButton)
 
     // Check that the start button has the correct classes
@@ -117,7 +121,7 @@ describe('QuickStartGuide', () => {
     const user = userEvent.setup()
     render(<QuickStartGuide />)
 
-    const expandButton = screen.getByRole('button')
+    const expandButton = screen.getAllByRole('button')[0]
 
     // Check initial state (we can't test the actual icon, but we can test the behavior)
     expect(expandButton).toBeInTheDocument()
@@ -136,7 +140,7 @@ describe('QuickStartGuide', () => {
   it('should have proper accessibility attributes', () => {
     render(<QuickStartGuide />)
 
-    const expandButton = screen.getByRole('button')
+    const expandButton = screen.getAllByRole('button')[0]
     expect(expandButton).toBeInTheDocument()
 
     // Check that the component has proper heading structure

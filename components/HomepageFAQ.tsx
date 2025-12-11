@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import Link from 'next/link'
+import { AnimateHeight, motion } from '@/components/animations'
 
 interface FAQItem {
   question: string
@@ -76,17 +77,18 @@ export const HomepageFAQ: React.FC = () => {
               aria-expanded={openIndex === index}
             >
               <h3 className="font-semibold text-paynes dark:text-gray-200">{faq.question}</h3>
-              {openIndex === index ? (
-                <ChevronUp className="h-5 w-5 flex-shrink-0 text-paynes dark:text-gray-200" />
-              ) : (
+              <motion.div
+                animate={{ rotate: openIndex === index ? 180 : 0 }}
+                transition={{ duration: 0.2 }}
+              >
                 <ChevronDown className="h-5 w-5 flex-shrink-0 text-paynes dark:text-gray-200" />
-              )}
+              </motion.div>
             </button>
-            {openIndex === index && (
+            <AnimateHeight isOpen={openIndex === index}>
               <div className="border-t border-gray-200 p-4 dark:border-gray-700">
                 <p className="text-gray-700 dark:text-gray-300">{faq.answer}</p>
               </div>
-            )}
+            </AnimateHeight>
           </div>
         ))}
       </div>

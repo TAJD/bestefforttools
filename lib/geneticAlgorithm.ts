@@ -13,6 +13,8 @@ const MAX_GENERATIONS = 200
 const MUTATION_RATE = 0.05
 const TOURNAMENT_SIZE = 3
 const ELITISM_COUNT = 2 // Keep the top N individuals
+const EARLY_STOPPING_GENERATIONS = 20 // Stop if no improvement for this many generations
+const FITNESS_THRESHOLD = 10 // Stop if fitness is below this threshold (within ~10 seconds of target)
 
 /**
  * Calculates the fitness of a given chromosome.
@@ -152,6 +154,8 @@ export function solveWithGeneticAlgorithm(
   }
 
   let bestSolution: Chromosome | null = null
+  let generationsWithoutImprovement = 0
+  let convergedAtGeneration: number | undefined = undefined
 
   // 2. Evolution Loop
   for (let generation = 0; generation < MAX_GENERATIONS; generation++) {
@@ -159,6 +163,20 @@ export function solveWithGeneticAlgorithm(
 
     if (bestSolution === null || population[0].fitness < bestSolution.fitness) {
       bestSolution = population[0]
+      generationsWithoutImprovement = 0
+    } else {
+      generationsWithoutImprovement++
+    }
+
+    // Early stopping: converged if no improvement for EARLY_STOPPING_GENERATIONS
+    // or if fitness is below threshold (good enough solution found)
+    if (generationsWithoutImprovement >= EARLY_STOPPING_GENERATIONS) {
+      convergedAtGeneration = generation
+      break
+    }
+    if (bestSolution && bestSolution.fitness < FITNESS_THRESHOLD) {
+      convergedAtGeneration = generation
+      break
     }
 
     const newPopulation: Chromosome[] = []
@@ -215,5 +233,6 @@ export function solveWithGeneticAlgorithm(
     totalTime: totalTime,
     timeDeviation: Math.abs(totalTime - targetSeconds),
     balanceScore: balanceScore,
+    convergedAtGeneration,
   }
 }

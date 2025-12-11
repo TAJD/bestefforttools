@@ -44,6 +44,7 @@ export interface WorkoutSolution {
   totalTime: number
   timeDeviation: number
   balanceScore: number
+  convergedAtGeneration?: number
 }
 
 export interface DimensionedExercise {
@@ -62,4 +63,6 @@ export type HyroxWorkout = {
   totalTimeRound: number
   exercises: DimensionedExercise[]
   rounds: number
+  restPeriodSeconds: number
+  totalTimeWithRest: number
 }

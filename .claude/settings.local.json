@@ -43,7 +43,11 @@
       "WebFetch(domain:www.yogabasics.com)",
       "WebFetch(domain:www.tummee.com)",
       "Bash(git restore:*)",
-      "Bash(git cherry-pick:*)"
+      "Bash(git cherry-pick:*)",
+      "Bash(npx eslint .)",
+      "Bash(git rm:*)",
+      "Bash(dir C:Userstajdibestefforttoolsapp)",
+      "Bash(tree:*)"
     ],
     "deny": []
   }
