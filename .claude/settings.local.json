@@ -47,7 +47,8 @@
       "Bash(npx eslint .)",
       "Bash(git rm:*)",
       "Bash(dir C:Userstajdibestefforttoolsapp)",
-      "Bash(tree:*)"
+      "Bash(tree:*)",
+      "Bash(pnpm outdated:*)"
     ],
     "deny": []
   }
