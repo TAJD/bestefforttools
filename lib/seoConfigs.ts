@@ -163,6 +163,42 @@ export const seoConfigs = {
     canonicalUrlRelative: '/timer',
   }),
 
+  hyroxAnalyzer: getSEOTags({
+    title: 'HYROX Race Analyzer | Analyze Performance & Simulate Improvements',
+    description:
+      'Analyze your HYROX race performance with real data. Load your HYRESULT, see tier breakdowns, and simulate how improving individual stations affects your ranking.',
+    keywords: [
+      // Primary keywords
+      'HYROX race analyzer',
+      'HYROX performance analysis',
+      'HYROX results analysis',
+      'HYRESULT analyzer',
+      'HYROX time analysis',
+      // Long-tail: Analysis features
+      'analyze HYROX race times',
+      'HYROX percentile calculator',
+      'HYROX ranking calculator',
+      'compare HYROX station times',
+      'HYROX performance breakdown',
+      // Long-tail: Improvement planning
+      'how to improve HYROX time',
+      'HYROX station improvement calculator',
+      'which HYROX station to improve',
+      'HYROX time simulator',
+      'HYROX what if calculator',
+      // Long-tail: Event-specific
+      'HYROX London results analysis',
+      'HYROX doubles analysis tool',
+      'HYROX race data visualization',
+      'HYROX tier breakdown',
+      // Long-tail: Training insights
+      'identify HYROX weaknesses',
+      'HYROX training priority calculator',
+      'HYROX station comparison tool',
+    ],
+    canonicalUrlRelative: '/hyrox-analyzer',
+  }),
+
   coreActivation: getSEOTags({
     title: 'Core Activation Exercises | Daily Core Warmup Generator',
     description:

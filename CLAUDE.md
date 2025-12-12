@@ -68,7 +68,11 @@ pnpm seo:live https://ironvolume.com/blog/work-capacity  # Analyze specific URL
 
 ## Architecture Overview
 
-This is a Next.js 15 fitness app called "Iron Volume" that generates randomized workouts. The architecture follows Next.js App Router patterns with these key components:
+This is a Next.js 15 fitness app called "Iron Volume" that generates randomized workouts. 
+
+Read IMPLEMENTATION_GUIDE.md to understand how files are developed.
+
+The architecture follows Next.js App Router patterns with these key components:
 
 ### Core Workout Generation System
 

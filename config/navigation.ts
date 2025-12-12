@@ -31,6 +31,12 @@ export const navigationItems: NavigationItem[] = [
       'Daily core activation exercises targeting different movement patterns. Get 3 exercises from distinct modalities - choose between exercises or yoga poses.',
   },
   {
+    href: '/hyrox-analyzer',
+    label: 'HYROX Analyzer',
+    description:
+      'Analyze your HYROX race performance. Load HYRESULT data to see tier breakdowns and simulate how improving individual stations affects your ranking.',
+  },
+  {
     href: '/blog',
     label: 'Blog',
     description:

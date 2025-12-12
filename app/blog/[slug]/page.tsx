@@ -8,6 +8,7 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
 import { Calendar, Clock, User, ArrowLeft, Tag } from 'lucide-react'
 import YouTubeEmbed from '@/components/YouTubeEmbed'
+import { HyroxAnalyzer } from '@/components/HyroxAnalyzer'
 import config from '@/config'
 
 const DEFAULT_OG_IMAGE = `${config.appUrl}/dumbell.png`
@@ -192,6 +193,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             }}
             components={{
               YouTubeEmbed,
+              HyroxAnalyzer,
             }}
           />
         </div>
