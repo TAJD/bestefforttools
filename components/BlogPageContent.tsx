@@ -75,7 +75,10 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
             </div>
           </FadeInUp>
         ) : (
-          <StaggerContainerView staggerDelay={0.1} className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerContainerView
+            staggerDelay={0.1}
+            className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+          >
             {posts.map((post) => (
               <StaggerItem key={post.slug}>
                 <HoverLift scale={1.02} y={-8}>

@@ -1,8 +1,16 @@
-import nextPlugin from 'eslint-config-next'
+import nextPlugin from '@next/eslint-plugin-next'
 
 export default [
   {
     ignores: ['.next/**', 'node_modules/**', 'out/**', '.contentlayer/**'],
   },
-  ...nextPlugin,
+  {
+    plugins: {
+      '@next/next': nextPlugin,
+    },
+    rules: {
+      ...nextPlugin.configs.recommended.rules,
+      ...nextPlugin.configs['core-web-vitals'].rules,
+    },
+  },
 ]

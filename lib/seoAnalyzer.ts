@@ -171,7 +171,6 @@ function extractImages(content: string): { alt: string; src: string }[] {
   return images
 }
 
- 
 function calculateReadingTime(wordCount: number): number {
   return Math.ceil(wordCount / 200)
 }

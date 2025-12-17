@@ -128,23 +128,23 @@ import { Button, Card, Dialog, Input, Select } from '@/components/ui'
 
 **Available Components:**
 
-| Component | Description |
-|-----------|-------------|
-| `Badge` | Status indicators with variant support |
-| `Button` | Primary action element with variants (default, destructive, outline, secondary, ghost, link) |
-| `Card` | Container with CardHeader, CardTitle, CardDescription, CardContent, CardFooter |
-| `Checkbox` | Toggle input built on Radix UI |
-| `Dialog` | Modal dialogs with DialogTrigger, DialogContent, DialogHeader, DialogFooter |
-| `DropdownMenu` | Contextual menus with full keyboard navigation |
-| `Form` | React Hook Form integration with FormField, FormItem, FormLabel, FormControl, FormMessage |
-| `Input` | Text input field |
-| `Label` | Form label component |
-| `NavigationMenu` | Site navigation with dropdown support |
-| `PageTitle` | Styled page header component |
-| `Select` | Dropdown select with SelectTrigger, SelectContent, SelectItem |
-| `Switch` | Toggle switch input |
-| `Textarea` | Multi-line text input |
-| `Toast/Toaster` | Notification system |
+| Component        | Description                                                                                  |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| `Badge`          | Status indicators with variant support                                                       |
+| `Button`         | Primary action element with variants (default, destructive, outline, secondary, ghost, link) |
+| `Card`           | Container with CardHeader, CardTitle, CardDescription, CardContent, CardFooter               |
+| `Checkbox`       | Toggle input built on Radix UI                                                               |
+| `Dialog`         | Modal dialogs with DialogTrigger, DialogContent, DialogHeader, DialogFooter                  |
+| `DropdownMenu`   | Contextual menus with full keyboard navigation                                               |
+| `Form`           | React Hook Form integration with FormField, FormItem, FormLabel, FormControl, FormMessage    |
+| `Input`          | Text input field                                                                             |
+| `Label`          | Form label component                                                                         |
+| `NavigationMenu` | Site navigation with dropdown support                                                        |
+| `PageTitle`      | Styled page header component                                                                 |
+| `Select`         | Dropdown select with SelectTrigger, SelectContent, SelectItem                                |
+| `Switch`         | Toggle switch input                                                                          |
+| `Textarea`       | Multi-line text input                                                                        |
+| `Toast/Toaster`  | Notification system                                                                          |
 
 **Component Patterns:**
 
