@@ -56,10 +56,7 @@ export const QuickStartGuide: React.FC = () => {
             onClick={() => setIsExpanded(!isExpanded)}
             className="text-green-700 dark:text-green-300"
           >
-            <motion.div
-              animate={{ rotate: isExpanded ? 180 : 0 }}
-              transition={{ duration: 0.2 }}
-            >
+            <motion.div animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: 0.2 }}>
               <ChevronDown className="h-4 w-4" />
             </motion.div>
           </Button>

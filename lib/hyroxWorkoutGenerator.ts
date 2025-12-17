@@ -30,8 +30,7 @@ function getPreviousExercise(currentExerciseId: number): HyroxExercise {
   }
 
   // Circular wrap-around: if at first exercise, return last exercise
-  const previousIndex =
-    (currentIndex - 1 + HYROX_EXERCISES.length) % HYROX_EXERCISES.length
+  const previousIndex = (currentIndex - 1 + HYROX_EXERCISES.length) % HYROX_EXERCISES.length
   return HYROX_EXERCISES[previousIndex]
 }
 
@@ -310,14 +309,13 @@ export function generateHyroxTransitionWorkout(
 
   // Calculate actual total time including primary exercise
   const primaryExerciseTimePerRound = estimatedTimePerPrimaryExercise
-  const totalExerciseTime = optimalSolution.totalTime + primaryExerciseTimePerRound * optimalSolution.rounds
+  const totalExerciseTime =
+    optimalSolution.totalTime + primaryExerciseTimePerRound * optimalSolution.rounds
   const totalTimeMinutes = roundToDecimal(totalExerciseTime / 60)
 
   // Calculate total time including rest periods
   const totalRestSeconds = restPeriodRound * optimalSolution.rounds
-  const totalTimeWithRestMinutes = roundToDecimal(
-    (totalExerciseTime + totalRestSeconds) / 60
-  )
+  const totalTimeWithRestMinutes = roundToDecimal((totalExerciseTime + totalRestSeconds) / 60)
 
   return {
     totalTimeRound: totalTimeMinutes,

@@ -162,12 +162,16 @@ describe('hyroxWorkoutGenerator', () => {
 
     describe('non-strict transitions', () => {
       it('should select random exercises that are not the primary', () => {
-        const workout = generateHyroxTransitionWorkout(validTimeBox, validExercise, 0.5, false, false)
+        const workout = generateHyroxTransitionWorkout(
+          validTimeBox,
+          validExercise,
+          0.5,
+          false,
+          false
+        )
 
         // Should not contain primary exercise twice
-        const primaryCount = workout.exercises.filter(
-          (ex) => ex.name === validExercise.name
-        ).length
+        const primaryCount = workout.exercises.filter((ex) => ex.name === validExercise.name).length
         expect(primaryCount).toBe(1) // Only the primary exercise itself
       })
     })

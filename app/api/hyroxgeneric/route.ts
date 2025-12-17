@@ -1,8 +1,5 @@
 import { NextResponse } from 'next/server'
-import {
-  generateHyroxGenericWorkout,
-  WorkoutValidationError,
-} from '@/lib/hyroxWorkoutGenerator'
+import { generateHyroxGenericWorkout, WorkoutValidationError } from '@/lib/hyroxWorkoutGenerator'
 import { HyroxExercise, TimeBox } from '@/types/hyrox'
 
 interface GenericWorkoutRequest {
@@ -64,10 +61,7 @@ export async function POST(request: Request) {
     // Handle validation errors from the generator
     if (err instanceof WorkoutValidationError) {
       console.error('Validation error in generic HYROX workout generation:', err.message)
-      return NextResponse.json(
-        { error: err.message, code: 'VALIDATION_ERROR' },
-        { status: 400 }
-      )
+      return NextResponse.json({ error: err.message, code: 'VALIDATION_ERROR' }, { status: 400 })
     }
 
     // Handle JSON parsing errors
