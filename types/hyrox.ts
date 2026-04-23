@@ -44,7 +44,10 @@ export interface WorkoutSolution {
   totalTime: number
   timeDeviation: number
   balanceScore: number
+  /** Generation the GA early-stopped at; undefined if it ran to max_generations. */
   convergedAtGeneration?: number
+  /** True when the GA hit an early-stopping criterion; false when it exhausted max_generations. */
+  converged: boolean
 }
 
 export interface DimensionedExercise {

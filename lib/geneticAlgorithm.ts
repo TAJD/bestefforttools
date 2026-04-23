@@ -210,5 +210,6 @@ export function solveWithGeneticAlgorithm(
     timeDeviation: Math.abs(totalTime - targetSeconds),
     balanceScore: calculateBalanceScore(finalBest.multipliers),
     convergedAtGeneration,
+    converged: convergedAtGeneration !== undefined,
   }
 }

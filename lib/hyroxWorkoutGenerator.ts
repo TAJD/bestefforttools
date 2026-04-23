@@ -44,7 +44,10 @@ function getNextExercise(currentExerciseId: number): HyroxExercise {
  * Pick two random non-primary exercises that are NOT the true race-order
  * neighbors of the primary. Used when strict transitions are disabled.
  */
-function pickRandomTransitionPair(primaryId: number): [HyroxExercise, HyroxExercise] {
+function pickRandomTransitionPair(
+  primaryId: number,
+  rng: () => number
+): [HyroxExercise, HyroxExercise] {
   const trueNext = getNextExercise(primaryId)
   const truePrev = getPreviousExercise(primaryId)
   const excluded = new Set([primaryId, trueNext.id, truePrev.id])
@@ -54,14 +57,15 @@ function pickRandomTransitionPair(primaryId: number): [HyroxExercise, HyroxExerc
     throw new WorkoutValidationError('Not enough exercises available for random transitions')
   }
 
-  const shuffled = fisherYatesShuffle(pool)
+  const shuffled = fisherYatesShuffle(pool, rng)
   return [shuffled[0], shuffled[1]]
 }
 
 function selectRandomExercises(
   exercises: HyroxExercise[],
   selectedExerciseId: number,
-  count: number
+  count: number,
+  rng: () => number
 ): HyroxExercise[] {
   if (!exercises || exercises.length === 0) {
     throw new WorkoutValidationError('No exercises provided for selection')
@@ -78,19 +82,19 @@ function selectRandomExercises(
   }
 
   const actualCount = Math.min(count, availableExercises.length)
-  return fisherYatesShuffle(availableExercises).slice(0, actualCount)
+  return fisherYatesShuffle(availableExercises, rng).slice(0, actualCount)
 }
 
 function timePerDistance(exercise: HyroxExercise): number {
   return exercise.timePerStandardMeasure / exercise.standardMeasure
 }
 
-function generateRestPeriod(): number {
+function generateRestPeriod(rng: () => number): number {
   const minRest = 30
   const maxRest = 120
   const increment = 15
   const steps = (maxRest - minRest) / increment
-  return minRest + Math.floor(Math.random() * (steps + 1)) * increment
+  return minRest + Math.floor(rng() * (steps + 1)) * increment
 }
 
 function dimensionWorkout(exercise: HyroxExercise, multiplier: number): DimensionedExercise {
@@ -124,12 +128,18 @@ export function generateHyroxGenericWorkout(
   selectedTimeBox: TimeBox,
   exerciseCount: number,
   availableExercises: HyroxExercise[],
-  running: boolean
+  running: boolean,
+  rng: () => number = Math.random
 ): HyroxWorkout {
   validateGenericWorkoutParams(selectedTimeBox, exerciseCount, availableExercises)
 
-  const restPeriodRound = generateRestPeriod()
-  const selectedExercises = selectRandomExercises(availableExercises, -1, exerciseCount)
+  const restPeriodRound = generateRestPeriod(rng)
+  // If the caller asked for running, exclude it from the selectable pool so we
+  // don't end up with Running listed twice.
+  const pool = running
+    ? availableExercises.filter((ex) => ex.id !== RUNNING_EXERCISE.id)
+    : availableExercises
+  const selectedExercises = selectRandomExercises(pool, -1, exerciseCount, rng)
   const workoutExercises = running ? [...selectedExercises, RUNNING_EXERCISE] : selectedExercises
 
   // Target time includes rest — pass rest as fixed seconds per round so the GA
@@ -138,7 +148,8 @@ export function generateHyroxGenericWorkout(
     workoutExercises,
     selectedTimeBox.value,
     restPeriodRound,
-    selectedTimeBox.max_rounds
+    selectedTimeBox.max_rounds,
+    { rng }
   )
 
   const dimensionedExercises = workoutExercises.map((ex, i) =>
@@ -184,11 +195,12 @@ export function generateHyroxTransitionWorkout(
   selectedHyroxExercise: HyroxExercise,
   percentageRaceDistance: number,
   running: boolean,
-  strictTransitions: boolean = true
+  strictTransitions: boolean = true,
+  rng: () => number = Math.random
 ): HyroxWorkout {
   validateTransitionWorkoutParams(selectedTimeBox, selectedHyroxExercise, percentageRaceDistance)
 
-  const restPeriodRound = generateRestPeriod()
+  const restPeriodRound = generateRestPeriod(rng)
 
   const primaryExerciseTimePerRound =
     timePerDistance(selectedHyroxExercise) *
@@ -197,7 +209,7 @@ export function generateHyroxTransitionWorkout(
 
   const [prevExercise, nextExercise] = strictTransitions
     ? [getPreviousExercise(selectedHyroxExercise.id), getNextExercise(selectedHyroxExercise.id)]
-    : pickRandomTransitionPair(selectedHyroxExercise.id)
+    : pickRandomTransitionPair(selectedHyroxExercise.id, rng)
 
   const workoutExercises = running
     ? [prevExercise, nextExercise, RUNNING_EXERCISE]
@@ -211,7 +223,8 @@ export function generateHyroxTransitionWorkout(
     workoutExercises,
     selectedTimeBox.value,
     fixedSecondsPerRound,
-    selectedTimeBox.max_rounds
+    selectedTimeBox.max_rounds,
+    { rng }
   )
 
   const primaryExercise = dimensionWorkout(
