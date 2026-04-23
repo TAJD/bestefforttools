@@ -1,84 +1,89 @@
 import { HyroxExercise, WorkoutSolution } from '../types/hyrox'
 
-// Represents a single workout solution in the population
 interface Chromosome {
   rounds: number
   multipliers: number[]
   fitness: number
 }
 
-// --- GA Parameters ---
-const POPULATION_SIZE = 100
-const MAX_GENERATIONS = 200
-const MUTATION_RATE = 0.05
-const TOURNAMENT_SIZE = 3
-const ELITISM_COUNT = 2 // Keep the top N individuals
-const EARLY_STOPPING_GENERATIONS = 20 // Stop if no improvement for this many generations
-const FITNESS_THRESHOLD = 10 // Stop if fitness is below this threshold (within ~10 seconds of target)
+export interface GAConfig {
+  populationSize: number
+  maxGenerations: number
+  mutationRate: number
+  tournamentSize: number
+  elitismCount: number
+  earlyStoppingGenerations: number
+  fitnessThreshold: number
+  timeDeviationWeight: number
+  balanceScoreWeight: number
+  rng: () => number
+}
 
-/**
- * Calculates the fitness of a given chromosome.
- * A lower fitness score is better.
- */
+export const DEFAULT_GA_CONFIG: GAConfig = {
+  populationSize: 100,
+  maxGenerations: 200,
+  mutationRate: 0.05,
+  tournamentSize: 3,
+  elitismCount: 2,
+  earlyStoppingGenerations: 20,
+  fitnessThreshold: 10,
+  timeDeviationWeight: 1.0,
+  balanceScoreWeight: 0.5,
+  rng: () => Math.random(),
+}
+
+function timePerDistance(exercise: HyroxExercise): number {
+  return exercise.timePerStandardMeasure / exercise.standardMeasure
+}
+
+function calculateRoundTime(
+  exercises: HyroxExercise[],
+  multipliers: number[],
+  fixedSecondsPerRound: number
+): number {
+  return (
+    fixedSecondsPerRound +
+    exercises.reduce(
+      (acc, exercise, i) =>
+        acc + timePerDistance(exercise) * exercise.standardMeasure * multipliers[i],
+      0
+    )
+  )
+}
+
+function calculateBalanceScore(multipliers: number[]): number {
+  const avg = multipliers.reduce((a, b) => a + b, 0) / multipliers.length
+  return multipliers.reduce((acc, m) => acc + Math.abs(m - avg), 0)
+}
+
 function calculateFitness(
   chromosome: Omit<Chromosome, 'fitness'>,
   exercises: HyroxExercise[],
   targetSeconds: number,
-  estimatedTimePerPrimaryExercise: number
+  fixedSecondsPerRound: number,
+  config: GAConfig
 ): number {
   const { rounds, multipliers } = chromosome
-
-  const timePerDistance = (exercise: HyroxExercise): number =>
-    exercise.timePerStandardMeasure / exercise.standardMeasure
-
-  const calculateRoundTime = (): number => {
-    return (
-      estimatedTimePerPrimaryExercise +
-      exercises.reduce((acc, exercise, i) => {
-        return acc + timePerDistance(exercise) * exercise.standardMeasure * multipliers[i]
-      }, 0)
-    )
-  }
-
-  const calculateBalanceScore = (): number => {
-    const avg = multipliers.reduce((a, b) => a + b, 0) / multipliers.length
-    return multipliers.reduce((acc, m) => acc + Math.abs(m - avg), 0)
-  }
-
-  const roundTime = calculateRoundTime()
-  const totalTime = roundTime * rounds
+  const totalTime = calculateRoundTime(exercises, multipliers, fixedSecondsPerRound) * rounds
   const timeDeviation = Math.abs(totalTime - targetSeconds)
-  const balanceScore = calculateBalanceScore()
-
-  // Weighted fitness function - weights can be tuned
-  const timeDeviationWeight = 1.0
-  const balanceScoreWeight = 0.5
-
-  return timeDeviation * timeDeviationWeight + balanceScore * balanceScoreWeight
+  const balanceScore = calculateBalanceScore(multipliers)
+  return timeDeviation * config.timeDeviationWeight + balanceScore * config.balanceScoreWeight
 }
 
-/**
- * Creates a single random chromosome.
- */
 function createRandomChromosome(
   exercises: HyroxExercise[],
-  maxRounds: number
+  maxRounds: number,
+  rng: () => number
 ): Omit<Chromosome, 'fitness'> {
-  const rounds = Math.floor(Math.random() * maxRounds) + 1
-  const multipliers = exercises.map((exercise) => {
-    return Math.floor(Math.random() * exercise.upperLimit) + 1
-  })
+  const rounds = Math.floor(rng() * maxRounds) + 1
+  const multipliers = exercises.map((exercise) => Math.floor(rng() * exercise.upperLimit) + 1)
   return { rounds, multipliers }
 }
 
-/**
- * Selects a parent from the population using tournament selection.
- */
-function tournamentSelection(population: Chromosome[]): Chromosome {
+function tournamentSelection(population: Chromosome[], config: GAConfig): Chromosome {
   let best: Chromosome | null = null
-  for (let i = 0; i < TOURNAMENT_SIZE; i++) {
-    const randomIndex = Math.floor(Math.random() * population.length)
-    const individual = population[randomIndex]
+  for (let i = 0; i < config.tournamentSize; i++) {
+    const individual = population[Math.floor(config.rng() * population.length)]
     if (best === null || individual.fitness < best.fitness) {
       best = individual
     }
@@ -86,79 +91,73 @@ function tournamentSelection(population: Chromosome[]): Chromosome {
   return best!
 }
 
-/**
- * Creates a new child chromosome by crossing over two parents.
- */
-function crossover(parent1: Chromosome, parent2: Chromosome): Omit<Chromosome, 'fitness'> {
-  const crossoverPoint = Math.floor(Math.random() * parent1.multipliers.length)
+function crossover(
+  parent1: Chromosome,
+  parent2: Chromosome,
+  rng: () => number
+): Omit<Chromosome, 'fitness'> {
+  const crossoverPoint = Math.floor(rng() * parent1.multipliers.length)
   const childMultipliers = [
     ...parent1.multipliers.slice(0, crossoverPoint),
     ...parent2.multipliers.slice(crossoverPoint),
   ]
-
-  // Inherit rounds from one parent randomly
-  const childRounds = Math.random() < 0.5 ? parent1.rounds : parent2.rounds
-
-  return {
-    rounds: childRounds,
-    multipliers: childMultipliers,
-  }
+  const childRounds = rng() < 0.5 ? parent1.rounds : parent2.rounds
+  return { rounds: childRounds, multipliers: childMultipliers }
 }
 
-/**
- * Mutates a chromosome by randomly changing its genes.
- */
 function mutate(
   chromosome: Omit<Chromosome, 'fitness'>,
   exercises: HyroxExercise[],
-  maxRounds: number
+  maxRounds: number,
+  config: GAConfig
 ): Omit<Chromosome, 'fitness'> {
-  let { rounds, multipliers } = chromosome
-
-  if (Math.random() < MUTATION_RATE) {
-    rounds = Math.floor(Math.random() * maxRounds) + 1
+  const { rng, mutationRate } = config
+  let { rounds } = chromosome
+  if (rng() < mutationRate) {
+    rounds = Math.floor(rng() * maxRounds) + 1
   }
-
-  multipliers = multipliers.map((multiplier, i) => {
-    if (Math.random() < MUTATION_RATE) {
-      return Math.floor(Math.random() * exercises[i].upperLimit) + 1
-    }
-    return multiplier
-  })
-
+  const multipliers = chromosome.multipliers.map((m, i) =>
+    rng() < mutationRate ? Math.floor(rng() * exercises[i].upperLimit) + 1 : m
+  )
   return { rounds, multipliers }
 }
 
 /**
- * The main function to run the genetic algorithm.
+ * Run the genetic algorithm to find a workout matching the target time.
+ *
+ * @param fixedSecondsPerRound Constant seconds added to every round (e.g. rest
+ *   period, primary exercise time). The GA optimizes exercise multipliers and
+ *   round count so that `(fixedSecondsPerRound + variableExerciseTime) * rounds`
+ *   approaches `targetTimeMinutes * 60`.
  */
 export function solveWithGeneticAlgorithm(
   exercises: HyroxExercise[],
   targetTimeMinutes: number,
-  estimatedTimePerPrimaryExercise: number,
-  maxRounds: number
+  fixedSecondsPerRound: number,
+  maxRounds: number,
+  configOverrides: Partial<GAConfig> = {}
 ): WorkoutSolution {
+  const config: GAConfig = { ...DEFAULT_GA_CONFIG, ...configOverrides }
   const targetSeconds = targetTimeMinutes * 60
 
-  // 1. Initialization
   let population: Chromosome[] = []
-  for (let i = 0; i < POPULATION_SIZE; i++) {
-    const individual = createRandomChromosome(exercises, maxRounds)
+  for (let i = 0; i < config.populationSize; i++) {
+    const individual = createRandomChromosome(exercises, maxRounds, config.rng)
     const fitness = calculateFitness(
       individual,
       exercises,
       targetSeconds,
-      estimatedTimePerPrimaryExercise
+      fixedSecondsPerRound,
+      config
     )
     population.push({ ...individual, fitness })
   }
 
   let bestSolution: Chromosome | null = null
   let generationsWithoutImprovement = 0
-  let convergedAtGeneration: number | undefined = undefined
+  let convergedAtGeneration: number | undefined
 
-  // 2. Evolution Loop
-  for (let generation = 0; generation < MAX_GENERATIONS; generation++) {
+  for (let generation = 0; generation < config.maxGenerations; generation++) {
     population.sort((a, b) => a.fitness - b.fitness)
 
     if (bestSolution === null || population[0].fitness < bestSolution.fitness) {
@@ -168,41 +167,31 @@ export function solveWithGeneticAlgorithm(
       generationsWithoutImprovement++
     }
 
-    // Early stopping: converged if no improvement for EARLY_STOPPING_GENERATIONS
-    // or if fitness is below threshold (good enough solution found)
-    if (generationsWithoutImprovement >= EARLY_STOPPING_GENERATIONS) {
+    if (generationsWithoutImprovement >= config.earlyStoppingGenerations) {
       convergedAtGeneration = generation
       break
     }
-    if (bestSolution && bestSolution.fitness < FITNESS_THRESHOLD) {
+    if (bestSolution.fitness < config.fitnessThreshold) {
       convergedAtGeneration = generation
       break
     }
 
     const newPopulation: Chromosome[] = []
-
-    // Elitism: carry over the best individuals
-    for (let i = 0; i < ELITISM_COUNT; i++) {
+    for (let i = 0; i < config.elitismCount; i++) {
       newPopulation.push(population[i])
     }
 
-    // Create the rest of the new population
-    while (newPopulation.length < POPULATION_SIZE) {
-      // 3. Selection
-      const parent1 = tournamentSelection(population)
-      const parent2 = tournamentSelection(population)
-
-      // 4. Crossover
-      let child = crossover(parent1, parent2)
-
-      // 5. Mutation
-      child = mutate(child, exercises, maxRounds)
-
+    while (newPopulation.length < config.populationSize) {
+      const parent1 = tournamentSelection(population, config)
+      const parent2 = tournamentSelection(population, config)
+      let child = crossover(parent1, parent2, config.rng)
+      child = mutate(child, exercises, maxRounds, config)
       const fitness = calculateFitness(
         child,
         exercises,
         targetSeconds,
-        estimatedTimePerPrimaryExercise
+        fixedSecondsPerRound,
+        config
       )
       newPopulation.push({ ...child, fitness })
     }
@@ -210,29 +199,16 @@ export function solveWithGeneticAlgorithm(
     population = newPopulation
   }
 
-  // Return the best solution found
   const finalBest = population.sort((a, b) => a.fitness - b.fitness)[0]
-
-  // Convert the best chromosome back to a WorkoutSolution
-  const timePerDistance = (exercise: HyroxExercise): number =>
-    exercise.timePerStandardMeasure / exercise.standardMeasure
-  const roundTime =
-    estimatedTimePerPrimaryExercise +
-    exercises.reduce((acc, exercise, i) => {
-      return acc + timePerDistance(exercise) * exercise.standardMeasure * finalBest.multipliers[i]
-    }, 0)
-  const totalTime = roundTime * finalBest.rounds
-
-  // Calculate the actual balance score
-  const avg = finalBest.multipliers.reduce((a, b) => a + b, 0) / finalBest.multipliers.length
-  const balanceScore = finalBest.multipliers.reduce((acc, m) => acc + Math.abs(m - avg), 0)
+  const totalTime =
+    calculateRoundTime(exercises, finalBest.multipliers, fixedSecondsPerRound) * finalBest.rounds
 
   return {
     rounds: finalBest.rounds,
     multipliers: finalBest.multipliers,
-    totalTime: totalTime,
+    totalTime,
     timeDeviation: Math.abs(totalTime - targetSeconds),
-    balanceScore: balanceScore,
+    balanceScore: calculateBalanceScore(finalBest.multipliers),
     convergedAtGeneration,
   }
 }
