@@ -134,3 +134,6 @@ Conventions: `cn()` from `@/lib/utils` for className merging; variants via `clas
 - **ESLint 9 flat config**: lint script is `eslint .` (not `next lint`, which was removed in Next 16). Config lives in `eslint.config.mjs`.
 - **Notion feedback route** requires both `NOTION_API_KEY` and `DATABASE_ID` — it will 500 silently-ish without them.
 - **Turbopack dev** is on by default (`next dev --turbopack`); some webpack-only plugins won't apply.
+- **pnpm.overrides don't reach peer-dep auto-installs.** If a vuln is only reached via `peer` edges (check with `pnpm why <pkg>`), the override is silently ignored — add the package as a direct devDependency instead. This is how `esbuild` stays pinned in the tree.
+- **Windows worktree cleanup**: `git worktree remove` and PowerShell `Remove-Item -Recurse -Force` both fail on long `node_modules` paths. Use `cmd //c "rd /s /q <path>"` after `git worktree prune`.
+- **Hyrox engine uses injectable RNG.** `fisherYatesShuffle`, `solveWithGeneticAlgorithm`, and both `generateHyrox*Workout` functions take an optional `rng: () => number = Math.random`. Thread it through new helpers — don't call `Math.random()` directly inside this code path or you break deterministic-test reproducibility.
