@@ -15,10 +15,7 @@ import {
   analyzeAllBlogPosts,
   loadBlogPost,
   getAllBlogSlugs,
-  formatReportAsText,
-  formatSummaryTable,
   type SEOAnalysisReport,
-  type SEOCheckResult,
 } from '../lib/seoAnalyzer'
 
 // ============================================================================

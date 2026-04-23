@@ -130,6 +130,7 @@ export const WorkoutTutorial: React.FC = () => {
               variant="ghost"
               size="sm"
               onClick={handleToggle}
+              aria-label={isExpanded ? 'Collapse tutorial' : 'Expand tutorial'}
               className="text-blue-700 dark:text-blue-300"
             >
               {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -139,6 +140,7 @@ export const WorkoutTutorial: React.FC = () => {
               variant="ghost"
               size="sm"
               onClick={handleDismiss}
+              aria-label="Dismiss tutorial"
               className="text-blue-700 dark:text-blue-300"
             >
               <X className="h-4 w-4" />

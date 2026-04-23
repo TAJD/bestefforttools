@@ -199,7 +199,7 @@ async function fetchPage(url: string): Promise<{
     })
 
     return { html, status: response.status, headers, timing }
-  } catch (error) {
+  } catch {
     return {
       html: '',
       status: 0,

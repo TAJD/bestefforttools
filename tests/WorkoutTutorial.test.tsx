@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { WorkoutTutorial } from '@/components/WorkoutTutorial'
 
@@ -14,6 +14,7 @@ const localStorageMock = {
 describe('WorkoutTutorial', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    localStorageMock.getItem.mockReturnValue(null)
 
     // Reset localStorage mock
     Object.defineProperty(window, 'localStorage', {
@@ -83,7 +84,6 @@ describe('WorkoutTutorial', () => {
   })
 
   it('should show "Show Tutorial" button when dismissed', async () => {
-    const user = userEvent.setup()
     localStorageMock.getItem.mockReturnValue('true')
 
     render(<WorkoutTutorial />)
@@ -109,11 +109,9 @@ describe('WorkoutTutorial', () => {
     const user = userEvent.setup()
     render(<WorkoutTutorial />)
 
-    const buttons = screen.getAllByRole('button')
-    const expandButton = buttons.find((button) => button.querySelector('svg[class*="chevron"]'))
-    expect(expandButton).toBeDefined()
+    const expandButton = screen.getByRole('button', { name: /expand tutorial/i })
 
-    await user.click(expandButton!)
+    await user.click(expandButton)
 
     // Check all steps are present
     expect(screen.getByText('Choose Your Focus')).toBeInTheDocument()
@@ -144,11 +142,9 @@ describe('WorkoutTutorial', () => {
     const user = userEvent.setup()
     render(<WorkoutTutorial />)
 
-    const buttons = screen.getAllByRole('button')
-    const expandButton = buttons.find((button) => button.querySelector('svg[class*="chevron"]'))
-    expect(expandButton).toBeDefined()
+    const expandButton = screen.getByRole('button', { name: /expand tutorial/i })
 
-    await user.click(expandButton!)
+    await user.click(expandButton)
 
     expect(screen.getByText(/Pro Tip:/)).toBeInTheDocument()
     expect(screen.getByText(/Don't see this tutorial again/)).toBeInTheDocument()
@@ -157,12 +153,8 @@ describe('WorkoutTutorial', () => {
   it('should have proper accessibility attributes', () => {
     render(<WorkoutTutorial />)
 
-    const buttons = screen.getAllByRole('button')
-    const expandButton = buttons.find((button) => button.querySelector('svg[class*="chevron"]'))
-    const dismissButton = buttons.find((button) => button.querySelector('svg[class*="x"]'))
-
-    expect(expandButton).toBeDefined()
-    expect(dismissButton).toBeDefined()
+    expect(screen.getByRole('button', { name: /expand tutorial/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /dismiss tutorial/i })).toBeInTheDocument()
   })
 
   it('should handle localStorage errors gracefully', () => {

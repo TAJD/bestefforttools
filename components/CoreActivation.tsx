@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
 import { ExternalLink, RefreshCw } from 'lucide-react'
-import { CoreExercise, ExerciseType } from '@/types/coreActivation'
+import { ExerciseType } from '@/types/coreActivation'
 import {
   generateDailyCoreActivation,
   generateRandomCoreActivation,

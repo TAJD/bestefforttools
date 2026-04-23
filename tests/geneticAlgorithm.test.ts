@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { solveWithGeneticAlgorithm } from '../lib/geneticAlgorithm'
-import { HyroxExercise, WorkoutSolution } from '../types/hyrox'
+import { HyroxExercise } from '../types/hyrox'
 import { HYROX_EXERCISES } from '../lib/hyroxExerciseData'
 
 // Mock the random function to make tests deterministic

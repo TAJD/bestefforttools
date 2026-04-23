@@ -48,7 +48,11 @@
       "Bash(git rm:*)",
       "Bash(dir C:Userstajdibestefforttoolsapp)",
       "Bash(tree:*)",
-      "Bash(pnpm outdated:*)"
+      "Bash(pnpm outdated:*)",
+      "Bash(npx next --version)",
+      "Bash(npx next lint:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(rtk git *)"
     ],
     "deny": []
   }

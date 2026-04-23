@@ -185,12 +185,6 @@ export function generateHyroxGenericWorkout(
   // Select random exercises from available pool
   const selectedExercises = selectRandomExercises(availableExercises, -1, exerciseCount)
 
-  // Calculate estimated time per exercise (average across all exercises)
-  const averageTimePerExercise =
-    selectedExercises.reduce((acc, exercise) => {
-      return acc + timePerDistance(exercise) * exercise.standardMeasure
-    }, 0) / selectedExercises.length
-
   const initialExercises = running
     ? [...selectedExercises.map((exercise) => ({ exercise })), { exercise: RUNNING_EXERCISE }]
     : selectedExercises.map((exercise) => ({ exercise }))

@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { Calendar, Clock, Tag } from 'lucide-react'
 import {
@@ -85,9 +86,11 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                   <article className="h-full overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md transition-shadow hover:shadow-xl dark:border-gray-700 dark:bg-gray-800">
                     {post.image && (
                       <div className="aspect-video bg-gray-200 dark:bg-gray-700">
-                        <img
+                        <Image
                           src={post.image}
                           alt={post.title}
+                          width={800}
+                          height={450}
                           className="h-full w-full object-cover"
                         />
                       </div>

@@ -171,10 +171,6 @@ function extractImages(content: string): { alt: string; src: string }[] {
   return images
 }
 
-function calculateReadingTime(wordCount: number): number {
-  return Math.ceil(wordCount / 200)
-}
-
 function getSentences(text: string): string[] {
   return text
     .replace(/[#*_`\[\]()]/g, '')

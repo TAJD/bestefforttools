@@ -6,11 +6,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `pnpm dev` - Run development server with Turbopack
 - `pnpm build` - Build production application
-- `pnpm lint` - Run ESLint
-- `pnpm format` - Format code with Prettier
+- `pnpm start` - Serve the production build
+- `pnpm lint` - Run ESLint (flat config in `eslint.config.mjs`)
+- `pnpm format` / `pnpm format:check` - Write / check Prettier formatting
 - `pnpm test` - Run tests with Vitest
 - `pnpm test:cov` - Run tests with coverage
-- `pnpm check` - Run all checks (lint, test, build) sequentially
+- `pnpm check` - lint + format:check + test + build
+
+## Environment
+
+- `NOTION_API_KEY` - Notion integration token for feedback submissions (`app/api/feedback/route.ts`)
+- `DATABASE_ID` - Notion database id that receives feedback rows
 
 ## SEO Analysis Tools
 
@@ -68,7 +74,7 @@ pnpm seo:live https://ironvolume.com/blog/work-capacity  # Analyze specific URL
 
 ## Architecture Overview
 
-This is a Next.js 15 fitness app called "Iron Volume" that generates randomized workouts. The architecture follows Next.js App Router patterns with these key components:
+This is a Next.js 16 fitness app (React 19) called "Iron Volume" that generates randomized workouts. The architecture follows Next.js App Router patterns with these key components:
 
 ### Core Workout Generation System
 
@@ -93,22 +99,17 @@ This is a Next.js 15 fitness app called "Iron Volume" that generates randomized 
 
 ### Additional Features
 
-- **Deck of Cards**: Alternative workout generator (`components/DeckOfCardsWorkoutGenerator.tsx`) using card-based exercise selection
-- **Feedback System**: User feedback collection via `/api/feedback/route.ts` with Notion integration
-- **SEO Optimization**: Comprehensive SEO system with structured data (`lib/structuredData.ts`), page-specific configs (`lib/seoConfigs.ts`), and utilities (`lib/seo.ts`)
-- **Interactive Tutorial System**: Multi-step guided tours (`components/InteractiveTutorial.tsx`) with progress tracking and localStorage integration
-- **Help System**: Context-sensitive help tooltips (`components/HelpTooltip.tsx`) with click-to-pin functionality
-- **Quick Start Guide**: Collapsible educational content (`components/QuickStartGuide.tsx`) for new users
+- **Deck of Cards**: Alternative workout generator (`components/DeckOfCardsWorkoutGenerator.tsx`)
+- **Feedback System**: `/api/feedback/route.ts` writes to Notion (see Environment)
+- **Tutorial / Help**: `components/InteractiveTutorial.tsx`, `HelpTooltip.tsx`, `QuickStartGuide.tsx` — progress persisted in localStorage
 
 ### Technical Stack
 
-- **Frontend**: Next.js 15 with App Router, React 19, TypeScript
-- **Styling**: Tailwind CSS with custom color palette, shadcn/ui components
-- **Theme System**: Complete dark/light mode implementation with next-themes and system preference detection
-- **Forms**: React Hook Form with Zod validation, enhanced with `FormFieldHelper.tsx`
-- **Testing**: Vitest with React Testing Library, comprehensive test coverage including API routes
-- **Fonts**: Custom Optima font family loaded via next/font
-- **Optimization**: Genetic algorithms for advanced workout generation and balancing
+- Next.js 16 (App Router, Turbopack) + React 19 + TypeScript
+- Tailwind CSS + shadcn/ui (Radix primitives)
+- next-themes for dark/light/system mode
+- React Hook Form + Zod
+- Vitest + React Testing Library + jsdom
 
 ### Key Configuration
 
@@ -120,37 +121,16 @@ This is a Next.js 15 fitness app called "Iron Volume" that generates randomized 
 
 ### UI Component Library
 
-The project uses shadcn/ui components with Radix UI primitives. All UI components are located in `components/ui/` and can be imported from a single barrel export:
+shadcn/ui components live in `components/ui/` with a barrel export at `components/ui/index.ts`:
 
 ```typescript
 import { Button, Card, Dialog, Input, Select } from '@/components/ui'
 ```
 
-**Available Components:**
+Conventions: `cn()` from `@/lib/utils` for className merging; variants via `class-variance-authority`; most components use `React.forwardRef`.
 
-| Component        | Description                                                                                  |
-| ---------------- | -------------------------------------------------------------------------------------------- |
-| `Badge`          | Status indicators with variant support                                                       |
-| `Button`         | Primary action element with variants (default, destructive, outline, secondary, ghost, link) |
-| `Card`           | Container with CardHeader, CardTitle, CardDescription, CardContent, CardFooter               |
-| `Checkbox`       | Toggle input built on Radix UI                                                               |
-| `Dialog`         | Modal dialogs with DialogTrigger, DialogContent, DialogHeader, DialogFooter                  |
-| `DropdownMenu`   | Contextual menus with full keyboard navigation                                               |
-| `Form`           | React Hook Form integration with FormField, FormItem, FormLabel, FormControl, FormMessage    |
-| `Input`          | Text input field                                                                             |
-| `Label`          | Form label component                                                                         |
-| `NavigationMenu` | Site navigation with dropdown support                                                        |
-| `PageTitle`      | Styled page header component                                                                 |
-| `Select`         | Dropdown select with SelectTrigger, SelectContent, SelectItem                                |
-| `Switch`         | Toggle switch input                                                                          |
-| `Textarea`       | Multi-line text input                                                                        |
-| `Toast/Toaster`  | Notification system                                                                          |
+## Gotchas
 
-**Component Patterns:**
-
-- All components use `cn()` utility from `@/lib/utils` for className merging
-- Components support `className` prop for customization
-- Most components use `React.forwardRef` for ref forwarding
-- Variants are defined using `class-variance-authority` (cva)
-
-The app emphasizes responsive design and provides three distinct workout generation modes: standard workouts, HYROX training (with both transition and generic modes), and deck-of-cards style workouts. Advanced features include genetic algorithm optimization, comprehensive tutorial systems, and extensive SEO infrastructure for content marketing.
+- **ESLint 9 flat config**: lint script is `eslint .` (not `next lint`, which was removed in Next 16). Config lives in `eslint.config.mjs`.
+- **Notion feedback route** requires both `NOTION_API_KEY` and `DATABASE_ID` — it will 500 silently-ish without them.
+- **Turbopack dev** is on by default (`next dev --turbopack`); some webpack-only plugins won't apply.

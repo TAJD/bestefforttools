@@ -1,67 +1,37 @@
-import { Client } from '@notionhq/client'
 import { NextResponse } from 'next/server'
+import { z } from 'zod'
+import { getFeedbackDatabaseId, getNotionClient } from '@/lib/notion'
 
-const notion = new Client({
-  auth: process.env.NOTION_API_KEY,
+const feedbackSchema = z.object({
+  name: z.string().min(1).max(200),
+  email: z.string().email().max(320),
+  feedback: z.string().min(1).max(5000),
 })
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json()
-    const { name, email, feedback } = body
+  const parsed = feedbackSchema.safeParse(await request.json().catch(() => null))
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: 'Invalid request', issues: parsed.error.flatten() },
+      { status: 400 }
+    )
+  }
+  const { name, email, feedback } = parsed.data
 
-    // Validate request data
-    if (!name || !email || !feedback) {
-      console.error('Missing required fields:', {
-        name: !!name,
-        email: !!email,
-        feedback: !!feedback,
-      })
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
-    }
+  try {
+    const notion = getNotionClient()
     const response = await notion.pages.create({
-      parent: {
-        database_id: process.env.DATABASE_ID!,
-      },
+      parent: { database_id: getFeedbackDatabaseId() },
       properties: {
-        Name: {
-          title: [
-            {
-              text: {
-                content: name,
-              },
-            },
-          ],
-        },
-        Email: {
-          email: email,
-        },
+        Name: { title: [{ text: { content: name } }] },
+        Email: { email },
         Feedback: {
           type: 'rich_text',
-          rich_text: [
-            {
-              type: 'text',
-              text: {
-                content: feedback,
-              },
-            },
-          ],
+          rich_text: [{ type: 'text', text: { content: feedback } }],
         },
-        Status: {
-          status: {
-            name: 'New',
-          },
-        },
-        Date: {
-          date: {
-            start: new Date().toISOString(),
-          },
-        },
-        Application: {
-          select: {
-            name: 'BET',
-          },
-        },
+        Status: { status: { name: 'New' } },
+        Date: { date: { start: new Date().toISOString() } },
+        Application: { select: { name: 'BET' } },
       },
     })
 
@@ -71,25 +41,11 @@ export async function POST(request: Request) {
       message: 'Feedback submitted successfully',
     })
   } catch (error) {
-    console.error('Detailed error in feedback submission:', {
-      error:
-        error instanceof Error
-          ? {
-              message: error.message,
-              stack: error.stack,
-              name: error.name,
-            }
-          : error,
-      notionKey: process.env.NOTION_API_KEY?.slice(0, 4) + '...',
-      databaseId: process.env.DATABASE_ID,
+    console.error('Feedback submission failed:', {
+      message: error instanceof Error ? error.message : 'Unknown error',
+      name: error instanceof Error ? error.name : undefined,
     })
 
-    return NextResponse.json(
-      {
-        error: 'Failed to submit feedback',
-        details: error instanceof Error ? error.message : 'Unknown error',
-      },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to submit feedback' }, { status: 500 })
   }
 }

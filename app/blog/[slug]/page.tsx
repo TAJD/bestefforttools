@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import Image from 'next/image'
 import Link from 'next/link'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
@@ -176,7 +177,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {/* Featured Image */}
         {post.image && (
           <div className="mb-10 overflow-hidden rounded-lg">
-            <img src={post.image} alt={post.title} className="h-auto w-full" />
+            <Image
+              src={post.image}
+              alt={post.title}
+              width={1200}
+              height={630}
+              className="h-auto w-full"
+              priority
+            />
           </div>
         )}
 

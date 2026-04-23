@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPostsByCategory, getAllCategories } from '@/lib/blog'
@@ -83,7 +84,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             >
               {post.image && (
                 <div className="aspect-video bg-gray-200 dark:bg-gray-700">
-                  <img src={post.image} alt={post.title} className="h-full w-full object-cover" />
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    width={800}
+                    height={450}
+                    className="h-full w-full object-cover"
+                  />
                 </div>
               )}
 

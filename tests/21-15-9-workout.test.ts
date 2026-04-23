@@ -104,10 +104,6 @@ describe('21-15-9 Workout Generation', () => {
     expect(workout1.rounds).toBe(workout2.rounds)
     expect(workout1.rounds).toBe(3)
 
-    // Might have different exercises (randomization)
-    const exercises1 = workout1.movements.map((m) => m.exercise.name).sort()
-    const exercises2 = workout2.movements.map((m) => m.exercise.name).sort()
-
     // At least the structure should be consistent
     expect(workout1.movements.length).toBeGreaterThanOrEqual(2)
     expect(workout2.movements.length).toBeGreaterThanOrEqual(2)

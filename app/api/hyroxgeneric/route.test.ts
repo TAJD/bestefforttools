@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { POST } from './route'
-import { generateHyroxGenericWorkout, WorkoutValidationError } from '@/lib/hyroxWorkoutGenerator'
+import { generateHyroxGenericWorkout } from '@/lib/hyroxWorkoutGenerator'
 import { MOCK_HYROX_EXERCISES, MOCK_TIME_BOXES } from '../../../tests/mocks/exerciseData'
 
 // Mock the workout generator
