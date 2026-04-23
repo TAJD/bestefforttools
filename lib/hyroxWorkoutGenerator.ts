@@ -4,7 +4,6 @@ import { HYROX_EXERCISES, RUNNING_EXERCISE } from './hyroxExerciseData'
 import { fisherYatesShuffle } from './utils'
 import { solveWithGeneticAlgorithm } from './geneticAlgorithm'
 
-// Validation error class for better error handling
 export class WorkoutValidationError extends Error {
   constructor(message: string) {
     super(message)
@@ -12,98 +11,69 @@ export class WorkoutValidationError extends Error {
   }
 }
 
-// Round to specified decimal places to avoid floating point display issues
 function roundToDecimal(value: number, decimals: number = 1): number {
   const factor = Math.pow(10, decimals)
   return Math.round(value * factor) / factor
 }
 
+function indexOfExercise(id: number): number {
+  const i = HYROX_EXERCISES.findIndex((ex) => ex.id === id)
+  if (i === -1) {
+    throw new WorkoutValidationError(`Exercise with id ${id} not found`)
+  }
+  return i
+}
+
 /**
- * Get the previous exercise in the HYROX race order (with circular wrap-around).
- * For the first exercise (SkiErg), returns the last exercise (Farmers Carry).
+ * Previous exercise in race order, wrapping circularly.
  */
 function getPreviousExercise(currentExerciseId: number): HyroxExercise {
-  const currentIndex = HYROX_EXERCISES.findIndex((ex) => ex.id === currentExerciseId)
-
-  if (currentIndex === -1) {
-    throw new WorkoutValidationError(`Exercise with id ${currentExerciseId} not found`)
-  }
-
-  // Circular wrap-around: if at first exercise, return last exercise
-  const previousIndex = (currentIndex - 1 + HYROX_EXERCISES.length) % HYROX_EXERCISES.length
-  return HYROX_EXERCISES[previousIndex]
+  const i = indexOfExercise(currentExerciseId)
+  return HYROX_EXERCISES[(i - 1 + HYROX_EXERCISES.length) % HYROX_EXERCISES.length]
 }
 
 /**
- * Get the next exercise in the HYROX race order (with circular wrap-around).
- * For the last exercise (Farmers Carry), returns the first exercise (SkiErg).
+ * Next exercise in race order, wrapping circularly.
  */
 function getNextExercise(currentExerciseId: number): HyroxExercise {
-  const currentIndex = HYROX_EXERCISES.findIndex((ex) => ex.id === currentExerciseId)
-
-  if (currentIndex === -1) {
-    throw new WorkoutValidationError(`Exercise with id ${currentExerciseId} not found`)
-  }
-
-  // Circular wrap-around: if at last exercise, return first exercise
-  const nextIndex = (currentIndex + 1) % HYROX_EXERCISES.length
-  return HYROX_EXERCISES[nextIndex]
+  const i = indexOfExercise(currentExerciseId)
+  return HYROX_EXERCISES[(i + 1) % HYROX_EXERCISES.length]
 }
 
 /**
- * Get random previous exercise (excluding current and next).
- * Used when strict transitions are disabled.
+ * Pick two random non-primary exercises that are NOT the true race-order
+ * neighbors of the primary. Used when strict transitions are disabled.
  */
-function getRandomPreviousExercise(currentExerciseId: number): HyroxExercise {
-  const currentIndex = HYROX_EXERCISES.findIndex((ex) => ex.id === currentExerciseId)
-  const nextIndex = (currentIndex + 1) % HYROX_EXERCISES.length
+function pickRandomTransitionPair(
+  primaryId: number,
+  rng: () => number
+): [HyroxExercise, HyroxExercise] {
+  const trueNext = getNextExercise(primaryId)
+  const truePrev = getPreviousExercise(primaryId)
+  const excluded = new Set([primaryId, trueNext.id, truePrev.id])
 
-  // Get all exercises except the current one and the next one
-  const availableExercises = HYROX_EXERCISES.filter(
-    (_, index) => index !== currentIndex && index !== nextIndex
-  )
-
-  if (availableExercises.length === 0) {
-    throw new WorkoutValidationError('No available exercises for random selection')
+  const pool = HYROX_EXERCISES.filter((ex) => !excluded.has(ex.id))
+  if (pool.length < 2) {
+    throw new WorkoutValidationError('Not enough exercises available for random transitions')
   }
 
-  return availableExercises[Math.floor(Math.random() * availableExercises.length)]
-}
-
-/**
- * Get random next exercise (excluding current and previous).
- * Used when strict transitions are disabled.
- */
-function getRandomNextExercise(
-  currentExerciseId: number,
-  previousExerciseId: number
-): HyroxExercise {
-  // Get all exercises except the current one and the previous one
-  const availableExercises = HYROX_EXERCISES.filter(
-    (ex) => ex.id !== currentExerciseId && ex.id !== previousExerciseId
-  )
-
-  if (availableExercises.length === 0) {
-    throw new WorkoutValidationError('No available exercises for random selection')
-  }
-
-  return availableExercises[Math.floor(Math.random() * availableExercises.length)]
+  const shuffled = fisherYatesShuffle(pool, rng)
+  return [shuffled[0], shuffled[1]]
 }
 
 function selectRandomExercises(
   exercises: HyroxExercise[],
   selectedExerciseId: number,
-  count: number
+  count: number,
+  rng: () => number
 ): HyroxExercise[] {
   if (!exercises || exercises.length === 0) {
     throw new WorkoutValidationError('No exercises provided for selection')
   }
-
   if (count <= 0) {
     throw new WorkoutValidationError('Exercise count must be greater than 0')
   }
 
-  // Get all exercises except the selected one (if selectedExerciseId is -1, use all exercises)
   const availableExercises =
     selectedExerciseId === -1 ? exercises : exercises.filter((ex) => ex.id !== selectedExerciseId)
 
@@ -111,48 +81,30 @@ function selectRandomExercises(
     throw new WorkoutValidationError('No available exercises after filtering')
   }
 
-  // Clamp count to available exercises to prevent returning fewer than expected
   const actualCount = Math.min(count, availableExercises.length)
-
-  if (actualCount < count) {
-    console.warn(
-      `Requested ${count} exercises but only ${availableExercises.length} available. Using ${actualCount}.`
-    )
-  }
-
-  // Shuffle the available exercises
-  const shuffled = fisherYatesShuffle(availableExercises)
-
-  // Return the first 'actualCount' exercises
-  return shuffled.slice(0, actualCount)
+  return fisherYatesShuffle(availableExercises, rng).slice(0, actualCount)
 }
 
 function timePerDistance(exercise: HyroxExercise): number {
   return exercise.timePerStandardMeasure / exercise.standardMeasure
 }
 
-function generateRestPeriod(): number {
-  // Generate rest period between 30-120 seconds in increments of 15
+function generateRestPeriod(rng: () => number): number {
   const minRest = 30
   const maxRest = 120
   const increment = 15
   const steps = (maxRest - minRest) / increment
-  return minRest + Math.floor(Math.random() * (steps + 1)) * increment
+  return minRest + Math.floor(rng() * (steps + 1)) * increment
 }
 
 function dimensionWorkout(exercise: HyroxExercise, multiplier: number): DimensionedExercise {
-  const roundedAmount = multiplier * exercise.standardMeasure
-
   return {
     name: exercise.name,
-    amountPerRound: roundedAmount,
+    amountPerRound: multiplier * exercise.standardMeasure,
     unit: exercise.unit,
   }
 }
 
-/**
- * Validates input parameters for generic workout generation.
- */
 function validateGenericWorkoutParams(
   selectedTimeBox: TimeBox | null | undefined,
   exerciseCount: number,
@@ -176,50 +128,47 @@ export function generateHyroxGenericWorkout(
   selectedTimeBox: TimeBox,
   exerciseCount: number,
   availableExercises: HyroxExercise[],
-  running: boolean
+  running: boolean,
+  rng: () => number = Math.random
 ): HyroxWorkout {
-  // Validate inputs
   validateGenericWorkoutParams(selectedTimeBox, exerciseCount, availableExercises)
 
-  const restPeriodRound = generateRestPeriod()
-  // Select random exercises from available pool
-  const selectedExercises = selectRandomExercises(availableExercises, -1, exerciseCount)
+  const restPeriodRound = generateRestPeriod(rng)
+  // If the caller asked for running, exclude it from the selectable pool so we
+  // don't end up with Running listed twice.
+  const pool = running
+    ? availableExercises.filter((ex) => ex.id !== RUNNING_EXERCISE.id)
+    : availableExercises
+  const selectedExercises = selectRandomExercises(pool, -1, exerciseCount, rng)
+  const workoutExercises = running ? [...selectedExercises, RUNNING_EXERCISE] : selectedExercises
 
-  const initialExercises = running
-    ? [...selectedExercises.map((exercise) => ({ exercise })), { exercise: RUNNING_EXERCISE }]
-    : selectedExercises.map((exercise) => ({ exercise }))
-
-  // For generic workouts, we don't have a primary exercise, so we pass rest period only
+  // Target time includes rest — pass rest as fixed seconds per round so the GA
+  // optimizes against the true total.
   const optimalSolution = solveWithGeneticAlgorithm(
-    initialExercises.map(({ exercise }) => exercise),
+    workoutExercises,
     selectedTimeBox.value,
-    restPeriodRound, // Only rest period, no primary exercise time
-    selectedTimeBox.max_rounds
+    restPeriodRound,
+    selectedTimeBox.max_rounds,
+    { rng }
   )
 
-  const dimensionedExercises = initialExercises.map((ex, i) =>
-    dimensionWorkout(ex.exercise, optimalSolution.multipliers[i])
+  const dimensionedExercises = workoutExercises.map((ex, i) =>
+    dimensionWorkout(ex, optimalSolution.multipliers[i])
   )
 
-  // Calculate total time including rest periods
-  const totalTimeMinutes = roundToDecimal(optimalSolution.totalTime / 60)
+  const totalWithRestSeconds = optimalSolution.totalTime
   const totalRestSeconds = restPeriodRound * optimalSolution.rounds
-  const totalTimeWithRestMinutes = roundToDecimal(
-    (optimalSolution.totalTime + totalRestSeconds) / 60
-  )
+  const totalExerciseSeconds = totalWithRestSeconds - totalRestSeconds
 
   return {
-    totalTimeRound: totalTimeMinutes,
+    totalTimeRound: roundToDecimal(totalExerciseSeconds / 60),
     exercises: dimensionedExercises,
     rounds: optimalSolution.rounds,
     restPeriodSeconds: restPeriodRound,
-    totalTimeWithRest: totalTimeWithRestMinutes,
+    totalTimeWithRest: roundToDecimal(totalWithRestSeconds / 60),
   }
 }
 
-/**
- * Validates input parameters for transition workout generation.
- */
 function validateTransitionWorkoutParams(
   selectedTimeBox: TimeBox | null | undefined,
   selectedHyroxExercise: HyroxExercise | null | undefined,
@@ -246,49 +195,36 @@ export function generateHyroxTransitionWorkout(
   selectedHyroxExercise: HyroxExercise,
   percentageRaceDistance: number,
   running: boolean,
-  strictTransitions: boolean = true
+  strictTransitions: boolean = true,
+  rng: () => number = Math.random
 ): HyroxWorkout {
-  // Validate inputs
   validateTransitionWorkoutParams(selectedTimeBox, selectedHyroxExercise, percentageRaceDistance)
 
-  const restPeriodRound = generateRestPeriod()
+  const restPeriodRound = generateRestPeriod(rng)
 
-  // Calculate primary exercise time (this will be added separately, not counted in GA)
-  const estimatedTimePerPrimaryExercise =
+  const primaryExerciseTimePerRound =
     timePerDistance(selectedHyroxExercise) *
     selectedHyroxExercise.competitionDistance *
     percentageRaceDistance
 
-  let selectedExercises: HyroxExercise[]
+  const [prevExercise, nextExercise] = strictTransitions
+    ? [getPreviousExercise(selectedHyroxExercise.id), getNextExercise(selectedHyroxExercise.id)]
+    : pickRandomTransitionPair(selectedHyroxExercise.id, rng)
 
-  if (strictTransitions) {
-    // Use proper circular wrap-around for strict transitions
-    const previousExercise = getPreviousExercise(selectedHyroxExercise.id)
-    const nextExercise = getNextExercise(selectedHyroxExercise.id)
-    selectedExercises = [previousExercise, nextExercise]
-  } else {
-    // Use random exercises for non-strict transitions
-    const previousExercise = getRandomPreviousExercise(selectedHyroxExercise.id)
-    const nextExercise = getRandomNextExercise(selectedHyroxExercise.id, previousExercise.id)
-    selectedExercises = [previousExercise, nextExercise]
-  }
+  const workoutExercises = running
+    ? [prevExercise, nextExercise, RUNNING_EXERCISE]
+    : [prevExercise, nextExercise]
 
-  const initialExercises = running
-    ? [
-        { exercise: selectedExercises[0] },
-        { exercise: selectedExercises[1] },
-        { exercise: RUNNING_EXERCISE },
-      ]
-    : [{ exercise: selectedExercises[0] }, { exercise: selectedExercises[1] }]
+  // Fixed per-round seconds = rest + primary exercise. GA now targets the full
+  // total time, fixing the previous triple-counting of rest in the output.
+  const fixedSecondsPerRound = restPeriodRound + primaryExerciseTimePerRound
 
-  // Pass only the rest period to GA - primary exercise is calculated separately
-  // This fixes the double-counting bug where primary exercise was included in GA
-  // and then added again to the output
   const optimalSolution = solveWithGeneticAlgorithm(
-    initialExercises.map(({ exercise }) => exercise),
+    workoutExercises,
     selectedTimeBox.value,
-    restPeriodRound, // Only rest period, primary exercise handled separately
-    selectedTimeBox.max_rounds
+    fixedSecondsPerRound,
+    selectedTimeBox.max_rounds,
+    { rng }
   )
 
   const primaryExercise = dimensionWorkout(
@@ -297,25 +233,19 @@ export function generateHyroxTransitionWorkout(
       selectedHyroxExercise.standardMeasure
   )
 
-  const dimensionedExercises = initialExercises.map((ex, i) =>
-    dimensionWorkout(ex.exercise, optimalSolution.multipliers[i])
+  const dimensionedExercises = workoutExercises.map((ex, i) =>
+    dimensionWorkout(ex, optimalSolution.multipliers[i])
   )
 
-  // Calculate actual total time including primary exercise
-  const primaryExerciseTimePerRound = estimatedTimePerPrimaryExercise
-  const totalExerciseTime =
-    optimalSolution.totalTime + primaryExerciseTimePerRound * optimalSolution.rounds
-  const totalTimeMinutes = roundToDecimal(totalExerciseTime / 60)
-
-  // Calculate total time including rest periods
+  const totalWithRestSeconds = optimalSolution.totalTime
   const totalRestSeconds = restPeriodRound * optimalSolution.rounds
-  const totalTimeWithRestMinutes = roundToDecimal((totalExerciseTime + totalRestSeconds) / 60)
+  const totalExerciseSeconds = totalWithRestSeconds - totalRestSeconds
 
   return {
-    totalTimeRound: totalTimeMinutes,
+    totalTimeRound: roundToDecimal(totalExerciseSeconds / 60),
     exercises: [primaryExercise, ...dimensionedExercises],
     rounds: optimalSolution.rounds,
     restPeriodSeconds: restPeriodRound,
-    totalTimeWithRest: totalTimeWithRestMinutes,
+    totalTimeWithRest: roundToDecimal(totalWithRestSeconds / 60),
   }
 }
