@@ -34,15 +34,6 @@
     --accent: var(--lime);
     --accent-fg: var(--ink);
     --ring: var(--ink);
-
-    /* Legacy token shims — keep old utilities working while we migrate */
-    --background: 245 242 236;
-    --foreground: 10 10 10;
-    --primary: 10 10 10;
-    --primary-hover: 38 38 38;
-    --accent-hover: 167 204 0;
-    --muted: 234 229 219;
-    --muted-foreground: 107 114 120;
   }
 
   .dark {
@@ -58,14 +49,6 @@
     --accent: var(--lime);
     --accent-fg: var(--ink);
     --ring: var(--lime);
-
-    --background: 10 10 10;
-    --foreground: 245 242 236;
-    --primary: 212 255 0;
-    --primary-hover: 167 204 0;
-    --accent-hover: 167 204 0;
-    --muted: 24 24 24;
-    --muted-foreground: 200 194 182;
   }
 }
 

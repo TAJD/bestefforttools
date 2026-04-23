@@ -2,21 +2,19 @@
 
 import React, { useState } from 'react'
 import { ChevronDown, Play, Target, Timer, Dumbbell } from 'lucide-react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { AnimateHeight, motion } from '@/components/animations'
 
 const quickStartSteps = [
   {
     icon: Target,
-    title: 'Choose Your Focus',
+    title: 'Choose Focus',
     description: 'Select muscle groups or training style',
     example: 'Full Body for compound movements',
   },
   {
     icon: Play,
-    title: 'Pick Workout Type',
+    title: 'Pick Type',
     description: 'WOD, Warm-up, Finisher, or Strength',
     example: 'WOD for high-intensity training',
   },
@@ -38,61 +36,59 @@ export const QuickStartGuide: React.FC = () => {
   const [isExpanded, setIsExpanded] = useState(false)
 
   return (
-    <Card className="mb-8 border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-950">
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle className="text-lg text-green-900 dark:text-green-100">
-              Quick Start Guide
-            </CardTitle>
-            <CardDescription className="text-green-700 dark:text-green-300">
-              New here? Get started in 4 simple steps
-            </CardDescription>
+    <div className="border-2 border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
+      <button
+        type="button"
+        onClick={() => setIsExpanded(!isExpanded)}
+        aria-expanded={isExpanded}
+        className="flex w-full items-center justify-between p-6 text-left hover:bg-ink/5 dark:hover:bg-bone/5"
+      >
+        <div>
+          <div className="mb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-lime">
+            / Getting Started
           </div>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => setIsExpanded(!isExpanded)}
-            className="text-green-700 dark:text-green-300"
-          >
-            <motion.div animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: 0.2 }}>
-              <ChevronDown className="h-4 w-4" />
-            </motion.div>
-          </Button>
+          <h3 className="font-display text-2xl tracking-wide text-fg">Quick Start Guide</h3>
+          <p className="mt-1 text-sm text-fg-muted">Four steps from zero to workout.</p>
         </div>
-      </CardHeader>
+        <motion.div animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: 0.2 }}>
+          <ChevronDown className="h-6 w-6 text-fg" />
+        </motion.div>
+      </button>
       <AnimateHeight isOpen={isExpanded}>
-        <CardContent>
-          <div className="grid gap-4 sm:grid-cols-2">
+        <div className="border-t-2 border-ink p-6 dark:border-bone">
+          <div className="grid gap-0 border-2 border-ink dark:border-bone sm:grid-cols-2">
             {quickStartSteps.map((step, index) => (
               <div
                 key={index}
-                className="flex items-start gap-3 rounded-lg bg-green-100 p-3 dark:bg-green-900"
+                className={`flex items-start gap-4 bg-bone p-4 dark:bg-ink ${
+                  index < 2 ? 'sm:border-b-2 sm:border-ink sm:dark:border-bone' : ''
+                } ${index % 2 === 0 ? 'sm:border-r-2 sm:border-ink sm:dark:border-bone' : ''}`}
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-600 text-white">
-                  <step.icon className="h-4 w-4" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-lime text-ink dark:border-bone">
+                  <step.icon className="h-5 w-5" strokeWidth={2.5} />
                 </div>
                 <div className="flex-1">
-                  <h4 className="font-semibold text-green-900 dark:text-green-100">{step.title}</h4>
-                  <p className="text-sm text-green-700 dark:text-green-300">{step.description}</p>
-                  <p className="mt-1 text-xs text-green-600 dark:text-green-400">
-                    e.g., {step.example}
-                  </p>
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
+                    Step {index + 1}
+                  </div>
+                  <h4 className="font-display text-lg tracking-wide text-fg">{step.title}</h4>
+                  <p className="text-sm text-fg-muted">{step.description}</p>
+                  <p className="mt-1 font-mono text-[11px] text-fg-muted">e.g., {step.example}</p>
                 </div>
               </div>
             ))}
           </div>
           <div className="mt-6 text-center">
-            <Link href="/workout-generator">
-              <Button className="bg-green-600 text-white hover:bg-green-700">
-                <Play className="mr-2 h-4 w-4" />
-                Start Creating Workouts
-              </Button>
+            <Link
+              href="/workout-generator"
+              className="inline-flex items-center gap-2 border-2 border-ink bg-ink px-6 py-3 font-display text-lg tracking-widest text-bone no-underline shadow-brutal transition hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-brutal-lg dark:border-bone dark:bg-lime dark:text-ink"
+            >
+              <Play className="h-4 w-4" />
+              START NOW
             </Link>
           </div>
-        </CardContent>
+        </div>
       </AnimateHeight>
-    </Card>
+    </div>
   )
 }

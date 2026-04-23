@@ -45,7 +45,7 @@ export const HelpTooltip: React.FC<HelpTooltipProps> = ({ content, children }) =
         <HelpCircle className="h-4 w-4" />
       </Button>
       {isVisible && (
-        <div className="absolute z-10 mt-1 w-64 rounded-lg border border-gray-200 bg-white p-3 text-sm shadow-lg dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
+        <div className="absolute z-10 mt-1 w-64 rounded-none border border-gray-200 bg-white p-3 text-sm shadow-lg dark:border-bone dark:bg-ink-2 dark:text-gray-200">
           <div className="text-gray-700 dark:text-gray-300">{content}</div>
           {children}
         </div>

@@ -157,12 +157,12 @@ const WorkoutGenerator: React.FC = () => {
             setWorkout(null)
           }}
         >
-          <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+          <SelectTrigger className="w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
             <SelectValue placeholder="Select Focus" />
           </SelectTrigger>
-          <SelectContent className="rounded-lg border border-verdigris bg-powder">
+          <SelectContent className="rounded-none border border-ink bg-bone">
             {WORKOUT_CONFIG.focusOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value} className="text-paynes">
+              <SelectItem key={option.value} value={option.value} className="text-fg">
                 {option.label}
               </SelectItem>
             ))}
@@ -185,12 +185,12 @@ const WorkoutGenerator: React.FC = () => {
             setWorkout(null)
           }}
         >
-          <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+          <SelectTrigger className="w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
             <SelectValue placeholder="Select Workout Type" className="" />
           </SelectTrigger>
-          <SelectContent className="rounded-lg border border-verdigris bg-powder">
+          <SelectContent className="rounded-none border border-ink bg-bone">
             {WORKOUT_CONFIG.typeOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value} className="text-paynes">
+              <SelectItem key={option.value} value={option.value} className="text-fg">
                 {option.label}
               </SelectItem>
             ))}
@@ -206,7 +206,7 @@ const WorkoutGenerator: React.FC = () => {
           disabled={type === '21-15-9' || type === 'emom'}
         >
           <SelectTrigger
-            className={`w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700 ${
+            className={`w-full rounded-none text-fg dark:border-bone dark:bg-ink-2 ${
               type === '21-15-9' || type === 'emom' ? 'cursor-not-allowed opacity-50' : ''
             }`}
           >
@@ -220,13 +220,13 @@ const WorkoutGenerator: React.FC = () => {
               }
             />
           </SelectTrigger>
-          <SelectContent className="rounded-lg border border-verdigris bg-powder">
+          <SelectContent className="rounded-none border border-ink bg-bone">
             {type === 'totalreps'
               ? WORKOUT_CONFIG.totalRepsOptions.map((option) => (
                   <SelectItem
                     key={option.value}
                     value={option.value.toString()}
-                    className="text-paynes"
+                    className="text-fg"
                   >
                     {option.label}
                   </SelectItem>
@@ -235,7 +235,7 @@ const WorkoutGenerator: React.FC = () => {
                   <SelectItem
                     key={option.value}
                     value={option.value.toString()}
-                    className="text-paynes"
+                    className="text-fg"
                   >
                     {option.label}
                   </SelectItem>
@@ -253,12 +253,12 @@ const WorkoutGenerator: React.FC = () => {
               setWorkout(null)
             }}
           >
-            <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+            <SelectTrigger className="w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
               <SelectValue placeholder="EMOM Mode" />
             </SelectTrigger>
-            <SelectContent className="rounded-lg border border-verdigris bg-powder">
+            <SelectContent className="rounded-none border border-ink bg-bone">
               {WORKOUT_CONFIG.emomModeOptions.map((option) => (
-                <SelectItem key={option.value} value={option.value} className="text-paynes">
+                <SelectItem key={option.value} value={option.value} className="text-fg">
                   {option.label}
                 </SelectItem>
               ))}
@@ -272,16 +272,12 @@ const WorkoutGenerator: React.FC = () => {
               setWorkout(null)
             }}
           >
-            <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+            <SelectTrigger className="w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
               <SelectValue placeholder="Interval" />
             </SelectTrigger>
-            <SelectContent className="rounded-lg border border-verdigris bg-powder">
+            <SelectContent className="rounded-none border border-ink bg-bone">
               {WORKOUT_CONFIG.emomIntervalOptions.map((option) => (
-                <SelectItem
-                  key={option.value}
-                  value={option.value.toString()}
-                  className="text-paynes"
-                >
+                <SelectItem key={option.value} value={option.value.toString()} className="text-fg">
                   {option.label}
                 </SelectItem>
               ))}
@@ -295,16 +291,12 @@ const WorkoutGenerator: React.FC = () => {
               setWorkout(null)
             }}
           >
-            <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+            <SelectTrigger className="w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
               <SelectValue placeholder="Total Time" />
             </SelectTrigger>
-            <SelectContent className="rounded-lg border border-verdigris bg-powder">
+            <SelectContent className="rounded-none border border-ink bg-bone">
               {WORKOUT_CONFIG.emomTotalOptions.map((option) => (
-                <SelectItem
-                  key={option.value}
-                  value={option.value.toString()}
-                  className="text-paynes"
-                >
+                <SelectItem key={option.value} value={option.value.toString()} className="text-fg">
                   {option.label}
                 </SelectItem>
               ))}
@@ -323,7 +315,7 @@ const WorkoutGenerator: React.FC = () => {
         </button>
 
         {showEquipment && (
-          <div className="mt-2 rounded-lg border border-gray-100 bg-gray-50 p-4 dark:border-gray-600 dark:bg-gray-700/50">
+          <div className="mt-2 rounded-none border border-gray-100 bg-surface-2 p-4 dark:border-bone dark:bg-ink-2/50">
             <div className="flex flex-wrap gap-4">
               {WORKOUT_CONFIG.equipmentOptions.map((equipment) => (
                 <div key={equipment.value} className="flex items-center space-x-2">
@@ -360,7 +352,7 @@ const WorkoutGenerator: React.FC = () => {
       </button>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 p-4 text-red-600 dark:bg-red-900/50 dark:text-red-400">
+        <div className="mb-4 rounded-none bg-red-50 p-4 text-red-600 dark:bg-red-900/50 dark:text-red-400">
           {error}
         </div>
       )}
@@ -484,9 +476,7 @@ const WorkoutGenerator: React.FC = () => {
               </button>
             </div>
             {shareStatus && (
-              <div className="break-all text-sm text-verdigris dark:text-celeste">
-                {shareStatus}
-              </div>
+              <div className="break-all text-sm text-lime dark:text-lime">{shareStatus}</div>
             )}
           </div>
         )

@@ -42,27 +42,20 @@ export default {
           fg: 'rgb(var(--brand-fg) / <alpha-value>)',
         },
 
-        // Legacy tokens — existing components still reference these. Kept as aliases
-        // so unmigrated pages keep compiling during the rollout.
-        paynes: 'rgb(var(--fg) / <alpha-value>)',
-        verdigris: 'rgb(var(--accent) / <alpha-value>)',
-        celeste: 'rgb(var(--surface-2) / <alpha-value>)',
-        mint: 'rgb(var(--surface-2) / <alpha-value>)',
-        powder: 'rgb(var(--surface) / <alpha-value>)',
-
-        background: 'rgb(var(--background) / <alpha-value>)',
-        foreground: 'rgb(var(--foreground) / <alpha-value>)',
+        // Shadcn compatibility aliases — use semantic tokens, not raw colours.
+        background: 'rgb(var(--bg) / <alpha-value>)',
+        foreground: 'rgb(var(--fg) / <alpha-value>)',
         primary: {
-          DEFAULT: 'rgb(var(--primary) / <alpha-value>)',
-          hover: 'rgb(var(--primary-hover) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--brand) / <alpha-value>)',
+          foreground: 'rgb(var(--brand-fg) / <alpha-value>)',
         },
         accent: {
           DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
-          hover: 'rgb(var(--accent-hover) / <alpha-value>)',
+          foreground: 'rgb(var(--accent-fg) / <alpha-value>)',
         },
         muted: {
-          DEFAULT: 'rgb(var(--muted) / <alpha-value>)',
-          foreground: 'rgb(var(--muted-foreground) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--surface-2) / <alpha-value>)',
+          foreground: 'rgb(var(--fg-muted) / <alpha-value>)',
         },
       },
       fontFamily: {

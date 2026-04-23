@@ -115,7 +115,7 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
       <div
         className={`transition-all duration-300 ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
       >
-        <Card className="mx-4 w-full max-w-md border-2 border-blue-200 bg-white dark:border-blue-700 dark:bg-gray-800">
+        <Card className="mx-4 w-full max-w-md border-2 border-blue-200 bg-white dark:border-blue-700 dark:bg-ink-2">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">

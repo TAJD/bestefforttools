@@ -73,7 +73,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-h-[90vh] w-[95vw] max-w-2xl overflow-y-auto p-4 sm:p-6">
         <DialogHeader>
-          <DialogTitle className="text-xl font-bold text-paynes dark:text-gray-200">
+          <DialogTitle className="text-xl font-bold text-fg">
             HYROX Transition Workout Generator
           </DialogTitle>
         </DialogHeader>
@@ -81,9 +81,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-paynes dark:text-gray-200">
-                Select HYROX Exercise
-              </label>
+              <label className="block text-sm font-medium text-fg">Select HYROX Exercise</label>
               <Select
                 value={selectedExercise.id.toString()}
                 onValueChange={(val) =>
@@ -92,15 +90,15 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
                   )
                 }
               >
-                <SelectTrigger className="h-12 w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+                <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
                   <SelectValue placeholder="Select HYROX Exercise" />
                 </SelectTrigger>
-                <SelectContent className="rounded-lg border border-verdigris bg-powder">
+                <SelectContent className="rounded-none border border-ink bg-bone">
                   {HYROX_EXERCISES.map((exercise) => (
                     <SelectItem
                       key={exercise.id}
                       value={exercise.id.toString()}
-                      className="text-paynes"
+                      className="text-fg"
                     >
                       {exercise.name}
                     </SelectItem>
@@ -110,9 +108,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-paynes dark:text-gray-200">
-                Target Duration
-              </label>
+              <label className="block text-sm font-medium text-fg">Target Duration</label>
               <Select
                 value={selectedTimeBox.value.toString()}
                 onValueChange={(val) =>
@@ -121,15 +117,15 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
                   )
                 }
               >
-                <SelectTrigger className="h-12 w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+                <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
                   <SelectValue placeholder="Select Target Duration" />
                 </SelectTrigger>
-                <SelectContent className="rounded-lg border border-verdigris bg-powder">
+                <SelectContent className="rounded-none border border-ink bg-bone">
                   {TIME_BOXES.map((timeBox) => (
                     <SelectItem
                       key={timeBox.value}
                       value={timeBox.value.toString()}
-                      className="text-paynes"
+                      className="text-fg"
                     >
                       {timeBox.label}
                     </SelectItem>
@@ -141,7 +137,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-paynes dark:text-gray-200">
+              <label className="block text-sm font-medium text-fg">
                 Race Distance Percentage ({percentageRaceDistance}%)
               </label>
               <input
@@ -156,13 +152,11 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
             </div>
 
             <div className="flex items-center justify-between py-2">
-              <label className="text-sm font-medium text-paynes dark:text-gray-200">
-                Include Running
-              </label>
+              <label className="text-sm font-medium text-fg">Include Running</label>
               <Switch
                 checked={includeRunning}
                 onCheckedChange={setIncludeRunning}
-                className="h-8 w-20 rounded border bg-paynes p-2 text-sm text-white dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                className="h-8 w-20 rounded border bg-ink p-2 text-sm text-white dark:border-bone dark:bg-ink-2 dark:text-white"
               />
             </div>
           </div>
@@ -171,7 +165,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
             <Button
               type="submit"
               disabled={isLoading}
-              className="h-12 flex-1 rounded-lg bg-paynes px-4 py-2 text-powder hover:bg-paynes/90 focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
+              className="focus:ring-paynes h-12 flex-1 rounded-none bg-ink px-4 py-2 text-bone hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-offset-2"
             >
               {isLoading ? 'Generating...' : 'Generate Transition Workout'}
             </Button>
@@ -189,7 +183,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
         </form>
 
         {workout && (
-          <div className="mt-8 space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
+          <div className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2">
             <div className="space-y-2">
               <p>{workout.rounds} rounds, do:</p>
 
