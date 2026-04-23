@@ -13,6 +13,7 @@ import {
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Skeleton } from '@/components/ui/skeleton'
 
 interface HyroxTransitionModalProps {
   isOpen: boolean
@@ -187,6 +188,15 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
             )}
           </div>
         </form>
+
+        {isLoading && !workout && (
+          <div className="mt-8 space-y-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
+            <Skeleton className="h-5 w-1/3" />
+            <Skeleton className="h-4 w-2/3" />
+            <Skeleton className="h-4 w-1/2" />
+            <span className="sr-only">Generating transition workout…</span>
+          </div>
+        )}
 
         {workout && (
           <div className="mt-8 space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">

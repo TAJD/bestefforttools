@@ -7,6 +7,10 @@ vi.mock('@/lib/workoutGenerator', () => ({
   generateWorkout: vi.fn(),
 }))
 
+const openCustomize = () => {
+  fireEvent.click(screen.getByRole('button', { name: /customize workout/i }))
+}
+
 describe('21-15-9 UI Behavior', () => {
   const mockWorkout = {
     movements: [
@@ -37,7 +41,7 @@ describe('21-15-9 UI Behavior', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    // Mock fetch globally
+    window.localStorage.clear()
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: () => Promise.resolve(mockWorkout),
@@ -46,17 +50,15 @@ describe('21-15-9 UI Behavior', () => {
 
   it('should disable time dropdown when 21-15-9 is selected', async () => {
     render(<WorkoutGenerator />)
+    openCustomize()
 
-    // Find and click the workout type select
     const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
     expect(typeSelectButton).toBeTruthy()
     fireEvent.click(typeSelectButton!)
 
-    // Select 21-15-9 option
     const option = screen.getByText('21-15-9 (Descending reps)')
     fireEvent.click(option)
 
-    // Check that time dropdown is disabled by checking for disabled attribute and styling
     await waitFor(() => {
       const timeDropdown = screen.getByText('5 minutes').closest('button')
       expect(timeDropdown).toHaveAttribute('disabled')
@@ -66,17 +68,15 @@ describe('21-15-9 UI Behavior', () => {
 
   it('should display "21-15-9 For Time:" as workout header after generation', async () => {
     render(<WorkoutGenerator />)
+    openCustomize()
 
-    // Select 21-15-9 workout type
     const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
     fireEvent.click(typeSelectButton!)
 
     const option = screen.getByText('21-15-9 (Descending reps)')
     fireEvent.click(option)
 
-    // Generate workout
-    const generateButton = screen.getByText('Generate Workout')
-    fireEvent.click(generateButton)
+    fireEvent.click(screen.getByRole('button', { name: /generate workout/i }))
 
     await waitFor(() => {
       expect(screen.getByText('21-15-9 For Time:')).toBeInTheDocument()
@@ -85,17 +85,15 @@ describe('21-15-9 UI Behavior', () => {
 
   it('should display three rounds with correct rep counts', async () => {
     render(<WorkoutGenerator />)
+    openCustomize()
 
-    // Select 21-15-9 workout type
     const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
     fireEvent.click(typeSelectButton!)
 
     const option = screen.getByText('21-15-9 (Descending reps)')
     fireEvent.click(option)
 
-    // Generate workout
-    const generateButton = screen.getByText('Generate Workout')
-    fireEvent.click(generateButton)
+    fireEvent.click(screen.getByRole('button', { name: /generate workout/i }))
 
     await waitFor(() => {
       expect(screen.getByText('Round 1: 21 reps each')).toBeInTheDocument()
@@ -106,26 +104,22 @@ describe('21-15-9 UI Behavior', () => {
 
   it('should display exercise names WITHOUT rep counts for 21-15-9', async () => {
     render(<WorkoutGenerator />)
+    openCustomize()
 
-    // Select 21-15-9 workout type
     const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
     fireEvent.click(typeSelectButton!)
 
     const option = screen.getByText('21-15-9 (Descending reps)')
     fireEvent.click(option)
 
-    // Generate workout
-    const generateButton = screen.getByText('Generate Workout')
-    fireEvent.click(generateButton)
+    fireEvent.click(screen.getByRole('button', { name: /generate workout/i }))
 
     await waitFor(() => {
-      // Should show exercise names without rep counts (3 times each, once per round)
       const thrusterElements = screen.getAllByText('Thrusters')
       const burpeeElements = screen.getAllByText('Burpees')
-      expect(thrusterElements).toHaveLength(3) // Once per round
-      expect(burpeeElements).toHaveLength(3) // Once per round
+      expect(thrusterElements).toHaveLength(3)
+      expect(burpeeElements).toHaveLength(3)
 
-      // Should NOT show "21 reps Thrusters" format
       expect(screen.queryByText('21 reps Thrusters')).not.toBeInTheDocument()
       expect(screen.queryByText('15 reps Thrusters')).not.toBeInTheDocument()
       expect(screen.queryByText('9 reps Thrusters')).not.toBeInTheDocument()
@@ -134,29 +128,26 @@ describe('21-15-9 UI Behavior', () => {
 
   it('should clear workout when switching workout types', async () => {
     render(<WorkoutGenerator />)
+    openCustomize()
 
-    // Select 21-15-9 and generate workout
     const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
     fireEvent.click(typeSelectButton!)
 
     const option = screen.getByText('21-15-9 (Descending reps)')
     fireEvent.click(option)
 
-    const generateButton = screen.getByText('Generate Workout')
-    fireEvent.click(generateButton)
+    fireEvent.click(screen.getByRole('button', { name: /generate workout/i }))
 
     await waitFor(() => {
       expect(screen.getByText('21-15-9 For Time:')).toBeInTheDocument()
     })
 
-    // Switch back to couplet - need to click the dropdown that now shows "21-15-9"
     const currentTypeButton = screen.getByText('21-15-9 (Descending reps)').closest('button')
     fireEvent.click(currentTypeButton!)
 
     const coupletOption = screen.getByText('Couplet (2 movements)')
     fireEvent.click(coupletOption)
 
-    // Workout should be cleared
     await waitFor(() => {
       expect(screen.queryByText('21-15-9 For Time:')).not.toBeInTheDocument()
       expect(screen.queryByText('Round 1: 21 reps each')).not.toBeInTheDocument()

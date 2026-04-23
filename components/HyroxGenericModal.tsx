@@ -14,6 +14,7 @@ import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Skeleton } from '@/components/ui/skeleton'
 
 interface HyroxGenericModalProps {
   isOpen: boolean
@@ -251,6 +252,15 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
             )}
           </div>
         </form>
+
+        {isLoading && !workout && (
+          <div className="mt-8 space-y-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
+            <Skeleton className="h-5 w-1/3" />
+            <Skeleton className="h-4 w-2/3" />
+            <Skeleton className="h-4 w-1/2" />
+            <span className="sr-only">Generating workout…</span>
+          </div>
+        )}
 
         {workout && (
           <div className="mt-8 space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
