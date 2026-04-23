@@ -13,6 +13,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `pnpm test:cov` - Run tests with coverage
 - `pnpm check` - lint + format:check + test + build
 
+## Vercel
+
+Vercel CLI is installed globally and authenticated as `tajd`. Use for deploy diagnostics — **not** `vercel deploy` without confirmation.
+
+- `vercel ls` — list recent deployments (newest first; status column shows Ready / Building / Error).
+- `vercel inspect <url>` — deployment metadata, aliases, build output summary, final status.
+- `vercel inspect <url> --logs` — full build log (use this to diagnose Error deploys).
+- The Claude Code `vercel:*` skill bundle (status, deployments-cicd, env, etc.) is also installed.
+
 ## Environment
 
 - `NOTION_API_KEY` - Notion integration token for feedback submissions (`app/api/feedback/route.ts`)
@@ -135,5 +144,6 @@ Conventions: `cn()` from `@/lib/utils` for className merging; variants via `clas
 - **Notion feedback route** requires both `NOTION_API_KEY` and `DATABASE_ID` — it will 500 silently-ish without them.
 - **Turbopack dev** is on by default (`next dev --turbopack`); some webpack-only plugins won't apply.
 - **pnpm.overrides don't reach peer-dep auto-installs.** If a vuln is only reached via `peer` edges (check with `pnpm why <pkg>`), the override is silently ignored — add the package as a direct devDependency instead. This is how `esbuild` stays pinned in the tree.
+- **Vercel runs `pnpm install --frozen-lockfile`.** Any mismatch between `package.json` and `pnpm-lock.yaml` fails with `ERR_PNPM_OUTDATED_LOCKFILE`. A `pnpm.overrides` entry that disagrees with a direct dep's range counts as a mismatch — keep them consistent or use only one. Verify locally with `pnpm install --frozen-lockfile` before pushing a deps change.
 - **Windows worktree cleanup**: `git worktree remove` and PowerShell `Remove-Item -Recurse -Force` both fail on long `node_modules` paths. Use `cmd //c "rd /s /q <path>"` after `git worktree prune`.
 - **Hyrox engine uses injectable RNG.** `fisherYatesShuffle`, `solveWithGeneticAlgorithm`, and both `generateHyrox*Workout` functions take an optional `rng: () => number = Math.random`. Thread it through new helpers — don't call `Math.random()` directly inside this code path or you break deterministic-test reproducibility.
