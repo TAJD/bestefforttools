@@ -75,7 +75,7 @@ describe('21-15-9 UI Behavior', () => {
     fireEvent.click(option)
 
     // Generate workout
-    const generateButton = screen.getByText('Generate Workout')
+    const generateButton = screen.getByRole('button', { name: /generate/i })
     fireEvent.click(generateButton)
 
     await waitFor(() => {
@@ -94,7 +94,7 @@ describe('21-15-9 UI Behavior', () => {
     fireEvent.click(option)
 
     // Generate workout
-    const generateButton = screen.getByText('Generate Workout')
+    const generateButton = screen.getByRole('button', { name: /generate/i })
     fireEvent.click(generateButton)
 
     await waitFor(() => {
@@ -115,7 +115,7 @@ describe('21-15-9 UI Behavior', () => {
     fireEvent.click(option)
 
     // Generate workout
-    const generateButton = screen.getByText('Generate Workout')
+    const generateButton = screen.getByRole('button', { name: /generate/i })
     fireEvent.click(generateButton)
 
     await waitFor(() => {
@@ -142,7 +142,7 @@ describe('21-15-9 UI Behavior', () => {
     const option = screen.getByText('21-15-9 (Descending reps)')
     fireEvent.click(option)
 
-    const generateButton = screen.getByText('Generate Workout')
+    const generateButton = screen.getByRole('button', { name: /generate/i })
     fireEvent.click(generateButton)
 
     await waitFor(() => {

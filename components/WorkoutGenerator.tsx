@@ -135,7 +135,20 @@ const WorkoutGenerator: React.FC = () => {
   )
 
   return (
-    <div className="rounded-xl bg-white p-4 shadow-lg dark:bg-gray-800">
+    <div className="border-2 border-ink bg-surface p-6 shadow-brutal dark:border-bone">
+      <div className="mb-6 flex items-center justify-between border-b-2 border-ink pb-4 dark:border-bone">
+        <div>
+          <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted">
+            / Workout · v1
+          </div>
+          <h3 className="font-display text-2xl tracking-wide text-fg sm:text-3xl">
+            Program the work
+          </h3>
+        </div>
+        <div className="hidden font-mono text-[10px] uppercase tracking-widest text-fg-muted sm:block">
+          No. 001
+        </div>
+      </div>
       <div className="mb-4 grid gap-4 sm:grid-cols-3">
         <Select
           value={focus}
@@ -338,9 +351,12 @@ const WorkoutGenerator: React.FC = () => {
 
       <button
         onClick={generateNewWorkout}
-        className="mb-4 w-full rounded-lg bg-paynes px-4 py-2 text-powder hover:bg-paynes/90 focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
+        className="mb-4 flex w-full items-center justify-center gap-2 border-2 border-ink bg-ink px-4 py-4 font-display text-xl tracking-widest text-bone shadow-brutal transition hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-brutal-lg focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 active:translate-x-0 active:translate-y-0 active:shadow-brutal dark:border-bone dark:bg-lime dark:text-ink"
       >
-        Generate Workout
+        GENERATE
+        <span aria-hidden="true" className="font-mono text-lime dark:text-ink">
+          ↗
+        </span>
       </button>
 
       {error && (
@@ -350,13 +366,21 @@ const WorkoutGenerator: React.FC = () => {
       )}
 
       {isLoading ? (
-        <div className="space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
-          <div className="text-lg font-bold dark:text-white">Generating workout...</div>
+        <div className="space-y-3 border-2 border-ink bg-surface-2 p-6 dark:border-bone dark:bg-ink-2">
+          <div className="font-mono text-[10px] uppercase tracking-widest text-lime">
+            ▌ Generating…
+          </div>
+          <div className="h-6 w-1/2 animate-pulse bg-fg/20" />
+          <div className="h-4 w-2/3 animate-pulse bg-fg/10" />
+          <div className="h-4 w-1/2 animate-pulse bg-fg/10" />
         </div>
       ) : (
         workout && (
-          <div className="space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
-            <div className="text-lg font-bold dark:text-white">
+          <div className="space-y-4 border-2 border-ink bg-surface-2 p-6 dark:border-bone dark:bg-ink-2">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-lime">
+              ▌ Today&apos;s work
+            </div>
+            <div className="font-display text-3xl tracking-wide text-fg sm:text-4xl">
               {type === 'totalreps'
                 ? `Complete ${targetTime} total reps/calories:`
                 : type === '21-15-9'
@@ -454,9 +478,9 @@ const WorkoutGenerator: React.FC = () => {
               </div>
               <button
                 onClick={shareWorkout}
-                className="rounded-md border border-paynes px-3 py-1 text-sm text-paynes hover:bg-paynes hover:text-powder focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
+                className="inline-flex items-center gap-1 border-2 border-ink px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
               >
-                Share
+                Share ↗
               </button>
             </div>
             {shareStatus && (

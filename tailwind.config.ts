@@ -12,31 +12,74 @@ export default {
   theme: {
     extend: {
       colors: {
-        paynes: '#5d737e', // Paynes Gray
-        verdigris: '#64b6ac', // Verdigris
-        celeste: '#c0fdfb', // Celeste
-        mint: '#daffef', // Mint Green
-        powder: '#fcfffd', // Baby Powder
-        background: '#fcfffd', // Baby Powder as main background
-        foreground: '#5d737e', // Paynes Gray as main text
+        // Brutalist tokens — role-based, CSS-var driven so dark mode swaps seamlessly.
+        ink: {
+          DEFAULT: 'rgb(var(--ink) / <alpha-value>)',
+          2: 'rgb(var(--ink-2) / <alpha-value>)',
+          3: 'rgb(var(--ink-3) / <alpha-value>)',
+        },
+        bone: {
+          DEFAULT: 'rgb(var(--bone) / <alpha-value>)',
+          2: 'rgb(var(--bone-2) / <alpha-value>)',
+          3: 'rgb(var(--bone-3) / <alpha-value>)',
+        },
+        lime: {
+          DEFAULT: 'rgb(var(--lime) / <alpha-value>)',
+          2: 'rgb(var(--lime-2) / <alpha-value>)',
+        },
+        iron: 'rgb(var(--iron) / <alpha-value>)',
+        danger: 'rgb(var(--danger) / <alpha-value>)',
+        surface: {
+          DEFAULT: 'rgb(var(--surface) / <alpha-value>)',
+          2: 'rgb(var(--surface-2) / <alpha-value>)',
+        },
+        fg: {
+          DEFAULT: 'rgb(var(--fg) / <alpha-value>)',
+          muted: 'rgb(var(--fg-muted) / <alpha-value>)',
+        },
+        brand: {
+          DEFAULT: 'rgb(var(--brand) / <alpha-value>)',
+          fg: 'rgb(var(--brand-fg) / <alpha-value>)',
+        },
+
+        // Legacy tokens — existing components still reference these. Kept as aliases
+        // so unmigrated pages keep compiling during the rollout.
+        paynes: 'rgb(var(--fg) / <alpha-value>)',
+        verdigris: 'rgb(var(--accent) / <alpha-value>)',
+        celeste: 'rgb(var(--surface-2) / <alpha-value>)',
+        mint: 'rgb(var(--surface-2) / <alpha-value>)',
+        powder: 'rgb(var(--surface) / <alpha-value>)',
+
+        background: 'rgb(var(--background) / <alpha-value>)',
+        foreground: 'rgb(var(--foreground) / <alpha-value>)',
         primary: {
-          DEFAULT: '#64b6ac', // Verdigris as primary
-          hover: '#52a198', // Darker verdigris for hover
+          DEFAULT: 'rgb(var(--primary) / <alpha-value>)',
+          hover: 'rgb(var(--primary-hover) / <alpha-value>)',
         },
         accent: {
-          DEFAULT: '#c0fdfb', // Celeste as accent
-          hover: '#9cecea', // Darker celeste for hover
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          hover: 'rgb(var(--accent-hover) / <alpha-value>)',
         },
         muted: {
-          DEFAULT: '#daffef', // Mint Green for muted backgrounds
-          foreground: '#5d737e', // Paynes Gray for muted text
+          DEFAULT: 'rgb(var(--muted) / <alpha-value>)',
+          foreground: 'rgb(var(--muted-foreground) / <alpha-value>)',
         },
       },
+      fontFamily: {
+        display: ['"Bebas Neue"', 'Inter', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
       borderRadius: {
-        lg: '1rem',
-        md: '0.75rem',
-        sm: '0.5rem',
-        DEFAULT: '0.5rem',
+        // Brutalist = sharp corners. Defaults drop to near-zero.
+        lg: '4px',
+        md: '2px',
+        sm: '0px',
+        DEFAULT: '2px',
+      },
+      boxShadow: {
+        brutal: '4px 4px 0 0 rgb(var(--fg))',
+        'brutal-lg': '8px 8px 0 0 rgb(var(--fg))',
       },
     },
   },
