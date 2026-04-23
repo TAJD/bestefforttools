@@ -11,6 +11,25 @@ export const WORKOUT_CONFIG = {
     { value: 'triplet', label: 'Triplet (3 movements)' },
     { value: 'totalreps', label: 'Total Rep Goal' },
     { value: '21-15-9', label: '21-15-9 (Descending reps)' },
+    { value: 'emom', label: 'EMOM (Every minute on the minute)' },
+  ],
+  emomModeOptions: [
+    { value: 'single', label: 'Single movement (same every round)' },
+    { value: 'alternating', label: 'Alternating (A, B, A, B...)' },
+    { value: 'combo', label: 'Combo (both movements every round)' },
+  ],
+  emomIntervalOptions: [
+    { value: 1, label: 'Every 1 minute (EMOM)' },
+    { value: 2, label: 'Every 2 minutes (E2MOM)' },
+    { value: 3, label: 'Every 3 minutes (E3MOM)' },
+  ],
+  emomTotalOptions: [
+    { value: 6, label: '6 minutes' },
+    { value: 8, label: '8 minutes' },
+    { value: 10, label: '10 minutes' },
+    { value: 12, label: '12 minutes' },
+    { value: 15, label: '15 minutes' },
+    { value: 20, label: '20 minutes' },
   ],
   timeOptions: [
     { value: 4, label: '4 minutes' },

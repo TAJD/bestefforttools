@@ -1,11 +1,11 @@
 'use client'
 
-import React, { useState, useCallback } from 'react'
+import React, { useState, useCallback, useEffect } from 'react'
 import * as Icons from 'lucide-react'
 
 import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
 
-import { Equipment, WorkoutFocus, WorkoutType, GeneratedWorkout } from '@/types/workouts'
+import { EmomMode, Equipment, WorkoutFocus, WorkoutType, GeneratedWorkout } from '@/types/workouts'
 
 import {
   Select,
@@ -45,6 +45,50 @@ const WorkoutGenerator: React.FC = () => {
   const [showEquipment, setShowEquipment] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [emomMode, setEmomMode] = useState<EmomMode>('single')
+  const [emomInterval, setEmomInterval] = useState<number>(1)
+  const [emomTotal, setEmomTotal] = useState<number>(10)
+  const [shareStatus, setShareStatus] = useState<string | null>(null)
+
+  // Load shared workout from URL on mount — bridges external state (URL) into React state.
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    const encoded = params.get('w')
+    if (!encoded) return
+    try {
+      const json = decodeURIComponent(escape(atob(encoded)))
+      const parsed = JSON.parse(json) as {
+        type: WorkoutType
+        focus: WorkoutFocus
+        targetTime: number
+        workout: GeneratedWorkout
+      }
+      /* eslint-disable react-hooks/set-state-in-effect */
+      setType(parsed.type)
+      setFocus(parsed.focus)
+      setTargetTime(parsed.targetTime)
+      setWorkout(parsed.workout)
+      /* eslint-enable react-hooks/set-state-in-effect */
+    } catch {
+      // Ignore malformed URLs silently — just show the empty form.
+    }
+  }, [])
+
+  const shareWorkout = useCallback(async () => {
+    if (!workout) return
+    const payload = { type, focus, targetTime, workout }
+    const json = JSON.stringify(payload)
+    const encoded = btoa(unescape(encodeURIComponent(json)))
+    const url = `${window.location.origin}${window.location.pathname}?w=${encoded}`
+    try {
+      await navigator.clipboard.writeText(url)
+      setShareStatus('Link copied to clipboard!')
+    } catch {
+      setShareStatus(url)
+    }
+    setTimeout(() => setShareStatus(null), 3000)
+  }, [workout, type, focus, targetTime])
 
   const generateNewWorkout = useCallback(
     async (e: React.FormEvent) => {
@@ -57,6 +101,11 @@ const WorkoutGenerator: React.FC = () => {
         type,
         targetTime: type === 'totalreps' ? targetTime : targetTime * 60,
         availableEquipment: selectedEquipment,
+        ...(type === 'emom' && {
+          emomMode,
+          emomIntervalMinutes: emomInterval,
+          emomTotalMinutes: emomTotal,
+        }),
       }
 
       try {
@@ -82,7 +131,7 @@ const WorkoutGenerator: React.FC = () => {
         setIsLoading(false)
       }
     },
-    [focus, type, targetTime, selectedEquipment]
+    [focus, type, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal]
   )
 
   return (
@@ -141,15 +190,21 @@ const WorkoutGenerator: React.FC = () => {
             setTargetTime(Number(val))
             setWorkout(null)
           }}
-          disabled={type === '21-15-9'}
+          disabled={type === '21-15-9' || type === 'emom'}
         >
           <SelectTrigger
             className={`w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700 ${
-              type === '21-15-9' ? 'cursor-not-allowed opacity-50' : ''
+              type === '21-15-9' || type === 'emom' ? 'cursor-not-allowed opacity-50' : ''
             }`}
           >
             <SelectValue
-              placeholder={type === '21-15-9' ? 'Fixed rep scheme (21-15-9)' : 'Select Time/Reps'}
+              placeholder={
+                type === '21-15-9'
+                  ? 'Fixed rep scheme (21-15-9)'
+                  : type === 'emom'
+                    ? 'Configure EMOM below'
+                    : 'Select Time/Reps'
+              }
             />
           </SelectTrigger>
           <SelectContent className="rounded-lg border border-verdigris bg-powder">
@@ -175,6 +230,75 @@ const WorkoutGenerator: React.FC = () => {
           </SelectContent>
         </Select>
       </div>
+
+      {type === 'emom' && (
+        <div className="mb-4 grid gap-4 sm:grid-cols-3">
+          <Select
+            value={emomMode}
+            onValueChange={(val) => {
+              setEmomMode(val as EmomMode)
+              setWorkout(null)
+            }}
+          >
+            <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+              <SelectValue placeholder="EMOM Mode" />
+            </SelectTrigger>
+            <SelectContent className="rounded-lg border border-verdigris bg-powder">
+              {WORKOUT_CONFIG.emomModeOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value} className="text-paynes">
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Select
+            value={emomInterval.toString()}
+            onValueChange={(val) => {
+              setEmomInterval(Number(val))
+              setWorkout(null)
+            }}
+          >
+            <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+              <SelectValue placeholder="Interval" />
+            </SelectTrigger>
+            <SelectContent className="rounded-lg border border-verdigris bg-powder">
+              {WORKOUT_CONFIG.emomIntervalOptions.map((option) => (
+                <SelectItem
+                  key={option.value}
+                  value={option.value.toString()}
+                  className="text-paynes"
+                >
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Select
+            value={emomTotal.toString()}
+            onValueChange={(val) => {
+              setEmomTotal(Number(val))
+              setWorkout(null)
+            }}
+          >
+            <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
+              <SelectValue placeholder="Total Time" />
+            </SelectTrigger>
+            <SelectContent className="rounded-lg border border-verdigris bg-powder">
+              {WORKOUT_CONFIG.emomTotalOptions.map((option) => (
+                <SelectItem
+                  key={option.value}
+                  value={option.value.toString()}
+                  className="text-paynes"
+                >
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      )}
 
       <div className="mb-4">
         <button
@@ -237,9 +361,60 @@ const WorkoutGenerator: React.FC = () => {
                 ? `Complete ${targetTime} total reps/calories:`
                 : type === '21-15-9'
                   ? '21-15-9 For Time:'
-                  : `${workout.rounds} Rounds For Time:`}
+                  : type === 'emom' && workout.emom
+                    ? `${workout.emom.totalMinutes}-min EMOM, every ${
+                        workout.emom.intervalSeconds / 60
+                      } min${workout.emom.intervalSeconds > 60 ? 's' : ''}:`
+                    : `${workout.rounds} Rounds For Time:`}
             </div>
-            {type === '21-15-9' ? (
+            {type === 'emom' && workout.emom ? (
+              <div className="space-y-2">
+                {workout.emom.mode === 'alternating' ? (
+                  <div className="space-y-2">
+                    {workout.emom.schedule.map((round, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center gap-3 dark:text-gray-200"
+                        aria-label={`Minute ${i * (workout.emom!.intervalSeconds / 60)}`}
+                      >
+                        <span className="w-20 font-mono text-sm text-gray-500">
+                          Min {i * (workout.emom!.intervalSeconds / 60) + 1}
+                        </span>
+                        {round.map((m, j) => (
+                          <span key={j} className="flex items-center gap-2">
+                            <IconComponent iconName={m.exercise.icon} />
+                            <span>
+                              {m.units} {m.exercise.name}
+                            </span>
+                          </span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <ul className="space-y-2">
+                    <li className="text-sm text-gray-600 dark:text-gray-400">
+                      At the top of every{' '}
+                      {workout.emom.intervalSeconds === 60
+                        ? 'minute'
+                        : `${workout.emom.intervalSeconds / 60} minutes`}
+                      , complete:
+                    </li>
+                    {workout.movements.map((movement, index) => (
+                      <li key={index} className="flex items-center gap-3 dark:text-gray-200">
+                        <IconComponent iconName={movement.exercise.icon} />
+                        <span>
+                          {movement.units} {movement.exercise.name}
+                        </span>
+                      </li>
+                    ))}
+                    <li className="pt-2 text-sm text-gray-600 dark:text-gray-400">
+                      Rest with whatever time remains before the next interval.
+                    </li>
+                  </ul>
+                )}
+              </div>
+            ) : type === '21-15-9' ? (
               <div className="space-y-4">
                 {[21, 15, 9].map((repCount, roundIndex) => (
                   <div key={roundIndex} className="space-y-2">
@@ -273,9 +448,22 @@ const WorkoutGenerator: React.FC = () => {
                 })}
               </ul>
             )}
-            <div className="text-sm text-gray-600 dark:text-gray-400">
-              Estimated time: {Math.round(workout.estimatedTime / 60)} minutes
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <div className="text-sm text-gray-600 dark:text-gray-400">
+                Estimated time: {Math.round(workout.estimatedTime / 60)} minutes
+              </div>
+              <button
+                onClick={shareWorkout}
+                className="rounded-md border border-paynes px-3 py-1 text-sm text-paynes hover:bg-paynes hover:text-powder focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
+              >
+                Share
+              </button>
             </div>
+            {shareStatus && (
+              <div className="break-all text-sm text-verdigris dark:text-celeste">
+                {shareStatus}
+              </div>
+            )}
           </div>
         )
       )}

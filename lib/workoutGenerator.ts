@@ -1,6 +1,13 @@
 import { EXERCISES } from './workoutConstants'
 
-import { Exercise, WorkoutMovement, WorkoutGenConfig, GeneratedWorkout } from '../types/workouts'
+import {
+  EmomMode,
+  Exercise,
+  GeneratedEmom,
+  GeneratedWorkout,
+  WorkoutGenConfig,
+  WorkoutMovement,
+} from '../types/workouts'
 
 export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   // Enforce minimum workout time of 4 minutes (240 seconds) for non-totalreps workouts
@@ -31,6 +38,10 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
               ? ex.equipment.some((eq) => config.availableEquipment.includes(eq))
               : config.availableEquipment.includes(ex.equipment))))
     )
+  }
+
+  if (config.type === 'emom') {
+    return generateEmom(config, filterExercises, selectUniqueExercises)
   }
 
   if (config.type === '21-15-9') {
@@ -247,5 +258,83 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     movements,
     rounds,
     estimatedTime,
+  }
+}
+
+/**
+ * EMOM generator. Sizes reps so each round takes ~60% of the interval,
+ * leaving genuine rest. Supports:
+ *   - single: one exercise, same every round
+ *   - alternating: two exercises, one per round (A, B, A, B...)
+ *   - combo: two exercises, both every round (A + B, A + B...)
+ */
+function generateEmom(
+  config: WorkoutGenConfig,
+  filterExercises: (exercises: Exercise[]) => Exercise[],
+  selectUniqueExercises: (exercises: Exercise[], count: number) => Exercise[]
+): GeneratedWorkout {
+  const mode: EmomMode = config.emomMode ?? 'single'
+  const intervalMinutes = config.emomIntervalMinutes ?? 1
+  const totalMinutes = config.emomTotalMinutes ?? 10
+  const intervalSeconds = intervalMinutes * 60
+  const rounds = Math.max(1, Math.floor(totalMinutes / intervalMinutes))
+
+  // Only pick reps-based moves — calorie/time modalities don't fit the "do X then rest" loop cleanly.
+  const pool = filterExercises(EXERCISES.filter((ex) => ex.modality === 'reps'))
+  if (pool.length === 0) {
+    pool.push(...EXERCISES.filter((ex) => ex.modality === 'reps'))
+  }
+
+  const movementsPerRound = mode === 'single' ? 1 : 2
+  const selected = selectUniqueExercises(pool, Math.min(movementsPerRound, pool.length))
+
+  // Target: each round of work fills ~60% of the interval, leaving ~40% rest.
+  const workBudget = intervalSeconds * 0.6
+
+  const sizeUnits = (exercise: Exercise, budget: number): number => {
+    const raw = Math.round(budget / exercise.timePerStandardMeasure)
+    const min = exercise.minUnits ?? 5
+    const max = exercise.maxUnits ?? 25
+    return Math.max(min, Math.min(max, raw))
+  }
+
+  let schedule: WorkoutMovement[][]
+  let displayMovements: WorkoutMovement[]
+
+  if (mode === 'combo' && selected.length === 2) {
+    // Both movements every round; split the work budget between them.
+    const half = workBudget / 2
+    const combo: WorkoutMovement[] = selected.map((exercise) => ({
+      exercise,
+      units: sizeUnits(exercise, half),
+    }))
+    schedule = Array.from({ length: rounds }, () => combo)
+    displayMovements = combo
+  } else if (mode === 'alternating' && selected.length === 2) {
+    const [a, b] = selected
+    const movA: WorkoutMovement = { exercise: a, units: sizeUnits(a, workBudget) }
+    const movB: WorkoutMovement = { exercise: b, units: sizeUnits(b, workBudget) }
+    schedule = Array.from({ length: rounds }, (_, i) => [i % 2 === 0 ? movA : movB])
+    displayMovements = [movA, movB]
+  } else {
+    // Single (or fallback when the pool only yielded one exercise).
+    const exercise = selected[0]
+    const mov: WorkoutMovement = { exercise, units: sizeUnits(exercise, workBudget) }
+    schedule = Array.from({ length: rounds }, () => [mov])
+    displayMovements = [mov]
+  }
+
+  const emom: GeneratedEmom = {
+    mode,
+    intervalSeconds,
+    totalMinutes,
+    schedule,
+  }
+
+  return {
+    movements: displayMovements,
+    rounds,
+    estimatedTime: rounds * intervalSeconds,
+    emom,
   }
 }

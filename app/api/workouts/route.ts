@@ -6,7 +6,10 @@ export async function POST(request: Request) {
   try {
     const config: WorkoutGenConfig = await request.json()
 
-    if (!config.focus || !config.type || !config.targetTime || !config.availableEquipment) {
+    if (!config.focus || !config.type || !config.availableEquipment) {
+      throw new Error('Missing required fields')
+    }
+    if (config.type !== 'emom' && !config.targetTime) {
       throw new Error('Missing required fields')
     }
 

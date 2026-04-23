@@ -1,5 +1,6 @@
 export type WorkoutFocus = 'total' | 'lower' | 'upper'
-export type WorkoutType = 'couplet' | 'triplet' | 'totalreps' | '21-15-9'
+export type WorkoutType = 'couplet' | 'triplet' | 'totalreps' | '21-15-9' | 'emom'
+export type EmomMode = 'single' | 'alternating' | 'combo'
 export type ExerciseModality = 'time' | 'reps' | 'calories'
 export type Equipment =
   | 'Dumbbell'
@@ -18,6 +19,7 @@ export interface Exercise {
   name: string
   type: WorkoutFocus[]
   modality: ExerciseModality
+  /** Seconds taken to complete one unit of the exercise's modality (one rep, one cal, or one second of time). */
   timePerStandardMeasure: number
   minUnits?: number
   maxUnits?: number
@@ -35,6 +37,12 @@ export interface WorkoutGenConfig {
   targetTime: number // in seconds
   type: WorkoutType
   availableEquipment: Equipment[]
+  /** EMOM-only: how pairs/single movements are arranged across minutes. */
+  emomMode?: EmomMode
+  /** EMOM-only: minutes per round (1, 2, or 3). Defaults to 1. */
+  emomIntervalMinutes?: number
+  /** EMOM-only: total workout duration in minutes. Defaults to 10. */
+  emomTotalMinutes?: number
 }
 
 export interface WorkoutMovement {
@@ -46,4 +54,14 @@ export interface GeneratedWorkout {
   movements: WorkoutMovement[]
   rounds: number
   estimatedTime: number
+  /** Present when type === 'emom'. */
+  emom?: GeneratedEmom
+}
+
+export interface GeneratedEmom {
+  mode: EmomMode
+  intervalSeconds: number
+  totalMinutes: number
+  /** Ordered list of what to do at the top of each interval. */
+  schedule: WorkoutMovement[][]
 }
