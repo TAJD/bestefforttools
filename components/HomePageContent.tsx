@@ -24,7 +24,7 @@ export function HomePageContent() {
                 <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-ink" />
                 Free · No Signup
               </div>
-              <h1 className="mb-6 font-display text-ink dark:text-bone">
+              <h1 className="heading-hero mb-6 font-display text-ink dark:text-bone">
                 Program the
                 <br />
                 <span className="bg-ink px-3 text-bone dark:bg-lime dark:text-ink">work</span>

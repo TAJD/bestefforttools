@@ -17,6 +17,7 @@ import {
 
 import { Checkbox } from '@/components/ui/checkbox'
 import { ChevronDown, ChevronUp } from 'lucide-react'
+import { CountUp } from '@/components/CountUp'
 
 const iconMap: Record<string, Icons.LucideIcon> = {
   'arrow-down-up': Icons.ArrowDownUp,
@@ -400,7 +401,8 @@ const WorkoutGenerator: React.FC = () => {
                           <span key={j} className="flex items-center gap-2">
                             <IconComponent iconName={m.exercise.icon} />
                             <span>
-                              {m.units} {m.exercise.name}
+                              <CountUp value={m.units} className="mono font-bold" />{' '}
+                              {m.exercise.name}
                             </span>
                           </span>
                         ))}
@@ -420,7 +422,8 @@ const WorkoutGenerator: React.FC = () => {
                       <li key={index} className="flex items-center gap-3 dark:text-gray-200">
                         <IconComponent iconName={movement.exercise.icon} />
                         <span>
-                          {movement.units} {movement.exercise.name}
+                          <CountUp value={movement.units} className="mono font-bold" />{' '}
+                          {movement.exercise.name}
                         </span>
                       </li>
                     ))}
@@ -457,7 +460,8 @@ const WorkoutGenerator: React.FC = () => {
                     <li key={index} className="flex items-center gap-3 dark:text-gray-200">
                       <IconComponent iconName={movement.exercise.icon} />
                       <span>
-                        {movement.units} {unit} {movement.exercise.name}
+                        <CountUp value={movement.units} className="mono font-bold" /> {unit}{' '}
+                        {movement.exercise.name}
                       </span>
                     </li>
                   )

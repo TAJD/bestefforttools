@@ -36,7 +36,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
             <div className="mb-4 inline-flex items-center gap-2 border-2 border-ink bg-lime px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-ink">
               / Field notes
             </div>
-            <h1 className="mb-4 font-display text-ink dark:text-bone">Blog</h1>
+            <h1 className="heading-hero mb-4 font-display text-ink dark:text-bone">Blog</h1>
             <p className="max-w-2xl text-lg text-fg-muted">
               Training guides, programming principles, and the odd rant.
             </p>
@@ -109,7 +109,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                       <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                     </div>
 
-                    <h2 className="mb-3 font-display text-2xl leading-tight tracking-wide">
+                    <h2 className="mb-3 font-sans text-xl font-bold leading-tight tracking-tight">
                       {post.title}
                     </h2>
 

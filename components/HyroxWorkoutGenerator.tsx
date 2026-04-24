@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
+import { CountUp } from '@/components/CountUp'
 
 const HyroxWorkoutGenerator: React.FC = () => {
   const [selectedExercise, setSelectedExercise] = useState<HyroxExercise>(HYROX_EXERCISES[0])
@@ -185,7 +186,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
               ▌ Station
             </div>
             <div className="mt-2 font-display text-3xl tracking-wide text-fg sm:text-4xl">
-              {workout.rounds} Rounds
+              <CountUp value={workout.rounds} /> Rounds
             </div>
             <ul className="mt-4 space-y-2">
               {workout.exercises.map((exercise: DimensionedExercise, index: number) => (
@@ -195,7 +196,8 @@ const HyroxWorkoutGenerator: React.FC = () => {
                 >
                   <span className="text-fg">{exercise.name}</span>
                   <span className="font-bold text-fg">
-                    {exercise.amountPerRound} {exercise.unit === 'distance' ? 'm' : 'reps'}
+                    <CountUp value={exercise.amountPerRound} />{' '}
+                    {exercise.unit === 'distance' ? 'm' : 'reps'}
                   </span>
                 </li>
               ))}

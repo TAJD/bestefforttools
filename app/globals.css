@@ -69,27 +69,43 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Display headings — condensed, uppercase, brutalist */
+  /* Display headings — condensed, confident. Uppercase is opt-in
+     via `.display` / `font-display` so blog titles and other long-form
+     copy stay readable. */
   h1,
   h2,
   .display {
     font-family: 'Bebas Neue', 'Inter', sans-serif;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+
+  .display,
+  .font-display {
     letter-spacing: 0.02em;
-    line-height: 0.95;
     text-transform: uppercase;
+    line-height: 0.95;
   }
 
   h1 {
-    @apply mb-4 text-5xl font-normal sm:text-7xl md:text-8xl;
+    @apply mb-4 text-4xl font-normal sm:text-5xl;
   }
   h2 {
-    @apply mb-3 text-3xl font-normal sm:text-4xl;
+    @apply mb-3 text-2xl font-normal sm:text-3xl;
   }
   h3 {
     @apply mb-2 text-xl font-bold;
     font-family: 'Inter', sans-serif;
-    text-transform: none;
     letter-spacing: -0.01em;
+  }
+
+  /* Hero-scale typography — opt in on landing / section titles. */
+  .heading-hero {
+    @apply text-5xl sm:text-7xl md:text-8xl;
+    line-height: 0.95;
+  }
+  .heading-section {
+    @apply text-3xl sm:text-4xl md:text-5xl;
   }
 
   /* Numbers/timers/tabular data — mono */
