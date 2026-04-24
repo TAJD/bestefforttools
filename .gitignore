@@ -57,3 +57,4 @@ storage.sqlite3-*
 
 # claude worktrees
 .claude/worktrees/
+.worktrees/

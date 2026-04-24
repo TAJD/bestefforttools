@@ -1,0 +1,258 @@
+'use client'
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+
+import { Dialog, DialogContent } from '@/components/ui/dialog'
+import type { GeneratedWorkout, WorkoutType } from '@/types/workouts'
+
+interface Props {
+  isOpen: boolean
+  onClose: () => void
+  workout: GeneratedWorkout
+  type: WorkoutType
+  targetTime: number
+}
+
+interface Step {
+  label: string
+  detail?: string
+}
+
+function buildSteps(workout: GeneratedWorkout, type: WorkoutType, targetTime: number): Step[] {
+  if (type === 'emom' && workout.emom) {
+    if (workout.emom.mode === 'alternating') {
+      return workout.emom.schedule.map((round, i) => ({
+        label: `Minute ${i * (workout.emom!.intervalSeconds / 60) + 1}`,
+        detail: round.map((m) => `${m.units} ${m.exercise.name}`).join(' + '),
+      }))
+    }
+    const total = workout.emom.totalMinutes
+    const interval = workout.emom.intervalSeconds / 60
+    const rounds = Math.max(1, Math.floor(total / interval))
+    const body = workout.movements.map((m) => `${m.units} ${m.exercise.name}`).join(' + ')
+    return Array.from({ length: rounds }, (_, i) => ({
+      label: `Interval ${i + 1} of ${rounds}`,
+      detail: body,
+    }))
+  }
+
+  if (type === '21-15-9') {
+    return [21, 15, 9].flatMap((reps, roundIdx) =>
+      workout.movements.map((m) => ({
+        label: `Round ${roundIdx + 1} — ${reps} reps`,
+        detail: m.exercise.name,
+      }))
+    )
+  }
+
+  if (type === 'totalreps') {
+    return workout.movements.map((m) => ({
+      label: `${m.units} ${m.exercise.modality === 'calories' ? 'cal' : 'reps'}`,
+      detail: m.exercise.name,
+    }))
+  }
+
+  // couplet/triplet: N rounds × movements
+  const rounds = workout.rounds ?? 1
+  const steps: Step[] = []
+  for (let r = 0; r < rounds; r++) {
+    for (const m of workout.movements) {
+      steps.push({
+        label: `Round ${r + 1} of ${rounds}`,
+        detail: `${m.units} ${m.exercise.modality === 'calories' ? 'cal' : 'reps'} ${m.exercise.name}`,
+      })
+    }
+  }
+  // Reference targetTime so unused-param lint stays quiet in future edits.
+  void targetTime
+  return steps
+}
+
+export const ActiveWorkoutRunner: React.FC<Props> = ({
+  isOpen,
+  onClose,
+  workout,
+  type,
+  targetTime,
+}) => {
+  const steps = useMemo(() => buildSteps(workout, type, targetTime), [workout, type, targetTime])
+  const [index, setIndex] = useState(0)
+  const [elapsed, setElapsed] = useState(0)
+  const [running, setRunning] = useState(true)
+  const wakeLockRef = useRef<WakeLockSentinel | null>(null)
+  const reducedMotion = useReducedMotion()
+
+  // Reset when opening with a fresh workout — bridging dialog-open state into internal progress.
+  useEffect(() => {
+    if (isOpen) {
+      /* eslint-disable react-hooks/set-state-in-effect */
+      setIndex(0)
+      setElapsed(0)
+      setRunning(true)
+      /* eslint-enable react-hooks/set-state-in-effect */
+    }
+  }, [isOpen, workout])
+
+  // Timer
+  useEffect(() => {
+    if (!isOpen || !running) return
+    const id = window.setInterval(() => setElapsed((e) => e + 1), 1000)
+    return () => window.clearInterval(id)
+  }, [isOpen, running])
+
+  // Screen wake lock
+  useEffect(() => {
+    if (!isOpen) return
+    let cancelled = false
+    const acquire = async () => {
+      try {
+        const nav = navigator as Navigator & {
+          wakeLock?: { request: (t: 'screen') => Promise<WakeLockSentinel> }
+        }
+        if (nav.wakeLock) {
+          const lock = await nav.wakeLock.request('screen')
+          if (cancelled) {
+            lock.release().catch(() => {})
+          } else {
+            wakeLockRef.current = lock
+          }
+        }
+      } catch {
+        // Wake lock unsupported or denied. Fine — just nothing to release.
+      }
+    }
+    acquire()
+    return () => {
+      cancelled = true
+      wakeLockRef.current?.release().catch(() => {})
+      wakeLockRef.current = null
+    }
+  }, [isOpen])
+
+  const vibrate = useCallback((pattern: number | number[]) => {
+    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      try {
+        navigator.vibrate(pattern)
+      } catch {
+        // Some browsers throw if not a user gesture — ignore.
+      }
+    }
+  }, [])
+
+  const next = useCallback(() => {
+    setIndex((i) => {
+      const n = Math.min(i + 1, steps.length - 1)
+      if (n !== i) vibrate(30)
+      return n
+    })
+  }, [steps.length, vibrate])
+
+  const prev = useCallback(() => {
+    setIndex((i) => Math.max(i - 1, 0))
+  }, [])
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault()
+        next()
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        prev()
+      } else if (e.key.toLowerCase() === 'p') {
+        setRunning((r) => !r)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, next, prev])
+
+  const step = steps[index]
+  const mins = Math.floor(elapsed / 60)
+  const secs = elapsed % 60
+  const progress = steps.length > 1 ? (index / (steps.length - 1)) * 100 : 100
+  const isLast = index === steps.length - 1
+
+  return (
+    <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent
+        aria-label="Active workout"
+        className="flex h-[100dvh] max-h-[100dvh] w-full max-w-none flex-col justify-between gap-6 rounded-none bg-gradient-to-b from-paynes to-paynes/90 p-6 text-powder sm:h-[80vh] sm:max-h-[80vh] sm:rounded-2xl"
+      >
+        <div className="flex items-center justify-between text-sm">
+          <button
+            onClick={onClose}
+            aria-label="Exit workout"
+            className="flex items-center gap-1 rounded-md px-2 py-1 text-powder/80 hover:bg-white/10 hover:text-powder focus:outline-none focus:ring-2 focus:ring-powder"
+          >
+            <X className="h-4 w-4" />
+            Exit
+          </button>
+          <div className="font-mono text-sm tabular-nums text-powder/80">
+            {mins.toString().padStart(2, '0')}:{secs.toString().padStart(2, '0')}
+          </div>
+          <span className="text-sm text-powder/60">
+            {index + 1} / {steps.length}
+          </span>
+        </div>
+
+        <div aria-hidden="true" className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+          <div
+            className="h-full bg-verdigris transition-[width] duration-300"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={index}
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -20 }}
+            transition={{ duration: 0.2 }}
+            className="flex flex-1 flex-col items-center justify-center gap-4 text-center"
+          >
+            <div className="text-sm uppercase tracking-widest text-celeste">{step?.label}</div>
+            <div className="text-4xl font-bold leading-tight sm:text-5xl">
+              {step?.detail ?? '—'}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="flex items-center justify-between gap-2">
+          <button
+            onClick={prev}
+            disabled={index === 0}
+            aria-label="Previous step"
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-powder transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-powder disabled:opacity-30"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+
+          <button
+            onClick={() => setRunning((r) => !r)}
+            aria-label={running ? 'Pause timer' : 'Resume timer'}
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-powder transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-powder"
+          >
+            {running ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
+          </button>
+
+          <button
+            onClick={isLast ? onClose : next}
+            aria-label={isLast ? 'Finish workout' : 'Next step'}
+            className="flex h-14 min-w-[8rem] items-center justify-center gap-2 rounded-full bg-verdigris px-6 font-semibold text-paynes transition hover:bg-celeste focus:outline-none focus:ring-2 focus:ring-powder"
+          >
+            {isLast ? 'Done' : 'Next'}
+            {!isLast && <ChevronRight className="h-5 w-5" />}
+          </button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+export default ActiveWorkoutRunner
