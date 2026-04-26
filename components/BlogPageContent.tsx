@@ -2,12 +2,11 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Calendar, Clock, Tag } from 'lucide-react'
+import { Calendar, Clock, Tag, ArrowUpRight } from 'lucide-react'
 import {
   FadeInUp,
   StaggerContainerView,
   StaggerItem,
-  HoverLift,
   PageTransition,
 } from '@/components/animations'
 
@@ -30,128 +29,128 @@ interface BlogPageContentProps {
 export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
   return (
     <PageTransition>
-      <div className="container mx-auto max-w-6xl px-4 py-12">
-        <FadeInUp>
-          <div className="mb-12 text-center">
-            <h1 className="mb-4 text-5xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-              Fitness Blog
-            </h1>
-            <p className="mx-auto max-w-2xl text-xl text-gray-600 dark:text-gray-400">
-              Expert training guides, workout tips, and fitness strategies to help you reach your
-              goals
+      {/* Header */}
+      <section className="border-b-2 border-ink bg-bone dark:border-bone dark:bg-ink">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+          <FadeInUp>
+            <div className="mb-4 inline-flex items-center gap-2 border-2 border-ink bg-lime px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-ink">
+              / Field notes
+            </div>
+            <h1 className="heading-hero mb-4 font-display text-ink dark:text-bone">Blog</h1>
+            <p className="max-w-2xl text-lg text-fg-muted">
+              Training guides, programming principles, and the odd rant.
             </p>
-          </div>
-        </FadeInUp>
+          </FadeInUp>
+        </div>
+      </section>
 
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         {categories.length > 0 && (
           <FadeInUp delay={0.15}>
-            <div className="mb-10">
-              <div className="flex flex-wrap justify-center gap-2">
+            <div className="mb-10 flex flex-wrap gap-2">
+              <Link
+                href="/blog"
+                className="border-2 border-ink bg-ink px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-bone no-underline dark:border-bone dark:bg-lime dark:text-ink"
+              >
+                All Posts
+              </Link>
+              {categories.map((category) => (
                 <Link
-                  href="/blog"
-                  className="bg-primary-600 hover:bg-primary-700 rounded-full px-4 py-2 text-sm font-medium text-white transition-colors"
+                  key={category}
+                  href={`/blog/category/${category.toLowerCase()}`}
+                  className="border-2 border-ink bg-transparent px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-ink no-underline transition-colors hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
                 >
-                  All Posts
+                  {category}
                 </Link>
-                {categories.map((category) => (
-                  <Link
-                    key={category}
-                    href={`/blog/category/${category.toLowerCase()}`}
-                    className="rounded-full bg-gray-200 px-4 py-2 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
-                  >
-                    {category}
-                  </Link>
-                ))}
-              </div>
+              ))}
             </div>
           </FadeInUp>
         )}
 
         {posts.length === 0 ? (
           <FadeInUp delay={0.2}>
-            <div className="py-12 text-center">
-              <p className="text-lg text-gray-600 dark:text-gray-400">
-                No blog posts yet. Check back soon for fitness tips and training guides!
-              </p>
+            <div className="border-2 border-ink p-12 text-center dark:border-bone">
+              <p className="text-lg text-fg-muted">No posts yet. Check back soon.</p>
             </div>
           </FadeInUp>
         ) : (
           <StaggerContainerView
-            staggerDelay={0.1}
-            className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+            staggerDelay={0.08}
+            className="grid gap-0 border-2 border-ink dark:border-bone md:grid-cols-2 lg:grid-cols-3"
           >
-            {posts.map((post) => (
+            {posts.map((post, idx) => (
               <StaggerItem key={post.slug}>
-                <HoverLift scale={1.02} y={-8}>
-                  <article className="h-full overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md transition-shadow hover:shadow-xl dark:border-gray-700 dark:bg-gray-800">
-                    {post.image && (
-                      <div className="aspect-video bg-gray-200 dark:bg-gray-700">
-                        <Image
-                          src={post.image}
-                          alt={post.title}
-                          width={800}
-                          height={450}
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                    )}
-
-                    <div className="p-6">
-                      <div className="mb-3">
-                        <span className="text-primary-700 dark:text-primary-300 bg-primary-100 dark:bg-primary-900/30 inline-block rounded-full px-3 py-1 text-xs font-semibold">
-                          {post.category}
-                        </span>
-                      </div>
-
-                      <h2 className="hover:text-primary-600 dark:hover:text-primary-400 mb-3 text-2xl font-bold text-gray-900 transition-colors dark:text-gray-100">
-                        <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                      </h2>
-
-                      <p className="mb-4 line-clamp-3 text-gray-600 dark:text-gray-400">
-                        {post.description}
-                      </p>
-
-                      <div className="mb-4 flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-500">
-                        <div className="flex items-center gap-1">
-                          <Calendar className="h-4 w-4" />
-                          <time dateTime={post.date}>
-                            {new Date(post.date).toLocaleDateString('en-US', {
-                              year: 'numeric',
-                              month: 'short',
-                              day: 'numeric',
-                            })}
-                          </time>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="h-4 w-4" />
-                          <span>{post.readingTime}</span>
-                        </div>
-                      </div>
-
-                      {post.tags.length > 0 && (
-                        <div className="mb-4 flex flex-wrap gap-2">
-                          {post.tags.slice(0, 3).map((tag) => (
-                            <Link
-                              key={tag}
-                              href={`/blog/tag/${tag.toLowerCase()}`}
-                              className="hover:text-primary-600 dark:hover:text-primary-400 flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400"
-                            >
-                              <Tag className="h-3 w-3" />
-                              {tag}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        className="text-primary-600 dark:text-primary-400 inline-flex items-center font-medium hover:underline"
-                      >
-                        Read more →
-                      </Link>
+                <article
+                  className={`group relative h-full bg-bone transition-colors hover:bg-ink hover:text-bone dark:bg-ink dark:hover:bg-lime dark:hover:text-ink ${
+                    (idx + 1) % 3 !== 0 ? 'lg:border-r-2 lg:border-ink lg:dark:border-bone' : ''
+                  } ${
+                    idx % 2 === 0
+                      ? 'md:border-r-2 md:border-ink md:dark:border-bone lg:border-r-2'
+                      : ''
+                  } ${idx < posts.length - 1 ? 'border-b-2 border-ink dark:border-bone' : ''}`}
+                >
+                  {post.image && (
+                    <div className="aspect-video border-b-2 border-ink dark:border-bone">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        width={800}
+                        height={450}
+                        className="h-full w-full object-cover"
+                      />
                     </div>
-                  </article>
-                </HoverLift>
+                  )}
+
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="block p-6 text-inherit no-underline hover:text-inherit"
+                  >
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className="border-2 border-current px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest">
+                        {post.category}
+                      </span>
+                      <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                    </div>
+
+                    <h2 className="mb-3 font-sans text-xl font-bold leading-tight tracking-tight">
+                      {post.title}
+                    </h2>
+
+                    <p className="mb-4 line-clamp-3 text-sm opacity-80">{post.description}</p>
+
+                    <div className="border-current/20 flex flex-wrap items-center gap-4 border-t pt-4 font-mono text-[11px] uppercase tracking-widest opacity-70">
+                      <div className="flex items-center gap-1">
+                        <Calendar className="h-3 w-3" />
+                        <time dateTime={post.date}>
+                          {new Date(post.date).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric',
+                          })}
+                        </time>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Clock className="h-3 w-3" />
+                        <span>{post.readingTime}</span>
+                      </div>
+                    </div>
+                  </Link>
+
+                  {post.tags.length > 0 && (
+                    <div className="border-current/20 flex flex-wrap gap-2 border-t px-6 pb-4 pt-2">
+                      {post.tags.slice(0, 3).map((tag) => (
+                        <Link
+                          key={tag}
+                          href={`/blog/tag/${tag.toLowerCase()}`}
+                          className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-inherit no-underline opacity-60 hover:text-inherit hover:opacity-100"
+                        >
+                          <Tag className="h-3 w-3" />
+                          {tag}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </article>
               </StaggerItem>
             ))}
           </StaggerContainerView>

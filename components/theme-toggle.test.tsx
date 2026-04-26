@@ -155,7 +155,7 @@ describe('ThemeToggle', () => {
 
     await waitFor(() => {
       const dropdown = screen.getByRole('menu')
-      expect(dropdown).toHaveClass('bg-white', 'dark:bg-gray-800')
+      expect(dropdown).toHaveClass('bg-bone', 'dark:bg-ink-2')
     })
   })
 

@@ -67,9 +67,9 @@ export function Feedback() {
       toast({
         title: "You're crushing it! 💪",
         description: (
-          <div className="mt-2 w-[340px] rounded-md bg-paynes p-4">
-            <p className="mb-1 text-white">Thanks for the feedback, {data.name}!</p>
-            <p className="text-white">
+          <div className="mt-2 w-[340px] rounded-none bg-ink p-4">
+            <p className="mb-1 text-bone">Thanks for the feedback, {data.name}!</p>
+            <p className="text-bone">
               Your input helps us build better tools for everyone&apos;s journey.
             </p>
           </div>

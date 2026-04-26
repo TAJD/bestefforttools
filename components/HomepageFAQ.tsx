@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import Link from 'next/link'
 import { AnimateHeight, motion } from '@/components/animations'
 
@@ -15,78 +15,79 @@ const faqData: FAQItem[] = [
     question: 'How do I create a WOD?',
     answer: (
       <>
-        Creating a WOD (Workout of the Day) is simple: go to our{' '}
-        <Link
-          href="/workout-generator"
-          className="text-blue-600 hover:underline dark:text-blue-400"
-        >
+        Head to the{' '}
+        <Link href="/workout-generator" className="text-lime underline-offset-4">
           Workout Generator
         </Link>
-        , select &quot;WOD&quot; as your workout type, choose your focus area (e.g., full body,
-        upper body), set your available time, and select your equipment. Click generate and
-        you&apos;ll receive a professional WOD with exercises, reps, and format. All WODs are
-        randomized to keep training fresh and challenging.
+        , pick WOD as your type, choose your focus and time, select your kit, and hit generate.
+        Every WOD is randomised — never the same twice.
       </>
     ),
   },
   {
     question: 'What is a HYROX workout?',
     answer:
-      'HYROX is a global fitness race combining running with functional workout stations. A HYROX workout typically includes exercises like sled pushes, sled pulls, burpee broad jumps, rowing, ski erg, sandbag lunges, and wall balls. Our HYROX workout generator creates competition-specific training sessions that help you prepare for race transitions and build the endurance needed for this demanding event.',
+      'HYROX is a global fitness race combining running with functional stations — sled pushes, sled pulls, burpee broad jumps, rowing, ski erg, sandbag lunges, wall balls. Our HYROX generator builds competition-specific sessions for race-day transitions.',
   },
   {
-    question: 'What are the best warm-up exercises for CrossFit?',
+    question: 'What are the best warm-ups?',
     answer:
-      'Effective CrossFit warm-ups include dynamic movements like air squats, jumping jacks, mountain climbers, inchworms, and arm circles. Our warm-up generator creates 5-15 minute routines that prepare your body for intense training by increasing heart rate, mobilizing joints, and activating key muscle groups. Each warm-up is customized based on your main workout focus.',
+      '5–15 minutes of dynamic movement: air squats, jumping jacks, mountain climbers, inchworms, arm circles. The warm-up generator builds one around your main session focus.',
   },
   {
-    question: 'Is Iron Volume free to use?',
-    answer:
-      "Yes, Iron Volume is completely free to use with no subscriptions, hidden fees, or premium tiers. All features including the workout generator, HYROX training plans, deck of cards workouts, and exercise library are available at no cost. You don't even need to create an account - just visit the site and start generating workouts immediately.",
+    question: 'Is Iron Volume free?',
+    answer: 'Yes. No subscriptions, no hidden fees, no account needed. Every feature is free.',
   },
   {
     question: 'What equipment do I need?',
     answer:
-      'You can use Iron Volume with any equipment level - from none at all to a full gym. Our equipment filter lets you select what you have available: bodyweight only, dumbbells, barbells, kettlebells, resistance bands, pull-up bars, rowing machines, and more. The workout generator will only include exercises you can perform with your selected equipment.',
+      'Whatever you have. Filter by bodyweight, dumbbells, barbells, kettlebells, bands, pull-up bars, rowers, ski ergs — and the generator only pulls exercises you can actually do.',
   },
   {
-    question: 'Can I use this for home workouts?',
-    answer:
-      'Absolutely! Iron Volume is perfect for home workouts. Select "bodyweight only" or add basic equipment like dumbbells or resistance bands. Many users train exclusively from home using our generator to create varied, effective routines without needing a gym membership.',
+    question: 'Can I use this at home?',
+    answer: 'Yes — pick "bodyweight only" or add basic kit. Many users train entirely from home.',
   },
 ]
 
 export const HomepageFAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
+  const toggleFAQ = (index: number) => setOpenIndex(openIndex === index ? null : index)
 
   return (
-    <section className="mb-12 rounded-xl border border-verdigris bg-white p-6 shadow-md dark:border-gray-700 dark:bg-gray-800">
-      <h2 className="mb-6 text-2xl font-bold text-paynes dark:text-white">
-        Frequently Asked Questions
-      </h2>
-      <div className="space-y-4">
+    <section className="border-2 border-ink bg-bone dark:border-bone dark:bg-ink">
+      <div className="border-b-2 border-ink p-6 dark:border-bone">
+        <div className="mb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
+          / FAQ
+        </div>
+        <h2 className="font-display text-3xl tracking-wide text-fg sm:text-4xl">Questions</h2>
+      </div>
+      <div>
         {faqData.map((faq, index) => (
-          <div key={index} className="rounded-lg border border-gray-200 dark:border-gray-700">
+          <div
+            key={index}
+            className={`${
+              index < faqData.length - 1 ? 'border-b-2 border-ink dark:border-bone' : ''
+            }`}
+          >
             <button
               onClick={() => toggleFAQ(index)}
-              className="flex w-full items-center justify-between p-4 text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-700"
+              className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-ink/5 dark:hover:bg-bone/5"
               aria-expanded={openIndex === index}
             >
-              <h3 className="font-semibold text-paynes dark:text-gray-200">{faq.question}</h3>
+              <h3 className="font-display text-lg tracking-wide text-fg sm:text-xl">
+                {faq.question}
+              </h3>
               <motion.div
-                animate={{ rotate: openIndex === index ? 180 : 0 }}
+                animate={{ rotate: openIndex === index ? 45 : 0 }}
                 transition={{ duration: 0.2 }}
+                className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-ink dark:border-bone"
               >
-                <ChevronDown className="h-5 w-5 flex-shrink-0 text-paynes dark:text-gray-200" />
+                <Plus className="h-4 w-4 text-fg" strokeWidth={3} />
               </motion.div>
             </button>
             <AnimateHeight isOpen={openIndex === index}>
-              <div className="border-t border-gray-200 p-4 dark:border-gray-700">
-                <p className="text-gray-700 dark:text-gray-300">{faq.answer}</p>
+              <div className="px-6 pb-6">
+                <p className="text-fg-muted">{faq.answer}</p>
               </div>
             </AnimateHeight>
           </div>

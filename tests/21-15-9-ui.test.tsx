@@ -76,7 +76,9 @@ describe('21-15-9 UI Behavior', () => {
     const option = screen.getByText('21-15-9 (Descending reps)')
     fireEvent.click(option)
 
-    fireEvent.click(screen.getByRole('button', { name: /generate workout/i }))
+    // Generate workout
+    const generateButton = screen.getByRole('button', { name: /generate/i })
+    fireEvent.click(generateButton)
 
     await waitFor(() => {
       expect(screen.getByText('21-15-9 For Time:')).toBeInTheDocument()
@@ -93,7 +95,9 @@ describe('21-15-9 UI Behavior', () => {
     const option = screen.getByText('21-15-9 (Descending reps)')
     fireEvent.click(option)
 
-    fireEvent.click(screen.getByRole('button', { name: /generate workout/i }))
+    // Generate workout
+    const generateButton = screen.getByRole('button', { name: /generate/i })
+    fireEvent.click(generateButton)
 
     await waitFor(() => {
       expect(screen.getByText('Round 1: 21 reps each')).toBeInTheDocument()
@@ -112,7 +116,9 @@ describe('21-15-9 UI Behavior', () => {
     const option = screen.getByText('21-15-9 (Descending reps)')
     fireEvent.click(option)
 
-    fireEvent.click(screen.getByRole('button', { name: /generate workout/i }))
+    // Generate workout
+    const generateButton = screen.getByRole('button', { name: /generate/i })
+    fireEvent.click(generateButton)
 
     await waitFor(() => {
       const thrusterElements = screen.getAllByText('Thrusters')
@@ -136,7 +142,8 @@ describe('21-15-9 UI Behavior', () => {
     const option = screen.getByText('21-15-9 (Descending reps)')
     fireEvent.click(option)
 
-    fireEvent.click(screen.getByRole('button', { name: /generate workout/i }))
+    const generateButton = screen.getByRole('button', { name: /generate/i })
+    fireEvent.click(generateButton)
 
     await waitFor(() => {
       expect(screen.getByText('21-15-9 For Time:')).toBeInTheDocument()

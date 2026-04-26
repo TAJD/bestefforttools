@@ -39,25 +39,19 @@ const CoreActivation: React.FC = () => {
   }
 
   return (
-    <div className="rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800">
+    <div className="rounded-none bg-bone p-6 shadow-brutal dark:bg-ink-2">
       {/* Header with toggle */}
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-paynes dark:text-gray-100">
-            Daily Core Activation
-          </h2>
-          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            3 exercises from different modalities
-          </p>
+          <h2 className="text-2xl font-bold text-fg">Daily Core Activation</h2>
+          <p className="mt-1 text-sm text-fg-muted">3 exercises from different modalities</p>
         </div>
 
         <div className="flex items-center gap-3">
           <Label
             htmlFor="exercise-type"
             className={`text-sm font-medium ${
-              exerciseType === 'exercise'
-                ? 'text-paynes dark:text-gray-100'
-                : 'text-gray-400 dark:text-gray-500'
+              exerciseType === 'exercise' ? 'text-fg' : 'text-fg-muted'
             }`}
           >
             Exercises
@@ -66,14 +60,12 @@ const CoreActivation: React.FC = () => {
             id="exercise-type"
             checked={exerciseType === 'yoga'}
             onCheckedChange={handleTypeToggle}
-            className="data-[state=checked]:bg-verdigris"
+            className="data-[state=checked]:bg-lime"
           />
           <Label
             htmlFor="exercise-type"
             className={`text-sm font-medium ${
-              exerciseType === 'yoga'
-                ? 'text-paynes dark:text-gray-100'
-                : 'text-gray-400 dark:text-gray-500'
+              exerciseType === 'yoga' ? 'text-fg' : 'text-fg-muted'
             }`}
           >
             Yoga
@@ -86,16 +78,14 @@ const CoreActivation: React.FC = () => {
         {exercises.map((exercise, index) => (
           <div
             key={index}
-            className="rounded-lg border border-verdigris bg-powder p-4 transition-all hover:shadow-md dark:border-gray-600 dark:bg-gray-700"
+            className="rounded-none border border-ink bg-bone p-4 transition-all hover:shadow-brutal dark:border-bone dark:bg-ink-2"
           >
             {/* Exercise name */}
-            <h3 className="mb-2 text-lg font-semibold text-paynes dark:text-gray-100">
-              {exercise.name}
-            </h3>
+            <h3 className="mb-2 text-lg font-semibold text-fg">{exercise.name}</h3>
 
             {/* Modality category */}
             <div className="mb-2">
-              <span className="inline-block rounded-full bg-celeste px-3 py-1 text-xs font-medium text-paynes dark:bg-gray-600 dark:text-gray-300">
+              <span className="inline-block rounded-none bg-surface-2 px-3 py-1 text-xs font-medium text-fg dark:bg-ink-3 dark:text-fg-muted">
                 {exercise.modality}
               </span>
             </div>
@@ -103,10 +93,10 @@ const CoreActivation: React.FC = () => {
             {/* Type badge */}
             <div className="mb-3">
               <span
-                className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${
+                className={`inline-block rounded-none px-3 py-1 text-xs font-medium ${
                   exercise.type === 'yoga'
-                    ? 'bg-mint text-paynes dark:bg-gray-500 dark:text-gray-200'
-                    : 'bg-gray-200 text-gray-700 dark:bg-gray-600 dark:text-gray-300'
+                    ? 'bg-lime text-fg dark:bg-ink-2 dark:text-fg'
+                    : 'bg-surface-2 text-fg dark:bg-ink-3 dark:text-fg-muted'
                 }`}
               >
                 {exercise.type === 'yoga' ? 'Yoga Pose' : 'Exercise'}
@@ -119,7 +109,7 @@ const CoreActivation: React.FC = () => {
                 href={exercise.yogaLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-medium text-verdigris transition-colors hover:text-verdigris/80 dark:text-verdigris dark:hover:text-verdigris/80"
+                className="inline-flex items-center gap-1 text-sm font-medium text-lime transition-colors hover:text-lime/80 dark:text-lime dark:hover:text-lime/80"
               >
                 View Reference
                 <ExternalLink className="h-3 w-3" />
@@ -133,14 +123,14 @@ const CoreActivation: React.FC = () => {
       <button
         onClick={handleRegenerate}
         disabled={isRegenerating}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-verdigris px-6 py-3 font-medium text-powder transition-colors hover:bg-verdigris/90 disabled:opacity-50 dark:bg-verdigris dark:hover:bg-verdigris/90"
+        className="flex w-full items-center justify-center gap-2 rounded-none bg-lime px-6 py-3 font-display tracking-widest text-ink transition-colors hover:bg-lime/80 disabled:opacity-50 dark:bg-lime dark:hover:bg-lime/80"
       >
         <RefreshCw className={`h-4 w-4 ${isRegenerating ? 'animate-spin' : ''}`} />
         {isRegenerating ? 'Generating...' : 'Generate New Selection'}
       </button>
 
       {/* Info text */}
-      <p className="mt-4 text-center text-xs text-gray-500 dark:text-gray-400">
+      <p className="mt-4 text-center text-xs text-fg-muted">
         Daily selection refreshes automatically each day. Use the button above to get a different
         selection.
       </p>

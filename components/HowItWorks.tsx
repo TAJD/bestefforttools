@@ -5,37 +5,46 @@ export const HowItWorks: React.FC = () => {
   const steps = [
     {
       icon: Target,
-      title: 'Choose Your Goals',
+      title: 'Set goals',
       description:
-        "Select your workout focus, whether it's full body training, specific muscle groups, or competition prep for events like HYROX. Pick from WODs, warm-ups, strength sessions, or finishers.",
+        'Pick your focus — full body, specific muscle groups, or HYROX race prep. Choose from WODs, warm-ups, strength sessions, or finishers.',
     },
     {
       icon: Settings,
-      title: 'Customize Your Workout',
+      title: 'Customise',
       description:
-        'Set your available time, select equipment you have access to, and choose your preferred workout type. Our algorithm considers your constraints to create the perfect routine.',
+        'Set time, kit, and format. The algorithm respects your constraints and builds the session around them.',
     },
     {
       icon: Zap,
-      title: 'Generate & Train',
+      title: 'Train',
       description:
-        'Click generate and receive a professional-quality workout instantly. Each workout includes exercise instructions, rep schemes, and estimated duration. Start training immediately.',
+        'Hit generate. Professional-quality workout in seconds — with instructions, rep schemes, and estimated duration.',
     },
   ]
 
   return (
-    <section className="mb-12 rounded-xl border border-verdigris bg-white p-6 shadow-md dark:border-gray-700 dark:bg-gray-800">
-      <h2 className="mb-6 text-2xl font-bold text-paynes dark:text-white">How It Works</h2>
-      <div className="grid gap-6 md:grid-cols-3">
+    <section className="border-2 border-ink bg-bone dark:border-bone dark:bg-ink">
+      <div className="border-b-2 border-ink p-6 dark:border-bone">
+        <div className="mb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
+          / How it works
+        </div>
+        <h2 className="font-display text-3xl tracking-wide text-fg sm:text-4xl">Three steps</h2>
+      </div>
+      <div className="grid gap-0 sm:grid-cols-3">
         {steps.map((step, index) => (
-          <div key={index} className="flex flex-col items-start">
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-verdigris text-white">
-              <step.icon className="h-6 w-6" />
+          <div
+            key={index}
+            className={`p-6 ${index < 2 ? 'sm:border-r-2 sm:border-ink sm:dark:border-bone' : ''}`}
+          >
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-lime text-ink dark:border-bone">
+                <step.icon className="h-5 w-5" strokeWidth={2.5} />
+              </div>
+              <span className="font-display text-4xl text-fg/30">0{index + 1}</span>
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-paynes dark:text-gray-200">
-              {index + 1}. {step.title}
-            </h3>
-            <p className="text-gray-700 dark:text-gray-300">{step.description}</p>
+            <h3 className="mb-2 font-display text-xl tracking-wide text-fg">{step.title}</h3>
+            <p className="text-sm text-fg-muted">{step.description}</p>
           </div>
         ))}
       </div>

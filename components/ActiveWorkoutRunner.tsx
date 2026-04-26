@@ -181,28 +181,28 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
     <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
       <DialogContent
         aria-label="Active workout"
-        className="flex h-[100dvh] max-h-[100dvh] w-full max-w-none flex-col justify-between gap-6 rounded-none bg-gradient-to-b from-paynes to-paynes/90 p-6 text-powder sm:h-[80vh] sm:max-h-[80vh] sm:rounded-2xl"
+        className="from-paynes to-paynes/90 text-powder flex h-[100dvh] max-h-[100dvh] w-full max-w-none flex-col justify-between gap-6 rounded-none bg-gradient-to-b p-6 sm:h-[80vh] sm:max-h-[80vh] sm:rounded-2xl"
       >
         <div className="flex items-center justify-between text-sm">
           <button
             onClick={onClose}
             aria-label="Exit workout"
-            className="flex items-center gap-1 rounded-md px-2 py-1 text-powder/80 hover:bg-white/10 hover:text-powder focus:outline-none focus:ring-2 focus:ring-powder"
+            className="text-powder/80 hover:text-powder focus:ring-powder flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/10 focus:outline-none focus:ring-2"
           >
             <X className="h-4 w-4" />
             Exit
           </button>
-          <div className="font-mono text-sm tabular-nums text-powder/80">
+          <div className="text-powder/80 font-mono text-sm tabular-nums">
             {mins.toString().padStart(2, '0')}:{secs.toString().padStart(2, '0')}
           </div>
-          <span className="text-sm text-powder/60">
+          <span className="text-powder/60 text-sm">
             {index + 1} / {steps.length}
           </span>
         </div>
 
         <div aria-hidden="true" className="h-1 w-full overflow-hidden rounded-full bg-white/10">
           <div
-            className="h-full bg-verdigris transition-[width] duration-300"
+            className="bg-verdigris h-full transition-[width] duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -216,7 +216,7 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
             transition={{ duration: 0.2 }}
             className="flex flex-1 flex-col items-center justify-center gap-4 text-center"
           >
-            <div className="text-sm uppercase tracking-widest text-celeste">{step?.label}</div>
+            <div className="text-celeste text-sm uppercase tracking-widest">{step?.label}</div>
             <div className="text-4xl font-bold leading-tight sm:text-5xl">
               {step?.detail ?? '—'}
             </div>
@@ -228,7 +228,7 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
             onClick={prev}
             disabled={index === 0}
             aria-label="Previous step"
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-powder transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-powder disabled:opacity-30"
+            className="text-powder focus:ring-powder flex h-14 w-14 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 focus:outline-none focus:ring-2 disabled:opacity-30"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -236,7 +236,7 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
           <button
             onClick={() => setRunning((r) => !r)}
             aria-label={running ? 'Pause timer' : 'Resume timer'}
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-powder transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-powder"
+            className="text-powder focus:ring-powder flex h-14 w-14 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 focus:outline-none focus:ring-2"
           >
             {running ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
           </button>
@@ -244,7 +244,7 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
           <button
             onClick={isLast ? onClose : next}
             aria-label={isLast ? 'Finish workout' : 'Next step'}
-            className="flex h-14 min-w-[8rem] items-center justify-center gap-2 rounded-full bg-verdigris px-6 font-semibold text-paynes transition hover:bg-celeste focus:outline-none focus:ring-2 focus:ring-powder"
+            className="bg-verdigris text-paynes hover:bg-celeste focus:ring-powder flex h-14 min-w-[8rem] items-center justify-center gap-2 rounded-full px-6 font-semibold transition focus:outline-none focus:ring-2"
           >
             {isLast ? 'Done' : 'Next'}
             {!isLast && <ChevronRight className="h-5 w-5" />}

@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
+import { CountUp } from '@/components/CountUp'
 
 const HyroxWorkoutGenerator: React.FC = () => {
   const [selectedExercise, setSelectedExercise] = useState<HyroxExercise>(HYROX_EXERCISES[0])
@@ -54,139 +55,156 @@ const HyroxWorkoutGenerator: React.FC = () => {
 
   return (
     <div className="mx-auto w-full max-w-2xl p-4">
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="grid gap-4 sm:grid-cols-2">
+      <div className="border-2 border-ink bg-surface p-6 shadow-brutal dark:border-bone">
+        <div className="mb-6 flex items-center justify-between border-b-2 border-ink pb-4 dark:border-bone">
           <div>
-            <label className="block text-sm font-medium text-paynes dark:text-gray-200">
-              Select Hyrox Exercise
-            </label>
-            <Select
-              value={selectedExercise.id.toString()}
-              onValueChange={(val) =>
-                setSelectedExercise(
-                  HYROX_EXERCISES.find((ex) => ex.id === Number(val)) || HYROX_EXERCISES[0]
-                )
-              }
-            >
-              <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
-                <SelectValue placeholder="Select Hyrox Exercise" />
-              </SelectTrigger>
-              <SelectContent className="rounded-lg border border-verdigris bg-powder">
-                {HYROX_EXERCISES.map((exercise) => (
-                  <SelectItem
-                    key={exercise.id}
-                    value={exercise.id.toString()}
-                    className="text-paynes"
-                  >
-                    {exercise.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted">
+              / Hyrox · Race Prep
+            </div>
+            <h3 className="font-display text-2xl tracking-wide text-fg sm:text-3xl">
+              Build your station
+            </h3>
           </div>
-
-          <div>
-            <label className="block text-sm font-medium text-paynes dark:text-gray-200">
-              Target Duration
-            </label>
-            <Select
-              value={selectedTimeBox.value.toString()}
-              onValueChange={(val) =>
-                setSelectedTimeBox(
-                  TIME_BOXES.find((tb) => tb.value === Number(val)) || TIME_BOXES[0]
-                )
-              }
-            >
-              <SelectTrigger className="w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700">
-                <SelectValue placeholder="Select Target Duration" />
-              </SelectTrigger>
-              <SelectContent className="rounded-lg border border-verdigris bg-powder">
-                {TIME_BOXES.map((timeBox) => (
-                  <SelectItem
-                    key={timeBox.value}
-                    value={timeBox.value.toString()}
-                    className="text-paynes"
-                  >
-                    {timeBox.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          <span className="hidden font-mono text-[10px] uppercase tracking-widest text-lime sm:block">
+            ● Live
+          </span>
         </div>
 
-        <div className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-paynes dark:text-gray-200">
-              Race Distance Percentage ({percentageRaceDistance}%)
-            </label>
-            <input
-              type="range"
-              min="10"
-              max="150"
-              step="5"
-              value={percentageRaceDistance}
-              onChange={(e) => setPercentageRaceDistance(Number(e.target.value))}
-              className="w-full"
-            />
-          </div>
-
-          <div className="flex items-center justify-between">
-            <label className="text-sm font-medium text-paynes dark:text-gray-200">
-              Include Running
-            </label>
-            <Switch
-              checked={includeRunning}
-              onCheckedChange={setIncludeRunning}
-              className="w-20 rounded border bg-paynes p-2 text-sm text-white dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-            />
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex flex-col">
-              <label className="text-sm font-medium text-paynes dark:text-gray-200">
-                Strict Transitions
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted">
+                Hyrox Exercise
               </label>
-              <span className="text-xs text-gray-600 dark:text-gray-400">
-                {strictTransitions
-                  ? 'Uses adjacent exercises (previous/next)'
-                  : 'Uses any exercises from the pool'}
-              </span>
+              <Select
+                value={selectedExercise.id.toString()}
+                onValueChange={(val) =>
+                  setSelectedExercise(
+                    HYROX_EXERCISES.find((ex) => ex.id === Number(val)) || HYROX_EXERCISES[0]
+                  )
+                }
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select Hyrox Exercise" />
+                </SelectTrigger>
+                <SelectContent>
+                  {HYROX_EXERCISES.map((exercise) => (
+                    <SelectItem key={exercise.id} value={exercise.id.toString()}>
+                      {exercise.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
-            <Switch
-              checked={strictTransitions}
-              onCheckedChange={setStrictTransitions}
-              className="w-20 rounded border bg-paynes p-2 text-sm text-white dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-            />
+
+            <div>
+              <label className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted">
+                Target Duration
+              </label>
+              <Select
+                value={selectedTimeBox.value.toString()}
+                onValueChange={(val) =>
+                  setSelectedTimeBox(
+                    TIME_BOXES.find((tb) => tb.value === Number(val)) || TIME_BOXES[0]
+                  )
+                }
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select Target Duration" />
+                </SelectTrigger>
+                <SelectContent>
+                  {TIME_BOXES.map((timeBox) => (
+                    <SelectItem key={timeBox.value} value={timeBox.value.toString()}>
+                      {timeBox.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
-        </div>
 
-        <button
-          type="submit"
-          className="mb-4 w-full rounded-lg bg-paynes px-4 py-2 text-powder hover:bg-paynes/90 focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
-        >
-          Generate Workout
-        </button>
-      </form>
+          <div className="space-y-4 border-2 border-ink bg-surface-2 p-4 dark:border-bone">
+            <div>
+              <label className="mb-2 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted">
+                Race Distance %
+                <span className="font-mono text-lg text-fg">{percentageRaceDistance}</span>
+              </label>
+              <input
+                type="range"
+                min="10"
+                max="150"
+                step="5"
+                value={percentageRaceDistance}
+                onChange={(e) => setPercentageRaceDistance(Number(e.target.value))}
+                className="slider-brutal w-full accent-lime"
+                aria-label="Race distance percentage"
+              />
+            </div>
 
-      {workout && (
-        <div className="mt-8 space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
-          <div className="space-y-2">
-            <p>{workout.rounds} rounds, do:</p>
+            <div className="flex items-center justify-between border-t-2 border-ink pt-4 dark:border-bone">
+              <label className="font-mono text-xs font-semibold uppercase tracking-widest text-fg">
+                Include Running
+              </label>
+              <Switch
+                checked={includeRunning}
+                onCheckedChange={setIncludeRunning}
+                aria-label="Toggle running"
+              />
+            </div>
 
-            <div className="mt-4">
-              <ul className="list-disc pl-5">
-                {workout.exercises.map((exercise: DimensionedExercise, index: number) => (
-                  <li key={index}>
-                    {exercise.name}: {exercise.amountPerRound}{' '}
+            <div className="flex items-center justify-between border-t-2 border-ink pt-4 dark:border-bone">
+              <div className="flex flex-col">
+                <label className="font-mono text-xs font-semibold uppercase tracking-widest text-fg">
+                  Strict Transitions
+                </label>
+                <span className="mt-1 text-xs text-fg-muted">
+                  {strictTransitions ? 'Adjacent exercises' : 'Any from the pool'}
+                </span>
+              </div>
+              <Switch
+                checked={strictTransitions}
+                onCheckedChange={setStrictTransitions}
+                aria-label="Toggle strict transitions"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="flex w-full items-center justify-center gap-2 border-2 border-ink bg-ink px-4 py-4 font-display text-xl tracking-widest text-bone shadow-brutal transition hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-brutal-lg focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 active:translate-x-0 active:translate-y-0 active:shadow-brutal dark:border-bone dark:bg-lime dark:text-ink"
+          >
+            GENERATE
+            <span aria-hidden="true" className="font-mono text-lime dark:text-ink">
+              ↗
+            </span>
+          </button>
+        </form>
+
+        {workout && (
+          <div className="mt-8 border-2 border-ink bg-surface-2 p-6 dark:border-bone dark:bg-ink-2">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-lime">
+              ▌ Station
+            </div>
+            <div className="mt-2 font-display text-3xl tracking-wide text-fg sm:text-4xl">
+              <CountUp value={workout.rounds} /> Rounds
+            </div>
+            <ul className="mt-4 space-y-2">
+              {workout.exercises.map((exercise: DimensionedExercise, index: number) => (
+                <li
+                  key={index}
+                  className="flex items-center justify-between border-b border-ink/20 py-2 font-mono text-sm dark:border-bone/20"
+                >
+                  <span className="text-fg">{exercise.name}</span>
+                  <span className="font-bold text-fg">
+                    <CountUp value={exercise.amountPerRound} />{' '}
                     {exercise.unit === 'distance' ? 'm' : 'reps'}
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 }

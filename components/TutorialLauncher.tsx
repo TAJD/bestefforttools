@@ -47,7 +47,7 @@ export const TutorialLauncher: React.FC = () => {
           variant="outline"
           size="sm"
           onClick={handleStartTutorial}
-          className="border-blue-300 text-blue-600 hover:bg-blue-50 dark:border-blue-600 dark:text-blue-400 dark:hover:bg-blue-950"
+          className="border-ink text-lime hover:bg-surface-2 dark:border-ink dark:text-lime dark:hover:bg-ink-2"
         >
           <Play className="mr-2 h-4 w-4" />
           Tutorial

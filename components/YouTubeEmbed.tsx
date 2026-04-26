@@ -7,7 +7,7 @@ export default function YouTubeEmbed({ videoId, title = 'YouTube video' }: YouTu
   return (
     <div className="my-8">
       <div
-        className="relative w-full overflow-hidden rounded-lg shadow-lg"
+        className="relative w-full overflow-hidden rounded-none shadow-brutal"
         style={{ paddingBottom: '56.25%' }}
       >
         <iframe

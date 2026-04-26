@@ -67,7 +67,7 @@ const DeckOfCardsWorkoutGenerator = () => {
   }
 
   const getSuitColor = (suit: string) => {
-    return ['♥', '♦'].includes(suit) ? 'text-red-500' : 'text-slate-900'
+    return ['♥', '♦'].includes(suit) ? 'text-danger' : 'text-ink'
   }
 
   const nextCard = () => {

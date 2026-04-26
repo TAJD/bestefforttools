@@ -56,7 +56,7 @@ const iconMap: Record<string, Icons.LucideIcon> = {
 
 const IconComponent = ({ iconName }: { iconName: string }) => {
   const Icon = iconMap[iconName] || Icons.HelpCircle
-  return <Icon className="text-primary-500 dark:text-primary-400 h-5 w-5" aria-hidden="true" />
+  return <Icon className="text-ink-500 dark:text-ink-400 h-5 w-5" aria-hidden="true" />
 }
 
 interface StoredPrefs {
@@ -240,14 +240,14 @@ const WorkoutGenerator: React.FC = () => {
   const handleRemove = (id: string) => setHistory(removeEntry(id))
 
   return (
-    <div className="rounded-xl bg-white p-4 shadow-lg dark:bg-gray-800 sm:p-6">
+    <div className="rounded-none bg-bone p-4 shadow-brutal dark:bg-ink-2 sm:p-6">
       {/* Hero CTA */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-paynes dark:text-gray-100 sm:text-xl">
+          <h2 className="text-paynes text-lg font-semibold dark:text-bone sm:text-xl">
             Ready to move?
           </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-fg-muted dark:text-fg-muted">
             {WORKOUT_CONFIG.focusOptions.find((o) => o.value === focus)?.label} ·{' '}
             {WORKOUT_CONFIG.typeOptions.find((o) => o.value === type)?.label}
             {type !== '21-15-9' && type !== 'emom' && ` · ${targetTime} min`}
@@ -259,7 +259,7 @@ const WorkoutGenerator: React.FC = () => {
             onClick={() => setShowHistory((v) => !v)}
             aria-label="View workout history"
             aria-expanded={showHistory}
-            className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-paynes hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
+            className="text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-700 dark:text-bone dark:hover:bg-gray-600"
           >
             <History className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">History</span>
@@ -269,7 +269,7 @@ const WorkoutGenerator: React.FC = () => {
             onClick={() => setShowCustomize((v) => !v)}
             aria-label="Customize workout"
             aria-expanded={showCustomize}
-            className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-paynes hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
+            className="text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-700 dark:text-bone dark:hover:bg-gray-600"
           >
             <Settings2 className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Customize</span>
@@ -281,7 +281,7 @@ const WorkoutGenerator: React.FC = () => {
         type="button"
         onClick={generateNewWorkout}
         disabled={isLoading}
-        className="mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-paynes px-4 py-3 text-base font-semibold text-powder transition hover:bg-paynes/90 focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2 disabled:opacity-60"
+        className="bg-paynes text-powder hover:bg-paynes/90 focus:ring-paynes mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-none px-4 py-3 text-base font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60"
       >
         <Sparkles className="h-5 w-5" aria-hidden="true" />
         {isLoading ? 'Generating…' : workout ? 'Generate Another' : 'Generate Workout'}
@@ -289,15 +289,13 @@ const WorkoutGenerator: React.FC = () => {
 
       {/* History panel */}
       {showHistory && (
-        <div className="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-600 dark:bg-gray-700/50">
+        <div className="mt-4 rounded-none border border-ink bg-bone-2 p-3 dark:border-gray-600 dark:bg-gray-700/50">
           <div className="mb-2 flex items-center justify-between">
-            <div className="text-sm font-semibold text-paynes dark:text-gray-200">
-              Recent workouts
-            </div>
-            <span className="text-xs text-gray-500 dark:text-gray-400">{history.length} saved</span>
+            <div className="text-paynes text-sm font-semibold dark:text-bone">Recent workouts</div>
+            <span className="text-xs text-fg-muted dark:text-fg-muted">{history.length} saved</span>
           </div>
           {history.length === 0 ? (
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-fg-muted dark:text-fg-muted">
               No saved workouts yet — generate one and it&apos;ll appear here.
             </p>
           ) : (
@@ -305,28 +303,28 @@ const WorkoutGenerator: React.FC = () => {
               {history.slice(0, 8).map((entry) => (
                 <li
                   key={entry.id}
-                  className="flex items-center gap-2 rounded-md bg-white px-2 py-2 text-sm dark:bg-gray-800"
+                  className="flex items-center gap-2 rounded-none bg-bone px-2 py-2 text-sm dark:bg-ink-2"
                 >
                   <button
                     type="button"
                     onClick={() => handleToggleFavourite(entry.id)}
                     aria-label={entry.favourite ? 'Unfavourite' : 'Favourite'}
                     aria-pressed={entry.favourite}
-                    className="flex h-8 w-8 items-center justify-center rounded-md text-gray-400 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-paynes dark:hover:bg-gray-700"
+                    className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus:outline-none focus:ring-2 dark:hover:bg-gray-700"
                   >
                     <Heart
-                      className={`h-4 w-4 ${entry.favourite ? 'fill-red-500 text-red-500' : ''}`}
+                      className={`h-4 w-4 ${entry.favourite ? 'fill-red-500 text-danger' : ''}`}
                       aria-hidden="true"
                     />
                   </button>
                   <button
                     type="button"
                     onClick={() => loadFromHistory(entry)}
-                    className="flex-1 truncate text-left text-paynes hover:underline dark:text-gray-200"
+                    className="text-paynes flex-1 truncate text-left hover:underline dark:text-bone"
                   >
                     {WORKOUT_CONFIG.focusOptions.find((o) => o.value === entry.focus)?.label} ·{' '}
                     {WORKOUT_CONFIG.typeOptions.find((o) => o.value === entry.type)?.label}
-                    <span className="ml-1 text-xs text-gray-500 dark:text-gray-400">
+                    <span className="ml-1 text-xs text-fg-muted dark:text-fg-muted">
                       {new Date(entry.createdAt).toLocaleDateString()}
                     </span>
                   </button>
@@ -334,7 +332,7 @@ const WorkoutGenerator: React.FC = () => {
                     type="button"
                     onClick={() => handleRemove(entry.id)}
                     aria-label="Delete saved workout"
-                    className="flex h-8 w-8 items-center justify-center rounded-md text-gray-400 hover:bg-gray-100 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-paynes dark:hover:bg-gray-700"
+                    className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 hover:text-danger focus:outline-none focus:ring-2 dark:hover:bg-gray-700"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -347,7 +345,7 @@ const WorkoutGenerator: React.FC = () => {
 
       {/* Customize drawer */}
       {showCustomize && (
-        <div className="mt-4 space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-600 dark:bg-gray-700/50">
+        <div className="mt-4 space-y-4 rounded-none border border-ink bg-bone-2 p-4 dark:border-gray-600 dark:bg-gray-700/50">
           <div className="grid gap-3 sm:grid-cols-3">
             <Select
               value={focus}
@@ -358,11 +356,11 @@ const WorkoutGenerator: React.FC = () => {
             >
               <SelectTrigger
                 aria-label="Workout focus"
-                className="min-h-[44px] w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700"
+                className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
               >
                 <SelectValue placeholder="Select Focus" />
               </SelectTrigger>
-              <SelectContent className="rounded-lg border border-verdigris bg-powder">
+              <SelectContent className="border-verdigris bg-powder rounded-none border">
                 {WORKOUT_CONFIG.focusOptions.map((option) => (
                   <SelectItem key={option.value} value={option.value} className="text-paynes">
                     {option.label}
@@ -386,11 +384,11 @@ const WorkoutGenerator: React.FC = () => {
             >
               <SelectTrigger
                 aria-label="Workout type"
-                className="min-h-[44px] w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700"
+                className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
               >
                 <SelectValue placeholder="Select Workout Type" />
               </SelectTrigger>
-              <SelectContent className="rounded-lg border border-verdigris bg-powder">
+              <SelectContent className="border-verdigris bg-powder rounded-none border">
                 {WORKOUT_CONFIG.typeOptions.map((option) => (
                   <SelectItem key={option.value} value={option.value} className="text-paynes">
                     {option.label}
@@ -409,7 +407,7 @@ const WorkoutGenerator: React.FC = () => {
             >
               <SelectTrigger
                 aria-label="Target time or reps"
-                className={`min-h-[44px] w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700 ${
+                className={`text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700 ${
                   type === '21-15-9' || type === 'emom' ? 'cursor-not-allowed opacity-50' : ''
                 }`}
               >
@@ -423,7 +421,7 @@ const WorkoutGenerator: React.FC = () => {
                   }
                 />
               </SelectTrigger>
-              <SelectContent className="rounded-lg border border-verdigris bg-powder">
+              <SelectContent className="border-verdigris bg-powder rounded-none border">
                 {(type === 'totalreps'
                   ? WORKOUT_CONFIG.totalRepsOptions
                   : WORKOUT_CONFIG.timeOptions
@@ -451,11 +449,11 @@ const WorkoutGenerator: React.FC = () => {
               >
                 <SelectTrigger
                   aria-label="EMOM mode"
-                  className="min-h-[44px] w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700"
+                  className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
                 >
                   <SelectValue placeholder="EMOM Mode" />
                 </SelectTrigger>
-                <SelectContent className="rounded-lg border border-verdigris bg-powder">
+                <SelectContent className="border-verdigris bg-powder rounded-none border">
                   {WORKOUT_CONFIG.emomModeOptions.map((option) => (
                     <SelectItem key={option.value} value={option.value} className="text-paynes">
                       {option.label}
@@ -472,11 +470,11 @@ const WorkoutGenerator: React.FC = () => {
               >
                 <SelectTrigger
                   aria-label="EMOM interval"
-                  className="min-h-[44px] w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700"
+                  className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
                 >
                   <SelectValue placeholder="Interval" />
                 </SelectTrigger>
-                <SelectContent className="rounded-lg border border-verdigris bg-powder">
+                <SelectContent className="border-verdigris bg-powder rounded-none border">
                   {WORKOUT_CONFIG.emomIntervalOptions.map((option) => (
                     <SelectItem
                       key={option.value}
@@ -497,11 +495,11 @@ const WorkoutGenerator: React.FC = () => {
               >
                 <SelectTrigger
                   aria-label="EMOM total time"
-                  className="min-h-[44px] w-full rounded-lg text-paynes dark:border-gray-600 dark:bg-gray-700"
+                  className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
                 >
                   <SelectValue placeholder="Total Time" />
                 </SelectTrigger>
-                <SelectContent className="rounded-lg border border-verdigris bg-powder">
+                <SelectContent className="border-verdigris bg-powder rounded-none border">
                   {WORKOUT_CONFIG.emomTotalOptions.map((option) => (
                     <SelectItem
                       key={option.value}
@@ -518,7 +516,7 @@ const WorkoutGenerator: React.FC = () => {
 
           {/* Equipment presets */}
           <div>
-            <div className="mb-2 text-sm font-medium text-paynes dark:text-gray-200">
+            <div className="text-paynes mb-2 text-sm font-medium dark:text-bone">
               Where are you training?
             </div>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Equipment preset">
@@ -530,10 +528,10 @@ const WorkoutGenerator: React.FC = () => {
                     type="button"
                     onClick={() => applyPreset(preset.id)}
                     aria-pressed={active}
-                    className={`min-h-[44px] rounded-full border px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2 ${
+                    className={`focus:ring-paynes min-h-[44px] rounded-none border px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${
                       active
                         ? 'border-paynes bg-paynes text-powder'
-                        : 'border-gray-300 bg-white text-paynes hover:border-paynes dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'
+                        : 'text-paynes hover:border-paynes border-ink bg-bone dark:border-gray-600 dark:bg-gray-700 dark:text-bone'
                     }`}
                     title={preset.description}
                   >
@@ -546,7 +544,7 @@ const WorkoutGenerator: React.FC = () => {
               type="button"
               onClick={() => setShowEquipment((v) => !v)}
               aria-expanded={showEquipment}
-              className="mt-2 inline-flex items-center gap-1 text-sm text-gray-600 hover:text-paynes dark:text-gray-300"
+              className="hover:text-paynes mt-2 inline-flex items-center gap-1 text-sm text-fg-muted dark:text-bone"
             >
               {showEquipment ? (
                 <ChevronUp className="h-4 w-4" aria-hidden="true" />
@@ -576,10 +574,10 @@ const WorkoutGenerator: React.FC = () => {
                         )
                         setWorkout(null)
                       }}
-                      className={`min-h-[36px] rounded-full border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2 ${
+                      className={`focus:ring-paynes min-h-[36px] rounded-none border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${
                         active
                           ? 'border-verdigris bg-verdigris/20 text-paynes dark:text-celeste'
-                          : 'border-gray-300 bg-white text-gray-600 hover:border-paynes dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300'
+                          : 'hover:border-paynes border-ink bg-bone text-fg-muted dark:border-gray-600 dark:bg-gray-700 dark:text-bone'
                       }`}
                     >
                       {equipment.label}
@@ -595,14 +593,14 @@ const WorkoutGenerator: React.FC = () => {
       {error && (
         <div
           role="alert"
-          className="mt-4 rounded-lg bg-red-50 p-4 text-red-600 dark:bg-red-900/50 dark:text-red-400"
+          className="mt-4 rounded-none bg-danger p-4 text-danger dark:bg-danger/50 dark:text-danger"
         >
           {error}
         </div>
       )}
 
       {isLoading && (
-        <div className="mt-4 space-y-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
+        <div className="mt-4 space-y-3 rounded-none bg-bone-2 p-4 dark:bg-gray-700">
           <Skeleton className="h-6 w-1/2" />
           <Skeleton className="h-5 w-3/4" />
           <Skeleton className="h-5 w-2/3" />
@@ -617,7 +615,7 @@ const WorkoutGenerator: React.FC = () => {
           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="mt-4 space-y-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-700"
+          className="mt-4 space-y-4 rounded-none bg-bone-2 p-4 dark:bg-gray-700"
         >
           <div className="text-lg font-bold dark:text-white">
             {type === 'totalreps'
@@ -650,10 +648,10 @@ const WorkoutGenerator: React.FC = () => {
                         hidden: { opacity: 0, y: reducedMotion ? 0 : 6 },
                         show: { opacity: 1, y: 0 },
                       }}
-                      className="flex items-center gap-3 dark:text-gray-200"
+                      className="flex items-center gap-3 dark:text-bone"
                       aria-label={`Minute ${i * (workout.emom!.intervalSeconds / 60)}`}
                     >
-                      <span className="w-20 font-mono text-sm text-gray-500">
+                      <span className="w-20 font-mono text-sm text-fg-muted">
                         Min {i * (workout.emom!.intervalSeconds / 60) + 1}
                       </span>
                       {round.map((m, j) => (
@@ -669,7 +667,7 @@ const WorkoutGenerator: React.FC = () => {
                 </motion.div>
               ) : (
                 <ul className="space-y-2">
-                  <li className="text-sm text-gray-600 dark:text-gray-400">
+                  <li className="text-sm text-fg-muted dark:text-fg-muted">
                     At the top of every{' '}
                     {workout.emom.intervalSeconds === 60
                       ? 'minute'
@@ -677,14 +675,14 @@ const WorkoutGenerator: React.FC = () => {
                     , complete:
                   </li>
                   {workout.movements.map((movement, index) => (
-                    <li key={index} className="flex items-center gap-3 dark:text-gray-200">
+                    <li key={index} className="flex items-center gap-3 dark:text-bone">
                       <IconComponent iconName={movement.exercise.icon} />
                       <span>
                         {movement.units} {movement.exercise.name}
                       </span>
                     </li>
                   ))}
-                  <li className="pt-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li className="pt-2 text-sm text-fg-muted dark:text-fg-muted">
                     Rest with whatever time remains before the next interval.
                   </li>
                 </ul>
@@ -694,12 +692,12 @@ const WorkoutGenerator: React.FC = () => {
             <div className="space-y-4">
               {[21, 15, 9].map((repCount, roundIndex) => (
                 <div key={roundIndex} className="space-y-2">
-                  <div className="text-md font-semibold dark:text-gray-300">
+                  <div className="text-md font-semibold dark:text-bone">
                     Round {roundIndex + 1}: {repCount} reps each
                   </div>
                   <ul className="ml-4 space-y-1">
                     {workout.movements.map((movement, index) => (
-                      <li key={index} className="flex items-center gap-3 dark:text-gray-200">
+                      <li key={index} className="flex items-center gap-3 dark:text-bone">
                         <IconComponent iconName={movement.exercise.icon} />
                         <span>{movement.exercise.name}</span>
                       </li>
@@ -728,7 +726,7 @@ const WorkoutGenerator: React.FC = () => {
                       hidden: { opacity: 0, y: reducedMotion ? 0 : 8 },
                       show: { opacity: 1, y: 0 },
                     }}
-                    className="flex items-center gap-3 dark:text-gray-200"
+                    className="flex items-center gap-3 dark:text-bone"
                   >
                     <IconComponent iconName={movement.exercise.icon} />
                     <span>
@@ -741,7 +739,7 @@ const WorkoutGenerator: React.FC = () => {
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <div className="text-sm text-gray-600 dark:text-gray-400">
+            <div className="text-sm text-fg-muted dark:text-fg-muted">
               Estimated time: {Math.round(workout.estimatedTime / 60)} minutes
             </div>
             <div className="flex flex-wrap gap-2">
@@ -749,7 +747,7 @@ const WorkoutGenerator: React.FC = () => {
                 type="button"
                 onClick={() => setRunnerOpen(true)}
                 aria-label="Start active workout"
-                className="inline-flex min-h-[44px] items-center gap-1 rounded-md bg-verdigris px-3 py-2 text-sm font-semibold text-paynes hover:bg-celeste focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
+                className="bg-verdigris text-paynes hover:bg-celeste focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-offset-2"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
                 Start
@@ -758,7 +756,7 @@ const WorkoutGenerator: React.FC = () => {
                 type="button"
                 onClick={shareWorkout}
                 aria-label="Copy share link"
-                className="inline-flex min-h-[44px] items-center gap-1 rounded-md border border-paynes px-3 py-2 text-sm text-paynes hover:bg-paynes hover:text-powder focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
+                className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
               >
                 <Share2 className="h-4 w-4" aria-hidden="true" />
                 Share
@@ -767,7 +765,7 @@ const WorkoutGenerator: React.FC = () => {
                 type="button"
                 onClick={shareAsImage}
                 aria-label="Save workout as image"
-                className="inline-flex min-h-[44px] items-center gap-1 rounded-md border border-paynes px-3 py-2 text-sm text-paynes hover:bg-paynes hover:text-powder focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2"
+                className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
               >
                 <ImageIcon className="h-4 w-4" aria-hidden="true" />
                 Image
@@ -775,7 +773,7 @@ const WorkoutGenerator: React.FC = () => {
             </div>
           </div>
           {shareStatus && (
-            <div className="break-all text-sm text-verdigris dark:text-celeste" role="status">
+            <div className="text-verdigris dark:text-celeste break-all text-sm" role="status">
               {shareStatus}
             </div>
           )}

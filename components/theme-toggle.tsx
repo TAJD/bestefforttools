@@ -37,7 +37,7 @@ export function ThemeToggle() {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800"
+        className="border border-ink bg-bone dark:border-bone dark:bg-ink-2"
       >
         <DropdownMenuItem onClick={() => setTheme('light')}>Light</DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme('dark')}>Dark</DropdownMenuItem>

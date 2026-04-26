@@ -1,70 +1,180 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Lato', Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   Barbell Brutalist — design tokens
+   Heavy, confident, high-contrast. Dark-first.
+   ========================================================================== */
+@layer base {
+  :root {
+    /* Semantic tokens — role-based, theme-swappable */
+    --ink: 10 10 10; /* #0A0A0A near-black */
+    --ink-2: 24 24 24; /* #181818 panel */
+    --ink-3: 38 38 38; /* #262626 border on dark */
+    --bone: 245 242 236; /* #F5F2EC warm off-white */
+    --bone-2: 234 229 219; /* dim bone */
+    --bone-3: 200 194 182; /* muted bone */
+    --lime: 212 255 0; /* #D4FF00 signal accent */
+    --lime-2: 167 204 0; /* darker lime for hover */
+    --danger: 255 59 48; /* #FF3B30 */
+    --iron: 107 114 120; /* steel grey */
+
+    /* Light theme (bone background) */
+    --bg: var(--bone);
+    --surface: 255 255 255;
+    --surface-2: var(--bone-2);
+    --fg: var(--ink);
+    --fg-muted: var(--iron);
+    --border: var(--ink);
+    --brand: var(--ink);
+    --brand-fg: var(--bone);
+    --accent: var(--lime);
+    --accent-fg: var(--ink);
+    --ring: var(--ink);
+  }
+
+  .dark {
+    /* Dark theme (ink background) — the signature look */
+    --bg: var(--ink);
+    --surface: var(--ink-2);
+    --surface-2: var(--ink-3);
+    --fg: var(--bone);
+    --fg-muted: var(--bone-3);
+    --border: var(--ink-3);
+    --brand: var(--lime);
+    --brand-fg: var(--ink);
+    --accent: var(--lime);
+    --accent-fg: var(--ink);
+    --ring: var(--lime);
+  }
 }
 
 @layer base {
-  :root {
-    --background: #fcfffd;
-    --foreground: #5d737e;
-    --primary: #64b6ac;
-    --primary-hover: #52a198;
-    --accent: #c0fdfb;
-    --accent-hover: #9cecea;
-    --muted: #daffef;
-    --muted-foreground: #5d737e;
-    --border: #64b6ac;
+  html,
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
   }
-  .dark {
-    --background: #1a1a1a;
-    --foreground: #e5e5e5;
-    --primary: #64b6ac;
-    --primary-hover: #52a198;
-    --accent: #2a2a2a;
-    --accent-hover: #3a3a3a;
-    --muted: #2a2a2a;
-    --muted-foreground: #b0b0b0;
-    --border: #64b6ac;
+
+  body {
+    font-family:
+      'Inter',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
   }
-  .text-light-white {
-    color: rgba(255, 255, 255, 0.8);
+
+  /* Display headings — condensed, confident. Uppercase is opt-in
+     via `.display` / `font-display` so blog titles and other long-form
+     copy stay readable. */
+  h1,
+  h2,
+  .display {
+    font-family: 'Bebas Neue', 'Inter', sans-serif;
+    letter-spacing: 0.01em;
+    line-height: 1;
   }
+
+  .display,
+  .font-display {
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+
   h1 {
-    @apply mb-4 text-4xl font-bold;
+    @apply mb-4 text-4xl font-normal sm:text-5xl;
   }
   h2 {
-    @apply mb-3 text-3xl font-semibold;
+    @apply mb-3 text-2xl font-normal sm:text-3xl;
+  }
+  h3 {
+    @apply mb-2 text-xl font-bold;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Hero-scale typography — opt in on landing / section titles. */
+  .heading-hero {
+    @apply text-5xl sm:text-7xl md:text-8xl;
+    line-height: 0.95;
+  }
+  .heading-section {
+    @apply text-3xl sm:text-4xl md:text-5xl;
+  }
+
+  /* Numbers/timers/tabular data — mono */
+  .mono,
+  [data-mono] {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Brutalist stroke helpers */
+  .stroke {
+    border: 2px solid rgb(var(--border));
+  }
+  .stroke-heavy {
+    border: 3px solid rgb(var(--border));
   }
 
   a {
-    @apply text-primary;
+    @apply underline decoration-2 underline-offset-4;
+    color: rgb(var(--fg));
   }
   a:hover {
-    @apply text-primary-hover;
+    color: rgb(var(--accent));
   }
 }
 
-@layer base {
-  * {
-    @apply border-primary;
+@keyframes marquee {
+  from {
+    transform: translateX(0);
   }
-  body {
-    @apply bg-background text-foreground;
-  }
-  .text-dark-background {
-    color: var(--dark-background);
-  }
-  .text-dark-foreground {
-    color: var(--dark-foreground);
+  to {
+    transform: translateX(-50%);
   }
 }
 
 @layer components {
+  /* Primary CTA — the signature button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-bold uppercase tracking-wide transition;
+    background-color: rgb(var(--brand));
+    color: rgb(var(--brand-fg));
+    border: 2px solid rgb(var(--brand));
+    box-shadow: 4px 4px 0 rgb(var(--fg));
+  }
+  .btn-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgb(var(--fg));
+  }
+  .btn-primary:active {
+    transform: translate(0, 0);
+    box-shadow: 2px 2px 0 rgb(var(--fg));
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold uppercase tracking-wide transition;
+    background-color: transparent;
+    color: rgb(var(--fg));
+    border: 2px solid rgb(var(--fg));
+  }
+  .btn-outline:hover {
+    background-color: rgb(var(--fg));
+    color: rgb(var(--bg));
+  }
+
+  .panel {
+    background-color: rgb(var(--surface));
+    border: 2px solid rgb(var(--border));
+  }
+
   .prose ul {
     @apply ml-5 list-disc;
   }

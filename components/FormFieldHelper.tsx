@@ -13,7 +13,7 @@ export const FormFieldHelper: React.FC<FormFieldHelperProps> = ({ label, helpTex
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
-        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</label>
+        <label className="text-sm font-medium text-fg">{label}</label>
         <HelpTooltip content={helpText} />
       </div>
       {children}

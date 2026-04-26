@@ -437,7 +437,7 @@ const handleSubmit = async () => {
   <button
     type="submit"
     disabled={isLoading}
-    className="w-full rounded-lg bg-verdigris px-6 py-3 text-powder"
+    className="bg-verdigris text-powder w-full rounded-lg px-6 py-3"
   >
     {isLoading ? 'Generating...' : 'Generate'}
   </button>

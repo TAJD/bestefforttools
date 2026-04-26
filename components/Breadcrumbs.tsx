@@ -16,14 +16,14 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
   return (
     <nav
       aria-label="Breadcrumb"
-      className={`mb-4 flex items-center text-sm text-gray-600 dark:text-gray-400 ${className}`}
+      className={`mb-4 flex items-center text-sm text-fg-muted ${className}`}
     >
       <ol className="flex items-center space-x-2">
         {/* Home link */}
         <li>
           <Link
             href="/"
-            className="flex items-center transition-colors hover:text-paynes dark:hover:text-white"
+            className="flex items-center transition-colors hover:text-fg dark:hover:text-bone"
             aria-label="Home"
           >
             <Home className="h-4 w-4" />
@@ -41,13 +41,13 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
               </li>
               <li>
                 {isLast ? (
-                  <span className="font-medium text-paynes dark:text-white" aria-current="page">
+                  <span className="font-medium text-fg" aria-current="page">
                     {item.label}
                   </span>
                 ) : (
                   <Link
                     href={item.href}
-                    className="transition-colors hover:text-paynes dark:hover:text-white"
+                    className="transition-colors hover:text-fg dark:hover:text-bone"
                   >
                     {item.label}
                   </Link>
