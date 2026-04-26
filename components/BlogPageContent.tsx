@@ -101,7 +101,10 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                     </div>
                   )}
 
-                  <Link href={`/blog/${post.slug}`} className="block p-6 no-underline">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="block p-6 text-inherit no-underline hover:text-inherit"
+                  >
                     <div className="mb-3 flex items-center justify-between">
                       <span className="border-2 border-current px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest">
                         {post.category}
@@ -139,7 +142,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                         <Link
                           key={tag}
                           href={`/blog/tag/${tag.toLowerCase()}`}
-                          className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest no-underline opacity-60 hover:opacity-100"
+                          className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-inherit no-underline opacity-60 hover:text-inherit hover:opacity-100"
                         >
                           <Tag className="h-3 w-3" />
                           {tag}
