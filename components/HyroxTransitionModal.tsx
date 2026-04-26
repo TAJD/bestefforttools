@@ -156,7 +156,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
               <Switch
                 checked={includeRunning}
                 onCheckedChange={setIncludeRunning}
-                className="h-8 w-20 rounded border bg-ink p-2 text-sm text-white dark:border-bone dark:bg-ink-2 dark:text-white"
+                className="h-8 w-20 rounded border bg-ink p-2 text-sm text-bone dark:border-bone dark:bg-ink-2 dark:text-bone"
               />
             </div>
           </div>

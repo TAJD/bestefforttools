@@ -27,7 +27,7 @@ export default function CoreActivationPage() {
 
         {/* Description */}
         <div className="rounded-none border border-ink bg-bone p-4 dark:border-bone dark:bg-ink-2/50">
-          <p className="text-sm text-gray-700 dark:text-gray-300">
+          <p className="text-sm text-fg">
             Activate your core with daily exercises targeting different movement patterns. Each day
             presents 3 exercises from distinct modality categories, ensuring comprehensive core
             engagement. Choose between exercises or yoga poses.
@@ -39,7 +39,7 @@ export default function CoreActivationPage() {
         {/* Additional info */}
         <div className="rounded-none bg-surface-2 p-6 dark:bg-ink-2">
           <h3 className="mb-3 text-lg font-semibold text-fg">About Core Modalities</h3>
-          <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+          <div className="space-y-2 text-sm text-fg">
             <p>
               <strong>Rotation & Anti-Rotation:</strong> Control and resist twisting forces
             </p>

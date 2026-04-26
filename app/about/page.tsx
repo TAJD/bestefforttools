@@ -60,15 +60,15 @@ export default function AboutPage() {
         <PageTitle title="About Iron Volume" />
 
         {/* Mission Statement */}
-        <section className="rounded-none border border-ink bg-bone p-6 shadow-md dark:border-bone dark:bg-ink-2">
+        <section className="rounded-none border border-ink bg-bone p-6 shadow-brutal dark:border-bone dark:bg-ink-2">
           <h2 className="mb-4 text-2xl font-bold text-fg">Our Mission</h2>
-          <p className="mb-4 text-lg text-gray-700 dark:text-gray-300">
+          <p className="mb-4 text-lg text-fg">
             Iron Volume exists to make high-quality workout programming accessible to everyone.
             Whether you&apos;re training for a HYROX competition, following CrossFit methodology, or
             simply pursuing functional fitness, you deserve access to effective, varied workouts
             without barriers.
           </p>
-          <p className="text-lg text-gray-700 dark:text-gray-300">
+          <p className="text-lg text-fg">
             We believe the best workout is the one you actually do. By removing the friction of
             workout planning and providing instant, customized routines, we help athletes focus on
             what matters: showing up and putting in the work.
@@ -76,9 +76,9 @@ export default function AboutPage() {
         </section>
 
         {/* The Story */}
-        <section className="rounded-none border border-ink bg-white p-6 shadow-md dark:border-bone dark:bg-ink-2">
+        <section className="rounded-none border border-ink bg-bone p-6 shadow-brutal dark:border-bone dark:bg-ink-2">
           <h2 className="mb-4 text-2xl font-bold text-fg">The Story</h2>
-          <div className="space-y-4 text-gray-700 dark:text-gray-300">
+          <div className="space-y-4 text-fg">
             <p>
               Iron Volume was born from a simple frustration: spending more time planning workouts
               than actually training. As functional fitness athletes ourselves, we noticed a pattern
@@ -104,17 +104,17 @@ export default function AboutPage() {
         </section>
 
         {/* Our Values */}
-        <section className="rounded-none border border-ink bg-white p-6 shadow-md dark:border-bone dark:bg-ink-2">
+        <section className="rounded-none border border-ink bg-bone p-6 shadow-brutal dark:border-bone dark:bg-ink-2">
           <h2 className="mb-6 text-2xl font-bold text-fg">Our Values</h2>
           <div className="grid gap-6 sm:grid-cols-2">
             {values.map((value, index) => (
               <div key={index} className="flex gap-4">
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-lime text-white">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-none bg-lime text-bone">
                   <value.icon className="h-6 w-6" />
                 </div>
                 <div>
                   <h3 className="mb-2 text-lg font-semibold text-fg">{value.title}</h3>
-                  <p className="text-sm text-gray-700 dark:text-gray-300">{value.description}</p>
+                  <p className="text-sm text-fg">{value.description}</p>
                 </div>
               </div>
             ))}
@@ -122,33 +122,33 @@ export default function AboutPage() {
         </section>
 
         {/* What We Offer */}
-        <section className="rounded-none border border-ink bg-bone p-6 shadow-md dark:border-bone dark:bg-ink-2">
+        <section className="rounded-none border border-ink bg-bone p-6 shadow-brutal dark:border-bone dark:bg-ink-2">
           <h2 className="mb-4 text-2xl font-bold text-fg">What We Offer</h2>
           <div className="space-y-4">
             <div>
               <h3 className="mb-2 font-semibold text-fg">Workout Generator</h3>
-              <p className="text-sm text-gray-700 dark:text-gray-300">
+              <p className="text-sm text-fg">
                 Create custom WODs, warm-ups, strength sessions, and finishers tailored to your
                 time, equipment, and focus area. Supports bodyweight-only to full gym setups.
               </p>
             </div>
             <div>
               <h3 className="mb-2 font-semibold text-fg">HYROX Training Tools</h3>
-              <p className="text-sm text-gray-700 dark:text-gray-300">
+              <p className="text-sm text-fg">
                 Specialized generators for HYROX competition prep, including transition workouts and
                 race-specific training with built-in timing optimization.
               </p>
             </div>
             <div>
               <h3 className="mb-2 font-semibold text-fg">Exercise Library</h3>
-              <p className="text-sm text-gray-700 dark:text-gray-300">
+              <p className="text-sm text-fg">
                 Detailed guides for 100+ exercises with instructions, form tips, common mistakes,
                 and variations for all fitness levels.
               </p>
             </div>
             <div>
               <h3 className="mb-2 font-semibold text-fg">Workout Templates</h3>
-              <p className="text-sm text-gray-700 dark:text-gray-300">
+              <p className="text-sm text-fg">
                 Pre-designed workout templates for various goals and fitness levels, ready to use or
                 customize.
               </p>
@@ -157,14 +157,14 @@ export default function AboutPage() {
         </section>
 
         {/* Technology */}
-        <section className="rounded-none border border-ink bg-white p-6 shadow-md dark:border-bone dark:bg-ink-2">
+        <section className="rounded-none border border-ink bg-bone p-6 shadow-brutal dark:border-bone dark:bg-ink-2">
           <h2 className="mb-4 text-2xl font-bold text-fg">The Technology</h2>
-          <p className="mb-4 text-gray-700 dark:text-gray-300">
+          <p className="mb-4 text-fg">
             Iron Volume is built with modern web technologies to ensure fast, reliable performance
             across all devices. Our workout generation algorithms consider exercise timing,
             equipment compatibility, and movement variety to create balanced, effective routines.
           </p>
-          <p className="text-gray-700 dark:text-gray-300">
+          <p className="text-fg">
             For HYROX training, we use genetic algorithm optimization to generate workouts that
             match target times while maintaining proper exercise distribution and race-specific
             requirements. This ensures your training mirrors actual competition demands.
@@ -174,7 +174,7 @@ export default function AboutPage() {
         {/* Contact/Feedback */}
         <section className="rounded-none bg-surface-2 p-6 text-center dark:bg-ink-2">
           <h2 className="mb-4 text-2xl font-bold text-fg">Get Involved</h2>
-          <p className="mb-6 text-gray-700 dark:text-gray-300">
+          <p className="mb-6 text-fg">
             We&apos;re always looking to improve and add features based on athlete feedback. Have an
             idea, found a bug, or just want to say hi?
           </p>
@@ -190,7 +190,7 @@ export default function AboutPage() {
         {/* Footer CTA */}
         <section className="text-center">
           <h2 className="mb-4 text-2xl font-bold text-fg">Ready to Start Training?</h2>
-          <p className="mb-6 text-gray-700 dark:text-gray-300">
+          <p className="mb-6 text-fg">
             Join thousands of athletes using Iron Volume to power their training.
           </p>
           <Link href="/workout-generator">

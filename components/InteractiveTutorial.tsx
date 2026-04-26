@@ -111,16 +111,16 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
   const isLastStep = currentStep === tutorialSteps.length - 1
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink bg-opacity-80">
       <div
         className={`transition-all duration-300 ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
       >
-        <Card className="mx-4 w-full max-w-md border-2 border-blue-200 bg-white dark:border-blue-700 dark:bg-ink-2">
+        <Card className="mx-4 w-full max-w-md border-2 border-ink bg-bone dark:border-ink dark:bg-ink-2">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Play className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                <CardTitle className="text-xl text-blue-900 dark:text-blue-100">
+                <Play className="h-5 w-5 text-lime dark:text-lime" />
+                <CardTitle className="text-xl text-fg dark:text-bone">
                   {currentStepData.title}
                 </CardTitle>
               </div>
@@ -129,19 +129,17 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
                 variant="ghost"
                 size="sm"
                 onClick={handleClose}
-                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                className="text-fg-muted hover:text-fg dark:text-fg-muted dark:hover:text-fg"
               >
                 <X className="h-4 w-4" />
               </Button>
             </div>
-            <CardDescription className="text-blue-700 dark:text-blue-300">
+            <CardDescription className="text-fg dark:text-fg-muted">
               Step {currentStep + 1} of {tutorialSteps.length}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="leading-relaxed text-gray-700 dark:text-gray-300">
-              {currentStepData.content}
-            </p>
+            <p className="leading-relaxed text-fg">{currentStepData.content}</p>
 
             <div className="flex items-center justify-between pt-4">
               <div className="flex gap-2">
@@ -156,17 +154,13 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
                   variant="ghost"
                   onClick={handleSkip}
                   size="sm"
-                  className="text-gray-500"
+                  className="text-fg-muted"
                 >
                   Skip Tutorial
                 </Button>
               </div>
 
-              <Button
-                type="button"
-                onClick={handleNext}
-                className="bg-blue-600 text-white hover:bg-blue-700"
-              >
+              <Button type="button" onClick={handleNext} className="bg-ink text-bone hover:bg-ink">
                 {isLastStep ? (
                   currentStepData.action || 'Finish'
                 ) : (
@@ -182,10 +176,8 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
               {tutorialSteps.map((_, index) => (
                 <div
                   key={index}
-                  className={`h-2 flex-1 rounded-full transition-colors ${
-                    index <= currentStep
-                      ? 'bg-blue-600 dark:bg-blue-400'
-                      : 'bg-gray-200 dark:bg-gray-600'
+                  className={`h-2 flex-1 rounded-none transition-colors ${
+                    index <= currentStep ? 'bg-ink dark:bg-lime' : 'bg-surface-2 dark:bg-ink-3'
                   }`}
                 />
               ))}

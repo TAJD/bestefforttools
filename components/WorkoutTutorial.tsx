@@ -115,12 +115,12 @@ export const WorkoutTutorial: React.FC = () => {
   }
 
   return (
-    <Card className="mb-6 border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950">
+    <Card className="mb-6 border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-            <CardTitle className="text-lg text-blue-900 dark:text-blue-100">
+            <HelpCircle className="h-5 w-5 text-lime dark:text-lime" />
+            <CardTitle className="text-lg text-fg dark:text-bone">
               How to Use the Workout Generator
             </CardTitle>
           </div>
@@ -131,7 +131,7 @@ export const WorkoutTutorial: React.FC = () => {
               size="sm"
               onClick={handleToggle}
               aria-label={isExpanded ? 'Collapse tutorial' : 'Expand tutorial'}
-              className="text-blue-700 dark:text-blue-300"
+              className="text-fg dark:text-fg-muted"
             >
               {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </Button>
@@ -141,13 +141,13 @@ export const WorkoutTutorial: React.FC = () => {
               size="sm"
               onClick={handleDismiss}
               aria-label="Dismiss tutorial"
-              className="text-blue-700 dark:text-blue-300"
+              className="text-fg dark:text-fg-muted"
             >
               <X className="h-4 w-4" />
             </Button>
           </div>
         </div>
-        <CardDescription className="text-blue-700 dark:text-blue-300">
+        <CardDescription className="text-fg dark:text-fg-muted">
           New to workout generation? Follow this guide to create your perfect workout.
         </CardDescription>
       </CardHeader>
@@ -155,18 +155,18 @@ export const WorkoutTutorial: React.FC = () => {
         <CardContent className="pt-0">
           <div className="space-y-4">
             {tutorialSteps.map((step, index) => (
-              <div key={step.id} className="border-l-2 border-blue-300 pl-4 dark:border-blue-700">
+              <div key={step.id} className="border-l-2 border-ink pl-4 dark:border-ink">
                 <div className="mb-2 flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-none bg-ink text-sm font-semibold text-bone">
                     {index + 1}
                   </span>
-                  <h3 className="font-semibold text-blue-900 dark:text-blue-100">{step.title}</h3>
+                  <h3 className="font-semibold text-fg dark:text-bone">{step.title}</h3>
                 </div>
-                <p className="mb-2 text-blue-800 dark:text-blue-200">{step.description}</p>
-                <ul className="space-y-1 text-sm text-blue-700 dark:text-blue-300">
+                <p className="mb-2 text-fg dark:text-fg">{step.description}</p>
+                <ul className="space-y-1 text-sm text-fg dark:text-fg-muted">
                   {step.details.map((detail, detailIndex) => (
                     <li key={detailIndex} className="flex items-start gap-2">
-                      <span className="mt-1 text-blue-500">•</span>
+                      <span className="mt-1 text-lime">•</span>
                       <span>{detail}</span>
                     </li>
                   ))}
@@ -174,8 +174,8 @@ export const WorkoutTutorial: React.FC = () => {
               </div>
             ))}
           </div>
-          <div className="mt-6 rounded-lg bg-blue-100 p-4 dark:bg-blue-900">
-            <p className="text-sm text-blue-800 dark:text-blue-200">
+          <div className="mt-6 rounded-none bg-surface-2 p-4 dark:bg-ink-2">
+            <p className="text-sm text-fg dark:text-fg">
               <strong>Pro Tip:</strong> Don&apos;t see this tutorial again? Click the X button to
               dismiss it permanently, or use the &quot;Show Tutorial&quot; button to bring it back
               anytime.

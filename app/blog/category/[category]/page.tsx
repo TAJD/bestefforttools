@@ -80,7 +80,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           {posts.map((post) => (
             <article
               key={post.slug}
-              className="overflow-hidden rounded-none border border-ink bg-bone shadow-md transition-shadow hover:shadow-xl dark:border-bone dark:bg-ink-2"
+              className="overflow-hidden rounded-none border border-ink bg-bone shadow-brutal transition-shadow hover:shadow-brutal dark:border-bone dark:bg-ink-2"
             >
               {post.image && (
                 <div className="aspect-video bg-surface-2 dark:bg-ink-2">

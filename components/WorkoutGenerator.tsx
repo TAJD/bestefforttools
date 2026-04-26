@@ -30,7 +30,7 @@ const iconMap: Record<string, Icons.LucideIcon> = {
 
 const IconComponent = ({ iconName }: { iconName: string }) => {
   const Icon = iconMap[iconName] || Icons.HelpCircle
-  return <Icon className="text-primary-500 dark:text-primary-400 h-5 w-5" />
+  return <Icon className="h-5 w-5 text-lime dark:text-lime" />
 }
 
 const WorkoutGenerator: React.FC = () => {
@@ -309,14 +309,14 @@ const WorkoutGenerator: React.FC = () => {
       <div className="mb-4">
         <button
           onClick={() => setShowEquipment(!showEquipment)}
-          className="flex items-center gap-2 text-sm font-medium hover:text-gray-700"
+          className="flex items-center gap-2 text-sm font-medium hover:text-fg"
         >
           {showEquipment ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           Available Equipment ({selectedEquipment.length})
         </button>
 
         {showEquipment && (
-          <div className="mt-2 rounded-none border border-gray-100 bg-surface-2 p-4 dark:border-bone dark:bg-ink-2/50">
+          <div className="mt-2 rounded-none border border-ink bg-surface-2 p-4 dark:border-bone dark:bg-ink-2/50">
             <div className="flex flex-wrap gap-4">
               {WORKOUT_CONFIG.equipmentOptions.map((equipment) => (
                 <div key={equipment.value} className="flex items-center space-x-2">
@@ -353,7 +353,7 @@ const WorkoutGenerator: React.FC = () => {
       </button>
 
       {error && (
-        <div className="mb-4 rounded-none bg-red-50 p-4 text-red-600 dark:bg-red-900/50 dark:text-red-400">
+        <div className="mb-4 rounded-none bg-surface-2 p-4 text-danger dark:bg-ink-2/50 dark:text-danger">
           {error}
         </div>
       )}
@@ -391,10 +391,10 @@ const WorkoutGenerator: React.FC = () => {
                     {workout.emom.schedule.map((round, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-3 dark:text-gray-200"
+                        className="flex items-center gap-3 dark:text-fg"
                         aria-label={`Minute ${i * (workout.emom!.intervalSeconds / 60)}`}
                       >
-                        <span className="w-20 font-mono text-sm text-gray-500">
+                        <span className="w-20 font-mono text-sm text-fg-muted">
                           Min {i * (workout.emom!.intervalSeconds / 60) + 1}
                         </span>
                         {round.map((m, j) => (
@@ -411,7 +411,7 @@ const WorkoutGenerator: React.FC = () => {
                   </div>
                 ) : (
                   <ul className="space-y-2">
-                    <li className="text-sm text-gray-600 dark:text-gray-400">
+                    <li className="text-sm text-fg-muted">
                       At the top of every{' '}
                       {workout.emom.intervalSeconds === 60
                         ? 'minute'
@@ -419,7 +419,7 @@ const WorkoutGenerator: React.FC = () => {
                       , complete:
                     </li>
                     {workout.movements.map((movement, index) => (
-                      <li key={index} className="flex items-center gap-3 dark:text-gray-200">
+                      <li key={index} className="flex items-center gap-3 dark:text-fg">
                         <IconComponent iconName={movement.exercise.icon} />
                         <span>
                           <CountUp value={movement.units} className="mono font-bold" />{' '}
@@ -427,7 +427,7 @@ const WorkoutGenerator: React.FC = () => {
                         </span>
                       </li>
                     ))}
-                    <li className="pt-2 text-sm text-gray-600 dark:text-gray-400">
+                    <li className="pt-2 text-sm text-fg-muted">
                       Rest with whatever time remains before the next interval.
                     </li>
                   </ul>
@@ -437,12 +437,12 @@ const WorkoutGenerator: React.FC = () => {
               <div className="space-y-4">
                 {[21, 15, 9].map((repCount, roundIndex) => (
                   <div key={roundIndex} className="space-y-2">
-                    <div className="text-md font-semibold dark:text-gray-300">
+                    <div className="text-md font-semibold dark:text-fg-muted">
                       Round {roundIndex + 1}: {repCount} reps each
                     </div>
                     <ul className="ml-4 space-y-1">
                       {workout.movements.map((movement, index) => (
-                        <li key={index} className="flex items-center gap-3 dark:text-gray-200">
+                        <li key={index} className="flex items-center gap-3 dark:text-fg">
                           <IconComponent iconName={movement.exercise.icon} />
                           <span>{movement.exercise.name}</span>
                         </li>
@@ -457,7 +457,7 @@ const WorkoutGenerator: React.FC = () => {
                   const isCalories = movement.exercise.modality === 'calories'
                   const unit = isCalories ? 'calories' : 'reps'
                   return (
-                    <li key={index} className="flex items-center gap-3 dark:text-gray-200">
+                    <li key={index} className="flex items-center gap-3 dark:text-fg">
                       <IconComponent iconName={movement.exercise.icon} />
                       <span>
                         <CountUp value={movement.units} className="mono font-bold" /> {unit}{' '}
@@ -469,7 +469,7 @@ const WorkoutGenerator: React.FC = () => {
               </ul>
             )}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-              <div className="text-sm text-gray-600 dark:text-gray-400">
+              <div className="text-sm text-fg-muted">
                 Estimated time: {Math.round(workout.estimatedTime / 60)} minutes
               </div>
               <button

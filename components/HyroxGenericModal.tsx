@@ -164,7 +164,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
               <Switch
                 checked={includeRunning}
                 onCheckedChange={setIncludeRunning}
-                className="h-8 w-20 rounded border bg-ink p-2 text-sm text-white dark:border-bone dark:bg-ink-2 dark:text-white"
+                className="h-8 w-20 rounded border bg-ink p-2 text-sm text-bone dark:border-bone dark:bg-ink-2 dark:text-bone"
               />
             </div>
           </div>
@@ -215,10 +215,8 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
               ))}
             </div>
 
-            <p className="text-xs text-gray-600 dark:text-gray-400">
-              Selected: {selectedExercises.length} exercises
-            </p>
-            <p className="text-xs text-gray-600 dark:text-gray-400">
+            <p className="text-xs text-fg-muted">Selected: {selectedExercises.length} exercises</p>
+            <p className="text-xs text-fg-muted">
               Will use: {Math.min(exerciseCount, selectedExercises.length)} exercises
             </p>
           </div>

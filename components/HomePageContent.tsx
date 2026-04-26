@@ -21,7 +21,7 @@ export function HomePageContent() {
           <FadeInUp>
             <div>
               <div className="mb-6 inline-flex items-center gap-2 border-2 border-ink bg-lime px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-ink">
-                <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-ink" />
+                <span className="inline-block h-2 w-2 animate-pulse rounded-none bg-ink" />
                 Free · No Signup
               </div>
               <h1 className="heading-hero mb-6 font-display text-ink dark:text-bone">
