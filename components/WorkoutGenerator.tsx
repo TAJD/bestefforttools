@@ -1,11 +1,39 @@
 'use client'
 
-import React, { useState, useCallback, useEffect } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import * as Icons from 'lucide-react'
+import {
+  ChevronDown,
+  ChevronUp,
+  Heart,
+  History,
+  Image as ImageIcon,
+  Play,
+  Settings2,
+  Share2,
+  Sparkles,
+  Trash2,
+} from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
 
 import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
+import { EQUIPMENT_PRESETS, detectPreset, type EquipmentPresetId } from '@/lib/equipmentPresets'
+import { useLocalStorage } from '@/lib/useLocalStorage'
+import {
+  loadHistory,
+  removeEntry,
+  saveHistoryEntry,
+  toggleFavourite,
+  type HistoryEntry,
+} from '@/lib/workoutHistory'
 
-import { EmomMode, Equipment, WorkoutFocus, WorkoutType, GeneratedWorkout } from '@/types/workouts'
+import type {
+  EmomMode,
+  Equipment,
+  GeneratedWorkout,
+  WorkoutFocus,
+  WorkoutType,
+} from '@/types/workouts'
 
 import {
   Select,
@@ -14,10 +42,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-
-import { Checkbox } from '@/components/ui/checkbox'
-import { ChevronDown, ChevronUp } from 'lucide-react'
-import { CountUp } from '@/components/CountUp'
+import { Skeleton } from '@/components/ui/skeleton'
+import ActiveWorkoutRunner from '@/components/ActiveWorkoutRunner'
 
 const iconMap: Record<string, Icons.LucideIcon> = {
   'arrow-down-up': Icons.ArrowDownUp,
@@ -30,30 +56,68 @@ const iconMap: Record<string, Icons.LucideIcon> = {
 
 const IconComponent = ({ iconName }: { iconName: string }) => {
   const Icon = iconMap[iconName] || Icons.HelpCircle
-  return <Icon className="h-5 w-5 text-lime dark:text-lime" />
+  return <Icon className="text-ink-500 dark:text-ink-400 h-5 w-5" aria-hidden="true" />
+}
+
+interface StoredPrefs {
+  focus: WorkoutFocus
+  type: WorkoutType
+  targetTime: number
+  equipment: Equipment[]
+  emomMode: EmomMode
+  emomInterval: number
+  emomTotal: number
+}
+
+const DEFAULT_PREFS: StoredPrefs = {
+  focus: WORKOUT_CONFIG.focusOptions[0].value as WorkoutFocus,
+  type: WORKOUT_CONFIG.typeOptions[0].value as WorkoutType,
+  targetTime: WORKOUT_CONFIG.timeOptions[1].value,
+  equipment: [...EQUIPMENT_PRESETS[1].equipment],
+  emomMode: 'single',
+  emomInterval: 1,
+  emomTotal: 10,
 }
 
 const WorkoutGenerator: React.FC = () => {
-  const [focus, setFocus] = useState<WorkoutFocus>(
-    WORKOUT_CONFIG.focusOptions[0].value as WorkoutFocus
-  )
-  const [type, setType] = useState<WorkoutType>(WORKOUT_CONFIG.typeOptions[0].value as WorkoutType)
-  const [targetTime, setTargetTime] = useState<number>(WORKOUT_CONFIG.timeOptions[1].value)
+  const [prefs, setPrefs] = useLocalStorage<StoredPrefs>('ironvolume.prefs.v1', DEFAULT_PREFS)
+  const {
+    focus,
+    type,
+    targetTime,
+    equipment: selectedEquipment,
+    emomMode,
+    emomInterval,
+    emomTotal,
+  } = prefs
+
+  const setFocus = (v: WorkoutFocus) => setPrefs((p) => ({ ...p, focus: v }))
+  const setType = (v: WorkoutType) => setPrefs((p) => ({ ...p, type: v }))
+  const setTargetTime = (v: number) => setPrefs((p) => ({ ...p, targetTime: v }))
+  const setEquipment = (updater: (prev: Equipment[]) => Equipment[]) =>
+    setPrefs((p) => ({ ...p, equipment: updater(p.equipment) }))
+  const setEmomMode = (v: EmomMode) => setPrefs((p) => ({ ...p, emomMode: v }))
+  const setEmomInterval = (v: number) => setPrefs((p) => ({ ...p, emomInterval: v }))
+  const setEmomTotal = (v: number) => setPrefs((p) => ({ ...p, emomTotal: v }))
+
   const [workout, setWorkout] = useState<GeneratedWorkout | null>(null)
-  const [selectedEquipment, setSelectedEquipment] = useState<Equipment[]>(
-    WORKOUT_CONFIG.equipmentOptions.map((option) => option.value)
-  )
+  const [showCustomize, setShowCustomize] = useState(false)
   const [showEquipment, setShowEquipment] = useState(false)
+  const [showHistory, setShowHistory] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [emomMode, setEmomMode] = useState<EmomMode>('single')
-  const [emomInterval, setEmomInterval] = useState<number>(1)
-  const [emomTotal, setEmomTotal] = useState<number>(10)
   const [shareStatus, setShareStatus] = useState<string | null>(null)
+  const [history, setHistory] = useState<HistoryEntry[]>([])
+  const [runnerOpen, setRunnerOpen] = useState(false)
+  const resultRef = useRef<HTMLDivElement | null>(null)
+  const reducedMotion = useReducedMotion()
+  const activePreset = detectPreset(selectedEquipment)
 
   // Load shared workout from URL on mount — bridges external state (URL) into React state.
   useEffect(() => {
     if (typeof window === 'undefined') return
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setHistory(loadHistory())
     const params = new URLSearchParams(window.location.search)
     const encoded = params.get('w')
     if (!encoded) return
@@ -65,16 +129,26 @@ const WorkoutGenerator: React.FC = () => {
         targetTime: number
         workout: GeneratedWorkout
       }
-      /* eslint-disable react-hooks/set-state-in-effect */
-      setType(parsed.type)
-      setFocus(parsed.focus)
-      setTargetTime(parsed.targetTime)
+      setPrefs((p) => ({
+        ...p,
+        type: parsed.type,
+        focus: parsed.focus,
+        targetTime: parsed.targetTime,
+      }))
       setWorkout(parsed.workout)
-      /* eslint-enable react-hooks/set-state-in-effect */
     } catch {
       // Ignore malformed URLs silently — just show the empty form.
     }
+    /* eslint-enable react-hooks/set-state-in-effect */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  const applyPreset = (id: EquipmentPresetId) => {
+    const preset = EQUIPMENT_PRESETS.find((p) => p.id === id)
+    if (!preset) return
+    setEquipment(() => [...preset.equipment])
+    setWorkout(null)
+  }
 
   const shareWorkout = useCallback(async () => {
     if (!workout) return
@@ -91,9 +165,31 @@ const WorkoutGenerator: React.FC = () => {
     setTimeout(() => setShareStatus(null), 3000)
   }, [workout, type, focus, targetTime])
 
+  const shareAsImage = useCallback(async () => {
+    if (!resultRef.current) return
+    try {
+      const { toPng } = await import('html-to-image')
+      const dataUrl = await toPng(resultRef.current, {
+        pixelRatio: 2,
+        backgroundColor: '#f3f4f6',
+        cacheBust: true,
+      })
+      const link = document.createElement('a')
+      link.href = dataUrl
+      link.download = `ironvolume-workout-${Date.now()}.png`
+      link.click()
+      setShareStatus('Image saved!')
+      setTimeout(() => setShareStatus(null), 3000)
+    } catch (err) {
+      console.error('Image export failed:', err)
+      setShareStatus('Could not save image')
+      setTimeout(() => setShareStatus(null), 3000)
+    }
+  }, [])
+
   const generateNewWorkout = useCallback(
-    async (e: React.FormEvent) => {
-      e.preventDefault()
+    async (e?: React.FormEvent | React.MouseEvent) => {
+      e?.preventDefault()
       setIsLoading(true)
       setError(null)
 
@@ -112,9 +208,7 @@ const WorkoutGenerator: React.FC = () => {
       try {
         const response = await fetch('/api/workouts', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(config),
         })
 
@@ -122,9 +216,10 @@ const WorkoutGenerator: React.FC = () => {
           throw new Error('Failed to generate workout')
         }
 
-        const data = await response.json()
-        console.log('Generated workout:', data)
+        const data: GeneratedWorkout = await response.json()
         setWorkout(data)
+        saveHistoryEntry({ type, focus, targetTime, workout: data })
+        setHistory(loadHistory())
       } catch (err) {
         setError('Failed to generate workout. Please try again.')
         console.error('Error generating workout:', err)
@@ -135,355 +230,564 @@ const WorkoutGenerator: React.FC = () => {
     [focus, type, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal]
   )
 
+  const loadFromHistory = (entry: HistoryEntry) => {
+    setPrefs((p) => ({ ...p, type: entry.type, focus: entry.focus, targetTime: entry.targetTime }))
+    setWorkout(entry.workout)
+    setShowHistory(false)
+  }
+
+  const handleToggleFavourite = (id: string) => setHistory(toggleFavourite(id))
+  const handleRemove = (id: string) => setHistory(removeEntry(id))
+
   return (
-    <div className="border-2 border-ink bg-surface p-6 shadow-brutal dark:border-bone">
-      <div className="mb-6 flex items-center justify-between border-b-2 border-ink pb-4 dark:border-bone">
+    <div className="rounded-none bg-bone p-4 shadow-brutal dark:bg-ink-2 sm:p-6">
+      {/* Hero CTA */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted">
-            / Workout · v1
-          </div>
-          <h3 className="font-display text-2xl tracking-wide text-fg sm:text-3xl">
-            Program the work
-          </h3>
+          <h2 className="text-paynes text-lg font-semibold dark:text-bone sm:text-xl">
+            Ready to move?
+          </h2>
+          <p className="text-sm text-fg-muted dark:text-fg-muted">
+            {WORKOUT_CONFIG.focusOptions.find((o) => o.value === focus)?.label} ·{' '}
+            {WORKOUT_CONFIG.typeOptions.find((o) => o.value === type)?.label}
+            {type !== '21-15-9' && type !== 'emom' && ` · ${targetTime} min`}
+          </p>
         </div>
-        <div className="hidden font-mono text-[10px] uppercase tracking-widest text-fg-muted sm:block">
-          No. 001
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setShowHistory((v) => !v)}
+            aria-label="View workout history"
+            aria-expanded={showHistory}
+            className="text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-700 dark:text-bone dark:hover:bg-gray-600"
+          >
+            <History className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">History</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowCustomize((v) => !v)}
+            aria-label="Customize workout"
+            aria-expanded={showCustomize}
+            className="text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-700 dark:text-bone dark:hover:bg-gray-600"
+          >
+            <Settings2 className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Customize</span>
+          </button>
         </div>
       </div>
-      <div className="mb-4 grid gap-4 sm:grid-cols-3">
-        <Select
-          value={focus}
-          onValueChange={(val) => {
-            setFocus(val as WorkoutFocus)
-            setWorkout(null)
-          }}
-        >
-          <SelectTrigger className="w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
-            <SelectValue placeholder="Select Focus" />
-          </SelectTrigger>
-          <SelectContent className="rounded-none border border-ink bg-bone">
-            {WORKOUT_CONFIG.focusOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value} className="text-fg">
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
 
-        <Select
-          value={type}
-          onValueChange={(val) => {
-            const newType = val as WorkoutType
-            setType(newType)
-            // Update targetTime based on new workout type
-            if (newType === 'totalreps') {
-              setTargetTime(WORKOUT_CONFIG.totalRepsOptions[0].value)
-            } else if (newType === '21-15-9') {
-              setTargetTime(WORKOUT_CONFIG.timeOptions[1].value) // Time doesn't matter for 21-15-9, but set a reasonable default
-            } else {
-              setTargetTime(WORKOUT_CONFIG.timeOptions[1].value)
-            }
-            setWorkout(null)
-          }}
-        >
-          <SelectTrigger className="w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
-            <SelectValue placeholder="Select Workout Type" className="" />
-          </SelectTrigger>
-          <SelectContent className="rounded-none border border-ink bg-bone">
-            {WORKOUT_CONFIG.typeOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value} className="text-fg">
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <button
+        type="button"
+        onClick={generateNewWorkout}
+        disabled={isLoading}
+        className="bg-paynes text-powder hover:bg-paynes/90 focus:ring-paynes mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-none px-4 py-3 text-base font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60"
+      >
+        <Sparkles className="h-5 w-5" aria-hidden="true" />
+        {isLoading ? 'Generating…' : workout ? 'Generate Another' : 'Generate Workout'}
+      </button>
 
-        <Select
-          value={targetTime.toString()}
-          onValueChange={(val) => {
-            setTargetTime(Number(val))
-            setWorkout(null)
-          }}
-          disabled={type === '21-15-9' || type === 'emom'}
-        >
-          <SelectTrigger
-            className={`w-full rounded-none text-fg dark:border-bone dark:bg-ink-2 ${
-              type === '21-15-9' || type === 'emom' ? 'cursor-not-allowed opacity-50' : ''
-            }`}
-          >
-            <SelectValue
-              placeholder={
-                type === '21-15-9'
-                  ? 'Fixed rep scheme (21-15-9)'
-                  : type === 'emom'
-                    ? 'Configure EMOM below'
-                    : 'Select Time/Reps'
-              }
-            />
-          </SelectTrigger>
-          <SelectContent className="rounded-none border border-ink bg-bone">
-            {type === 'totalreps'
-              ? WORKOUT_CONFIG.totalRepsOptions.map((option) => (
-                  <SelectItem
-                    key={option.value}
-                    value={option.value.toString()}
-                    className="text-fg"
+      {/* History panel */}
+      {showHistory && (
+        <div className="mt-4 rounded-none border border-ink bg-bone-2 p-3 dark:border-gray-600 dark:bg-gray-700/50">
+          <div className="mb-2 flex items-center justify-between">
+            <div className="text-paynes text-sm font-semibold dark:text-bone">Recent workouts</div>
+            <span className="text-xs text-fg-muted dark:text-fg-muted">{history.length} saved</span>
+          </div>
+          {history.length === 0 ? (
+            <p className="text-sm text-fg-muted dark:text-fg-muted">
+              No saved workouts yet — generate one and it&apos;ll appear here.
+            </p>
+          ) : (
+            <ul className="space-y-1">
+              {history.slice(0, 8).map((entry) => (
+                <li
+                  key={entry.id}
+                  className="flex items-center gap-2 rounded-none bg-bone px-2 py-2 text-sm dark:bg-ink-2"
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleToggleFavourite(entry.id)}
+                    aria-label={entry.favourite ? 'Unfavourite' : 'Favourite'}
+                    aria-pressed={entry.favourite}
+                    className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus:outline-none focus:ring-2 dark:hover:bg-gray-700"
                   >
+                    <Heart
+                      className={`h-4 w-4 ${entry.favourite ? 'fill-red-500 text-danger' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => loadFromHistory(entry)}
+                    className="text-paynes flex-1 truncate text-left hover:underline dark:text-bone"
+                  >
+                    {WORKOUT_CONFIG.focusOptions.find((o) => o.value === entry.focus)?.label} ·{' '}
+                    {WORKOUT_CONFIG.typeOptions.find((o) => o.value === entry.type)?.label}
+                    <span className="ml-1 text-xs text-fg-muted dark:text-fg-muted">
+                      {new Date(entry.createdAt).toLocaleDateString()}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleRemove(entry.id)}
+                    aria-label="Delete saved workout"
+                    className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 hover:text-danger focus:outline-none focus:ring-2 dark:hover:bg-gray-700"
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      {/* Customize drawer */}
+      {showCustomize && (
+        <div className="mt-4 space-y-4 rounded-none border border-ink bg-bone-2 p-4 dark:border-gray-600 dark:bg-gray-700/50">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <Select
+              value={focus}
+              onValueChange={(val) => {
+                setFocus(val as WorkoutFocus)
+                setWorkout(null)
+              }}
+            >
+              <SelectTrigger
+                aria-label="Workout focus"
+                className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
+              >
+                <SelectValue placeholder="Select Focus" />
+              </SelectTrigger>
+              <SelectContent className="border-verdigris bg-powder rounded-none border">
+                {WORKOUT_CONFIG.focusOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value} className="text-paynes">
                     {option.label}
                   </SelectItem>
-                ))
-              : WORKOUT_CONFIG.timeOptions.map((option) => (
+                ))}
+              </SelectContent>
+            </Select>
+
+            <Select
+              value={type}
+              onValueChange={(val) => {
+                const newType = val as WorkoutType
+                setType(newType)
+                if (newType === 'totalreps') {
+                  setTargetTime(WORKOUT_CONFIG.totalRepsOptions[0].value)
+                } else {
+                  setTargetTime(WORKOUT_CONFIG.timeOptions[1].value)
+                }
+                setWorkout(null)
+              }}
+            >
+              <SelectTrigger
+                aria-label="Workout type"
+                className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
+              >
+                <SelectValue placeholder="Select Workout Type" />
+              </SelectTrigger>
+              <SelectContent className="border-verdigris bg-powder rounded-none border">
+                {WORKOUT_CONFIG.typeOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value} className="text-paynes">
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            <Select
+              value={targetTime.toString()}
+              onValueChange={(val) => {
+                setTargetTime(Number(val))
+                setWorkout(null)
+              }}
+              disabled={type === '21-15-9' || type === 'emom'}
+            >
+              <SelectTrigger
+                aria-label="Target time or reps"
+                className={`text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700 ${
+                  type === '21-15-9' || type === 'emom' ? 'cursor-not-allowed opacity-50' : ''
+                }`}
+              >
+                <SelectValue
+                  placeholder={
+                    type === '21-15-9'
+                      ? 'Fixed rep scheme (21-15-9)'
+                      : type === 'emom'
+                        ? 'Configure EMOM below'
+                        : 'Select Time/Reps'
+                  }
+                />
+              </SelectTrigger>
+              <SelectContent className="border-verdigris bg-powder rounded-none border">
+                {(type === 'totalreps'
+                  ? WORKOUT_CONFIG.totalRepsOptions
+                  : WORKOUT_CONFIG.timeOptions
+                ).map((option) => (
                   <SelectItem
                     key={option.value}
                     value={option.value.toString()}
-                    className="text-fg"
+                    className="text-paynes"
                   >
                     {option.label}
                   </SelectItem>
                 ))}
-          </SelectContent>
-        </Select>
-      </div>
+              </SelectContent>
+            </Select>
+          </div>
 
-      {type === 'emom' && (
-        <div className="mb-4 grid gap-4 sm:grid-cols-3">
-          <Select
-            value={emomMode}
-            onValueChange={(val) => {
-              setEmomMode(val as EmomMode)
-              setWorkout(null)
-            }}
-          >
-            <SelectTrigger className="w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
-              <SelectValue placeholder="EMOM Mode" />
-            </SelectTrigger>
-            <SelectContent className="rounded-none border border-ink bg-bone">
-              {WORKOUT_CONFIG.emomModeOptions.map((option) => (
-                <SelectItem key={option.value} value={option.value} className="text-fg">
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          {type === 'emom' && (
+            <div className="grid gap-3 sm:grid-cols-3">
+              <Select
+                value={emomMode}
+                onValueChange={(val) => {
+                  setEmomMode(val as EmomMode)
+                  setWorkout(null)
+                }}
+              >
+                <SelectTrigger
+                  aria-label="EMOM mode"
+                  className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
+                >
+                  <SelectValue placeholder="EMOM Mode" />
+                </SelectTrigger>
+                <SelectContent className="border-verdigris bg-powder rounded-none border">
+                  {WORKOUT_CONFIG.emomModeOptions.map((option) => (
+                    <SelectItem key={option.value} value={option.value} className="text-paynes">
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select
+                value={emomInterval.toString()}
+                onValueChange={(val) => {
+                  setEmomInterval(Number(val))
+                  setWorkout(null)
+                }}
+              >
+                <SelectTrigger
+                  aria-label="EMOM interval"
+                  className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
+                >
+                  <SelectValue placeholder="Interval" />
+                </SelectTrigger>
+                <SelectContent className="border-verdigris bg-powder rounded-none border">
+                  {WORKOUT_CONFIG.emomIntervalOptions.map((option) => (
+                    <SelectItem
+                      key={option.value}
+                      value={option.value.toString()}
+                      className="text-paynes"
+                    >
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select
+                value={emomTotal.toString()}
+                onValueChange={(val) => {
+                  setEmomTotal(Number(val))
+                  setWorkout(null)
+                }}
+              >
+                <SelectTrigger
+                  aria-label="EMOM total time"
+                  className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
+                >
+                  <SelectValue placeholder="Total Time" />
+                </SelectTrigger>
+                <SelectContent className="border-verdigris bg-powder rounded-none border">
+                  {WORKOUT_CONFIG.emomTotalOptions.map((option) => (
+                    <SelectItem
+                      key={option.value}
+                      value={option.value.toString()}
+                      className="text-paynes"
+                    >
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
 
-          <Select
-            value={emomInterval.toString()}
-            onValueChange={(val) => {
-              setEmomInterval(Number(val))
-              setWorkout(null)
-            }}
-          >
-            <SelectTrigger className="w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
-              <SelectValue placeholder="Interval" />
-            </SelectTrigger>
-            <SelectContent className="rounded-none border border-ink bg-bone">
-              {WORKOUT_CONFIG.emomIntervalOptions.map((option) => (
-                <SelectItem key={option.value} value={option.value.toString()} className="text-fg">
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <Select
-            value={emomTotal.toString()}
-            onValueChange={(val) => {
-              setEmomTotal(Number(val))
-              setWorkout(null)
-            }}
-          >
-            <SelectTrigger className="w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
-              <SelectValue placeholder="Total Time" />
-            </SelectTrigger>
-            <SelectContent className="rounded-none border border-ink bg-bone">
-              {WORKOUT_CONFIG.emomTotalOptions.map((option) => (
-                <SelectItem key={option.value} value={option.value.toString()} className="text-fg">
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          {/* Equipment presets */}
+          <div>
+            <div className="text-paynes mb-2 text-sm font-medium dark:text-bone">
+              Where are you training?
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Equipment preset">
+              {EQUIPMENT_PRESETS.map((preset) => {
+                const active = activePreset === preset.id
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => applyPreset(preset.id)}
+                    aria-pressed={active}
+                    className={`focus:ring-paynes min-h-[44px] rounded-none border px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+                      active
+                        ? 'border-paynes bg-paynes text-powder'
+                        : 'text-paynes hover:border-paynes border-ink bg-bone dark:border-gray-600 dark:bg-gray-700 dark:text-bone'
+                    }`}
+                    title={preset.description}
+                  >
+                    {preset.label}
+                  </button>
+                )
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowEquipment((v) => !v)}
+              aria-expanded={showEquipment}
+              className="hover:text-paynes mt-2 inline-flex items-center gap-1 text-sm text-fg-muted dark:text-bone"
+            >
+              {showEquipment ? (
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              )}
+              Fine-tune equipment ({selectedEquipment.length})
+            </button>
+            {showEquipment && (
+              <div
+                className="mt-2 flex flex-wrap gap-2"
+                role="group"
+                aria-label="Available equipment"
+              >
+                {WORKOUT_CONFIG.equipmentOptions.map((equipment) => {
+                  const active = selectedEquipment.includes(equipment.value)
+                  return (
+                    <button
+                      key={equipment.value}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setEquipment((prev) =>
+                          prev.includes(equipment.value)
+                            ? prev.filter((item) => item !== equipment.value)
+                            : [...prev, equipment.value]
+                        )
+                        setWorkout(null)
+                      }}
+                      className={`focus:ring-paynes min-h-[36px] rounded-none border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+                        active
+                          ? 'border-verdigris bg-verdigris/20 text-paynes dark:text-celeste'
+                          : 'hover:border-paynes border-ink bg-bone text-fg-muted dark:border-gray-600 dark:bg-gray-700 dark:text-bone'
+                      }`}
+                    >
+                      {equipment.label}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          </div>
         </div>
       )}
 
-      <div className="mb-4">
-        <button
-          onClick={() => setShowEquipment(!showEquipment)}
-          className="flex items-center gap-2 text-sm font-medium hover:text-fg"
-        >
-          {showEquipment ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-          Available Equipment ({selectedEquipment.length})
-        </button>
-
-        {showEquipment && (
-          <div className="mt-2 rounded-none border border-ink bg-surface-2 p-4 dark:border-bone dark:bg-ink-2/50">
-            <div className="flex flex-wrap gap-4">
-              {WORKOUT_CONFIG.equipmentOptions.map((equipment) => (
-                <div key={equipment.value} className="flex items-center space-x-2">
-                  <Checkbox
-                    id={equipment.value}
-                    checked={selectedEquipment.includes(equipment.value)}
-                    onCheckedChange={(checked) => {
-                      setSelectedEquipment((prev) =>
-                        checked
-                          ? [...prev, equipment.value]
-                          : prev.filter((item) => item !== equipment.value)
-                      )
-                      setWorkout(null)
-                    }}
-                  />
-                  <label htmlFor={equipment.value} className="text-sm">
-                    {equipment.label}
-                  </label>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      <button
-        onClick={generateNewWorkout}
-        className="mb-4 flex w-full items-center justify-center gap-2 border-2 border-ink bg-ink px-4 py-4 font-display text-xl tracking-widest text-bone shadow-brutal transition hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-brutal-lg focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 active:translate-x-0 active:translate-y-0 active:shadow-brutal dark:border-bone dark:bg-lime dark:text-ink"
-      >
-        GENERATE
-        <span aria-hidden="true" className="font-mono text-lime dark:text-ink">
-          ↗
-        </span>
-      </button>
-
       {error && (
-        <div className="mb-4 rounded-none bg-surface-2 p-4 text-danger dark:bg-ink-2/50 dark:text-danger">
+        <div
+          role="alert"
+          className="mt-4 rounded-none bg-danger p-4 text-danger dark:bg-danger/50 dark:text-danger"
+        >
           {error}
         </div>
       )}
 
-      {isLoading ? (
-        <div className="space-y-3 border-2 border-ink bg-surface-2 p-6 dark:border-bone dark:bg-ink-2">
-          <div className="font-mono text-[10px] uppercase tracking-widest text-lime">
-            ▌ Generating…
-          </div>
-          <div className="h-6 w-1/2 animate-pulse bg-fg/20" />
-          <div className="h-4 w-2/3 animate-pulse bg-fg/10" />
-          <div className="h-4 w-1/2 animate-pulse bg-fg/10" />
+      {isLoading && (
+        <div className="mt-4 space-y-3 rounded-none bg-bone-2 p-4 dark:bg-gray-700">
+          <Skeleton className="h-6 w-1/2" />
+          <Skeleton className="h-5 w-3/4" />
+          <Skeleton className="h-5 w-2/3" />
+          <Skeleton className="h-5 w-1/2" />
+          <span className="sr-only">Generating workout…</span>
         </div>
-      ) : (
-        workout && (
-          <div className="space-y-4 border-2 border-ink bg-surface-2 p-6 dark:border-bone dark:bg-ink-2">
-            <div className="font-mono text-[10px] uppercase tracking-widest text-lime">
-              ▌ Today&apos;s work
-            </div>
-            <div className="font-display text-3xl tracking-wide text-fg sm:text-4xl">
-              {type === 'totalreps'
-                ? `Complete ${targetTime} total reps/calories:`
-                : type === '21-15-9'
-                  ? '21-15-9 For Time:'
-                  : type === 'emom' && workout.emom
-                    ? `${workout.emom.totalMinutes}-min EMOM, every ${
-                        workout.emom.intervalSeconds / 60
-                      } min${workout.emom.intervalSeconds > 60 ? 's' : ''}:`
-                    : `${workout.rounds} Rounds For Time:`}
-            </div>
-            {type === 'emom' && workout.emom ? (
-              <div className="space-y-2">
-                {workout.emom.mode === 'alternating' ? (
-                  <div className="space-y-2">
-                    {workout.emom.schedule.map((round, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center gap-3 dark:text-fg"
-                        aria-label={`Minute ${i * (workout.emom!.intervalSeconds / 60)}`}
-                      >
-                        <span className="w-20 font-mono text-sm text-fg-muted">
-                          Min {i * (workout.emom!.intervalSeconds / 60) + 1}
-                        </span>
-                        {round.map((m, j) => (
-                          <span key={j} className="flex items-center gap-2">
-                            <IconComponent iconName={m.exercise.icon} />
-                            <span>
-                              <CountUp value={m.units} className="mono font-bold" />{' '}
-                              {m.exercise.name}
-                            </span>
+      )}
+
+      {!isLoading && workout && (
+        <motion.div
+          ref={resultRef}
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className="mt-4 space-y-4 rounded-none bg-bone-2 p-4 dark:bg-gray-700"
+        >
+          <div className="text-lg font-bold dark:text-white">
+            {type === 'totalreps'
+              ? `Complete ${targetTime} total reps/calories:`
+              : type === '21-15-9'
+                ? '21-15-9 For Time:'
+                : type === 'emom' && workout.emom
+                  ? `${workout.emom.totalMinutes}-min EMOM, every ${
+                      workout.emom.intervalSeconds / 60
+                    } min${workout.emom.intervalSeconds > 60 ? 's' : ''}:`
+                  : `${workout.rounds} Rounds For Time:`}
+          </div>
+
+          {type === 'emom' && workout.emom ? (
+            <div className="space-y-2">
+              {workout.emom.mode === 'alternating' ? (
+                <motion.div
+                  initial="hidden"
+                  animate="show"
+                  variants={{
+                    hidden: {},
+                    show: { transition: { staggerChildren: reducedMotion ? 0 : 0.04 } },
+                  }}
+                  className="space-y-2"
+                >
+                  {workout.emom.schedule.map((round, i) => (
+                    <motion.div
+                      key={i}
+                      variants={{
+                        hidden: { opacity: 0, y: reducedMotion ? 0 : 6 },
+                        show: { opacity: 1, y: 0 },
+                      }}
+                      className="flex items-center gap-3 dark:text-bone"
+                      aria-label={`Minute ${i * (workout.emom!.intervalSeconds / 60)}`}
+                    >
+                      <span className="w-20 font-mono text-sm text-fg-muted">
+                        Min {i * (workout.emom!.intervalSeconds / 60) + 1}
+                      </span>
+                      {round.map((m, j) => (
+                        <span key={j} className="flex items-center gap-2">
+                          <IconComponent iconName={m.exercise.icon} />
+                          <span>
+                            {m.units} {m.exercise.name}
                           </span>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <ul className="space-y-2">
-                    <li className="text-sm text-fg-muted">
-                      At the top of every{' '}
-                      {workout.emom.intervalSeconds === 60
-                        ? 'minute'
-                        : `${workout.emom.intervalSeconds / 60} minutes`}
-                      , complete:
-                    </li>
-                    {workout.movements.map((movement, index) => (
-                      <li key={index} className="flex items-center gap-3 dark:text-fg">
-                        <IconComponent iconName={movement.exercise.icon} />
-                        <span>
-                          <CountUp value={movement.units} className="mono font-bold" />{' '}
-                          {movement.exercise.name}
                         </span>
-                      </li>
-                    ))}
-                    <li className="pt-2 text-sm text-fg-muted">
-                      Rest with whatever time remains before the next interval.
-                    </li>
-                  </ul>
-                )}
-              </div>
-            ) : type === '21-15-9' ? (
-              <div className="space-y-4">
-                {[21, 15, 9].map((repCount, roundIndex) => (
-                  <div key={roundIndex} className="space-y-2">
-                    <div className="text-md font-semibold dark:text-fg-muted">
-                      Round {roundIndex + 1}: {repCount} reps each
-                    </div>
-                    <ul className="ml-4 space-y-1">
-                      {workout.movements.map((movement, index) => (
-                        <li key={index} className="flex items-center gap-3 dark:text-fg">
-                          <IconComponent iconName={movement.exercise.icon} />
-                          <span>{movement.exercise.name}</span>
-                        </li>
                       ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <ul className="space-y-2">
-                {workout.movements.map((movement, index) => {
-                  const isCalories = movement.exercise.modality === 'calories'
-                  const unit = isCalories ? 'calories' : 'reps'
-                  return (
-                    <li key={index} className="flex items-center gap-3 dark:text-fg">
+                    </motion.div>
+                  ))}
+                </motion.div>
+              ) : (
+                <ul className="space-y-2">
+                  <li className="text-sm text-fg-muted dark:text-fg-muted">
+                    At the top of every{' '}
+                    {workout.emom.intervalSeconds === 60
+                      ? 'minute'
+                      : `${workout.emom.intervalSeconds / 60} minutes`}
+                    , complete:
+                  </li>
+                  {workout.movements.map((movement, index) => (
+                    <li key={index} className="flex items-center gap-3 dark:text-bone">
                       <IconComponent iconName={movement.exercise.icon} />
                       <span>
-                        <CountUp value={movement.units} className="mono font-bold" /> {unit}{' '}
-                        {movement.exercise.name}
+                        {movement.units} {movement.exercise.name}
                       </span>
                     </li>
-                  )
-                })}
-              </ul>
-            )}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-              <div className="text-sm text-fg-muted">
-                Estimated time: {Math.round(workout.estimatedTime / 60)} minutes
-              </div>
+                  ))}
+                  <li className="pt-2 text-sm text-fg-muted dark:text-fg-muted">
+                    Rest with whatever time remains before the next interval.
+                  </li>
+                </ul>
+              )}
+            </div>
+          ) : type === '21-15-9' ? (
+            <div className="space-y-4">
+              {[21, 15, 9].map((repCount, roundIndex) => (
+                <div key={roundIndex} className="space-y-2">
+                  <div className="text-md font-semibold dark:text-bone">
+                    Round {roundIndex + 1}: {repCount} reps each
+                  </div>
+                  <ul className="ml-4 space-y-1">
+                    {workout.movements.map((movement, index) => (
+                      <li key={index} className="flex items-center gap-3 dark:text-bone">
+                        <IconComponent iconName={movement.exercise.icon} />
+                        <span>{movement.exercise.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <motion.ul
+              initial="hidden"
+              animate="show"
+              variants={{
+                hidden: {},
+                show: { transition: { staggerChildren: reducedMotion ? 0 : 0.06 } },
+              }}
+              className="space-y-2"
+            >
+              {workout.movements.map((movement, index) => {
+                const isCalories = movement.exercise.modality === 'calories'
+                const unit = isCalories ? 'calories' : 'reps'
+                return (
+                  <motion.li
+                    key={index}
+                    variants={{
+                      hidden: { opacity: 0, y: reducedMotion ? 0 : 8 },
+                      show: { opacity: 1, y: 0 },
+                    }}
+                    className="flex items-center gap-3 dark:text-bone"
+                  >
+                    <IconComponent iconName={movement.exercise.icon} />
+                    <span>
+                      {movement.units} {unit} {movement.exercise.name}
+                    </span>
+                  </motion.li>
+                )
+              })}
+            </motion.ul>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <div className="text-sm text-fg-muted dark:text-fg-muted">
+              Estimated time: {Math.round(workout.estimatedTime / 60)} minutes
+            </div>
+            <div className="flex flex-wrap gap-2">
               <button
-                onClick={shareWorkout}
-                className="inline-flex items-center gap-1 border-2 border-ink px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+                type="button"
+                onClick={() => setRunnerOpen(true)}
+                aria-label="Start active workout"
+                className="bg-verdigris text-paynes hover:bg-celeste focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-offset-2"
               >
-                Share ↗
+                <Play className="h-4 w-4" aria-hidden="true" />
+                Start
+              </button>
+              <button
+                type="button"
+                onClick={shareWorkout}
+                aria-label="Copy share link"
+                className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
+              >
+                <Share2 className="h-4 w-4" aria-hidden="true" />
+                Share
+              </button>
+              <button
+                type="button"
+                onClick={shareAsImage}
+                aria-label="Save workout as image"
+                className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
+              >
+                <ImageIcon className="h-4 w-4" aria-hidden="true" />
+                Image
               </button>
             </div>
-            {shareStatus && (
-              <div className="break-all text-sm text-lime dark:text-lime">{shareStatus}</div>
-            )}
           </div>
-        )
+          {shareStatus && (
+            <div className="text-verdigris dark:text-celeste break-all text-sm" role="status">
+              {shareStatus}
+            </div>
+          )}
+        </motion.div>
+      )}
+
+      {workout && (
+        <ActiveWorkoutRunner
+          isOpen={runnerOpen}
+          onClose={() => setRunnerOpen(false)}
+          workout={workout}
+          type={type}
+          targetTime={targetTime}
+        />
       )}
     </div>
   )
