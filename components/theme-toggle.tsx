@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -14,12 +14,18 @@ import {
 
 export function ThemeToggle() {
   const { setTheme } = useTheme()
-  const [mounted] = useState(() => typeof window !== 'undefined')
+  const [mounted, setMounted] = useState(false)
 
-  // Render placeholder on server to avoid hydration mismatch
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- standard SSR hydration gate; mounted flips once on first client render
+    setMounted(true)
+  }, [])
+
+  // Render an inert placeholder until after hydration so the SSR markup
+  // (which doesn't know the resolved theme) matches the first client render.
   if (!mounted) {
     return (
-      <Button variant="outline" size="icon" className="h-9 w-9">
+      <Button variant="outline" size="icon" className="h-9 w-9" aria-hidden="true">
         <Sun className="h-[1.2rem] w-[1.2rem]" />
         <span className="sr-only">Toggle theme</span>
       </Button>

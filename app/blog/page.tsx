@@ -4,7 +4,6 @@ import { BlogPageContent } from '@/components/BlogPageContent'
 import config from '@/config'
 
 const PAGE_URL = `${config.appUrl}/blog`
-const OG_IMAGE = `${config.appUrl}/dumbell.png`
 
 export const metadata: Metadata = {
   title: 'Fitness Blog - Training Guides & Workout Tips | Iron Volume',
@@ -20,21 +19,12 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: 'Iron Volume',
     type: 'website',
-    images: [
-      {
-        url: OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: 'Iron Volume Fitness Blog',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Fitness Blog - Training Guides & Workout Tips',
     description:
       'Expert fitness guides, HYROX training tips, CrossFit WOD strategies, and workout programming advice.',
-    images: [OG_IMAGE],
   },
 }
 
