@@ -7,6 +7,7 @@ import {
   ChevronUp,
   Heart,
   History,
+  Clipboard,
   Image as ImageIcon,
   Play,
   Settings2,
@@ -73,7 +74,9 @@ const DEFAULT_PREFS: StoredPrefs = {
   focus: WORKOUT_CONFIG.focusOptions[0].value as WorkoutFocus,
   type: WORKOUT_CONFIG.typeOptions[0].value as WorkoutType,
   targetTime: WORKOUT_CONFIG.timeOptions[1].value,
-  equipment: [...EQUIPMENT_PRESETS[1].equipment],
+  equipment: [
+    ...(EQUIPMENT_PRESETS.find((p) => p.id === 'home') ?? EQUIPMENT_PRESETS[0]).equipment,
+  ],
   emomMode: 'single',
   emomInterval: 1,
   emomTotal: 10,
@@ -161,6 +164,34 @@ const WorkoutGenerator: React.FC = () => {
       setShareStatus('Link copied to clipboard!')
     } catch {
       setShareStatus(url)
+    }
+    setTimeout(() => setShareStatus(null), 3000)
+  }, [workout, type, focus, targetTime])
+
+  const copyAsPlaintext = useCallback(async () => {
+    if (!workout) return
+    const focusLabel = WORKOUT_CONFIG.focusOptions.find((o) => o.value === focus)?.label ?? focus
+    const typeLabel = WORKOUT_CONFIG.typeOptions.find((o) => o.value === type)?.label ?? type
+    const minutes = type === 'totalreps' ? targetTime : targetTime
+    const header =
+      type === 'emom'
+        ? `${typeLabel} · ${focusLabel}`
+        : `${typeLabel} · ${focusLabel} · ${minutes} min`
+    const body = workout.movements
+      .map((m) => {
+        const unit =
+          m.exercise.modality === 'time' ? 's' : m.exercise.modality === 'calories' ? ' cal' : ''
+        return `• ${m.units}${unit} ${m.exercise.name}`
+      })
+      .join('\n')
+    const footer = workout.rounds > 1 ? `\n${workout.rounds} rounds` : ''
+    const estimate = `\nEst. ${Math.round(workout.estimatedTime / 60)} min`
+    const text = `${header}\n\n${body}${footer}${estimate}\n\nGenerated at ironvolume.com`
+    try {
+      await navigator.clipboard.writeText(text)
+      setShareStatus('Copied as text!')
+    } catch {
+      setShareStatus(text)
     }
     setTimeout(() => setShareStatus(null), 3000)
   }, [workout, type, focus, targetTime])
@@ -760,6 +791,15 @@ const WorkoutGenerator: React.FC = () => {
               >
                 <Share2 className="h-4 w-4" aria-hidden="true" />
                 Share
+              </button>
+              <button
+                type="button"
+                onClick={copyAsPlaintext}
+                aria-label="Copy workout as plain text"
+                className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
+              >
+                <Clipboard className="h-4 w-4" aria-hidden="true" />
+                Copy text
               </button>
               <button
                 type="button"

@@ -47,10 +47,14 @@ export const getSEOTags = ({
       description: config.appDescription,
     },
 
-    // If a canonical URL is given, we add it. The metadataBase will turn the relative URL into a fully qualified URL
-    ...(canonicalUrlRelative && {
-      alternates: { canonical: canonicalUrlRelative },
-    }),
+    // Canonical URL + RSS/Atom feed discovery for every page.
+    alternates: {
+      ...(canonicalUrlRelative ? { canonical: canonicalUrlRelative } : {}),
+      types: {
+        'application/rss+xml': '/feed.xml',
+        'application/atom+xml': '/atom.xml',
+      },
+    },
 
     // If you want to add extra tags, you can pass them here
     ...extraTags,

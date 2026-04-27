@@ -1,6 +1,6 @@
 import type { Equipment } from '@/types/workouts'
 
-export type EquipmentPresetId = 'bodyweight' | 'home' | 'gym' | 'all'
+export type EquipmentPresetId = 'bodyweight' | 'travel' | 'home' | 'gym' | 'all'
 
 export interface EquipmentPreset {
   id: EquipmentPresetId
@@ -15,6 +15,12 @@ export const EQUIPMENT_PRESETS: EquipmentPreset[] = [
     label: 'Bodyweight',
     description: 'No equipment needed',
     equipment: ['Body weight'],
+  },
+  {
+    id: 'travel',
+    label: 'Travel',
+    description: 'Bands + bodyweight, hotel-room friendly',
+    equipment: ['Body weight', 'Bands'],
   },
   {
     id: 'home',

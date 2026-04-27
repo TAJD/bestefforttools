@@ -7,16 +7,24 @@ describe('equipmentPresets', () => {
   })
 
   it('detects home preset irrespective of order', () => {
-    const home = [...EQUIPMENT_PRESETS[1].equipment].reverse()
-    expect(detectPreset(home)).toBe('home')
+    const home = EQUIPMENT_PRESETS.find((p) => p.id === 'home')
+    expect(home).toBeDefined()
+    const reversed = [...home!.equipment].reverse()
+    expect(detectPreset(reversed)).toBe('home')
+  })
+
+  it('detects travel preset', () => {
+    expect(detectPreset(['Body weight', 'Bands'])).toBe('travel')
   })
 
   it('returns null for a custom combination', () => {
     expect(detectPreset(['Body weight', 'Rower'])).toBeNull()
   })
 
-  it('exposes four presets with non-empty equipment', () => {
-    expect(EQUIPMENT_PRESETS).toHaveLength(4)
+  it('exposes presets with unique ids and non-empty equipment', () => {
+    expect(EQUIPMENT_PRESETS.length).toBeGreaterThan(0)
+    const ids = EQUIPMENT_PRESETS.map((p) => p.id)
+    expect(new Set(ids).size).toBe(ids.length)
     for (const preset of EQUIPMENT_PRESETS) {
       expect(preset.equipment.length).toBeGreaterThan(0)
     }

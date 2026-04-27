@@ -7,6 +7,7 @@ import remarkGfm from 'remark-gfm'
 import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
+import { breadcrumbStructuredData } from '@/lib/structuredData'
 import { Calendar, Clock, User, ArrowLeft, Tag } from 'lucide-react'
 import YouTubeEmbed from '@/components/YouTubeEmbed'
 import config from '@/config'
@@ -107,12 +108,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     },
   }
 
+  const breadcrumbData = breadcrumbStructuredData([
+    { name: 'Home', url: config.appUrl },
+    { name: 'Blog', url: `${config.appUrl}/blog` },
+    { name: post.title, url: `${config.appUrl}/blog/${slug}` },
+  ])
+
   return (
     <>
       {/* Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
 
       <article className="container mx-auto max-w-4xl px-4 py-12">

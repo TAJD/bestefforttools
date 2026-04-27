@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
+import { ContinueLastSession } from '@/components/ContinueLastSession'
 import { HomeCard } from '@/components/HomeCard'
 import { QuickStartGuide } from '@/components/QuickStartGuide'
 import { HowItWorks } from '@/components/HowItWorks'
@@ -143,6 +144,7 @@ export function HomePageContent() {
 
       {/* Content */}
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-16">
+        <ContinueLastSession />
         <FadeInUp delay={0.1}>
           <QuickStartGuide />
         </FadeInUp>
