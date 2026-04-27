@@ -76,6 +76,21 @@ export function clearHistory() {
 }
 
 /**
+ * Count how many of the last `lookback` workouts contain a given exercise
+ * (matched by name). Used to surface "you've done this 3 sessions running"
+ * style hints in the generator.
+ */
+export function getExerciseFrequency(
+  exerciseName: string,
+  entries: HistoryEntry[] = read(),
+  lookback = 5
+): number {
+  return entries
+    .slice(0, lookback)
+    .filter((entry) => entry.workout.movements.some((m) => m.exercise.name === exerciseName)).length
+}
+
+/**
  * Count consecutive calendar days (ending today, in local time) that have at
  * least one history entry. Returns 0 if today has no entry.
  */

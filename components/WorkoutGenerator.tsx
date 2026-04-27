@@ -21,6 +21,7 @@ import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
 import { EQUIPMENT_PRESETS, detectPreset, type EquipmentPresetId } from '@/lib/equipmentPresets'
 import { useLocalStorage } from '@/lib/useLocalStorage'
 import {
+  getExerciseFrequency,
   loadHistory,
   removeEntry,
   saveHistoryEntry,
@@ -750,6 +751,13 @@ const WorkoutGenerator: React.FC = () => {
               {workout.movements.map((movement, index) => {
                 const isCalories = movement.exercise.modality === 'calories'
                 const unit = isCalories ? 'calories' : 'reps'
+                // The previous-workout (just-saved) is index 0 of history,
+                // so skip it to avoid flagging "this very workout".
+                const recentCount = getExerciseFrequency(
+                  movement.exercise.name,
+                  history.slice(1),
+                  4
+                )
                 return (
                   <motion.li
                     key={index}
@@ -763,6 +771,14 @@ const WorkoutGenerator: React.FC = () => {
                     <span>
                       {movement.units} {unit} {movement.exercise.name}
                     </span>
+                    {recentCount >= 3 && (
+                      <span
+                        title={`Appeared in ${recentCount} of your last 4 sessions`}
+                        className="ml-1 inline-flex items-center border-2 border-ink bg-bone px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-ink dark:border-bone dark:bg-ink dark:text-bone"
+                      >
+                        Repeat {recentCount}/4
+                      </span>
+                    )}
                   </motion.li>
                 )
               })}

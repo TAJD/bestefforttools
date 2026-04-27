@@ -2,6 +2,7 @@ import { beforeEach, beforeAll, afterAll, describe, it, expect } from 'vitest'
 import {
   clearHistory,
   getCurrentStreak,
+  getExerciseFrequency,
   loadHistory,
   removeEntry,
   saveHistoryEntry,
@@ -149,6 +150,48 @@ describe('workoutHistory', () => {
 
     it('counts a day once even with multiple entries', () => {
       expect(getCurrentStreak([at(0), at(0), at(1)])).toBe(2)
+    })
+  })
+
+  describe('getExerciseFrequency', () => {
+    const entryWith = (names: string[], daysAgo = 0): HistoryEntry => ({
+      id: `e-${names.join('-')}-${daysAgo}`,
+      createdAt: Date.now() - daysAgo * 86_400_000,
+      favourite: false,
+      type: 'couplet',
+      focus: 'total',
+      targetTime: 10,
+      workout: {
+        movements: names.map((name) => ({
+          exercise: { name } as never,
+          units: 10,
+        })) as never,
+        rounds: 1,
+        estimatedTime: 300,
+      },
+    })
+
+    it('returns 0 when the exercise never appears', () => {
+      expect(getExerciseFrequency('Burpee', [entryWith(['Squat']), entryWith(['Push-up'])])).toBe(0)
+    })
+
+    it('counts each session containing the exercise (not total occurrences)', () => {
+      const entries = [entryWith(['Burpee', 'Squat']), entryWith(['Burpee']), entryWith(['Lunge'])]
+      expect(getExerciseFrequency('Burpee', entries)).toBe(2)
+    })
+
+    it('respects the lookback window', () => {
+      const entries = [
+        entryWith(['Burpee']),
+        entryWith(['Burpee']),
+        entryWith(['Burpee']),
+        entryWith(['Burpee']),
+        entryWith(['Burpee']), // 5th — outside default lookback of 5? actually inside
+      ]
+      // default lookback 5
+      expect(getExerciseFrequency('Burpee', entries)).toBe(5)
+      // explicit lookback of 2
+      expect(getExerciseFrequency('Burpee', entries, 2)).toBe(2)
     })
   })
 })
