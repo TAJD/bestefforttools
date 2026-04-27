@@ -46,7 +46,8 @@ describe('Workout API Route', () => {
     const data = await response.json()
 
     expect(response.status).toBe(200)
-    expect(data).toEqual(mockWorkout)
+    expect(data).toMatchObject(mockWorkout)
+    expect(data.seed).toMatch(/^[a-z0-9]{6}$/)
     expect(generateWorkout).toHaveBeenCalledTimes(1)
   })
 
@@ -140,13 +141,16 @@ describe('Workout API Route', () => {
     const data = await response.json()
 
     expect(response.status).toBe(200)
-    expect(data).toEqual(mockWorkout)
-    expect(generateWorkout).toHaveBeenCalledWith({
-      focus: 'total',
-      type: '21-15-9',
-      targetTime: 600,
-      availableEquipment: ['Dumbbell', 'Body weight'],
-    })
+    expect(data).toMatchObject(mockWorkout)
+    expect(data.seed).toMatch(/^[a-z0-9]{6}$/)
+    expect(generateWorkout).toHaveBeenCalledWith(
+      expect.objectContaining({
+        focus: 'total',
+        type: '21-15-9',
+        targetTime: 600,
+        availableEquipment: ['Dumbbell', 'Body weight'],
+      })
+    )
   })
 
   it('should handle 21-15-9 workout with any targetTime value (time is ignored)', async () => {
@@ -184,11 +188,64 @@ describe('Workout API Route', () => {
 
     expect(response.status).toBe(200)
     expect(data.rounds).toBe(3) // Should always be 3 for 21-15-9
-    expect(generateWorkout).toHaveBeenCalledWith({
-      focus: 'total',
-      type: '21-15-9',
-      targetTime: 999999,
-      availableEquipment: ['Body weight'],
+    expect(generateWorkout).toHaveBeenCalledWith(
+      expect.objectContaining({
+        focus: 'total',
+        type: '21-15-9',
+        targetTime: 999999,
+        availableEquipment: ['Body weight'],
+      })
+    )
+  })
+
+  it('honors a provided seed and round-trips it in the response', async () => {
+    vi.mocked(generateWorkout).mockReturnValue({
+      movements: [],
+      rounds: 1,
+      estimatedTime: 60,
     })
+
+    const request = new Request('http://localhost:3000/api/workouts', {
+      method: 'POST',
+      body: JSON.stringify({
+        focus: 'total',
+        type: 'couplet',
+        targetTime: 300,
+        availableEquipment: ['Body weight'],
+        seed: 'abc123',
+      }),
+    })
+
+    const response = await POST(request)
+    const data = await response.json()
+
+    expect(response.status).toBe(200)
+    expect(data.seed).toBe('abc123')
+  })
+
+  it('rejects malformed seeds and falls back to a fresh one', async () => {
+    vi.mocked(generateWorkout).mockReturnValue({
+      movements: [],
+      rounds: 1,
+      estimatedTime: 60,
+    })
+
+    const request = new Request('http://localhost:3000/api/workouts', {
+      method: 'POST',
+      body: JSON.stringify({
+        focus: 'total',
+        type: 'couplet',
+        targetTime: 300,
+        availableEquipment: ['Body weight'],
+        seed: 'BADBAD!', // not valid (uppercase + punctuation)
+      }),
+    })
+
+    const response = await POST(request)
+    const data = await response.json()
+
+    expect(response.status).toBe(200)
+    expect(data.seed).toMatch(/^[a-z0-9]{6}$/)
+    expect(data.seed).not.toBe('BADBAD!')
   })
 })

@@ -14,12 +14,13 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   if (config.type !== 'totalreps' && config.targetTime < 240) {
     config = { ...config, targetTime: 240 }
   }
+  const rng = config.rng ?? Math.random
   const selectUniqueExercises = (exercises: Exercise[], count: number) => {
     const available = [...exercises]
     const selected: Exercise[] = []
 
     while (selected.length < count && available.length > 0) {
-      const index = Math.floor(Math.random() * available.length)
+      const index = Math.floor(rng() * available.length)
       selected.push(available[index])
       available.splice(index, 1)
     }
@@ -51,7 +52,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
 
     // Select 2-3 exercises for 21-15-9 format
     const numExercises = Math.min(
-      Math.floor(Math.random() * 2) + 2, // 2-3 exercises
+      Math.floor(rng() * 2) + 2, // 2-3 exercises
       availableExercises.length
     )
 
@@ -92,7 +93,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     )
 
     const numExercises = Math.min(
-      Math.floor(Math.random() * 3) + 3, // 3-5 exercises
+      Math.floor(rng() * 3) + 3, // 3-5 exercises
       availableExercises.length // but no more than available
     )
 
@@ -141,8 +142,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   let movements: WorkoutMovement[] = selectedExercises.map((exercise) => ({
     exercise,
     units: Math.floor(
-      Math.random() * ((exercise.maxUnits || 20) - (exercise.minUnits || 5)) +
-        (exercise.minUnits || 5)
+      rng() * ((exercise.maxUnits || 20) - (exercise.minUnits || 5)) + (exercise.minUnits || 5)
     ),
   }))
 

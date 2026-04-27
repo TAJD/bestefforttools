@@ -43,6 +43,12 @@ export interface WorkoutGenConfig {
   emomIntervalMinutes?: number
   /** EMOM-only: total workout duration in minutes. Defaults to 10. */
   emomTotalMinutes?: number
+  /**
+   * Random number source. Defaults to Math.random. Pass a seeded PRNG
+   * (see lib/seededRng.ts) to get reproducible workouts for a given config
+   * + seed combination.
+   */
+  rng?: () => number
 }
 
 export interface WorkoutMovement {

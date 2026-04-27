@@ -105,6 +105,11 @@ const WorkoutGenerator: React.FC = () => {
   const setEmomTotal = (v: number) => setPrefs((p) => ({ ...p, emomTotal: v }))
 
   const [workout, setWorkout] = useState<GeneratedWorkout | null>(null)
+  // Seed of the currently-displayed workout (set from each generate response).
+  const [seed, setSeed] = useState<string | null>(null)
+  // Seed to replay on the *next* generate (set when ?seed= is in the URL,
+  // cleared after one use so subsequent re-rolls produce fresh workouts).
+  const [pendingSeed, setPendingSeed] = useState<string | null>(null)
   const [showCustomize, setShowCustomize] = useState(false)
   const [showEquipment, setShowEquipment] = useState(false)
   const [showHistory, setShowHistory] = useState(false)
@@ -123,6 +128,8 @@ const WorkoutGenerator: React.FC = () => {
     /* eslint-disable react-hooks/set-state-in-effect */
     setHistory(loadHistory())
     const params = new URLSearchParams(window.location.search)
+    const seedParam = params.get('seed')
+    if (seedParam && /^[a-z0-9]{6}$/.test(seedParam)) setPendingSeed(seedParam)
     const encoded = params.get('w')
     if (!encoded) return
     try {
@@ -235,6 +242,10 @@ const WorkoutGenerator: React.FC = () => {
           emomIntervalMinutes: emomInterval,
           emomTotalMinutes: emomTotal,
         }),
+        // Pass a seed only when one is queued from a ?seed= URL load.
+        // Subsequent generates leave it unset so the server mints a fresh
+        // seed and re-roll produces a different workout.
+        ...(pendingSeed ? { seed: pendingSeed } : {}),
       }
 
       try {
@@ -248,8 +259,10 @@ const WorkoutGenerator: React.FC = () => {
           throw new Error('Failed to generate workout')
         }
 
-        const data: GeneratedWorkout = await response.json()
+        const data: GeneratedWorkout & { seed?: string } = await response.json()
         setWorkout(data)
+        if (data.seed) setSeed(data.seed)
+        setPendingSeed(null) // consumed (or wasn't set) — re-roll will be fresh
         saveHistoryEntry({ type, focus, targetTime, workout: data })
         setHistory(loadHistory())
       } catch (err) {
@@ -259,8 +272,20 @@ const WorkoutGenerator: React.FC = () => {
         setIsLoading(false)
       }
     },
-    [focus, type, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal]
+    [focus, type, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal, pendingSeed]
   )
+
+  const copySeedShareLink = useCallback(async () => {
+    if (!seed) return
+    const url = `${window.location.origin}/workout-generator?seed=${seed}`
+    try {
+      await navigator.clipboard.writeText(url)
+      setShareStatus('Seed link copied!')
+    } catch {
+      setShareStatus(url)
+    }
+    setTimeout(() => setShareStatus(null), 3000)
+  }, [seed])
 
   const loadFromHistory = (entry: HistoryEntry) => {
     setPrefs((p) => ({ ...p, type: entry.type, focus: entry.focus, targetTime: entry.targetTime }))
@@ -786,8 +811,18 @@ const WorkoutGenerator: React.FC = () => {
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <div className="text-sm text-fg-muted dark:text-fg-muted">
-              Estimated time: {Math.round(workout.estimatedTime / 60)} minutes
+            <div className="flex flex-wrap items-center gap-3 text-sm text-fg-muted dark:text-fg-muted">
+              <span>Estimated time: {Math.round(workout.estimatedTime / 60)} minutes</span>
+              {seed && (
+                <button
+                  type="button"
+                  onClick={copySeedShareLink}
+                  title="Copy a link that reproduces this exact workout (with the same focus/type/equipment)"
+                  className="inline-flex items-center gap-1 border-2 border-ink bg-bone px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+                >
+                  Seed {seed}
+                </button>
+              )}
             </div>
             <div className="flex flex-wrap gap-2">
               <button
