@@ -7,7 +7,77 @@ import {
   GeneratedWorkout,
   WorkoutGenConfig,
   WorkoutMovement,
+  WorkoutType,
 } from '../types/workouts'
+
+/**
+ * Filter the exercise pool by a generator config (focus + equipment). Shared
+ * by `generateWorkout` and `replaceMovement` so the eligibility rules stay in
+ * one place.
+ */
+export function filterExercisesForConfig(
+  config: Pick<WorkoutGenConfig, 'focus' | 'availableEquipment'>,
+  exercises: Exercise[] = EXERCISES
+): Exercise[] {
+  return exercises.filter(
+    (ex) =>
+      ex.type.includes(config.focus) &&
+      (config.availableEquipment.length === 0 ||
+        (ex.equipment &&
+          (Array.isArray(ex.equipment)
+            ? ex.equipment.some((eq) => config.availableEquipment.includes(eq))
+            : config.availableEquipment.includes(ex.equipment))))
+  )
+}
+
+/**
+ * Pick a single replacement movement — same filter rules as generation, but
+ * only one row swaps; the rest of the workout is preserved. Used by the
+ * per-row "Replace" button. Returns null if no eligible alternative exists
+ * (e.g. very narrow equipment + focus combination).
+ *
+ * Unit sizing follows the workout type: 21-15-9 keeps 21, totalreps keeps the
+ * existing units (rep-count contract is preserved), couplet/triplet picks
+ * random units in the new exercise's [minUnits, maxUnits] band. EMOM is not
+ * supported (the schedule shape would need to be rebuilt — caller should hide
+ * the Replace control in that mode).
+ */
+export function replaceMovement(
+  config: WorkoutGenConfig,
+  currentMovements: WorkoutMovement[],
+  index: number,
+  rng: () => number = Math.random
+): WorkoutMovement | null {
+  if (config.type === 'emom') return null
+  if (index < 0 || index >= currentMovements.length) return null
+
+  const existingNames = new Set(currentMovements.map((m) => m.exercise.name))
+  const targetType: WorkoutType = config.type
+  let pool = filterExercisesForConfig(config).filter((ex) => !existingNames.has(ex.name))
+
+  // 21-15-9 needs reps modality with capacity for 21
+  if (targetType === '21-15-9') {
+    pool = pool.filter((ex) => ex.modality === 'reps' && (ex.maxUnits ?? 20) >= 21)
+  } else if (targetType === 'totalreps') {
+    pool = pool.filter((ex) => ex.modality === 'reps' || ex.modality === 'calories')
+  }
+
+  if (pool.length === 0) return null
+  const next = pool[Math.floor(rng() * pool.length)]
+
+  let units: number
+  if (targetType === '21-15-9') {
+    units = 21
+  } else if (targetType === 'totalreps') {
+    units = currentMovements[index].units // preserve rep-count contract
+  } else {
+    const min = next.minUnits ?? 5
+    const max = next.maxUnits ?? 20
+    units = Math.floor(rng() * (max - min) + min)
+  }
+
+  return { exercise: next, units }
+}
 
 export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   // Enforce minimum workout time of 4 minutes (240 seconds) for non-totalreps workouts

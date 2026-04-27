@@ -10,6 +10,7 @@ import {
   Clipboard,
   Image as ImageIcon,
   Play,
+  RefreshCw,
   Settings2,
   Share2,
   Sparkles,
@@ -28,6 +29,7 @@ import {
   toggleFavourite,
   type HistoryEntry,
 } from '@/lib/workoutHistory'
+import { replaceMovement } from '@/lib/workoutGenerator'
 
 import type {
   EmomMode,
@@ -273,6 +275,42 @@ const WorkoutGenerator: React.FC = () => {
       }
     },
     [focus, type, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal, pendingSeed]
+  )
+
+  const handleReplaceMovement = useCallback(
+    (index: number) => {
+      if (!workout) return
+      const config = {
+        focus,
+        type,
+        targetTime: type === 'totalreps' ? targetTime : targetTime * 60,
+        availableEquipment: selectedEquipment,
+      }
+      const next = replaceMovement(config, workout.movements, index)
+      if (!next) {
+        setShareStatus('No alternative exercises match — widen equipment or focus.')
+        setTimeout(() => setShareStatus(null), 3000)
+        return
+      }
+      const newMovements = workout.movements.map((m, i) => (i === index ? next : m))
+      // Recompute estimated time using the same per-movement formula the
+      // generator uses (units × timePerStandardMeasure × rounds).
+      const perRound = newMovements.reduce(
+        (sum, m) => sum + m.units * m.exercise.timePerStandardMeasure,
+        0
+      )
+      const estimatedTime =
+        type === '21-15-9'
+          ? // 21 + 15 + 9 = 45 reps; per-round formula above used 21-rep movements,
+            // so scale to (21+15+9)/21 = 45/21
+            Math.round((perRound * 45) / 21)
+          : type === 'totalreps'
+            ? perRound
+            : perRound * workout.rounds
+      setWorkout({ ...workout, movements: newMovements, estimatedTime })
+      // Don't save to history — user is iterating, not committing.
+    },
+    [workout, focus, type, targetTime, selectedEquipment]
   )
 
   const copySeedShareLink = useCallback(async () => {
@@ -793,9 +831,20 @@ const WorkoutGenerator: React.FC = () => {
                     className="flex items-center gap-3 dark:text-bone"
                   >
                     <IconComponent iconName={movement.exercise.icon} />
-                    <span>
+                    <span className="flex-1">
                       {movement.units} {unit} {movement.exercise.name}
                     </span>
+                    {type !== 'emom' && (
+                      <button
+                        type="button"
+                        onClick={() => handleReplaceMovement(index)}
+                        aria-label={`Replace ${movement.exercise.name}`}
+                        title="Swap this exercise — keeps the rest of the workout"
+                        className="inline-flex items-center justify-center rounded-none border-2 border-transparent p-1 text-fg-muted hover:border-ink hover:text-ink dark:hover:border-bone dark:hover:text-bone"
+                      >
+                        <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    )}
                     {recentCount >= 3 && (
                       <span
                         title={`Appeared in ${recentCount} of your last 4 sessions`}
