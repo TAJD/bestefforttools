@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
-import { breadcrumbStructuredData } from '@/lib/structuredData'
+import { breadcrumbStructuredData, faqStructuredData } from '@/lib/structuredData'
 import { Calendar, Clock, User, ArrowLeft, Tag } from 'lucide-react'
 import config from '@/config'
 
@@ -115,6 +115,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     { name: post.title, url: `${config.appUrl}/blog/${slug}` },
   ])
 
+  const faqData = post.faqs && post.faqs.length > 0 ? faqStructuredData(post.faqs) : null
+
   return (
     <>
       {/* Structured Data */}
@@ -126,6 +128,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
+      {faqData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+        />
+      )}
 
       <article className="container mx-auto max-w-4xl px-4 py-12">
         {/* Back Button */}

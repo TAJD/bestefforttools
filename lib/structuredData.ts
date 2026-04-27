@@ -182,6 +182,25 @@ export const exerciseStructuredData = (exercise: {
   },
 })
 
+export const howToStructuredData = (params: {
+  name: string
+  description: string
+  totalTime?: string
+  steps: Array<{ name: string; text: string }>
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: params.name,
+  description: params.description,
+  ...(params.totalTime ? { totalTime: params.totalTime } : {}),
+  step: params.steps.map((step, index) => ({
+    '@type': 'HowToStep',
+    position: index + 1,
+    name: step.name,
+    text: step.text,
+  })),
+})
+
 export const faqStructuredData = (faqs: Array<{ question: string; answer: string }>) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',

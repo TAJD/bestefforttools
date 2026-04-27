@@ -3,6 +3,11 @@ import path from 'path'
 import matter from 'gray-matter'
 import readingTime from 'reading-time'
 
+export interface BlogFaq {
+  question: string
+  answer: string
+}
+
 export interface BlogPost {
   slug: string
   title: string
@@ -13,6 +18,7 @@ export interface BlogPost {
   tags: string[]
   image?: string
   readingTime: string
+  faqs?: BlogFaq[]
   content: string
 }
 
@@ -26,6 +32,7 @@ export interface BlogPostMetadata {
   tags: string[]
   image?: string
   readingTime: string
+  faqs?: BlogFaq[]
 }
 
 const contentDirectory = path.join(process.cwd(), 'content/blog')
@@ -58,7 +65,7 @@ export function getAllPosts(): BlogPost[] {
 export function getAllPostsMetadata(): BlogPostMetadata[] {
   const posts = getAllPosts()
   return posts.map(
-    ({ slug, title, description, date, author, category, tags, image, readingTime }) => ({
+    ({ slug, title, description, date, author, category, tags, image, readingTime, faqs }) => ({
       slug,
       title,
       description,
@@ -68,6 +75,7 @@ export function getAllPostsMetadata(): BlogPostMetadata[] {
       tags,
       image,
       readingTime,
+      ...(faqs ? { faqs } : {}),
     })
   )
 }
@@ -102,6 +110,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
       tags: data.tags || [],
       image: data.image,
       readingTime: stats.text,
+      ...(Array.isArray(data.faqs) && data.faqs.length > 0 ? { faqs: data.faqs } : {}),
       content,
     }
   } catch (error) {
