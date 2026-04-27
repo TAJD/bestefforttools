@@ -13,6 +13,8 @@ export default [
       '.contentlayer/**',
       'coverage/**',
       'public/timer.js',
+      '.claude/worktrees/**',
+      '.worktrees/**',
     ],
   },
   ...tseslint.configs.recommended,
