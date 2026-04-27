@@ -1,4 +1,17 @@
 import type { NextConfig } from 'next'
+import nextMDX from '@next/mdx'
+
+const withMDX = nextMDX({
+  extension: /\.mdx?$/,
+  options: {
+    // Turbopack requires loader options to be JSON-serializable, so plugins
+    // are referenced by package name rather than imported. remark-frontmatter
+    // strips YAML so it doesn't render as text — gray-matter still parses it
+    // separately in lib/blog.ts.
+    remarkPlugins: [['remark-gfm'], ['remark-frontmatter']],
+    rehypePlugins: [['rehype-slug'], ['rehype-autolink-headings']],
+  },
+})
 
 const nextConfig: NextConfig = {
   // Performance optimizations
@@ -60,4 +73,4 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default nextConfig
+export default withMDX(nextConfig)

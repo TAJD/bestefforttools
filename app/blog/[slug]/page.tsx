@@ -2,14 +2,9 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { MDXRemote } from 'next-mdx-remote/rsc'
-import remarkGfm from 'remark-gfm'
-import rehypeSlug from 'rehype-slug'
-import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
 import { breadcrumbStructuredData } from '@/lib/structuredData'
 import { Calendar, Clock, User, ArrowLeft, Tag } from 'lucide-react'
-import YouTubeEmbed from '@/components/YouTubeEmbed'
 import config from '@/config'
 
 interface BlogPostPageProps {
@@ -74,6 +69,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   if (!post) {
     notFound()
   }
+
+  // Bundler-resolved MDX import — Webpack and Turbopack both pattern-match
+  // the template literal and bundle every `content/blog/*.mdx`. Compiles at
+  // build time via @next/mdx (see next.config.ts), so prod is SSG and dev no
+  // longer hits the `next-mdx-remote/rsc` runtime-compile bug.
+  const PostContent = (await import(`@/content/blog/${slug}.mdx`)).default
 
   const relatedPosts = getRelatedPosts(slug)
 
@@ -195,18 +196,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         {/* Article Content */}
         <div className="prose prose-lg mb-10 max-w-none dark:prose-invert prose-headings:font-display prose-headings:tracking-wide prose-a:text-lime prose-a:no-underline hover:prose-a:underline">
-          <MDXRemote
-            source={post.content}
-            options={{
-              mdxOptions: {
-                remarkPlugins: [remarkGfm],
-                rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
-              },
-            }}
-            components={{
-              YouTubeEmbed,
-            }}
-          />
+          <PostContent />
         </div>
 
         {/* Tags */}
