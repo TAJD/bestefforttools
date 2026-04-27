@@ -48,6 +48,7 @@ import {
 } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import ActiveWorkoutRunner from '@/components/ActiveWorkoutRunner'
+import { WorkoutShareCard } from '@/components/WorkoutShareCard'
 
 const iconMap: Record<string, Icons.LucideIcon> = {
   'arrow-down-up': Icons.ArrowDownUp,
@@ -121,6 +122,8 @@ const WorkoutGenerator: React.FC = () => {
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [runnerOpen, setRunnerOpen] = useState(false)
   const resultRef = useRef<HTMLDivElement | null>(null)
+  const shareCardRef = useRef<HTMLDivElement | null>(null)
+  const [isCapturing, setIsCapturing] = useState(false)
   const reducedMotion = useReducedMotion()
   const activePreset = detectPreset(selectedEquipment)
 
@@ -207,17 +210,25 @@ const WorkoutGenerator: React.FC = () => {
   }, [workout, type, focus, targetTime])
 
   const shareAsImage = useCallback(async () => {
-    if (!resultRef.current) return
+    // Mount the branded share card off-screen, capture it, unmount. Avoids
+    // polluting the rest of the page (and RTL queries) with duplicate
+    // workout text while the user is just viewing the result.
+    setIsCapturing(true)
     try {
+      // Wait for React to commit the share-card mount AND for layout to
+      // settle before html-to-image walks the tree.
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+      if (!shareCardRef.current) return
       const { toPng } = await import('html-to-image')
-      const dataUrl = await toPng(resultRef.current, {
+      const dataUrl = await toPng(shareCardRef.current, {
         pixelRatio: 2,
-        backgroundColor: '#f3f4f6',
+        backgroundColor: '#F5F2EC',
         cacheBust: true,
       })
       const link = document.createElement('a')
       link.href = dataUrl
-      link.download = `ironvolume-workout-${Date.now()}.png`
+      const stamp = seed ?? Date.now()
+      link.download = `ironvolume-workout-${stamp}.png`
       link.click()
       setShareStatus('Image saved!')
       setTimeout(() => setShareStatus(null), 3000)
@@ -225,8 +236,10 @@ const WorkoutGenerator: React.FC = () => {
       console.error('Image export failed:', err)
       setShareStatus('Could not save image')
       setTimeout(() => setShareStatus(null), 3000)
+    } finally {
+      setIsCapturing(false)
     }
-  }, [])
+  }, [seed])
 
   const generateNewWorkout = useCallback(
     async (e?: React.FormEvent | React.MouseEvent) => {
@@ -928,6 +941,31 @@ const WorkoutGenerator: React.FC = () => {
           type={type}
           targetTime={targetTime}
         />
+      )}
+
+      {/* Branded share card — only mounted during the brief capture window,
+          off-screen so it never appears to the user but still gets a real
+          layout for html-to-image to walk. Lazy-mounting also keeps it out
+          of unrelated DOM queries (RTL tests, screen readers). */}
+      {workout && isCapturing && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'fixed',
+            top: -10000,
+            left: -10000,
+            pointerEvents: 'none',
+          }}
+        >
+          <WorkoutShareCard
+            ref={shareCardRef}
+            workout={workout}
+            type={type}
+            focus={focus}
+            targetTime={targetTime}
+            seed={seed}
+          />
+        </div>
       )}
     </div>
   )
