@@ -49,6 +49,13 @@ export interface WorkoutGenConfig {
    * + seed combination.
    */
   rng?: () => number
+  /**
+   * Sparse array of movements to preserve at specific indices (pin/lock).
+   * Each entry is either a movement (locked) or undefined (re-roll). Honored
+   * for couplet/triplet/21-15-9; ignored for totalreps (rep redistribution
+   * isn't trivially compatible) and emom (schedule shape coupling).
+   */
+  lockedMovements?: (WorkoutMovement | undefined)[]
 }
 
 export interface WorkoutMovement {

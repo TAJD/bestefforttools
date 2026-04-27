@@ -9,6 +9,8 @@ import {
   History,
   Clipboard,
   Image as ImageIcon,
+  Lock,
+  LockOpen,
   Play,
   RefreshCw,
   Settings2,
@@ -124,6 +126,10 @@ const WorkoutGenerator: React.FC = () => {
   const resultRef = useRef<HTMLDivElement | null>(null)
   const shareCardRef = useRef<HTMLDivElement | null>(null)
   const [isCapturing, setIsCapturing] = useState(false)
+  // Indices of movements the user has pinned for re-roll. Cleared on any
+  // config change (type/focus/equipment) to avoid stale pins surviving
+  // through a generation that no longer matches.
+  const [lockedIndices, setLockedIndices] = useState<Set<number>>(new Set())
   const reducedMotion = useReducedMotion()
   const activePreset = detectPreset(selectedEquipment)
 
@@ -247,6 +253,15 @@ const WorkoutGenerator: React.FC = () => {
       setIsLoading(true)
       setError(null)
 
+      // Build sparse lockedMovements array — only for types the engine
+      // supports (couplet/triplet/21-15-9). For others the API simply
+      // ignores the field.
+      const supportsPin = type === 'couplet' || type === 'triplet' || type === '21-15-9'
+      const lockedMovements =
+        supportsPin && workout && lockedIndices.size > 0
+          ? workout.movements.map((m, i) => (lockedIndices.has(i) ? m : undefined))
+          : undefined
+
       const config = {
         focus,
         type,
@@ -261,6 +276,7 @@ const WorkoutGenerator: React.FC = () => {
         // Subsequent generates leave it unset so the server mints a fresh
         // seed and re-roll produces a different workout.
         ...(pendingSeed ? { seed: pendingSeed } : {}),
+        ...(lockedMovements ? { lockedMovements } : {}),
       }
 
       try {
@@ -287,8 +303,36 @@ const WorkoutGenerator: React.FC = () => {
         setIsLoading(false)
       }
     },
-    [focus, type, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal, pendingSeed]
+    [
+      focus,
+      type,
+      targetTime,
+      selectedEquipment,
+      emomMode,
+      emomInterval,
+      emomTotal,
+      pendingSeed,
+      workout,
+      lockedIndices,
+    ]
   )
+
+  const togglePin = useCallback((index: number) => {
+    setLockedIndices((prev) => {
+      const next = new Set(prev)
+      if (next.has(index)) next.delete(index)
+      else next.add(index)
+      return next
+    })
+  }, [])
+
+  // Any change to focus/type/equipment/time invalidates pinned rows (their
+  // exercises may no longer be eligible). Clear pins on those changes.
+  useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setLockedIndices(new Set())
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [focus, type, targetTime, selectedEquipment])
 
   const handleReplaceMovement = useCallback(
     (index: number) => {
@@ -321,6 +365,14 @@ const WorkoutGenerator: React.FC = () => {
             ? perRound
             : perRound * workout.rounds
       setWorkout({ ...workout, movements: newMovements, estimatedTime })
+      // Replacing a pinned movement implicitly unpins it — user clearly
+      // wanted a different exercise at that slot.
+      setLockedIndices((prev) => {
+        if (!prev.has(index)) return prev
+        const next = new Set(prev)
+        next.delete(index)
+        return next
+      })
       // Don't save to history — user is iterating, not committing.
     },
     [workout, focus, type, targetTime, selectedEquipment]
@@ -834,6 +886,10 @@ const WorkoutGenerator: React.FC = () => {
                   history.slice(1),
                   4
                 )
+                const supportsPin = (
+                  ['couplet', 'triplet', '21-15-9'] as readonly string[]
+                ).includes(type)
+                const isLocked = lockedIndices.has(index)
                 return (
                   <motion.li
                     key={index}
@@ -841,12 +897,42 @@ const WorkoutGenerator: React.FC = () => {
                       hidden: { opacity: 0, y: reducedMotion ? 0 : 8 },
                       show: { opacity: 1, y: 0 },
                     }}
-                    className="flex items-center gap-3 dark:text-bone"
+                    className={`flex items-center gap-3 dark:text-bone${
+                      isLocked ? 'border-l-4 border-lime pl-2' : ''
+                    }`}
                   >
                     <IconComponent iconName={movement.exercise.icon} />
                     <span className="flex-1">
                       {movement.units} {unit} {movement.exercise.name}
                     </span>
+                    {supportsPin && (
+                      <button
+                        type="button"
+                        onClick={() => togglePin(index)}
+                        aria-label={
+                          isLocked
+                            ? `Unpin ${movement.exercise.name}`
+                            : `Pin ${movement.exercise.name}`
+                        }
+                        aria-pressed={isLocked}
+                        title={
+                          isLocked
+                            ? 'Pinned — this exercise will survive the next re-roll'
+                            : 'Pin this exercise so it stays through re-rolls'
+                        }
+                        className={`inline-flex items-center justify-center rounded-none border-2 p-1 ${
+                          isLocked
+                            ? 'border-ink bg-lime text-ink dark:border-bone'
+                            : 'border-transparent text-fg-muted hover:border-ink hover:text-ink dark:hover:border-bone dark:hover:text-bone'
+                        }`}
+                      >
+                        {isLocked ? (
+                          <Lock className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <LockOpen className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </button>
+                    )}
                     {type !== 'emom' && (
                       <button
                         type="button"

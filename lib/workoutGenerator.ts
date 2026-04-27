@@ -115,24 +115,50 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     return generateEmom(config, filterExercises, selectUniqueExercises)
   }
 
+  // Pin/lock support: pre-fill any locked positions with their saved
+  // movement, exclude their exercises from the pool so re-rolls don't
+  // duplicate, and only generate the remaining slots. Honored for couplet/
+  // triplet and 21-15-9. Ignored for totalreps (rep redistribution would be
+  // tricky) and emom (schedule shape coupling).
+  const honorLocks =
+    config.type === '21-15-9' || config.type === 'couplet' || config.type === 'triplet'
+  const locks = honorLocks ? (config.lockedMovements ?? []) : []
+  const lockedNames = new Set(
+    locks.filter((m): m is WorkoutMovement => !!m).map((m) => m.exercise.name)
+  )
+  const lockedCount = lockedNames.size
+  const excludingLocked = (xs: Exercise[]) => xs.filter((ex) => !lockedNames.has(ex.name))
+
   if (config.type === '21-15-9') {
-    const availableExercises = filterExercises(
-      EXERCISES.filter((ex) => ex.modality === 'reps' && (ex.maxUnits || 20) >= 21)
+    const availableExercises = excludingLocked(
+      filterExercises(EXERCISES.filter((ex) => ex.modality === 'reps' && (ex.maxUnits || 20) >= 21))
     )
 
     // Select 2-3 exercises for 21-15-9 format
     const numExercises = Math.min(
       Math.floor(rng() * 2) + 2, // 2-3 exercises
-      availableExercises.length
+      availableExercises.length + lockedCount
     )
 
-    const selectedExercises = selectUniqueExercises(availableExercises, numExercises)
+    const newExercises = selectUniqueExercises(
+      availableExercises,
+      Math.max(0, numExercises - lockedCount)
+    )
 
-    // Create movements with fixed rep schemes: 21, 15, 9
-    const movements: WorkoutMovement[] = selectedExercises.map((exercise) => ({
+    const newMovements: WorkoutMovement[] = newExercises.map((exercise) => ({
       exercise,
       units: 21, // Start with 21 reps per exercise
     }))
+
+    // Splice locked movements into their original indices, fill remaining
+    // slots with newly-generated movements in order.
+    const movements: WorkoutMovement[] = []
+    let nextNew = 0
+    for (let i = 0; i < numExercises; i++) {
+      const locked = locks[i]
+      if (locked) movements.push(locked)
+      else if (nextNew < newMovements.length) movements.push(newMovements[nextNew++])
+    }
 
     // Calculate estimated time for all three rounds (21, 15, 9)
     const timePerRound21 = movements.reduce(
@@ -194,27 +220,37 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   }
 
   // For couplet/triplet workouts - targetTime is in seconds
-  const availableExercises = filterExercises(EXERCISES)
+  const availableExercises = excludingLocked(filterExercises(EXERCISES))
 
   // Check if we have enough exercises
-  if (availableExercises.length === 0) {
+  if (availableExercises.length === 0 && lockedCount === 0) {
     console.warn('No exercises found for focus:', config.focus)
     availableExercises.push(...EXERCISES)
   }
 
   const numExercises = config.type === 'couplet' ? 2 : 3
-  const selectedExercises = selectUniqueExercises(
+  const newExercises = selectUniqueExercises(
     availableExercises,
-    Math.min(numExercises, availableExercises.length)
+    Math.min(Math.max(0, numExercises - lockedCount), availableExercises.length)
   )
 
-  // Start with reasonable reps for each exercise
-  let movements: WorkoutMovement[] = selectedExercises.map((exercise) => ({
+  // Build random-units movements for the unlocked slots; insert locks at
+  // their original indices so user-pinned reps survive verbatim.
+  const newMovements: WorkoutMovement[] = newExercises.map((exercise) => ({
     exercise,
     units: Math.floor(
       rng() * ((exercise.maxUnits || 20) - (exercise.minUnits || 5)) + (exercise.minUnits || 5)
     ),
   }))
+  let movements: WorkoutMovement[] = []
+  {
+    let nextNew = 0
+    for (let i = 0; i < numExercises; i++) {
+      const locked = locks[i]
+      if (locked) movements.push(locked)
+      else if (nextNew < newMovements.length) movements.push(newMovements[nextNew++])
+    }
+  }
 
   // Calculate initial time per round
   let timePerRound = movements.reduce(
@@ -255,14 +291,21 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     // Prevent extreme scale factors that lead to poor results
     const clampedScaleFactor = Math.max(0.3, Math.min(3.0, scaleFactor))
 
-    // Adjust reps to fit this round count
-    const adjustedMovements = movements.map((movement) => ({
-      exercise: movement.exercise,
-      units: Math.max(
-        movement.exercise.minUnits || 5,
-        Math.min(movement.exercise.maxUnits || 25, Math.round(movement.units * clampedScaleFactor))
-      ),
-    }))
+    // Adjust reps to fit this round count — but never touch locked rows.
+    // Their units are part of what the user pinned.
+    const adjustedMovements = movements.map((movement, i) => {
+      if (locks[i]) return movement
+      return {
+        exercise: movement.exercise,
+        units: Math.max(
+          movement.exercise.minUnits || 5,
+          Math.min(
+            movement.exercise.maxUnits || 25,
+            Math.round(movement.units * clampedScaleFactor)
+          )
+        ),
+      }
+    })
 
     // Calculate time for this configuration
     const adjustedTimePerRound = adjustedMovements.reduce(
@@ -287,10 +330,13 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
       maxRounds,
       Math.ceil(minPossibleTotalTime / minPossibleTimePerRound)
     )
-    const fallbackMovements = movements.map((movement) => ({
-      exercise: movement.exercise,
-      units: movement.exercise.minUnits || 5,
-    }))
+    const fallbackMovements = movements.map((movement, i) => {
+      if (locks[i]) return movement
+      return {
+        exercise: movement.exercise,
+        units: movement.exercise.minUnits || 5,
+      }
+    })
 
     const fallbackTimePerRound = fallbackMovements.reduce(
       (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
