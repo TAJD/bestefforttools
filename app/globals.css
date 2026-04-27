@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+/* Fonts are loaded via next/font/google in app/layout.tsx — self-hosted,
+   auto-preloaded, no third-party network roundtrip. CSS variables
+   --font-display / --font-sans / --font-mono are set on <html>. */
 
 @tailwind base;
 @tailwind components;
@@ -61,7 +63,8 @@
 
   body {
     font-family:
-      'Inter',
+      var(--font-sans),
+      Inter,
       system-ui,
       -apple-system,
       sans-serif;
@@ -75,7 +78,7 @@
   h1,
   h2,
   .display {
-    font-family: 'Bebas Neue', 'Inter', sans-serif;
+    font-family: var(--font-display), 'Bebas Neue', Impact, sans-serif;
     letter-spacing: 0.01em;
     line-height: 1;
   }
@@ -95,7 +98,7 @@
   }
   h3 {
     @apply mb-2 text-xl font-bold;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans), Inter, system-ui, sans-serif;
     letter-spacing: -0.01em;
   }
 
@@ -111,7 +114,7 @@
   /* Numbers/timers/tabular data — mono */
   .mono,
   [data-mono] {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: var(--font-mono), 'JetBrains Mono', ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
   }
 

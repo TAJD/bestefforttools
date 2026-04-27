@@ -59,9 +59,11 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Bebas Neue"', 'Inter', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        // CSS variables come from next/font in app/layout.tsx. Fallbacks
+        // mimic the metrics of the loaded font so the swap is invisible.
+        display: ['var(--font-display)', '"Bebas Neue"', 'Impact', 'sans-serif'],
+        sans: ['var(--font-sans)', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       borderRadius: {
         // Brutalist = sharp corners. Defaults drop to near-zero.
