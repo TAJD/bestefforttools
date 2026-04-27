@@ -2,7 +2,10 @@ import { beforeEach, beforeAll, afterAll, describe, it, expect } from 'vitest'
 import {
   clearHistory,
   getCurrentStreak,
+  getDailyWorkoutCounts,
   getExerciseFrequency,
+  getLongestStreak,
+  historyToCsv,
   loadHistory,
   removeEntry,
   saveHistoryEntry,
@@ -192,6 +195,92 @@ describe('workoutHistory', () => {
       expect(getExerciseFrequency('Burpee', entries)).toBe(5)
       // explicit lookback of 2
       expect(getExerciseFrequency('Burpee', entries, 2)).toBe(2)
+    })
+  })
+
+  describe('getLongestStreak', () => {
+    const entryAt = (daysAgo: number, id = `id-${daysAgo}`): HistoryEntry => {
+      const d = new Date()
+      d.setHours(12, 0, 0, 0)
+      d.setDate(d.getDate() - daysAgo)
+      return {
+        id,
+        createdAt: d.getTime(),
+        favourite: false,
+        type: 'couplet',
+        focus: 'total',
+        targetTime: 10,
+        workout: sampleWorkout,
+      }
+    }
+
+    it('returns 0 for empty history', () => {
+      expect(getLongestStreak([])).toBe(0)
+    })
+
+    it('counts the longest historical run, even if not current', () => {
+      // 5-day run a week ago, 2-day run now → longest is 5
+      const entries = [
+        entryAt(0),
+        entryAt(1),
+        entryAt(7),
+        entryAt(8),
+        entryAt(9),
+        entryAt(10),
+        entryAt(11),
+      ]
+      expect(getLongestStreak(entries)).toBe(5)
+    })
+
+    it('treats multiple entries on one day as one streak day', () => {
+      const entries = [entryAt(0, 'a'), entryAt(0, 'b'), entryAt(1, 'c')]
+      expect(getLongestStreak(entries)).toBe(2)
+    })
+  })
+
+  describe('getDailyWorkoutCounts', () => {
+    it('returns N buckets oldest-first ending today', () => {
+      const counts = getDailyWorkoutCounts([], 7)
+      expect(counts).toHaveLength(7)
+      expect(counts[6].count).toBe(0) // today, no entries
+    })
+
+    it('counts multiple entries on the same day', () => {
+      const today = new Date()
+      const e: HistoryEntry = {
+        id: 'a',
+        createdAt: today.getTime(),
+        favourite: false,
+        type: 'couplet',
+        focus: 'total',
+        targetTime: 10,
+        workout: sampleWorkout,
+      }
+      const counts = getDailyWorkoutCounts([e, { ...e, id: 'b' }, { ...e, id: 'c' }], 3)
+      expect(counts[2].count).toBe(3)
+    })
+  })
+
+  describe('historyToCsv', () => {
+    it('emits a header row and one row per entry', () => {
+      const e: HistoryEntry = {
+        id: 'a',
+        createdAt: new Date('2026-04-27T10:00:00Z').getTime(),
+        favourite: false,
+        type: 'couplet',
+        focus: 'total',
+        targetTime: 10,
+        workout: { ...sampleWorkout, estimatedTime: 600 },
+      }
+      const csv = historyToCsv([e])
+      const lines = csv.split('\n')
+      expect(lines[0]).toBe('date,type,focus,target,movements,estimatedMinutes,seed')
+      expect(lines[1]).toContain('couplet,total,10,0,10,')
+      expect(lines).toHaveLength(2)
+    })
+
+    it('returns header-only for empty history', () => {
+      expect(historyToCsv([])).toBe('date,type,focus,target,movements,estimatedMinutes,seed')
     })
   })
 })

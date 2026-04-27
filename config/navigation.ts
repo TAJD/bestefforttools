@@ -36,4 +36,10 @@ export const navigationItems: NavigationItem[] = [
     description:
       'Expert fitness guides, HYROX training tips, CrossFit WOD strategies, and workout programming advice for athletes of all levels.',
   },
+  {
+    href: '/history',
+    label: 'History',
+    description:
+      'Your recent workouts, current and longest streak, and a 30-day activity chart — built from local history. Replay any past session by seed.',
+  },
 ]
