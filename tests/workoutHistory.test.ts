@@ -1,10 +1,12 @@
 import { beforeEach, beforeAll, afterAll, describe, it, expect } from 'vitest'
 import {
   clearHistory,
+  getCurrentStreak,
   loadHistory,
   removeEntry,
   saveHistoryEntry,
   toggleFavourite,
+  type HistoryEntry,
 } from '@/lib/workoutHistory'
 import type { GeneratedWorkout } from '@/types/workouts'
 
@@ -111,5 +113,42 @@ describe('workoutHistory', () => {
     })
     const after = removeEntry(a.id)
     expect(after.map((e) => e.id)).toEqual([b.id])
+  })
+
+  describe('getCurrentStreak', () => {
+    const at = (daysAgo: number): HistoryEntry => {
+      const d = new Date()
+      d.setHours(12, 0, 0, 0)
+      d.setDate(d.getDate() - daysAgo)
+      return {
+        id: `id-${daysAgo}`,
+        createdAt: d.getTime(),
+        favourite: false,
+        type: 'couplet',
+        focus: 'total',
+        targetTime: 10,
+        workout: sampleWorkout,
+      }
+    }
+
+    it('returns 0 when there are no entries', () => {
+      expect(getCurrentStreak([])).toBe(0)
+    })
+
+    it('returns 0 when today has no entry, even if recent days do', () => {
+      expect(getCurrentStreak([at(1), at(2)])).toBe(0)
+    })
+
+    it('counts consecutive days ending today', () => {
+      expect(getCurrentStreak([at(0), at(1), at(2)])).toBe(3)
+    })
+
+    it('stops at the first gap', () => {
+      expect(getCurrentStreak([at(0), at(1), at(3)])).toBe(2)
+    })
+
+    it('counts a day once even with multiple entries', () => {
+      expect(getCurrentStreak([at(0), at(0), at(1)])).toBe(2)
+    })
   })
 })

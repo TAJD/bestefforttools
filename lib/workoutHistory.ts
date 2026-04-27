@@ -74,3 +74,27 @@ export function removeEntry(id: string): HistoryEntry[] {
 export function clearHistory() {
   write([])
 }
+
+/**
+ * Count consecutive calendar days (ending today, in local time) that have at
+ * least one history entry. Returns 0 if today has no entry.
+ */
+export function getCurrentStreak(entries: HistoryEntry[] = read()): number {
+  if (entries.length === 0) return 0
+
+  const dayKey = (ts: number) => {
+    const d = new Date(ts)
+    return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
+  }
+
+  const days = new Set(entries.map((e) => dayKey(e.createdAt)))
+  let streak = 0
+  const cursor = new Date()
+
+  while (days.has(dayKey(cursor.getTime()))) {
+    streak++
+    cursor.setDate(cursor.getDate() - 1)
+  }
+
+  return streak
+}

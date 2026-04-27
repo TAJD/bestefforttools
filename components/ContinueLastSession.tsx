@@ -2,9 +2,9 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { ArrowRight, History } from 'lucide-react'
+import { ArrowRight, Flame, History } from 'lucide-react'
 
-import { loadHistory, type HistoryEntry } from '@/lib/workoutHistory'
+import { getCurrentStreak, loadHistory, type HistoryEntry } from '@/lib/workoutHistory'
 
 const FOCUS_LABEL: Record<string, string> = {
   total: 'Total Body',
@@ -33,6 +33,7 @@ function formatRelative(ts: number): string {
 
 export function ContinueLastSession() {
   const [entry, setEntry] = useState<HistoryEntry | null>(null)
+  const [streak, setStreak] = useState(0)
   const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
@@ -40,6 +41,7 @@ export function ContinueLastSession() {
     setHydrated(true)
     const history = loadHistory()
     if (history.length > 0) setEntry(history[0])
+    setStreak(getCurrentStreak(history))
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [])
 
@@ -66,9 +68,20 @@ export function ContinueLastSession() {
           </span>
         </div>
         <div className="px-5 py-4">
-          <div className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-            {formatRelative(entry.createdAt)} · {FOCUS_LABEL[entry.focus] ?? entry.focus} ·{' '}
-            {TYPE_LABEL[entry.type] ?? entry.type}
+          <div className="flex items-center gap-3">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
+              {formatRelative(entry.createdAt)} · {FOCUS_LABEL[entry.focus] ?? entry.focus} ·{' '}
+              {TYPE_LABEL[entry.type] ?? entry.type}
+            </div>
+            {streak > 1 && (
+              <span
+                aria-label={`Current streak: ${streak} days`}
+                className="inline-flex items-center gap-1 border-2 border-ink bg-bone px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-ink dark:border-bone dark:bg-ink dark:text-bone"
+              >
+                <Flame className="h-3 w-3" aria-hidden="true" />
+                {streak}d
+              </span>
+            )}
           </div>
           <div className="mt-1 font-display text-2xl tracking-wide text-fg">
             {targetLabel} · {movementCount} movement{movementCount === 1 ? '' : 's'}
