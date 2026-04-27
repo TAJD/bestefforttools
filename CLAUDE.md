@@ -111,6 +111,10 @@ This is a Next.js 16 fitness app (React 19) called "Iron Volume" that generates 
 - **Deck of Cards**: Alternative workout generator (`components/DeckOfCardsWorkoutGenerator.tsx`)
 - **Feedback System**: `/api/feedback/route.ts` writes to Notion (see Environment)
 - **Tutorial / Help**: `components/InteractiveTutorial.tsx`, `HelpTooltip.tsx`, `QuickStartGuide.tsx` — progress persisted in localStorage
+- **Blog**: MDX in `content/blog/*.mdx` — frontmatter parsed by gray-matter in `lib/blog.ts`; bodies compiled at build time by `@next/mdx` (configured in `next.config.ts`); rendered at `app/blog/[slug]/page.tsx` via `await import(\`@/content/blog/${slug}.mdx\`)`. Global MDX components (e.g. `YouTubeEmbed`) live in `mdx-components.tsx`at repo root. Frontmatter accepts an optional`faqs: [{question, answer}]` list which becomes FAQPage JSON-LD.
+- **Feeds**: `app/feed.xml/route.ts` (RSS) and `app/atom.xml/route.ts` (Atom). Autodiscovery `<link rel="alternate">` tags are emitted via `metadata.alternates.types` in `lib/seo.ts` — both routes appear in `<head>` on every page.
+- **PWA**: Web App Manifest at `app/manifest.ts` (Next 16 native `MetadataRoute.Manifest`).
+- **History helpers**: `lib/workoutHistory.ts` exposes `loadHistory`, `saveHistoryEntry`, `getCurrentStreak`, `getExerciseFrequency`. Consumed by the home `ContinueLastSession` tile and the per-movement "Repeat n/4" badge in `WorkoutGenerator.tsx`.
 
 ### Technical Stack
 
@@ -143,6 +147,8 @@ Conventions: `cn()` from `@/lib/utils` for className merging; variants via `clas
 - **ESLint 9 flat config**: lint script is `eslint .` (not `next lint`, which was removed in Next 16). Config lives in `eslint.config.mjs`.
 - **Notion feedback route** requires both `NOTION_API_KEY` and `DATABASE_ID` — it will 500 silently-ish without them.
 - **Turbopack dev** is on by default (`next dev --turbopack`); some webpack-only plugins won't apply.
+- **MDX = `@next/mdx`, not `next-mdx-remote`.** `next-mdx-remote/rsc` v6 deadlocks with `ReadableStream is already closed` after 60s under Next 16 + React 19 dev (both Turbopack and webpack — prod SSG is unaffected). Don't reintroduce it. Adding a remark/rehype plugin = `pnpm add` it, then add a STRING-based ref like `['remark-gfm']` to `next.config.ts` — Turbopack rejects imported plugin function refs because loader options must be JSON-serializable.
+- **Husky pre-commit shebang.** `.husky/pre-commit` needs `#!/usr/bin/env sh` as its first line or git fails with `Exec format error` on Windows / git-bash.
 - **pnpm.overrides don't reach peer-dep auto-installs.** If a vuln is only reached via `peer` edges (check with `pnpm why <pkg>`), the override is silently ignored — add the package as a direct devDependency instead. This is how `esbuild` stays pinned in the tree.
 - **Vercel runs `pnpm install --frozen-lockfile`.** Any mismatch between `package.json` and `pnpm-lock.yaml` fails with `ERR_PNPM_OUTDATED_LOCKFILE`. A `pnpm.overrides` entry that disagrees with a direct dep's range counts as a mismatch — keep them consistent or use only one. Verify locally with `pnpm install --frozen-lockfile` before pushing a deps change.
 - **Windows worktree cleanup**: `git worktree remove` and PowerShell `Remove-Item -Recurse -Force` both fail on long `node_modules` paths. Use `cmd //c "rd /s /q <path>"` after `git worktree prune`.
@@ -162,6 +168,18 @@ bd show <id>          # View issue details
 bd update <id> --claim  # Claim work
 bd close <id>         # Complete work
 ```
+
+### Linking children to an epic
+
+`bd dep add <epic> <child>` with the default `blocks` type is rejected (`"epics can only block other epics, not tasks"`). Use the reversed form with the `parent-child` type:
+
+```bash
+bd dep add <child-id> <epic-id> --type=parent-child
+```
+
+Children then appear under the epic's `CHILDREN` section in `bd show`, with progress bars.
+
+The current 100-idea backlog lives in `docs/improvement-ideas.md` and is mirrored as 76 child issues across 9 epics (`xh9` SEO, `n8k` workout engine, `6g1` personalization, etc.).
 
 ### Rules
 
