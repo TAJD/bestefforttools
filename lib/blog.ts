@@ -108,7 +108,10 @@ export function getPostBySlug(slug: string): BlogPost | null {
       author: data.author || 'Iron Volume',
       category: data.category || 'Fitness',
       tags: data.tags || [],
-      image: data.image,
+      // Defaults to the per-post dynamic OG card from app/blog/[slug]/opengraph-image.tsx,
+      // so BlogPosting JSON-LD, OpenGraph, and Twitter cards always have a branded image
+      // without requiring authored hero art per post.
+      image: data.image || `/blog/${slug}/opengraph-image`,
       readingTime: stats.text,
       ...(Array.isArray(data.faqs) && data.faqs.length > 0 ? { faqs: data.faqs } : {}),
       content,

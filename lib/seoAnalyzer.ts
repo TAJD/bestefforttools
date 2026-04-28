@@ -143,6 +143,11 @@ function extractLinks(content: string): { text: string; url: string; isInternal:
   let match
 
   while ((match = linkRegex.exec(content)) !== null) {
+    // Skip markdown image syntax — the same regex matches `![alt](src)` because
+    // the leading `!` falls outside the captured groups. Image src is validated
+    // by the image-specific checks; treating it as a link produces false-positive
+    // "broken internal link" warnings for route handlers like /blog/{slug}/opengraph-image.
+    if (match.index > 0 && content[match.index - 1] === '!') continue
     const url = match[2]
     const isInternal =
       url.startsWith('/') || url.startsWith('#') || url.includes(new URL(config.appUrl).hostname)
@@ -2030,7 +2035,11 @@ export function loadBlogPost(slug: string): BlogPostData | null {
     author: data.author || 'Iron Volume',
     category: data.category || '',
     tags: data.tags || [],
-    image: data.image,
+    // Mirror the runtime default in lib/blog.ts: every post has a per-post
+    // dynamic OG card (app/blog/[slug]/opengraph-image.tsx) so featured-image,
+    // OpenGraph, Twitter, and BlogPosting Schema checks all see a valid asset
+    // even when the MDX frontmatter omits an explicit image.
+    image: data.image || `/blog/${slug}/opengraph-image`,
     content,
   }
 }

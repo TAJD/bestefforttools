@@ -1,6 +1,5 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
 import Link from 'next/link'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
 import { breadcrumbStructuredData, faqStructuredData } from '@/lib/structuredData'
@@ -84,7 +83,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
-    image: post.image,
+    image: post.image?.startsWith('http') ? post.image : `${config.appUrl}${post.image}`,
     datePublished: post.date,
     dateModified: post.date,
     author: {
@@ -188,19 +187,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </header>
 
-        {/* Featured Image */}
-        {post.image && (
-          <div className="mb-10 overflow-hidden border-2 border-ink dark:border-bone">
-            <Image
-              src={post.image}
-              alt={post.title}
-              width={1200}
-              height={630}
-              className="h-auto w-full"
-              priority
-            />
-          </div>
-        )}
+        {/* Hero image is inlined as the first markdown image in each MDX body
+            (renders inside the prose container below). Per-post OG card lives at
+            app/blog/[slug]/opengraph-image.tsx and is the canonical asset. */}
 
         {/* Article Content */}
         <div className="prose prose-lg mb-10 max-w-none dark:prose-invert prose-headings:font-display prose-headings:tracking-wide prose-a:text-lime prose-a:no-underline hover:prose-a:underline">
