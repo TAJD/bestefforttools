@@ -55,6 +55,13 @@ export interface BlogPostData {
   category: string
   tags: string[]
   image?: string
+  faqs?: Array<{ question: string; answer: string }>
+  howTo?: {
+    name: string
+    description: string
+    totalTime?: string
+    steps: Array<{ name: string; text: string }>
+  }
   content: string
 }
 
@@ -1261,7 +1268,18 @@ function checkBreadcrumbSchema(category: string): SEOCheckResult {
   }
 }
 
-function checkFAQSchema(content: string): SEOCheckResult {
+function checkFAQSchema(content: string, faqs?: BlogPostData['faqs']): SEOCheckResult {
+  // Schema is wired via FAQPage JSON-LD when frontmatter `faqs` is set; clear
+  // the opportunity warning so the catalog stops nagging on already-shipped posts.
+  if (faqs && faqs.length > 0) {
+    return {
+      name: 'FAQ Schema Opportunity',
+      category: 'schema',
+      score: 'pass',
+      message: `FAQPage schema present (${faqs.length} Q&A)`,
+    }
+  }
+
   // Check for FAQ-like patterns in content
   const faqPatterns = [
     /##\s*(what|how|why|when|where|who|can|does|is|are|should|will)/gi,
@@ -1290,7 +1308,17 @@ function checkFAQSchema(content: string): SEOCheckResult {
   }
 }
 
-function checkHowToSchema(content: string): SEOCheckResult {
+function checkHowToSchema(content: string, howTo?: BlogPostData['howTo']): SEOCheckResult {
+  // Schema is wired via HowTo JSON-LD when frontmatter `howTo` is set.
+  if (howTo && howTo.steps && howTo.steps.length > 0) {
+    return {
+      name: 'HowTo Schema Opportunity',
+      category: 'schema',
+      score: 'pass',
+      message: `HowTo schema present (${howTo.steps.length} steps)`,
+    }
+  }
+
   // Check for step-by-step or how-to patterns
   const howToPatterns = [
     /##\s*step\s*\d/gi,
@@ -1953,8 +1981,8 @@ export function analyzeBlogPost(post: BlogPostData): SEOAnalysisReport {
       post.image
     ),
     checkBreadcrumbSchema(post.category),
-    checkFAQSchema(post.content),
-    checkHowToSchema(post.content),
+    checkFAQSchema(post.content, post.faqs),
+    checkHowToSchema(post.content, post.howTo),
 
     // Readability checks
     checkParagraphLength(post.content),
@@ -2040,6 +2068,10 @@ export function loadBlogPost(slug: string): BlogPostData | null {
     // OpenGraph, Twitter, and BlogPosting Schema checks all see a valid asset
     // even when the MDX frontmatter omits an explicit image.
     image: data.image || `/blog/${slug}/opengraph-image`,
+    ...(Array.isArray(data.faqs) && data.faqs.length > 0 ? { faqs: data.faqs } : {}),
+    ...(data.howTo && Array.isArray(data.howTo.steps) && data.howTo.steps.length > 0
+      ? { howTo: data.howTo }
+      : {}),
     content,
   }
 }

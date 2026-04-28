@@ -8,6 +8,19 @@ export interface BlogFaq {
   answer: string
 }
 
+export interface BlogHowToStep {
+  name: string
+  text: string
+}
+
+export interface BlogHowTo {
+  name: string
+  description: string
+  // ISO 8601 duration, e.g. PT20M for a 20-minute procedure.
+  totalTime?: string
+  steps: BlogHowToStep[]
+}
+
 export interface BlogPost {
   slug: string
   title: string
@@ -19,6 +32,7 @@ export interface BlogPost {
   image?: string
   readingTime: string
   faqs?: BlogFaq[]
+  howTo?: BlogHowTo
   content: string
 }
 
@@ -33,6 +47,7 @@ export interface BlogPostMetadata {
   image?: string
   readingTime: string
   faqs?: BlogFaq[]
+  howTo?: BlogHowTo
 }
 
 const contentDirectory = path.join(process.cwd(), 'content/blog')
@@ -65,7 +80,19 @@ export function getAllPosts(): BlogPost[] {
 export function getAllPostsMetadata(): BlogPostMetadata[] {
   const posts = getAllPosts()
   return posts.map(
-    ({ slug, title, description, date, author, category, tags, image, readingTime, faqs }) => ({
+    ({
+      slug,
+      title,
+      description,
+      date,
+      author,
+      category,
+      tags,
+      image,
+      readingTime,
+      faqs,
+      howTo,
+    }) => ({
       slug,
       title,
       description,
@@ -76,6 +103,7 @@ export function getAllPostsMetadata(): BlogPostMetadata[] {
       image,
       readingTime,
       ...(faqs ? { faqs } : {}),
+      ...(howTo ? { howTo } : {}),
     })
   )
 }
@@ -114,6 +142,9 @@ export function getPostBySlug(slug: string): BlogPost | null {
       image: data.image || `/blog/${slug}/opengraph-image`,
       readingTime: stats.text,
       ...(Array.isArray(data.faqs) && data.faqs.length > 0 ? { faqs: data.faqs } : {}),
+      ...(data.howTo && Array.isArray(data.howTo.steps) && data.howTo.steps.length > 0
+        ? { howTo: data.howTo }
+        : {}),
       content,
     }
   } catch (error) {

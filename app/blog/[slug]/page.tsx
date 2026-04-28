@@ -2,7 +2,11 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
-import { breadcrumbStructuredData, faqStructuredData } from '@/lib/structuredData'
+import {
+  breadcrumbStructuredData,
+  faqStructuredData,
+  howToStructuredData,
+} from '@/lib/structuredData'
 import { Calendar, Clock, User, ArrowLeft, Tag } from 'lucide-react'
 import config from '@/config'
 
@@ -115,6 +119,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   ])
 
   const faqData = post.faqs && post.faqs.length > 0 ? faqStructuredData(post.faqs) : null
+  const howToData =
+    post.howTo && post.howTo.steps && post.howTo.steps.length > 0
+      ? howToStructuredData(post.howTo)
+      : null
 
   return (
     <>
@@ -131,6 +139,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+        />
+      )}
+      {howToData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToData) }}
         />
       )}
 
