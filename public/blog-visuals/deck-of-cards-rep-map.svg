@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Deck of cards rep map: number cards equal face value, jacks, queens, and kings equal 10 reps each, and aces equal 15 reps. Total of 340 reps per suit and 1,360 reps across all four suits.">
+  <style>
+    .bg { fill: #F5F2EC; }
+    .card { fill: #ffffff; stroke: #0A0A0A; stroke-width: 2; }
+    .accent { fill: #D4FF00; }
+    .ink { fill: #0A0A0A; }
+    .red { fill: #B91C1C; }
+    .label { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 700; fill: #0A0A0A; font-size: 14px; }
+    .reps { font-family: ui-monospace, monospace; font-weight: 700; fill: #0A0A0A; font-size: 12px; }
+    .title { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 800; fill: #0A0A0A; font-size: 22px; letter-spacing: 0.02em; }
+    .sub { font-family: ui-monospace, monospace; fill: #0A0A0A; font-size: 11px; letter-spacing: 0.06em; }
+  </style>
+  <rect class="bg" width="800" height="480"/>
+  <rect class="accent" x="24" y="22" width="6" height="28"/>
+  <text class="title" x="44" y="44">DECK OF CARDS — REP MAP</text>
+  <text class="sub" x="44" y="64">/ ONE EXERCISE PER SUIT · CARD VALUE = REPS</text>
+
+  <!-- Card row template: 13 ranks across 4 suits -->
+  <g transform="translate(24,96)" font-family="ui-sans-serif, system-ui, sans-serif">
+    <!-- Suit labels -->
+    <g class="ink" font-size="20" font-weight="700">
+      <text x="0" y="34">♠</text>
+      <text x="0" y="100">♣</text>
+    </g>
+    <g class="red" font-size="20" font-weight="700">
+      <text x="0" y="166">♥</text>
+      <text x="0" y="232">♦</text>
+    </g>
+
+    <!-- Header row: card ranks -->
+    <g transform="translate(34,0)">
+      <g font-size="11" font-weight="700" font-family="ui-monospace, monospace" fill="#0A0A0A">
+        <text x="22" y="-6" text-anchor="middle">2</text>
+        <text x="76" y="-6" text-anchor="middle">3</text>
+        <text x="130" y="-6" text-anchor="middle">4</text>
+        <text x="184" y="-6" text-anchor="middle">5</text>
+        <text x="238" y="-6" text-anchor="middle">6</text>
+        <text x="292" y="-6" text-anchor="middle">7</text>
+        <text x="346" y="-6" text-anchor="middle">8</text>
+        <text x="400" y="-6" text-anchor="middle">9</text>
+        <text x="454" y="-6" text-anchor="middle">10</text>
+        <text x="508" y="-6" text-anchor="middle">J</text>
+        <text x="562" y="-6" text-anchor="middle">Q</text>
+        <text x="616" y="-6" text-anchor="middle">K</text>
+        <text x="670" y="-6" text-anchor="middle">A</text>
+      </g>
+    </g>
+
+    <!-- Card grid: 4 rows × 13 cols -->
+    <g transform="translate(34,0)">
+      <g><!-- spades row -->
+        <g><rect class="card" x="0" y="0" width="44" height="52"/><text class="reps" x="22" y="32" text-anchor="middle">2</text></g>
+        <g transform="translate(54,0)"><rect class="card" x="0" y="0" width="44" height="52"/><text class="reps" x="22" y="32" text-anchor="middle">3</text></g>
+        <g transform="translate(108,0)"><rect class="card" x="0" y="0" width="44" height="52"/><text class="reps" x="22" y="32" text-anchor="middle">4</text></g>
+        <g transform="translate(162,0)"><rect class="card" x="0" y="0" width="44" height="52"/><text class="reps" x="22" y="32" text-anchor="middle">5</text></g>
+        <g transform="translate(216,0)"><rect class="card" x="0" y="0" width="44" height="52"/><text class="reps" x="22" y="32" text-anchor="middle">6</text></g>
+        <g transform="translate(270,0)"><rect class="card" x="0" y="0" width="44" height="52"/><text class="reps" x="22" y="32" text-anchor="middle">7</text></g>
+        <g transform="translate(324,0)"><rect class="card" x="0" y="0" width="44" height="52"/><text class="reps" x="22" y="32" text-anchor="middle">8</text></g>
+        <g transform="translate(378,0)"><rect class="card" x="0" y="0" width="44" height="52"/><text class="reps" x="22" y="32" text-anchor="middle">9</text></g>
+        <g transform="translate(432,0)"><rect class="card" x="0" y="0" width="44" height="52"/><text class="reps" x="22" y="32" text-anchor="middle">10</text></g>
+        <g transform="translate(486,0)"><rect x="0" y="0" width="44" height="52" fill="#0A0A0A"/><text class="reps" x="22" y="32" text-anchor="middle" fill="#F5F2EC">10</text></g>
+        <g transform="translate(540,0)"><rect x="0" y="0" width="44" height="52" fill="#0A0A0A"/><text class="reps" x="22" y="32" text-anchor="middle" fill="#F5F2EC">10</text></g>
+        <g transform="translate(594,0)"><rect x="0" y="0" width="44" height="52" fill="#0A0A0A"/><text class="reps" x="22" y="32" text-anchor="middle" fill="#F5F2EC">10</text></g>
+        <g transform="translate(648,0)"><rect x="0" y="0" width="44" height="52" fill="#D4FF00" stroke="#0A0A0A" stroke-width="2"/><text class="reps" x="22" y="32" text-anchor="middle">15</text></g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Math footer -->
+  <g transform="translate(24,260)">
+    <rect x="0" y="0" width="752" height="180" fill="#0A0A0A"/>
+    <rect class="accent" x="0" y="0" width="6" height="180"/>
+    <text x="24" y="34" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.12em" fill="#D4FF00">/ THE MATH</text>
+    <text x="24" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="16" fill="#F5F2EC">2-10  =  face value</text>
+    <text x="24" y="90" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="16" fill="#F5F2EC">J · Q · K  =  10 reps each</text>
+    <text x="24" y="116" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="16" fill="#D4FF00">A  =  15 reps</text>
+
+    <text x="380" y="64" font-family="ui-monospace, monospace" font-size="13" letter-spacing="0.06em" fill="#F5F2EC">PER SUIT       340 REPS</text>
+    <text x="380" y="90" font-family="ui-monospace, monospace" font-size="13" letter-spacing="0.06em" fill="#F5F2EC">FULL DECK      1,360 REPS</text>
+    <text x="380" y="116" font-family="ui-monospace, monospace" font-size="13" letter-spacing="0.06em" fill="#D4FF00">52 CARDS · 4 EXERCISES</text>
+
+    <text x="24" y="156" font-family="ui-sans-serif, system-ui, sans-serif" font-style="italic" font-size="13" fill="#C8C2B6">The shuffle does the programming. You just execute the next card.</text>
+  </g>
+</svg>

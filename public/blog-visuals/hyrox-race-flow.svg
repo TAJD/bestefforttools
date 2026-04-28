@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="HYROX race flow: eight stations alternated with 1 km runs, in order — SkiErg, Sled Push, Sled Pull, Burpee Broad Jumps, Rowing, Farmers Carry, Sandbag Lunges, Wall Balls. Total of 8 km running plus 8 stations.">
+  <style>
+    .bg { fill: #F5F2EC; }
+    .ink { fill: #0A0A0A; }
+    .accent { fill: #D4FF00; }
+    .station { fill: #ffffff; stroke: #0A0A0A; stroke-width: 2; }
+    .label { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 700; fill: #0A0A0A; font-size: 11px; }
+    .reps { font-family: ui-monospace, monospace; fill: #0A0A0A; font-size: 10px; }
+    .num { font-family: ui-monospace, monospace; font-weight: 700; fill: #0A0A0A; font-size: 11px; }
+    .title { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 800; fill: #0A0A0A; font-size: 22px; letter-spacing: 0.02em; }
+    .sub { font-family: ui-monospace, monospace; fill: #0A0A0A; font-size: 11px; letter-spacing: 0.06em; }
+  </style>
+  <rect class="bg" width="800" height="480"/>
+  <rect class="accent" x="24" y="22" width="6" height="28"/>
+  <text class="title" x="44" y="44">HYROX RACE FLOW</text>
+  <text class="sub" x="44" y="64">/ 8 STATIONS · 8 × 1 KM RUNS · ONE FIXED ORDER</text>
+
+  <!-- Top row: stations 1-4 with run intervals between -->
+  <g transform="translate(24,100)">
+    <!-- Run icon -->
+    <g><rect x="0" y="20" width="70" height="40" fill="#D4FF00" stroke="#0A0A0A" stroke-width="2"/><text class="num" x="35" y="36" text-anchor="middle">RUN</text><text class="reps" x="35" y="52" text-anchor="middle">1 KM</text></g>
+    <!-- Station 1 -->
+    <g transform="translate(82,0)"><rect class="station" x="0" y="0" width="80" height="80"/><text class="num" x="40" y="22" text-anchor="middle">01</text><text class="label" x="40" y="44" text-anchor="middle">SkiErg</text><text class="reps" x="40" y="64" text-anchor="middle">1000m</text></g>
+    <g transform="translate(174,20)"><rect x="0" y="0" width="70" height="40" fill="#D4FF00" stroke="#0A0A0A" stroke-width="2"/><text class="num" x="35" y="16" text-anchor="middle">RUN</text><text class="reps" x="35" y="32" text-anchor="middle">1 KM</text></g>
+    <g transform="translate(256,0)"><rect class="station" x="0" y="0" width="80" height="80"/><text class="num" x="40" y="22" text-anchor="middle">02</text><text class="label" x="40" y="44" text-anchor="middle">Sled Push</text><text class="reps" x="40" y="64" text-anchor="middle">50m</text></g>
+    <g transform="translate(348,20)"><rect x="0" y="0" width="70" height="40" fill="#D4FF00" stroke="#0A0A0A" stroke-width="2"/><text class="num" x="35" y="16" text-anchor="middle">RUN</text><text class="reps" x="35" y="32" text-anchor="middle">1 KM</text></g>
+    <g transform="translate(430,0)"><rect class="station" x="0" y="0" width="80" height="80"/><text class="num" x="40" y="22" text-anchor="middle">03</text><text class="label" x="40" y="44" text-anchor="middle">Sled Pull</text><text class="reps" x="40" y="64" text-anchor="middle">50m</text></g>
+    <g transform="translate(522,20)"><rect x="0" y="0" width="70" height="40" fill="#D4FF00" stroke="#0A0A0A" stroke-width="2"/><text class="num" x="35" y="16" text-anchor="middle">RUN</text><text class="reps" x="35" y="32" text-anchor="middle">1 KM</text></g>
+    <g transform="translate(604,0)"><rect class="station" x="0" y="0" width="80" height="80"/><text class="num" x="40" y="22" text-anchor="middle">04</text><text class="label" x="40" y="44" text-anchor="middle">Burpee BJ</text><text class="reps" x="40" y="64" text-anchor="middle">80m</text></g>
+    <g transform="translate(696,20)"><polygon points="0,0 50,20 0,40" fill="#0A0A0A"/></g>
+  </g>
+
+  <!-- Bottom row: stations 5-8 -->
+  <g transform="translate(24,210)">
+    <g><rect x="0" y="20" width="70" height="40" fill="#D4FF00" stroke="#0A0A0A" stroke-width="2"/><text class="num" x="35" y="36" text-anchor="middle">RUN</text><text class="reps" x="35" y="52" text-anchor="middle">1 KM</text></g>
+    <g transform="translate(82,0)"><rect class="station" x="0" y="0" width="80" height="80"/><text class="num" x="40" y="22" text-anchor="middle">05</text><text class="label" x="40" y="44" text-anchor="middle">Rowing</text><text class="reps" x="40" y="64" text-anchor="middle">1000m</text></g>
+    <g transform="translate(174,20)"><rect x="0" y="0" width="70" height="40" fill="#D4FF00" stroke="#0A0A0A" stroke-width="2"/><text class="num" x="35" y="16" text-anchor="middle">RUN</text><text class="reps" x="35" y="32" text-anchor="middle">1 KM</text></g>
+    <g transform="translate(256,0)"><rect class="station" x="0" y="0" width="80" height="80"/><text class="num" x="40" y="22" text-anchor="middle">06</text><text class="label" x="40" y="44" text-anchor="middle">Farmers</text><text class="reps" x="40" y="64" text-anchor="middle">200m</text></g>
+    <g transform="translate(348,20)"><rect x="0" y="0" width="70" height="40" fill="#D4FF00" stroke="#0A0A0A" stroke-width="2"/><text class="num" x="35" y="16" text-anchor="middle">RUN</text><text class="reps" x="35" y="32" text-anchor="middle">1 KM</text></g>
+    <g transform="translate(430,0)"><rect class="station" x="0" y="0" width="80" height="80"/><text class="num" x="40" y="22" text-anchor="middle">07</text><text class="label" x="40" y="44" text-anchor="middle">Lunges</text><text class="reps" x="40" y="64" text-anchor="middle">100m</text></g>
+    <g transform="translate(522,20)"><rect x="0" y="0" width="70" height="40" fill="#D4FF00" stroke="#0A0A0A" stroke-width="2"/><text class="num" x="35" y="16" text-anchor="middle">RUN</text><text class="reps" x="35" y="32" text-anchor="middle">1 KM</text></g>
+    <g transform="translate(604,0)"><rect x="0" y="0" width="80" height="80" fill="#D4FF00" stroke="#0A0A0A" stroke-width="2"/><text class="num" x="40" y="22" text-anchor="middle">08</text><text class="label" x="40" y="44" text-anchor="middle">Wall Balls</text><text class="reps" x="40" y="64" text-anchor="middle">100/75</text></g>
+    <g transform="translate(696,28)"><text class="num" x="0" y="14">FINISH</text></g>
+  </g>
+
+  <!-- Footer with the transition concept -->
+  <g transform="translate(24,320)">
+    <rect x="0" y="0" width="752" height="128" fill="#0A0A0A"/>
+    <rect class="accent" x="0" y="0" width="6" height="128"/>
+    <text x="24" y="36" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.12em" fill="#D4FF00">/ WHY TRANSITIONS DECIDE THE RACE</text>
+    <text x="24" y="68" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="16" fill="#F5F2EC">Each station starts with elevated heart rate from the prior 1 km.</text>
+    <text x="24" y="92" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="16" fill="#F5F2EC">Untrained transition = 30-90s lost per station × 8 = 4-12 minutes total.</text>
+    <text x="24" y="116" font-family="ui-sans-serif, system-ui, sans-serif" font-style="italic" font-size="13" fill="#C8C2B6">The generator's transition mode rehearses the run-into-station handoff, not the station alone.</text>
+  </g>
+</svg>

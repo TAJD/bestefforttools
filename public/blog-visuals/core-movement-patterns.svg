@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="The 8 core movement patterns: anti-extension, anti-rotation, anti-lateral-flexion, hip flexion, hip extension, rotation, breathing, and stability">
+  <style>
+    .bg { fill: #F5F2EC; }
+    .panel { fill: #ffffff; stroke: #0A0A0A; stroke-width: 2; }
+    .accent { fill: #D4FF00; }
+    .label { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 700; fill: #0A0A0A; font-size: 16px; }
+    .sub { font-family: ui-monospace, monospace; fill: #0A0A0A; font-size: 11px; letter-spacing: 0.06em; }
+    .title { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 800; fill: #0A0A0A; font-size: 22px; letter-spacing: 0.02em; }
+    .num { font-family: ui-monospace, monospace; fill: #0A0A0A; font-size: 12px; font-weight: 700; }
+  </style>
+  <rect class="bg" width="800" height="480"/>
+  <rect class="accent" x="24" y="22" width="6" height="28"/>
+  <text class="title" x="44" y="44">THE 8 CORE MOVEMENT PATTERNS</text>
+  <text class="sub" x="44" y="64">/ WHAT YOUR BRAIN ACTUALLY GUARDS</text>
+
+  <g transform="translate(24,90)">
+    <g><rect class="panel" x="0" y="0" width="178" height="86"/><text class="num" x="12" y="22">01</text><text class="label" x="12" y="48">Anti-extension</text><text class="sub" x="12" y="68">PLANK · DEAD BUG</text></g>
+    <g transform="translate(190,0)"><rect class="panel" x="0" y="0" width="178" height="86"/><text class="num" x="12" y="22">02</text><text class="label" x="12" y="48">Anti-rotation</text><text class="sub" x="12" y="68">PALLOF · BIRD-DOG</text></g>
+    <g transform="translate(380,0)"><rect class="panel" x="0" y="0" width="178" height="86"/><text class="num" x="12" y="22">03</text><text class="label" x="12" y="48">Anti-lateral flex</text><text class="sub" x="12" y="68">SUITCASE CARRY</text></g>
+    <g transform="translate(570,0)"><rect class="panel" x="0" y="0" width="178" height="86"/><text class="num" x="12" y="22">04</text><text class="label" x="12" y="48">Hip flexion</text><text class="sub" x="12" y="68">DEAD BUG · LEG RAISE</text></g>
+  </g>
+
+  <g transform="translate(24,196)">
+    <g><rect class="panel" x="0" y="0" width="178" height="86"/><text class="num" x="12" y="22">05</text><text class="label" x="12" y="48">Hip extension</text><text class="sub" x="12" y="68">GLUTE BRIDGE · RDL</text></g>
+    <g transform="translate(190,0)"><rect class="panel" x="0" y="0" width="178" height="86"/><text class="num" x="12" y="22">06</text><text class="label" x="12" y="48">Rotation</text><text class="sub" x="12" y="68">CABLE CHOP · WOOD-CHOP</text></g>
+    <g transform="translate(380,0)"><rect class="panel" x="0" y="0" width="178" height="86"/><text class="num" x="12" y="22">07</text><text class="label" x="12" y="48">Breathing</text><text class="sub" x="12" y="68">90/90 · CROCODILE</text></g>
+    <g transform="translate(570,0)"><rect class="panel" x="0" y="0" width="178" height="86"/><text class="num" x="12" y="22">08</text><text class="label" x="12" y="48">Stability</text><text class="sub" x="12" y="68">BARBELL ROLLOUT</text></g>
+  </g>
+
+  <g transform="translate(24,310)">
+    <rect x="0" y="0" width="752" height="138" fill="#0A0A0A"/>
+    <rect class="accent" x="0" y="0" width="6" height="138"/>
+    <text x="24" y="36" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.12em" fill="#D4FF00">/ THE FOUR TRUTHS</text>
+    <text x="24" y="62" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="14" fill="#F5F2EC">1. Crunches train flexion. Real life demands anti-flexion.</text>
+    <text x="24" y="84" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="14" fill="#F5F2EC">2. Your brain limits strength when stability is uncertain.</text>
+    <text x="24" y="106" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="14" fill="#F5F2EC">3. Variety keeps the nervous system honest — rotate patterns.</text>
+    <text x="24" y="128" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="14" fill="#F5F2EC">4. Five minutes daily &gt; one 45-minute session per week.</text>
+  </g>
+</svg>
