@@ -3,34 +3,15 @@ import { getSEOTags } from './seo'
 // Page-specific SEO configurations with targeted keywords
 export const seoConfigs = {
   home: getSEOTags({
-    title: 'Free Workout Generator | WOD, Hyrox & CrossFit Training Plans',
+    title: 'Iron Volume | Free Workout, HYROX & WOD Generator',
     description:
-      'Generate custom workouts in seconds. Free WOD generator with 100+ exercises for CrossFit, Hyrox, functional fitness. Perfect for gym, home, or competition prep.',
+      'Free training tools for functional fitness, WODs, and HYROX. Generate randomized WODs, race-prep workouts, and deck-of-cards challenges in seconds.',
     keywords: [
-      // Primary keywords
-      'workout generator',
-      'WOD generator',
-      'CrossFit workout generator',
-      'HYROX training',
-      'custom workouts',
-      // Long-tail: Intent-based
-      'free workout generator online',
-      'random workout generator no equipment',
-      'quick workout ideas for busy people',
-      'workout of the day generator free',
-      // Long-tail: Equipment-based
-      'home workout generator without equipment',
-      'gym workout generator with machines',
-      'dumbbell only workout generator',
-      'bodyweight workout creator free',
-      // Long-tail: Goal-based
-      'functional fitness workout planner',
-      'metabolic conditioning workout generator',
-      'high intensity workout creator',
-      // Long-tail: Time-based
-      'generate 20 minute workout',
-      'quick 15 minute workout generator',
-      '30 minute full body workout creator',
+      'Iron Volume',
+      'free fitness tools',
+      'functional fitness app',
+      'WOD training tools',
+      'HYROX training tools',
     ],
     canonicalUrlRelative: '/',
   }),
@@ -40,34 +21,11 @@ export const seoConfigs = {
     description:
       'Generate personalized workouts with our free fitness tool. Choose focus, equipment, and duration. Perfect for WODs, warm-ups, strength training, and finishers.',
     keywords: [
-      // Primary keywords
       'workout generator',
       'WOD generator',
-      'fitness routine creator',
-      'custom workout app',
-      'exercise planner',
-      // Long-tail: Workout types
-      'AMRAP workout generator free',
-      'EMOM workout creator online',
-      'circuit training workout generator',
-      'tabata workout generator free',
-      'chipper workout creator',
-      // Long-tail: Focus areas
-      'upper body workout generator',
-      'lower body workout generator free',
-      'full body workout creator online',
-      'cardio and strength workout generator',
-      'push pull legs workout generator',
-      // Long-tail: Skill level
-      'beginner friendly workout generator',
-      'advanced CrossFit workout creator',
-      'scalable workout generator for all levels',
-      // Long-tail: Problem-solving
-      'what workout should I do today',
-      'random exercise generator for gym',
-      'workout ideas when bored at gym',
-      'warmup routine generator free',
-      'finisher workout generator',
+      'random WOD creator',
+      'free workout generator online',
+      'CrossFit workout generator',
     ],
     canonicalUrlRelative: '/workout-generator',
   }),
@@ -77,36 +35,11 @@ export const seoConfigs = {
     description:
       'Specialized HYROX training workouts. Generate transition exercises, race prep routines, and competition-specific training. Free HYROX workout planner with expert programming.',
     keywords: [
-      // Primary keywords
-      'HYROX training',
-      'HYROX workouts',
       'HYROX workout generator',
-      'functional fitness competition',
+      'HYROX training',
       'HYROX race prep',
-      // Long-tail: Race stations
-      'HYROX ski erg workout training',
-      'HYROX sled push workout plan',
-      'HYROX sled pull training exercises',
-      'HYROX burpee broad jump workout',
-      'HYROX rowing workout generator',
-      'HYROX farmers carry training',
-      'HYROX sandbag lunges workout',
-      'HYROX wall balls training plan',
-      // Long-tail: Training specifics
-      'HYROX transition training workouts',
-      'how to train for HYROX at home',
-      'HYROX running and workout splits',
-      'HYROX training plan for beginners',
-      'HYROX doubles training workout',
-      'HYROX pro division training plan',
-      // Long-tail: Time-based
-      '8 week HYROX training program',
-      '12 week HYROX race prep plan',
-      'HYROX workout under 60 minutes',
-      // Long-tail: Problem-solving
-      'improve HYROX time with workouts',
-      'HYROX weakness training generator',
-      'simulate HYROX race at gym',
+      'HYROX transition training',
+      'functional fitness competition',
     ],
     canonicalUrlRelative: '/hyrox-workout-generator',
   }),
@@ -116,34 +49,11 @@ export const seoConfigs = {
     description:
       'Create unpredictable deck of cards workouts for fun and challenging fitness routines. Random workout generator using playing card methodology for variety.',
     keywords: [
-      // Primary keywords
       'deck of cards workout',
       'card workout generator',
       'playing card workout',
       'random workout generator',
       'fitness challenge generator',
-      // Long-tail: Variations
-      'deck of cards workout with bodyweight',
-      'playing card workout for groups',
-      'deck of cards CrossFit workout',
-      'card flip workout challenge',
-      '52 card workout generator free',
-      // Long-tail: Use cases
-      'fun group workout ideas deck of cards',
-      'team building workout with cards',
-      'party fitness game with playing cards',
-      'military style deck of cards workout',
-      'bootcamp deck of cards workout',
-      // Long-tail: Problem-solving
-      'make workout fun with playing cards',
-      'random exercise picker card game',
-      'workout game to do with friends',
-      'unpredictable workout for variety',
-      // Long-tail: Specific setups
-      'deck of cards workout no equipment',
-      'deck of cards HIIT workout',
-      'deck of cards strength workout',
-      'quick deck of cards workout 20 minutes',
     ],
     canonicalUrlRelative: '/deckofcards',
   }),
@@ -168,39 +78,11 @@ export const seoConfigs = {
     description:
       'Daily core activation exercises targeting rotation, anti-rotation, flexion, extension, and lateral movements. Choose between exercises or yoga poses for complete core engagement.',
     keywords: [
-      // Primary keywords
       'core activation exercises',
       'core warmup routine',
       'core exercises generator',
-      'yoga core workout',
-      'functional core training',
-      // Long-tail: Movement patterns
-      'anti-rotation core exercises list',
-      'rotational core exercises for athletes',
-      'core flexion exercises safe for back',
-      'lateral core exercises standing',
-      'core extension exercises at home',
-      // Long-tail: Purpose-based
+      'anti-rotation core exercises',
       'core activation before workout',
-      'core warmup before running',
-      'core activation for lower back pain',
-      'core exercises for posture improvement',
-      'deep core activation exercises',
-      // Long-tail: Style-based
-      'yoga core activation sequence',
-      'pilates core activation exercises',
-      'McGill big 3 core exercises',
-      'dead bug and bird dog exercises',
-      // Long-tail: Problem-solving
-      'daily core routine 5 minutes',
-      'core exercises to do every day',
-      'quick core warmup before gym',
-      'core activation for desk workers',
-      'best core exercises for beginners at home',
-      // Long-tail: Sport-specific
-      'core activation for CrossFit',
-      'core warmup for running',
-      'core stability exercises for lifting',
     ],
     canonicalUrlRelative: '/core-activation',
   }),
