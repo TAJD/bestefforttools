@@ -42,4 +42,10 @@ export const navigationItems: NavigationItem[] = [
     description:
       'Your recent workouts, current and longest streak, and a 30-day activity chart — built from local history. Replay any past session by seed.',
   },
+  {
+    href: '/goals',
+    label: 'Goals',
+    description:
+      'Set weekly session, monthly volume, and streak targets. Progress bars hydrate from local history — no account, no cloud.',
+  },
 ]
