@@ -2,6 +2,8 @@ export type WorkoutFocus = 'total' | 'lower' | 'upper'
 export type WorkoutType = 'couplet' | 'triplet' | 'totalreps' | '21-15-9' | 'emom'
 export type EmomMode = 'single' | 'alternating' | 'combo'
 export type ExerciseModality = 'time' | 'reps' | 'calories'
+export type IntensityTier = 'heavy' | 'medium' | 'light'
+export type InjuryFlag = 'knee' | 'back' | 'shoulder' | 'wrist'
 export type Equipment =
   | 'Dumbbell'
   | 'Kettlebell'
@@ -25,6 +27,10 @@ export interface Exercise {
   maxUnits?: number
   icon: string
   equipment?: Equipment | Equipment[]
+  /** Default intensity tier for built-in scaling. Defaults to 'medium' when absent. */
+  intensityTier?: IntensityTier
+  /** Movements that aggravate these joints/regions. Used by the injury-flag filter. */
+  contraindications?: InjuryFlag[]
 }
 
 export interface TimeOption {
@@ -56,6 +62,16 @@ export interface WorkoutGenConfig {
    * isn't trivially compatible) and emom (schedule shape coupling).
    */
   lockedMovements?: (WorkoutMovement | undefined)[]
+  /** Restrict pool to this intensity tier. When absent, all tiers are eligible. */
+  intensityTier?: IntensityTier
+  /** Exclude exercises whose contraindications intersect this list. */
+  injuryFlags?: InjuryFlag[]
+  /** Names to bias toward (favorites). Multiplies sampling weight. */
+  favoriteNames?: string[]
+  /** Names to exclude entirely (banned). */
+  bannedNames?: string[]
+  /** Progressive-overload bump (e.g. 0.025 = +2.5%). Applied to non-locked rep/calorie units. */
+  overloadFactor?: number
 }
 
 export interface WorkoutMovement {

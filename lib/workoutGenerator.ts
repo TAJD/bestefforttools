@@ -10,24 +10,81 @@ import {
   WorkoutType,
 } from '../types/workouts'
 
+type FilterFields = Pick<
+  WorkoutGenConfig,
+  'focus' | 'availableEquipment' | 'intensityTier' | 'injuryFlags' | 'bannedNames'
+>
+
 /**
- * Filter the exercise pool by a generator config (focus + equipment). Shared
- * by `generateWorkout` and `replaceMovement` so the eligibility rules stay in
- * one place.
+ * Filter the exercise pool by a generator config (focus + equipment + optional
+ * intensity tier, injury flags, banned names). Shared by `generateWorkout` and
+ * `replaceMovement` so the eligibility rules stay in one place.
  */
 export function filterExercisesForConfig(
-  config: Pick<WorkoutGenConfig, 'focus' | 'availableEquipment'>,
+  config: FilterFields,
   exercises: Exercise[] = EXERCISES
 ): Exercise[] {
-  return exercises.filter(
-    (ex) =>
-      ex.type.includes(config.focus) &&
-      (config.availableEquipment.length === 0 ||
-        (ex.equipment &&
-          (Array.isArray(ex.equipment)
-            ? ex.equipment.some((eq) => config.availableEquipment.includes(eq))
-            : config.availableEquipment.includes(ex.equipment))))
-  )
+  const banned = new Set(config.bannedNames ?? [])
+  const injuries = config.injuryFlags ?? []
+  return exercises.filter((ex) => {
+    if (banned.has(ex.name)) return false
+    if (!ex.type.includes(config.focus)) return false
+    if (config.availableEquipment.length > 0) {
+      const equipOk = ex.equipment
+        ? Array.isArray(ex.equipment)
+          ? ex.equipment.some((eq) => config.availableEquipment.includes(eq))
+          : config.availableEquipment.includes(ex.equipment)
+        : false
+      if (!equipOk) return false
+    }
+    if (config.intensityTier && (ex.intensityTier ?? 'medium') !== config.intensityTier)
+      return false
+    if (injuries.length > 0 && ex.contraindications?.some((c) => injuries.includes(c))) return false
+    return true
+  })
+}
+
+/**
+ * Weighted pick honoring favorites. Favorites get 2x weight; everything else
+ * gets 1x. Mutates the input array (removes the picked exercise) for use in
+ * uniqueness loops.
+ */
+function pickWeighted(
+  pool: Exercise[],
+  favorites: Set<string>,
+  rng: () => number
+): Exercise | null {
+  if (pool.length === 0) return null
+  const weights = pool.map((ex) => (favorites.has(ex.name) ? 2 : 1))
+  const total = weights.reduce((a, b) => a + b, 0)
+  let r = rng() * total
+  for (let i = 0; i < pool.length; i++) {
+    r -= weights[i]
+    if (r <= 0) {
+      const [picked] = pool.splice(i, 1)
+      return picked
+    }
+  }
+  return pool.pop() ?? null
+}
+
+/**
+ * Find a substitute exercise that satisfies the same generator constraints,
+ * excluding the original and any others passed in `excludeNames`. Returns null
+ * if no eligible alternative exists. Used by both the per-row Replace button
+ * and the live equipment-toggle substitution.
+ */
+export function findSubstitute(
+  config: FilterFields,
+  excludeNames: Iterable<string>,
+  modalityFilter?: (ex: Exercise) => boolean,
+  rng: () => number = Math.random
+): Exercise | null {
+  const exclude = new Set(excludeNames)
+  let pool = filterExercisesForConfig(config).filter((ex) => !exclude.has(ex.name))
+  if (modalityFilter) pool = pool.filter(modalityFilter)
+  if (pool.length === 0) return null
+  return pool[Math.floor(rng() * pool.length)]
 }
 
 /**
@@ -51,19 +108,18 @@ export function replaceMovement(
   if (config.type === 'emom') return null
   if (index < 0 || index >= currentMovements.length) return null
 
-  const existingNames = new Set(currentMovements.map((m) => m.exercise.name))
+  const existingNames = currentMovements.map((m) => m.exercise.name)
   const targetType: WorkoutType = config.type
-  let pool = filterExercisesForConfig(config).filter((ex) => !existingNames.has(ex.name))
 
-  // 21-15-9 needs reps modality with capacity for 21
+  let modalityFilter: ((ex: Exercise) => boolean) | undefined
   if (targetType === '21-15-9') {
-    pool = pool.filter((ex) => ex.modality === 'reps' && (ex.maxUnits ?? 20) >= 21)
+    modalityFilter = (ex) => ex.modality === 'reps' && (ex.maxUnits ?? 20) >= 21
   } else if (targetType === 'totalreps') {
-    pool = pool.filter((ex) => ex.modality === 'reps' || ex.modality === 'calories')
+    modalityFilter = (ex) => ex.modality === 'reps' || ex.modality === 'calories'
   }
 
-  if (pool.length === 0) return null
-  const next = pool[Math.floor(rng() * pool.length)]
+  const next = findSubstitute(config, existingNames, modalityFilter, rng)
+  if (!next) return null
 
   let units: number
   if (targetType === '21-15-9') {
@@ -85,31 +141,30 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     config = { ...config, targetTime: 240 }
   }
   const rng = config.rng ?? Math.random
+  const favorites = new Set(config.favoriteNames ?? [])
+  const overload = config.overloadFactor ?? 0
+  const applyOverload = (units: number, ex: Exercise) => {
+    if (overload === 0) return units
+    if (ex.modality === 'time') return units
+    const max = ex.maxUnits ?? 25
+    const bumped = Math.round(units * (1 + overload))
+    return Math.min(max, bumped)
+  }
   const selectUniqueExercises = (exercises: Exercise[], count: number) => {
     const available = [...exercises]
     const selected: Exercise[] = []
 
     while (selected.length < count && available.length > 0) {
-      const index = Math.floor(rng() * available.length)
-      selected.push(available[index])
-      available.splice(index, 1)
+      const picked = pickWeighted(available, favorites, rng)
+      if (!picked) break
+      selected.push(picked)
     }
 
     return selected
   }
 
-  // Update exercise filtering to include equipment
-  const filterExercises = (exercises: Exercise[]) => {
-    return exercises.filter(
-      (ex) =>
-        ex.type.includes(config.focus) &&
-        (config.availableEquipment.length === 0 || // If no equipment selected, show all
-          (ex.equipment &&
-            (Array.isArray(ex.equipment)
-              ? ex.equipment.some((eq) => config.availableEquipment.includes(eq))
-              : config.availableEquipment.includes(ex.equipment))))
-    )
-  }
+  // Filter using the centralized rules (equipment + focus + intensity + injuries + bans).
+  const filterExercises = (exercises: Exercise[]) => filterExercisesForConfig(config, exercises)
 
   if (config.type === 'emom') {
     return generateEmom(config, filterExercises, selectUniqueExercises)
@@ -147,7 +202,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
 
     const newMovements: WorkoutMovement[] = newExercises.map((exercise) => ({
       exercise,
-      units: 21, // Start with 21 reps per exercise
+      units: applyOverload(21, exercise), // Start with 21 reps per exercise (bumped if overload)
     }))
 
     // Splice locked movements into their original indices, fill remaining
@@ -203,7 +258,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     const movements: WorkoutMovement[] = selectedExercises.map((exercise, index) => ({
       exercise,
       // Add an extra rep to early exercises if there are remaining reps
-      units: baseRepsPerExercise + (index < remainingReps ? 1 : 0),
+      units: applyOverload(baseRepsPerExercise + (index < remainingReps ? 1 : 0), exercise),
     }))
 
     // Calculate estimated time
@@ -238,8 +293,11 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   // their original indices so user-pinned reps survive verbatim.
   const newMovements: WorkoutMovement[] = newExercises.map((exercise) => ({
     exercise,
-    units: Math.floor(
-      rng() * ((exercise.maxUnits || 20) - (exercise.minUnits || 5)) + (exercise.minUnits || 5)
+    units: applyOverload(
+      Math.floor(
+        rng() * ((exercise.maxUnits || 20) - (exercise.minUnits || 5)) + (exercise.minUnits || 5)
+      ),
+      exercise
     ),
   }))
   let movements: WorkoutMovement[] = []
