@@ -34,7 +34,7 @@ import {
   toggleFavourite,
   type HistoryEntry,
 } from '@/lib/workoutHistory'
-import { replaceMovement } from '@/lib/workoutGenerator'
+import { findSubstitute, replaceMovement } from '@/lib/workoutGenerator'
 import { formatBookendItem, getCooldown, getWarmup } from '@/lib/warmupCooldown'
 import {
   loadPrefs,
@@ -48,6 +48,7 @@ import {
 import type {
   EmomMode,
   Equipment,
+  Exercise,
   GeneratedWorkout,
   InjuryFlag,
   IntensityTier,
@@ -433,6 +434,51 @@ const WorkoutGenerator: React.FC = () => {
     setShowHistory(false)
   }
 
+  // After toggling equipment off, swap any displayed movements that no longer
+  // satisfy the new equipment list. Preserves pinned rows. Returns true if any
+  // movement was actually swapped (so we know whether to update workout state).
+  const trySubstituteForEquipment = (nextEquipment: Equipment[]): boolean => {
+    if (!workout || workout.movements.length === 0) return false
+    if (type === 'emom') return false // EMOM schedule shape coupling — leave alone
+    const isEligible = (eq: Exercise['equipment']) => {
+      if (!eq) return false
+      if (Array.isArray(eq)) return eq.some((e) => nextEquipment.includes(e))
+      return nextEquipment.includes(eq)
+    }
+    let mutated = false
+    const newMovements = workout.movements.map((m, i) => {
+      if (lockedIndices.has(i)) return m
+      if (nextEquipment.length === 0) return m // "all equipment" — nothing to filter
+      if (isEligible(m.exercise.equipment)) return m
+      const config = {
+        focus,
+        availableEquipment: nextEquipment,
+        ...(userPrefsState?.banned.length ? { bannedNames: userPrefsState.banned } : {}),
+        ...(userPrefsState?.injuryFlags.length ? { injuryFlags: userPrefsState.injuryFlags } : {}),
+        ...(userPrefsState?.intensityTier ? { intensityTier: userPrefsState.intensityTier } : {}),
+      }
+      const existingNames = workout.movements.map((m) => m.exercise.name)
+      const modalityFilter = (ex: Exercise) => ex.modality === m.exercise.modality
+      const next = findSubstitute(config, existingNames, modalityFilter)
+      if (!next) return m
+      mutated = true
+      return { exercise: next, units: m.units }
+    })
+    if (!mutated) return false
+    const perRound = newMovements.reduce(
+      (sum, m) => sum + m.units * m.exercise.timePerStandardMeasure,
+      0
+    )
+    const estimatedTime =
+      type === '21-15-9'
+        ? Math.round((perRound * 45) / 21)
+        : type === 'totalreps'
+          ? perRound
+          : perRound * workout.rounds
+    setWorkout({ ...workout, movements: newMovements, estimatedTime })
+    return true
+  }
+
   const handleToggleFavourite = (id: string) => setHistory(toggleFavourite(id))
 
   const handleToggleFavoriteExercise = (name: string) => {
@@ -782,12 +828,21 @@ const WorkoutGenerator: React.FC = () => {
                       type="button"
                       aria-pressed={active}
                       onClick={() => {
-                        setEquipment((prev) =>
-                          prev.includes(equipment.value)
-                            ? prev.filter((item) => item !== equipment.value)
-                            : [...prev, equipment.value]
-                        )
-                        setWorkout(null)
+                        const removing = selectedEquipment.includes(equipment.value)
+                        const next = removing
+                          ? selectedEquipment.filter((item) => item !== equipment.value)
+                          : [...selectedEquipment, equipment.value]
+                        setEquipment(() => next)
+                        // If removing equipment and a workout is displayed, try
+                        // to substitute affected rows in place. Otherwise (adding
+                        // equipment, or substitution failed) clear the workout
+                        // so the next generate uses the new equipment set.
+                        if (removing && workout) {
+                          const swapped = trySubstituteForEquipment(next)
+                          if (!swapped) setWorkout(null)
+                        } else if (!removing) {
+                          setWorkout(null)
+                        }
                       }}
                       className={`focus:ring-paynes min-h-[36px] rounded-none border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${
                         active
