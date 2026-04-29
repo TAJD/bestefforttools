@@ -179,8 +179,6 @@ bd dep add <child-id> <epic-id> --type=parent-child
 
 Children then appear under the epic's `CHILDREN` section in `bd show`, with progress bars.
 
-The current 100-idea backlog lives in `docs/improvement-ideas.md` and is mirrored as 76 child issues across 9 epics (`xh9` SEO, `n8k` workout engine, `6g1` personalization, etc.).
-
 ### Rules
 
 - Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
