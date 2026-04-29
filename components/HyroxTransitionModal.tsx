@@ -1,7 +1,15 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { Bookmark, Trash2 } from 'lucide-react'
+
 import { HYROX_EXERCISES, TIME_BOXES } from '@/lib/hyroxExerciseData'
+import {
+  loadTemplates,
+  removeTemplate,
+  saveTemplate,
+  type HyroxTransitionTemplate,
+} from '@/lib/hyroxTemplates'
 import { HyroxExercise, TimeBox, HyroxWorkout, DimensionedExercise } from '../types/hyrox'
 import {
   Select,
@@ -27,6 +35,45 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
   const [includeRunning, setIncludeRunning] = useState<boolean>(false)
   const [workout, setWorkout] = useState<HyroxWorkout | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(false)
+  const [templates, setTemplates] = useState<HyroxTransitionTemplate[]>([])
+  const [templateName, setTemplateName] = useState<string>('')
+
+  useEffect(() => {
+    if (!isOpen) return
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setTemplates(loadTemplates())
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [isOpen])
+
+  const handleSaveTemplate = () => {
+    const name = templateName.trim()
+    if (!name) return
+    saveTemplate({
+      name,
+      exerciseId: selectedExercise.id,
+      timeBoxValue: selectedTimeBox.value,
+      percentageRaceDistance,
+      includeRunning,
+    })
+    setTemplates(loadTemplates())
+    setTemplateName('')
+  }
+
+  const handleLoadTemplate = (id: string) => {
+    const tpl = templates.find((t) => t.id === id)
+    if (!tpl) return
+    const ex = HYROX_EXERCISES.find((e) => e.id === tpl.exerciseId) ?? HYROX_EXERCISES[0]
+    const tb = TIME_BOXES.find((t) => t.value === tpl.timeBoxValue) ?? TIME_BOXES[0]
+    setSelectedExercise(ex)
+    setSelectedTimeBox(tb)
+    setPercentageRaceDistance(tpl.percentageRaceDistance)
+    setIncludeRunning(tpl.includeRunning)
+    setWorkout(null)
+  }
+
+  const handleRemoveTemplate = (id: string) => {
+    setTemplates(removeTemplate(id))
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -160,6 +207,65 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
                 className="h-8 w-20 rounded border bg-ink p-2 text-sm text-bone dark:border-bone dark:bg-ink-2 dark:text-bone"
               />
             </div>
+          </div>
+
+          <div className="space-y-2 border-t-2 border-ink pt-4 dark:border-bone">
+            <label className="block font-mono text-xs font-bold uppercase tracking-widest text-fg-muted">
+              Templates
+            </label>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input
+                type="text"
+                value={templateName}
+                onChange={(e) => setTemplateName(e.target.value)}
+                placeholder="Name this combo (e.g. 'Wall Ball test set')"
+                className="h-10 flex-1 border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
+                maxLength={60}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                onClick={handleSaveTemplate}
+                disabled={!templateName.trim()}
+                className="h-10 px-3 sm:w-auto"
+              >
+                <Bookmark className="h-4 w-4" aria-hidden="true" /> Save
+              </Button>
+            </div>
+            {templates.length > 0 && (
+              <ul className="space-y-1 pt-1">
+                {templates.map((tpl) => {
+                  const ex = HYROX_EXERCISES.find((e) => e.id === tpl.exerciseId)
+                  const tb = TIME_BOXES.find((t) => t.value === tpl.timeBoxValue)
+                  return (
+                    <li
+                      key={tpl.id}
+                      className="flex items-center justify-between gap-2 border-2 border-ink bg-bone p-2 dark:border-bone dark:bg-ink-2"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => handleLoadTemplate(tpl.id)}
+                        className="flex-1 text-left"
+                      >
+                        <div className="font-medium text-fg">{tpl.name}</div>
+                        <div className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
+                          {ex?.name ?? '?'} · {tb?.label ?? '?'} · {tpl.percentageRaceDistance}%
+                          {tpl.includeRunning ? ' · running' : ''}
+                        </div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveTemplate(tpl.id)}
+                        className="p-1 text-fg-muted hover:text-red-600"
+                        aria-label={`Remove template ${tpl.name}`}
+                      >
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row">
