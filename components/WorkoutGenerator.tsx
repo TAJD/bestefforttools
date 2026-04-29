@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import * as Icons from 'lucide-react'
 import {
+  Ban,
   ChevronDown,
   ChevronUp,
   Heart,
@@ -16,6 +17,7 @@ import {
   Settings2,
   Share2,
   Sparkles,
+  TrendingUp,
   Trash2,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -32,11 +34,21 @@ import {
   type HistoryEntry,
 } from '@/lib/workoutHistory'
 import { replaceMovement } from '@/lib/workoutGenerator'
+import {
+  loadPrefs,
+  setInjuryFlags as savePrefsInjuryFlags,
+  setIntensityTier as savePrefsIntensityTier,
+  toggleBanned as toggleBannedPref,
+  toggleFavorite as toggleFavoritePref,
+  type UserPrefs,
+} from '@/lib/userPrefs'
 
 import type {
   EmomMode,
   Equipment,
   GeneratedWorkout,
+  InjuryFlag,
+  IntensityTier,
   WorkoutFocus,
   WorkoutType,
 } from '@/types/workouts'
@@ -110,6 +122,11 @@ const WorkoutGenerator: React.FC = () => {
   const setEmomTotal = (v: number) => setPrefs((p) => ({ ...p, emomTotal: v }))
 
   const [workout, setWorkout] = useState<GeneratedWorkout | null>(null)
+  const [userPrefsState, setUserPrefsState] = useState<UserPrefs | null>(null)
+  const [overloadOn, setOverloadOn] = useLocalStorage<boolean>(
+    'ironvolume.progressiveOverload.v1',
+    false
+  )
   // Seed of the currently-displayed workout (set from each generate response).
   const [seed, setSeed] = useState<string | null>(null)
   // Seed to replay on the *next* generate (set when ?seed= is in the URL,
@@ -138,6 +155,7 @@ const WorkoutGenerator: React.FC = () => {
     if (typeof window === 'undefined') return
     /* eslint-disable react-hooks/set-state-in-effect */
     setHistory(loadHistory())
+    setUserPrefsState(loadPrefs())
     const params = new URLSearchParams(window.location.search)
     const seedParam = params.get('seed')
     if (seedParam && /^[a-z0-9]{6}$/.test(seedParam)) setPendingSeed(seedParam)
@@ -262,6 +280,7 @@ const WorkoutGenerator: React.FC = () => {
           ? workout.movements.map((m, i) => (lockedIndices.has(i) ? m : undefined))
           : undefined
 
+      const prefsForConfig = userPrefsState
       const config = {
         focus,
         type,
@@ -277,6 +296,11 @@ const WorkoutGenerator: React.FC = () => {
         // seed and re-roll produces a different workout.
         ...(pendingSeed ? { seed: pendingSeed } : {}),
         ...(lockedMovements ? { lockedMovements } : {}),
+        ...(prefsForConfig?.favorites.length ? { favoriteNames: prefsForConfig.favorites } : {}),
+        ...(prefsForConfig?.banned.length ? { bannedNames: prefsForConfig.banned } : {}),
+        ...(prefsForConfig?.injuryFlags.length ? { injuryFlags: prefsForConfig.injuryFlags } : {}),
+        ...(prefsForConfig?.intensityTier ? { intensityTier: prefsForConfig.intensityTier } : {}),
+        ...(overloadOn ? { overloadFactor: 0.025 } : {}),
       }
 
       try {
@@ -342,6 +366,10 @@ const WorkoutGenerator: React.FC = () => {
         type,
         targetTime: type === 'totalreps' ? targetTime : targetTime * 60,
         availableEquipment: selectedEquipment,
+        ...(userPrefsState?.favorites.length ? { favoriteNames: userPrefsState.favorites } : {}),
+        ...(userPrefsState?.banned.length ? { bannedNames: userPrefsState.banned } : {}),
+        ...(userPrefsState?.injuryFlags.length ? { injuryFlags: userPrefsState.injuryFlags } : {}),
+        ...(userPrefsState?.intensityTier ? { intensityTier: userPrefsState.intensityTier } : {}),
       }
       const next = replaceMovement(config, workout.movements, index)
       if (!next) {
@@ -375,7 +403,7 @@ const WorkoutGenerator: React.FC = () => {
       })
       // Don't save to history — user is iterating, not committing.
     },
-    [workout, focus, type, targetTime, selectedEquipment]
+    [workout, focus, type, targetTime, selectedEquipment, userPrefsState]
   )
 
   const copySeedShareLink = useCallback(async () => {
@@ -397,6 +425,24 @@ const WorkoutGenerator: React.FC = () => {
   }
 
   const handleToggleFavourite = (id: string) => setHistory(toggleFavourite(id))
+
+  const handleToggleFavoriteExercise = (name: string) => {
+    setUserPrefsState(toggleFavoritePref(name))
+  }
+  const handleToggleBannedExercise = (name: string) => {
+    setUserPrefsState(toggleBannedPref(name))
+  }
+  const handleSetIntensityTier = (tier: IntensityTier | undefined) => {
+    setUserPrefsState(savePrefsIntensityTier(tier))
+  }
+  const handleToggleInjury = (flag: InjuryFlag) => {
+    if (!userPrefsState) return
+    const has = userPrefsState.injuryFlags.includes(flag)
+    const next = has
+      ? userPrefsState.injuryFlags.filter((f) => f !== flag)
+      : [...userPrefsState.injuryFlags, flag]
+    setUserPrefsState(savePrefsInjuryFlags(next))
+  }
   const handleRemove = (id: string) => setHistory(removeEntry(id))
 
   return (
@@ -747,6 +793,81 @@ const WorkoutGenerator: React.FC = () => {
               </div>
             )}
           </div>
+
+          {/* Personalization: intensity, injuries, overload */}
+          <div className="space-y-3 border-t-2 border-ink pt-4 dark:border-bone">
+            <div className="text-paynes mb-1 text-sm font-medium dark:text-bone">
+              Personalization
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="intensity-tier"
+                  className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted"
+                >
+                  Intensity tier
+                </label>
+                <select
+                  id="intensity-tier"
+                  value={userPrefsState?.intensityTier ?? ''}
+                  onChange={(e) =>
+                    handleSetIntensityTier(
+                      e.target.value ? (e.target.value as IntensityTier) : undefined
+                    )
+                  }
+                  className="h-10 w-full border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
+                >
+                  <option value="">Any</option>
+                  <option value="light">Light</option>
+                  <option value="medium">Medium</option>
+                  <option value="heavy">Heavy</option>
+                </select>
+              </div>
+
+              <div>
+                <span className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
+                  Injury flags
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {(['knee', 'back', 'shoulder', 'wrist'] as InjuryFlag[]).map((flag) => {
+                    const active = userPrefsState?.injuryFlags.includes(flag) ?? false
+                    return (
+                      <button
+                        key={flag}
+                        type="button"
+                        onClick={() => handleToggleInjury(flag)}
+                        aria-pressed={active}
+                        className={`min-h-[36px] border-2 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest ${
+                          active
+                            ? 'border-ink bg-red-600 text-bone dark:border-bone'
+                            : 'border-ink bg-bone text-fg hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink-2 dark:text-bone'
+                        }`}
+                        title={`Exclude movements that aggravate the ${flag}`}
+                      >
+                        {flag}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <label className="flex cursor-pointer items-center gap-2 pt-2">
+              <input
+                type="checkbox"
+                checked={overloadOn}
+                onChange={(e) => setOverloadOn(e.target.checked)}
+                className="h-4 w-4 accent-current"
+              />
+              <span className="inline-flex items-center gap-1 text-sm text-fg">
+                <TrendingUp className="h-4 w-4" aria-hidden="true" /> Progressive overload (+2.5%)
+              </span>
+            </label>
+            <p className="text-xs text-fg-muted">
+              When on, generated rep/calorie counts are bumped 2.5% so re-rolls trend up over time.
+            </p>
+          </div>
         </div>
       )}
 
@@ -905,6 +1026,54 @@ const WorkoutGenerator: React.FC = () => {
                     <span className="flex-1">
                       {movement.units} {unit} {movement.exercise.name}
                     </span>
+                    {(() => {
+                      const exName = movement.exercise.name
+                      const isFav = userPrefsState?.favorites.includes(exName) ?? false
+                      const isBanned = userPrefsState?.banned.includes(exName) ?? false
+                      return (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleFavoriteExercise(exName)}
+                            aria-label={isFav ? `Unfavorite ${exName}` : `Favorite ${exName}`}
+                            aria-pressed={isFav}
+                            title={
+                              isFav
+                                ? 'Favorited — biases generation toward this exercise'
+                                : 'Favorite — biases generation toward this exercise'
+                            }
+                            className={`inline-flex items-center justify-center rounded-none border-2 p-1 ${
+                              isFav
+                                ? 'border-ink bg-bone text-red-600 dark:border-bone dark:bg-ink'
+                                : 'border-transparent text-fg-muted hover:border-ink hover:text-red-600 dark:hover:border-bone'
+                            }`}
+                          >
+                            <Heart
+                              className={`h-4 w-4 ${isFav ? 'fill-current' : ''}`}
+                              aria-hidden="true"
+                            />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleBannedExercise(exName)}
+                            aria-label={isBanned ? `Unban ${exName}` : `Ban ${exName}`}
+                            aria-pressed={isBanned}
+                            title={
+                              isBanned
+                                ? 'Banned — excluded from future generations'
+                                : 'Ban — exclude this exercise from future generations'
+                            }
+                            className={`inline-flex items-center justify-center rounded-none border-2 p-1 ${
+                              isBanned
+                                ? 'border-ink bg-bone text-red-600 dark:border-bone dark:bg-ink'
+                                : 'border-transparent text-fg-muted hover:border-ink hover:text-red-600 dark:hover:border-bone'
+                            }`}
+                          >
+                            <Ban className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                        </>
+                      )
+                    })()}
                     {supportsPin && (
                       <button
                         type="button"
