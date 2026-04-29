@@ -348,6 +348,8 @@ const WorkoutGenerator: React.FC = () => {
       pendingSeed,
       workout,
       lockedIndices,
+      userPrefsState,
+      overloadOn,
     ]
   )
 
