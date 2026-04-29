@@ -34,6 +34,7 @@ import {
   type HistoryEntry,
 } from '@/lib/workoutHistory'
 import { replaceMovement } from '@/lib/workoutGenerator'
+import { formatBookendItem, getCooldown, getWarmup } from '@/lib/warmupCooldown'
 import {
   loadPrefs,
   setInjuryFlags as savePrefsInjuryFlags,
@@ -127,6 +128,7 @@ const WorkoutGenerator: React.FC = () => {
     'ironvolume.progressiveOverload.v1',
     false
   )
+  const [bookendOn, setBookendOn] = useLocalStorage<boolean>('ironvolume.bookend.v1', false)
   // Seed of the currently-displayed workout (set from each generate response).
   const [seed, setSeed] = useState<string | null>(null)
   // Seed to replay on the *next* generate (set when ?seed= is in the URL,
@@ -867,6 +869,19 @@ const WorkoutGenerator: React.FC = () => {
             <p className="text-xs text-fg-muted">
               When on, generated rep/calorie counts are bumped 2.5% so re-rolls trend up over time.
             </p>
+
+            <label className="flex cursor-pointer items-center gap-2 pt-2">
+              <input
+                type="checkbox"
+                checked={bookendOn}
+                onChange={(e) => setBookendOn(e.target.checked)}
+                className="h-4 w-4 accent-current"
+              />
+              <span className="text-sm text-fg">Include warm-up + cooldown</span>
+            </label>
+            <p className="text-xs text-fg-muted">
+              Adds a focus-specific warm-up before the workout and a cooldown after.
+            </p>
           </div>
         </div>
       )}
@@ -898,6 +913,23 @@ const WorkoutGenerator: React.FC = () => {
           transition={{ duration: 0.25 }}
           className="mt-4 space-y-4 rounded-none bg-bone-2 p-4 dark:bg-gray-700"
         >
+          {bookendOn &&
+            (() => {
+              const warmup = getWarmup(focus)
+              return (
+                <div className="border-2 border-ink p-3 dark:border-bone">
+                  <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
+                    Warm-up · ~{Math.round(warmup.estimatedSeconds / 60)} min
+                  </div>
+                  <ul className="space-y-1 text-sm dark:text-bone">
+                    {warmup.items.map((item, i) => (
+                      <li key={i}>• {formatBookendItem(item)}</li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            })()}
+
           <div className="text-lg font-bold dark:text-white">
             {type === 'totalreps'
               ? `Complete ${targetTime} total reps/calories:`
@@ -1126,6 +1158,23 @@ const WorkoutGenerator: React.FC = () => {
               })}
             </motion.ul>
           )}
+
+          {bookendOn &&
+            (() => {
+              const cooldown = getCooldown()
+              return (
+                <div className="border-2 border-ink p-3 dark:border-bone">
+                  <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
+                    Cooldown · ~{Math.round(cooldown.estimatedSeconds / 60)} min
+                  </div>
+                  <ul className="space-y-1 text-sm dark:text-bone">
+                    {cooldown.items.map((item, i) => (
+                      <li key={i}>• {formatBookendItem(item)}</li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            })()}
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
             <div className="flex flex-wrap items-center gap-3 text-sm text-fg-muted dark:text-fg-muted">
