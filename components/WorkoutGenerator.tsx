@@ -30,6 +30,7 @@ import {
   loadHistory,
   removeEntry,
   saveHistoryEntry,
+  setEntryRpe,
   toggleFavourite,
   type HistoryEntry,
 } from '@/lib/workoutHistory'
@@ -142,6 +143,9 @@ const WorkoutGenerator: React.FC = () => {
   const [shareStatus, setShareStatus] = useState<string | null>(null)
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [runnerOpen, setRunnerOpen] = useState(false)
+  const [currentEntryId, setCurrentEntryId] = useState<string | null>(null)
+  const [rpeValues, setRpeValues] = useState<(number | undefined)[]>([])
+  const [rpeStatus, setRpeStatus] = useState<string | null>(null)
   const resultRef = useRef<HTMLDivElement | null>(null)
   const shareCardRef = useRef<HTMLDivElement | null>(null)
   const [isCapturing, setIsCapturing] = useState(false)
@@ -320,7 +324,10 @@ const WorkoutGenerator: React.FC = () => {
         setWorkout(data)
         if (data.seed) setSeed(data.seed)
         setPendingSeed(null) // consumed (or wasn't set) — re-roll will be fresh
-        saveHistoryEntry({ type, focus, targetTime, workout: data })
+        const saved = saveHistoryEntry({ type, focus, targetTime, workout: data })
+        setCurrentEntryId(saved.id)
+        setRpeValues(new Array(data.movements.length).fill(undefined))
+        setRpeStatus(null)
         setHistory(loadHistory())
       } catch (err) {
         setError('Failed to generate workout. Please try again.')
@@ -1175,6 +1182,75 @@ const WorkoutGenerator: React.FC = () => {
                 </div>
               )
             })()}
+
+          {currentEntryId && type !== 'emom' && (
+            <details className="border-2 border-ink p-3 dark:border-bone">
+              <summary className="cursor-pointer font-mono text-[10px] font-bold uppercase tracking-widest text-fg">
+                Log RPE (rate of perceived exertion)
+              </summary>
+              <div className="mt-3 space-y-2">
+                {workout.movements.map((m, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <span className="flex-1 truncate text-sm dark:text-bone">
+                      {m.exercise.name}
+                    </span>
+                    <input
+                      type="number"
+                      min={1}
+                      max={10}
+                      step={1}
+                      value={rpeValues[i] ?? ''}
+                      onChange={(e) => {
+                        const v = e.target.value ? Number(e.target.value) : undefined
+                        setRpeValues((prev) => {
+                          const next = [...prev]
+                          next[i] = v && v >= 1 && v <= 10 ? v : undefined
+                          return next
+                        })
+                      }}
+                      placeholder="1-10"
+                      className="h-9 w-20 border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
+                      aria-label={`RPE for ${m.exercise.name}`}
+                    />
+                  </div>
+                ))}
+                <div className="flex items-center justify-between pt-2">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
+                    {(() => {
+                      const filled = rpeValues.filter((v): v is number => typeof v === 'number')
+                      if (filled.length === 0) return 'Workout RPE: —'
+                      let totalWork = 0
+                      let weighted = 0
+                      for (let i = 0; i < workout.movements.length; i++) {
+                        const v = rpeValues[i]
+                        if (typeof v !== 'number') continue
+                        const w =
+                          workout.movements[i].units *
+                          workout.movements[i].exercise.timePerStandardMeasure
+                        totalWork += w
+                        weighted += v * w
+                      }
+                      const avg = totalWork > 0 ? Math.round((weighted / totalWork) * 10) / 10 : 0
+                      return `Workout RPE: ~${avg}`
+                    })()}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!currentEntryId) return
+                      setEntryRpe(currentEntryId, rpeValues)
+                      setHistory(loadHistory())
+                      setRpeStatus('Saved')
+                      setTimeout(() => setRpeStatus(null), 1500)
+                    }}
+                    className="border-2 border-ink bg-bone px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+                  >
+                    {rpeStatus ?? 'Save RPE'}
+                  </button>
+                </div>
+              </div>
+            </details>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
             <div className="flex flex-wrap items-center gap-3 text-sm text-fg-muted dark:text-fg-muted">

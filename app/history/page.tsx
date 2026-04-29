@@ -339,6 +339,14 @@ export default function HistoryPage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
+                      {typeof entry.workoutRpe === 'number' && (
+                        <span
+                          title={`Workout RPE ${entry.workoutRpe}`}
+                          className="border-2 border-ink bg-bone px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-ink dark:border-bone dark:bg-ink dark:text-bone"
+                        >
+                          RPE {entry.workoutRpe}
+                        </span>
+                      )}
                       {entry.favourite && (
                         <span
                           aria-label="Favourite"

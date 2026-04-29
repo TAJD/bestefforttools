@@ -121,10 +121,11 @@ describe('21-15-9 UI Behavior', () => {
     fireEvent.click(generateButton)
 
     await waitFor(() => {
+      // 3 occurrences in rounds + 1 in the (collapsed) RPE log section.
       const thrusterElements = screen.getAllByText('Thrusters')
       const burpeeElements = screen.getAllByText('Burpees')
-      expect(thrusterElements).toHaveLength(3)
-      expect(burpeeElements).toHaveLength(3)
+      expect(thrusterElements).toHaveLength(4)
+      expect(burpeeElements).toHaveLength(4)
 
       expect(screen.queryByText('21 reps Thrusters')).not.toBeInTheDocument()
       expect(screen.queryByText('15 reps Thrusters')).not.toBeInTheDocument()

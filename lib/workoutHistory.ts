@@ -10,6 +10,10 @@ export interface HistoryEntry {
   focus: WorkoutFocus
   targetTime: number
   workout: GeneratedWorkout
+  /** Per-movement RPE (1-10), parallel to workout.movements. Filled post-session. */
+  rpePerMovement?: (number | undefined)[]
+  /** Workout-level RPE — auto-derived from rpePerMovement weighted by per-movement work time. */
+  workoutRpe?: number
 }
 
 const KEY = 'ironvolume.workoutHistory.v1'
@@ -73,6 +77,33 @@ export function removeEntry(id: string): HistoryEntry[] {
 
 export function clearHistory() {
   write([])
+}
+
+/**
+ * Save RPE values (per-movement, plus a derived workout-level RPE) onto an
+ * existing history entry. No-op if the id isn't found. Returns the updated list.
+ */
+export function setEntryRpe(id: string, rpePerMovement: (number | undefined)[]): HistoryEntry[] {
+  const entries = read().map((e) => {
+    if (e.id !== id) return e
+    const movements = e.workout.movements
+    let totalWork = 0
+    let weightedRpeSum = 0
+    let any = false
+    for (let i = 0; i < movements.length; i++) {
+      const rpe = rpePerMovement[i]
+      if (typeof rpe !== 'number') continue
+      any = true
+      const work = movements[i].units * movements[i].exercise.timePerStandardMeasure
+      totalWork += work
+      weightedRpeSum += rpe * work
+    }
+    const workoutRpe =
+      any && totalWork > 0 ? Math.round((weightedRpeSum / totalWork) * 10) / 10 : undefined
+    return { ...e, rpePerMovement, workoutRpe }
+  })
+  write(entries)
+  return entries
 }
 
 /**
