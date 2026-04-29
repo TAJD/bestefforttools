@@ -158,6 +158,86 @@ export function getDailyWorkoutCounts(
 }
 
 /**
+ * Serialize history to a portable JSON envelope. The envelope is versioned so
+ * we can evolve the schema without breaking older exports.
+ */
+export interface HistoryExportV1 {
+  version: 1
+  exportedAt: string
+  entries: HistoryEntry[]
+}
+
+export function historyToJson(entries: HistoryEntry[] = read()): string {
+  const envelope: HistoryExportV1 = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    entries,
+  }
+  return JSON.stringify(envelope, null, 2)
+}
+
+export type ImportMode = 'merge' | 'replace'
+export interface ImportResult {
+  imported: number
+  skipped: number
+  total: number
+}
+
+/**
+ * Validate and import a JSON export. `merge` dedupes by id; `replace` wipes
+ * and writes the imported entries verbatim (capped at MAX_ENTRIES).
+ */
+export function importHistoryFromJson(json: string, mode: ImportMode = 'merge'): ImportResult {
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(json)
+  } catch {
+    throw new Error('Invalid JSON')
+  }
+  const envelope = parsed as Partial<HistoryExportV1>
+  if (!envelope || envelope.version !== 1 || !Array.isArray(envelope.entries)) {
+    throw new Error('Unrecognized export format (expected version: 1)')
+  }
+  const incoming = envelope.entries.filter(
+    (e): e is HistoryEntry =>
+      !!e && typeof e.id === 'string' && typeof e.createdAt === 'number' && !!e.workout
+  )
+
+  if (mode === 'replace') {
+    const trimmed = incoming.slice(0, MAX_ENTRIES)
+    write(trimmed.sort((a, b) => b.createdAt - a.createdAt))
+    return {
+      imported: trimmed.length,
+      skipped: incoming.length - trimmed.length,
+      total: trimmed.length,
+    }
+  }
+
+  // merge
+  const existing = read()
+  const seen = new Set(existing.map((e) => e.id))
+  let imported = 0
+  let skipped = 0
+  const merged = [...existing]
+  for (const entry of incoming) {
+    if (seen.has(entry.id)) {
+      skipped++
+      continue
+    }
+    seen.add(entry.id)
+    merged.push(entry)
+    imported++
+  }
+  // Trim using the same favourite-preserving rules as saveHistoryEntry.
+  const sorted = merged.sort((a, b) => b.createdAt - a.createdAt)
+  const favourites = sorted.filter((e) => e.favourite)
+  const others = sorted.filter((e) => !e.favourite)
+  const trimmedOthers = others.slice(0, Math.max(0, MAX_ENTRIES - favourites.length))
+  write([...favourites, ...trimmedOthers].sort((a, b) => b.createdAt - a.createdAt))
+  return { imported, skipped, total: merged.length }
+}
+
+/**
  * Serialize history to CSV (per-entry). Columns: date, type, focus, target,
  * movements, estimatedMinutes, seed.
  */
