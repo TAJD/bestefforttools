@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { generateHyroxWod, type HyroxWodConfig } from '@/lib/hyroxWodGenerator'
-import { WorkoutValidationError } from '@/lib/hyroxWorkoutGenerator'
+import { validationErrorResponse, workoutErrorResponse } from '@/lib/apiResponses'
 import type { HyroxWodFormat } from '@/types/hyrox'
 
 const VALID_FORMATS: HyroxWodFormat[] = ['amrap', 'emom', '21-15-9', 'intervals']
@@ -21,29 +21,11 @@ export async function POST(request: Request) {
     const config: Partial<HyroxWodConfig> = await request.json()
 
     const validationError = validateRequest(config)
-    if (validationError) {
-      return NextResponse.json(
-        { error: validationError, code: 'VALIDATION_ERROR' },
-        { status: 400 }
-      )
-    }
+    if (validationError) return validationErrorResponse(validationError)
 
     const workout = generateHyroxWod(config as HyroxWodConfig)
     return NextResponse.json(workout)
   } catch (err) {
-    if (err instanceof WorkoutValidationError) {
-      return NextResponse.json({ error: err.message, code: 'VALIDATION_ERROR' }, { status: 400 })
-    }
-    if (err instanceof SyntaxError) {
-      return NextResponse.json(
-        { error: 'Invalid JSON in request body', code: 'PARSE_ERROR' },
-        { status: 400 }
-      )
-    }
-    console.error('Unexpected error generating HYROX WOD:', err)
-    return NextResponse.json(
-      { error: 'Failed to generate HYROX WOD', code: 'INTERNAL_ERROR' },
-      { status: 500 }
-    )
+    return workoutErrorResponse(err, 'generate HYROX WOD')
   }
 }

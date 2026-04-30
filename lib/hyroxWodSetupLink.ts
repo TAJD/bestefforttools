@@ -1,4 +1,5 @@
 import type { HyroxWodFormat } from '@/types/hyrox'
+import { readBoundedInt } from '@/lib/searchParamReader'
 
 const FORMAT_VALUES: HyroxWodFormat[] = ['amrap', 'emom', '21-15-9', 'intervals']
 
@@ -48,15 +49,6 @@ export interface DecodedWodSetup {
   totalRounds?: number
 }
 
-function readPositiveInt(raw: string | null, min: number, max: number): number | undefined {
-  if (raw == null) return undefined
-  const n = Number(raw)
-  if (!Number.isFinite(n)) return undefined
-  const r = Math.round(n)
-  if (r < min || r > max) return undefined
-  return r
-}
-
 export function decodeWodSetup(params: URLSearchParams): DecodedWodSetup {
   const out: DecodedWodSetup = {}
 
@@ -73,20 +65,20 @@ export function decodeWodSetup(params: URLSearchParams): DecodedWodSetup {
     if (ids.length > 0) out.exerciseIds = Array.from(new Set(ids))
   }
 
-  const wm = readPositiveInt(params.get('wm'), 1, 60)
-  if (wm) out.durationMinutes = wm
+  const wm = readBoundedInt(params, 'wm', 1, 60)
+  if (wm != null) out.durationMinutes = wm
 
-  const wi = readPositiveInt(params.get('wi'), 30, 300)
-  if (wi) out.intervalSeconds = wi
+  const wi = readBoundedInt(params, 'wi', 30, 300)
+  if (wi != null) out.intervalSeconds = wi
 
-  const ww = readPositiveInt(params.get('ww'), 15, 300)
-  if (ww) out.workSeconds = ww
+  const ww = readBoundedInt(params, 'ww', 15, 300)
+  if (ww != null) out.workSeconds = ww
 
-  const wr = readPositiveInt(params.get('wr'), 0, 300)
+  const wr = readBoundedInt(params, 'wr', 0, 300)
   if (wr != null) out.restSeconds = wr
 
-  const wn = readPositiveInt(params.get('wn'), 1, 30)
-  if (wn) out.totalRounds = wn
+  const wn = readBoundedInt(params, 'wn', 1, 30)
+  if (wn != null) out.totalRounds = wn
 
   return out
 }

@@ -1,4 +1,5 @@
 import { EQUIPMENT_PRESETS, detectPreset, type EquipmentPresetId } from '@/lib/equipmentPresets'
+import { readBoundedInt } from '@/lib/searchParamReader'
 import type { EmomMode, Equipment, WorkoutFocus, WorkoutType } from '@/types/workouts'
 
 export interface SetupInputs {
@@ -94,11 +95,8 @@ export function decodeSetup(params: URLSearchParams): DecodedSetup {
   const t = params.get('t')
   if (t && (TYPE_VALUES as string[]).includes(t)) out.type = t as WorkoutType
 
-  const m = params.get('m')
-  if (m !== null) {
-    const n = Number(m)
-    if (Number.isFinite(n) && n > 0 && n <= 600) out.targetTime = Math.round(n)
-  }
+  const targetTime = readBoundedInt(params, 'm', 1, 600)
+  if (targetTime != null) out.targetTime = targetTime
 
   const eq = params.get('eq')
   if (eq) {
@@ -109,17 +107,11 @@ export function decodeSetup(params: URLSearchParams): DecodedSetup {
   const em = params.get('em')
   if (em && (EMOM_MODE_VALUES as string[]).includes(em)) out.emomMode = em as EmomMode
 
-  const ei = params.get('ei')
-  if (ei !== null) {
-    const n = Number(ei)
-    if (Number.isFinite(n) && n >= 1 && n <= 5) out.emomInterval = Math.round(n)
-  }
+  const emomInterval = readBoundedInt(params, 'ei', 1, 5)
+  if (emomInterval != null) out.emomInterval = emomInterval
 
-  const et = params.get('et')
-  if (et !== null) {
-    const n = Number(et)
-    if (Number.isFinite(n) && n >= 1 && n <= 60) out.emomTotal = Math.round(n)
-  }
+  const emomTotal = readBoundedInt(params, 'et', 1, 60)
+  if (emomTotal != null) out.emomTotal = emomTotal
 
   return out
 }

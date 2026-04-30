@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { generateHyroxGenericWorkout, WorkoutValidationError } from '@/lib/hyroxWorkoutGenerator'
+import { generateHyroxGenericWorkout } from '@/lib/hyroxWorkoutGenerator'
+import { validationErrorResponse, workoutErrorResponse } from '@/lib/apiResponses'
 import { HyroxExercise, TimeBox } from '@/types/hyrox'
 
 interface GenericWorkoutRequest {
@@ -42,12 +43,7 @@ export async function POST(request: Request) {
     const config: GenericWorkoutRequest = await request.json()
 
     const validationError = validateRequest(config)
-    if (validationError) {
-      return NextResponse.json(
-        { error: validationError, code: 'VALIDATION_ERROR' },
-        { status: 400 }
-      )
-    }
+    if (validationError) return validationErrorResponse(validationError)
 
     const workout = generateHyroxGenericWorkout(
       config.selectedTimeBox!,
@@ -58,26 +54,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json(workout)
   } catch (err) {
-    // Handle validation errors from the generator
-    if (err instanceof WorkoutValidationError) {
-      console.error('Validation error in generic HYROX workout generation:', err.message)
-      return NextResponse.json({ error: err.message, code: 'VALIDATION_ERROR' }, { status: 400 })
-    }
-
-    // Handle JSON parsing errors
-    if (err instanceof SyntaxError) {
-      console.error('Invalid JSON in request:', err.message)
-      return NextResponse.json(
-        { error: 'Invalid JSON in request body', code: 'PARSE_ERROR' },
-        { status: 400 }
-      )
-    }
-
-    // Handle unexpected errors
-    console.error('Unexpected error generating generic HYROX workout:', err)
-    return NextResponse.json(
-      { error: 'Failed to generate generic HYROX workout', code: 'INTERNAL_ERROR' },
-      { status: 500 }
-    )
+    return workoutErrorResponse(err, 'generate generic HYROX workout')
   }
 }

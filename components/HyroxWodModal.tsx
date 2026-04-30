@@ -15,8 +15,7 @@ import {
 } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Skeleton } from '@/components/ui/skeleton'
+import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
 
 interface HyroxWodModalProps {
   isOpen: boolean
@@ -164,188 +163,174 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-h-[90vh] w-[95vw] max-w-3xl overflow-y-auto p-4 sm:p-6">
-        <DialogHeader>
-          <DialogTitle className="text-xl font-bold text-fg">
-            HYROX WOD Mode — Discipline Practice
-          </DialogTitle>
-        </DialogHeader>
+    <HyroxModalShell isOpen={isOpen} onClose={onClose} title="HYROX WOD Mode — Discipline Practice">
+      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className="block text-sm font-medium text-fg">Format</label>
+            <Select value={format} onValueChange={(val) => setFormat(val as HyroxWodFormat)}>
+              <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="rounded-none border border-ink bg-bone">
+                {FORMAT_OPTIONS.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value} className="text-fg">
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="mt-1 text-xs text-fg-muted">
+              {FORMAT_OPTIONS.find((o) => o.value === format)?.help}
+            </p>
+          </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {(format === 'amrap' || format === 'emom') && (
             <div>
-              <label className="block text-sm font-medium text-fg">Format</label>
-              <Select value={format} onValueChange={(val) => setFormat(val as HyroxWodFormat)}>
-                <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="rounded-none border border-ink bg-bone">
-                  {FORMAT_OPTIONS.map((opt) => (
-                    <SelectItem key={opt.value} value={opt.value} className="text-fg">
-                      {opt.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <p className="mt-1 text-xs text-fg-muted">
-                {FORMAT_OPTIONS.find((o) => o.value === format)?.help}
-              </p>
+              <label className="block text-sm font-medium text-fg">Total minutes</label>
+              <input
+                type="number"
+                min={1}
+                max={60}
+                value={durationMinutes}
+                onChange={(e) => setDurationMinutes(Number(e.target.value))}
+                className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
+              />
             </div>
+          )}
 
-            {(format === 'amrap' || format === 'emom') && (
+          {format === 'emom' && (
+            <div>
+              <label className="block text-sm font-medium text-fg">Interval (sec)</label>
+              <input
+                type="number"
+                min={30}
+                max={300}
+                step={15}
+                value={intervalSeconds}
+                onChange={(e) => setIntervalSeconds(Number(e.target.value))}
+                className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
+              />
+            </div>
+          )}
+
+          {format === 'intervals' && (
+            <>
               <div>
-                <label className="block text-sm font-medium text-fg">Total minutes</label>
+                <label className="block text-sm font-medium text-fg">Work (sec)</label>
+                <input
+                  type="number"
+                  min={15}
+                  max={300}
+                  step={5}
+                  value={workSeconds}
+                  onChange={(e) => setWorkSeconds(Number(e.target.value))}
+                  className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-fg">Rest (sec)</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={300}
+                  step={5}
+                  value={restSeconds}
+                  onChange={(e) => setRestSeconds(Number(e.target.value))}
+                  className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-fg">Rounds</label>
                 <input
                   type="number"
                   min={1}
-                  max={60}
-                  value={durationMinutes}
-                  onChange={(e) => setDurationMinutes(Number(e.target.value))}
+                  max={30}
+                  value={totalRounds}
+                  onChange={(e) => setTotalRounds(Number(e.target.value))}
                   className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
                 />
               </div>
-            )}
+            </>
+          )}
+        </div>
 
-            {format === 'emom' && (
-              <div>
-                <label className="block text-sm font-medium text-fg">Interval (sec)</label>
-                <input
-                  type="number"
-                  min={30}
-                  max={300}
-                  step={15}
-                  value={intervalSeconds}
-                  onChange={(e) => setIntervalSeconds(Number(e.target.value))}
-                  className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
+        <div className="space-y-3">
+          <label className="text-sm font-medium text-fg">
+            Stations ({limits.min}–{limits.max})
+          </label>
+          <div className="grid grid-cols-1 gap-3 rounded-none bg-surface-2 p-4 dark:bg-ink-2 sm:grid-cols-2">
+            {HYROX_EXERCISES.map((ex) => (
+              <div key={ex.id} className="flex items-center space-x-3 py-1">
+                <Checkbox
+                  id={`wod-ex-${ex.id}`}
+                  checked={selectedIds.includes(ex.id)}
+                  onCheckedChange={(checked) => handleToggle(ex.id, checked === true)}
+                  className="h-5 w-5"
                 />
+                <label
+                  htmlFor={`wod-ex-${ex.id}`}
+                  className="flex min-h-[44px] flex-1 cursor-pointer items-center text-sm font-medium text-fg"
+                >
+                  {ex.name}
+                </label>
               </div>
-            )}
+            ))}
+          </div>
+          <p className="text-xs text-fg-muted">Selected: {selectedIds.length}</p>
+        </div>
 
-            {format === 'intervals' && (
+        {error && (
+          <p className="text-sm text-red-600 dark:text-red-400" role="alert">
+            {error}
+          </p>
+        )}
+
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button
+            type="submit"
+            disabled={isLoading}
+            className="h-12 flex-1 rounded-none bg-ink px-4 py-2 text-bone hover:bg-ink/90"
+          >
+            {isLoading ? 'Generating...' : 'Generate WOD'}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleShare}
+            className="h-12 px-4 py-2 sm:w-auto"
+          >
+            {copied ? (
               <>
-                <div>
-                  <label className="block text-sm font-medium text-fg">Work (sec)</label>
-                  <input
-                    type="number"
-                    min={15}
-                    max={300}
-                    step={5}
-                    value={workSeconds}
-                    onChange={(e) => setWorkSeconds(Number(e.target.value))}
-                    className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-fg">Rest (sec)</label>
-                  <input
-                    type="number"
-                    min={0}
-                    max={300}
-                    step={5}
-                    value={restSeconds}
-                    onChange={(e) => setRestSeconds(Number(e.target.value))}
-                    className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-fg">Rounds</label>
-                  <input
-                    type="number"
-                    min={1}
-                    max={30}
-                    value={totalRounds}
-                    onChange={(e) => setTotalRounds(Number(e.target.value))}
-                    className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
-                  />
-                </div>
+                <Check className="mr-2 h-4 w-4" /> Copied
+              </>
+            ) : (
+              <>
+                <Share2 className="mr-2 h-4 w-4" /> Share
               </>
             )}
-          </div>
-
-          <div className="space-y-3">
-            <label className="text-sm font-medium text-fg">
-              Stations ({limits.min}–{limits.max})
-            </label>
-            <div className="grid grid-cols-1 gap-3 rounded-none bg-surface-2 p-4 dark:bg-ink-2 sm:grid-cols-2">
-              {HYROX_EXERCISES.map((ex) => (
-                <div key={ex.id} className="flex items-center space-x-3 py-1">
-                  <Checkbox
-                    id={`wod-ex-${ex.id}`}
-                    checked={selectedIds.includes(ex.id)}
-                    onCheckedChange={(checked) => handleToggle(ex.id, checked === true)}
-                    className="h-5 w-5"
-                  />
-                  <label
-                    htmlFor={`wod-ex-${ex.id}`}
-                    className="flex min-h-[44px] flex-1 cursor-pointer items-center text-sm font-medium text-fg"
-                  >
-                    {ex.name}
-                  </label>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-fg-muted">Selected: {selectedIds.length}</p>
-          </div>
-
-          {error && (
-            <p className="text-sm text-red-600 dark:text-red-400" role="alert">
-              {error}
-            </p>
-          )}
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button
-              type="submit"
-              disabled={isLoading}
-              className="h-12 flex-1 rounded-none bg-ink px-4 py-2 text-bone hover:bg-ink/90"
-            >
-              {isLoading ? 'Generating...' : 'Generate WOD'}
-            </Button>
+          </Button>
+          {workout && (
             <Button
               type="button"
               variant="outline"
-              onClick={handleShare}
+              onClick={handleReset}
               className="h-12 px-4 py-2 sm:w-auto"
             >
-              {copied ? (
-                <>
-                  <Check className="mr-2 h-4 w-4" /> Copied
-                </>
-              ) : (
-                <>
-                  <Share2 className="mr-2 h-4 w-4" /> Share
-                </>
-              )}
+              Reset
             </Button>
-            {workout && (
-              <Button
-                type="button"
-                variant="outline"
-                onClick={handleReset}
-                className="h-12 px-4 py-2 sm:w-auto"
-              >
-                Reset
-              </Button>
-            )}
-          </div>
-        </form>
+          )}
+        </div>
+      </form>
 
-        {isLoading && !workout && (
-          <div className="mt-8 space-y-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
-            <Skeleton className="h-5 w-1/3" />
-            <Skeleton className="h-4 w-2/3" />
-            <Skeleton className="h-4 w-1/2" />
-          </div>
-        )}
+      {isLoading && !workout && <HyroxLoadingSkeleton />}
 
-        {workout && (
-          <div className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2">
-            <WodOutput workout={workout} />
-          </div>
-        )}
-      </DialogContent>
-    </Dialog>
+      {workout && (
+        <div className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2">
+          <WodOutput workout={workout} />
+        </div>
+      )}
+    </HyroxModalShell>
   )
 }
 

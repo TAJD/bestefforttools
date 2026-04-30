@@ -20,8 +20,7 @@ import {
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Skeleton } from '@/components/ui/skeleton'
+import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
 
 interface HyroxTransitionModalProps {
   isOpen: boolean
@@ -118,205 +117,191 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-h-[90vh] w-[95vw] max-w-2xl overflow-y-auto p-4 sm:p-6">
-        <DialogHeader>
-          <DialogTitle className="text-xl font-bold text-fg">
-            HYROX Transition Workout Generator
-          </DialogTitle>
-        </DialogHeader>
-
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="block text-sm font-medium text-fg">Select HYROX Exercise</label>
-              <Select
-                value={selectedExercise.id.toString()}
-                onValueChange={(val) =>
-                  setSelectedExercise(
-                    HYROX_EXERCISES.find((ex) => ex.id === Number(val)) || HYROX_EXERCISES[0]
-                  )
-                }
-              >
-                <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
-                  <SelectValue placeholder="Select HYROX Exercise" />
-                </SelectTrigger>
-                <SelectContent className="rounded-none border border-ink bg-bone">
-                  {HYROX_EXERCISES.map((exercise) => (
-                    <SelectItem
-                      key={exercise.id}
-                      value={exercise.id.toString()}
-                      className="text-fg"
-                    >
-                      {exercise.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-fg">Target Duration</label>
-              <Select
-                value={selectedTimeBox.value.toString()}
-                onValueChange={(val) =>
-                  setSelectedTimeBox(
-                    TIME_BOXES.find((tb) => tb.value === Number(val)) || TIME_BOXES[0]
-                  )
-                }
-              >
-                <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
-                  <SelectValue placeholder="Select Target Duration" />
-                </SelectTrigger>
-                <SelectContent className="rounded-none border border-ink bg-bone">
-                  {TIME_BOXES.map((timeBox) => (
-                    <SelectItem
-                      key={timeBox.value}
-                      value={timeBox.value.toString()}
-                      className="text-fg"
-                    >
-                      {timeBox.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-fg">
-                Race Distance Percentage ({percentageRaceDistance}%)
-              </label>
-              <input
-                type="range"
-                min="10"
-                max="150"
-                step="5"
-                value={percentageRaceDistance}
-                onChange={(e) => setPercentageRaceDistance(Number(e.target.value))}
-                className="w-full"
-              />
-            </div>
-
-            <div className="flex items-center justify-between py-2">
-              <label className="text-sm font-medium text-fg">Include Running</label>
-              <Switch
-                checked={includeRunning}
-                onCheckedChange={setIncludeRunning}
-                className="h-8 w-20 rounded border bg-ink p-2 text-sm text-bone dark:border-bone dark:bg-ink-2 dark:text-bone"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2 border-t-2 border-ink pt-4 dark:border-bone">
-            <label className="block font-mono text-xs font-bold uppercase tracking-widest text-fg-muted">
-              Templates
-            </label>
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <input
-                type="text"
-                value={templateName}
-                onChange={(e) => setTemplateName(e.target.value)}
-                placeholder="Name this combo (e.g. 'Wall Ball test set')"
-                className="h-10 flex-1 border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
-                maxLength={60}
-              />
-              <Button
-                type="button"
-                variant="outline"
-                onClick={handleSaveTemplate}
-                disabled={!templateName.trim()}
-                className="h-10 px-3 sm:w-auto"
-              >
-                <Bookmark className="h-4 w-4" aria-hidden="true" /> Save
-              </Button>
-            </div>
-            {templates.length > 0 && (
-              <ul className="space-y-1 pt-1">
-                {templates.map((tpl) => {
-                  const ex = HYROX_EXERCISES.find((e) => e.id === tpl.exerciseId)
-                  const tb = TIME_BOXES.find((t) => t.value === tpl.timeBoxValue)
-                  return (
-                    <li
-                      key={tpl.id}
-                      className="flex items-center justify-between gap-2 border-2 border-ink bg-bone p-2 dark:border-bone dark:bg-ink-2"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => handleLoadTemplate(tpl.id)}
-                        className="flex-1 text-left"
-                      >
-                        <div className="font-medium text-fg">{tpl.name}</div>
-                        <div className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-                          {ex?.name ?? '?'} · {tb?.label ?? '?'} · {tpl.percentageRaceDistance}%
-                          {tpl.includeRunning ? ' · running' : ''}
-                        </div>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveTemplate(tpl.id)}
-                        className="p-1 text-fg-muted hover:text-red-600"
-                        aria-label={`Remove template ${tpl.name}`}
-                      >
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    </li>
-                  )
-                })}
-              </ul>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button
-              type="submit"
-              disabled={isLoading}
-              className="focus:ring-paynes h-12 flex-1 rounded-none bg-ink px-4 py-2 text-bone hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-offset-2"
+    <HyroxModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      title="HYROX Transition Workout Generator"
+      maxWidth="max-w-2xl"
+    >
+      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className="block text-sm font-medium text-fg">Select HYROX Exercise</label>
+            <Select
+              value={selectedExercise.id.toString()}
+              onValueChange={(val) =>
+                setSelectedExercise(
+                  HYROX_EXERCISES.find((ex) => ex.id === Number(val)) || HYROX_EXERCISES[0]
+                )
+              }
             >
-              {isLoading ? 'Generating...' : 'Generate Transition Workout'}
+              <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
+                <SelectValue placeholder="Select HYROX Exercise" />
+              </SelectTrigger>
+              <SelectContent className="rounded-none border border-ink bg-bone">
+                {HYROX_EXERCISES.map((exercise) => (
+                  <SelectItem key={exercise.id} value={exercise.id.toString()} className="text-fg">
+                    {exercise.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-fg">Target Duration</label>
+            <Select
+              value={selectedTimeBox.value.toString()}
+              onValueChange={(val) =>
+                setSelectedTimeBox(
+                  TIME_BOXES.find((tb) => tb.value === Number(val)) || TIME_BOXES[0]
+                )
+              }
+            >
+              <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
+                <SelectValue placeholder="Select Target Duration" />
+              </SelectTrigger>
+              <SelectContent className="rounded-none border border-ink bg-bone">
+                {TIME_BOXES.map((timeBox) => (
+                  <SelectItem
+                    key={timeBox.value}
+                    value={timeBox.value.toString()}
+                    className="text-fg"
+                  >
+                    {timeBox.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-fg">
+              Race Distance Percentage ({percentageRaceDistance}%)
+            </label>
+            <input
+              type="range"
+              min="10"
+              max="150"
+              step="5"
+              value={percentageRaceDistance}
+              onChange={(e) => setPercentageRaceDistance(Number(e.target.value))}
+              className="w-full"
+            />
+          </div>
+
+          <div className="flex items-center justify-between py-2">
+            <label className="text-sm font-medium text-fg">Include Running</label>
+            <Switch
+              checked={includeRunning}
+              onCheckedChange={setIncludeRunning}
+              className="h-8 w-20 rounded border bg-ink p-2 text-sm text-bone dark:border-bone dark:bg-ink-2 dark:text-bone"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-2 border-t-2 border-ink pt-4 dark:border-bone">
+          <label className="block font-mono text-xs font-bold uppercase tracking-widest text-fg-muted">
+            Templates
+          </label>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <input
+              type="text"
+              value={templateName}
+              onChange={(e) => setTemplateName(e.target.value)}
+              placeholder="Name this combo (e.g. 'Wall Ball test set')"
+              className="h-10 flex-1 border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
+              maxLength={60}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleSaveTemplate}
+              disabled={!templateName.trim()}
+              className="h-10 px-3 sm:w-auto"
+            >
+              <Bookmark className="h-4 w-4" aria-hidden="true" /> Save
             </Button>
-            {workout && (
-              <Button
-                type="button"
-                variant="outline"
-                onClick={handleReset}
-                className="h-12 px-4 py-2 sm:w-auto"
-              >
-                Reset
-              </Button>
-            )}
           </div>
-        </form>
+          {templates.length > 0 && (
+            <ul className="space-y-1 pt-1">
+              {templates.map((tpl) => {
+                const ex = HYROX_EXERCISES.find((e) => e.id === tpl.exerciseId)
+                const tb = TIME_BOXES.find((t) => t.value === tpl.timeBoxValue)
+                return (
+                  <li
+                    key={tpl.id}
+                    className="flex items-center justify-between gap-2 border-2 border-ink bg-bone p-2 dark:border-bone dark:bg-ink-2"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleLoadTemplate(tpl.id)}
+                      className="flex-1 text-left"
+                    >
+                      <div className="font-medium text-fg">{tpl.name}</div>
+                      <div className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
+                        {ex?.name ?? '?'} · {tb?.label ?? '?'} · {tpl.percentageRaceDistance}%
+                        {tpl.includeRunning ? ' · running' : ''}
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveTemplate(tpl.id)}
+                      className="p-1 text-fg-muted hover:text-red-600"
+                      aria-label={`Remove template ${tpl.name}`}
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </div>
 
-        {isLoading && !workout && (
-          <div className="mt-8 space-y-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
-            <Skeleton className="h-5 w-1/3" />
-            <Skeleton className="h-4 w-2/3" />
-            <Skeleton className="h-4 w-1/2" />
-            <span className="sr-only">Generating transition workout…</span>
-          </div>
-        )}
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button
+            type="submit"
+            disabled={isLoading}
+            className="focus:ring-paynes h-12 flex-1 rounded-none bg-ink px-4 py-2 text-bone hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-offset-2"
+          >
+            {isLoading ? 'Generating...' : 'Generate Transition Workout'}
+          </Button>
+          {workout && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleReset}
+              className="h-12 px-4 py-2 sm:w-auto"
+            >
+              Reset
+            </Button>
+          )}
+        </div>
+      </form>
 
-        {workout && (
-          <div className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2">
-            <div className="space-y-2">
-              <p>{workout.rounds} rounds, do:</p>
+      {isLoading && !workout && <HyroxLoadingSkeleton srLabel="Generating transition workout…" />}
 
-              <div className="mt-4">
-                <ul className="list-disc pl-5">
-                  {workout.exercises.map((exercise: DimensionedExercise, index: number) => (
-                    <li key={index}>
-                      {exercise.name}: {exercise.amountPerRound}{' '}
-                      {exercise.unit === 'distance' ? 'm' : 'reps'}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+      {workout && (
+        <div className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2">
+          <div className="space-y-2">
+            <p>{workout.rounds} rounds, do:</p>
+
+            <div className="mt-4">
+              <ul className="list-disc pl-5">
+                {workout.exercises.map((exercise: DimensionedExercise, index: number) => (
+                  <li key={index}>
+                    {exercise.name}: {exercise.amountPerRound}{' '}
+                    {exercise.unit === 'distance' ? 'm' : 'reps'}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        )}
-      </DialogContent>
-    </Dialog>
+        </div>
+      )}
+    </HyroxModalShell>
   )
 }
