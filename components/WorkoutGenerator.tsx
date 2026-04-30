@@ -35,6 +35,7 @@ import {
   type HistoryEntry,
 } from '@/lib/workoutHistory'
 import { findSubstitute, replaceMovement } from '@/lib/workoutGenerator'
+import { decodeSetup, encodeSetup, hasSetupParams } from '@/lib/setupLink'
 import { formatBookendItem, getCooldown, getWarmup } from '@/lib/warmupCooldown'
 import {
   loadPrefs,
@@ -166,7 +167,27 @@ const WorkoutGenerator: React.FC = () => {
     const params = new URLSearchParams(window.location.search)
     const seedParam = params.get('seed')
     if (seedParam && /^[a-z0-9]{6}$/.test(seedParam)) setPendingSeed(seedParam)
+
+    // Setup-link params (?f, ?t, ?m, ?eq, ?em, ?ei, ?et) hydrate generator
+    // inputs without an attached output. Skipped silently if the encoded
+    // workout (?w) is also present — the full-output link wins.
     const encoded = params.get('w')
+    if (!encoded && hasSetupParams(params)) {
+      const setup = decodeSetup(params)
+      if (Object.keys(setup).length > 0) {
+        setPrefs((p) => ({
+          ...p,
+          ...(setup.focus ? { focus: setup.focus } : {}),
+          ...(setup.type ? { type: setup.type } : {}),
+          ...(setup.targetTime ? { targetTime: setup.targetTime } : {}),
+          ...(setup.equipment ? { equipment: setup.equipment } : {}),
+          ...(setup.emomMode ? { emomMode: setup.emomMode } : {}),
+          ...(setup.emomInterval ? { emomInterval: setup.emomInterval } : {}),
+          ...(setup.emomTotal ? { emomTotal: setup.emomTotal } : {}),
+        }))
+      }
+      return
+    }
     if (!encoded) return
     try {
       const json = decodeURIComponent(escape(atob(encoded)))
@@ -417,6 +438,26 @@ const WorkoutGenerator: React.FC = () => {
     },
     [workout, focus, type, targetTime, selectedEquipment, userPrefsState]
   )
+
+  const copySetupLink = useCallback(async () => {
+    const qs = encodeSetup({
+      focus,
+      type,
+      targetTime,
+      equipment: selectedEquipment,
+      emomMode,
+      emomInterval,
+      emomTotal,
+    })
+    const url = `${window.location.origin}${window.location.pathname}?${qs}`
+    try {
+      await navigator.clipboard.writeText(url)
+      setShareStatus('Setup link copied!')
+    } catch {
+      setShareStatus(url)
+    }
+    setTimeout(() => setShareStatus(null), 3000)
+  }, [focus, type, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal])
 
   const copySeedShareLink = useCallback(async () => {
     if (!seed) return
@@ -1341,6 +1382,16 @@ const WorkoutGenerator: React.FC = () => {
               >
                 <Share2 className="h-4 w-4" aria-hidden="true" />
                 Share
+              </button>
+              <button
+                type="button"
+                onClick={copySetupLink}
+                aria-label="Copy setup link"
+                title="Copy a link that re-opens the generator with these inputs (focus, type, time, equipment) — recipient picks their own workout"
+                className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
+              >
+                <Share2 className="h-4 w-4" aria-hidden="true" />
+                Setup
               </button>
               <button
                 type="button"
