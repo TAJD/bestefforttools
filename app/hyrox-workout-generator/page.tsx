@@ -1,23 +1,34 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { Suspense, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { PageTitle } from '@/components/ui/page-title'
 import { HyroxTransitionModal } from '@/components/HyroxTransitionModal'
 import { HyroxGenericModal } from '@/components/HyroxGenericModal'
+import { HyroxWodModal } from '@/components/HyroxWodModal'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { ArrowRight, Zap, Settings } from 'lucide-react'
+import { ArrowRight, Zap, Settings, Dumbbell } from 'lucide-react'
+import { decodeWodSetup, hasWodSetupParams } from '@/lib/hyroxWodSetupLink'
 
-export default function WorkoutPage() {
+function HyroxWorkoutPageInner() {
+  const searchParams = useSearchParams()
+  const decodedWod = React.useMemo(() => {
+    const params = new URLSearchParams(searchParams?.toString() ?? '')
+    if (!hasWodSetupParams(params)) return null
+    return decodeWodSetup(params)
+  }, [searchParams])
+
   const [transitionModalOpen, setTransitionModalOpen] = useState(false)
   const [genericModalOpen, setGenericModalOpen] = useState(false)
+  const [wodModalOpen, setWodModalOpen] = useState(() => Boolean(decodedWod))
 
   return (
     <>
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
         <PageTitle title="HYROX Workout Generator" />
 
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <Card className="border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
             <CardHeader>
               <div className="flex items-center gap-2">
@@ -74,12 +85,39 @@ export default function WorkoutPage() {
               </Button>
             </CardContent>
           </Card>
+
+          <Card className="border-ink bg-surface-2 dark:border-ink dark:bg-ink-2">
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <Dumbbell className="h-6 w-6 text-ink dark:text-fg-muted" />
+                <CardTitle className="text-xl text-fg dark:text-fg">WOD Mode</CardTitle>
+              </div>
+              <CardDescription className="text-fg dark:text-fg-muted">
+                Pair 2–4 HYROX stations and pick a format — AMRAP, EMOM, 21-15-9, or intervals
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="mb-4 space-y-1 text-sm text-fg dark:text-fg-muted">
+                <li>• Format-driven, not race-time-driven</li>
+                <li>• AMRAP / EMOM / 21-15-9 / intervals</li>
+                <li>• Pick the stations you want to drill</li>
+                <li>• Perfect for discipline practice</li>
+              </ul>
+              <Button
+                onClick={() => setWodModalOpen(true)}
+                className="w-full bg-ink text-bone hover:bg-ink/90"
+              >
+                Create WOD
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </CardContent>
+          </Card>
         </div>
 
         <div className="text-center text-sm text-fg-muted">
           <p>
-            Choose your training style: specific transitions for race prep or custom combinations
-            for variety
+            Choose your training style: race transitions, custom combinations, or format-driven WODs
+            for discipline practice.
           </p>
         </div>
       </div>
@@ -90,6 +128,26 @@ export default function WorkoutPage() {
       />
 
       <HyroxGenericModal isOpen={genericModalOpen} onClose={() => setGenericModalOpen(false)} />
+
+      <HyroxWodModal
+        isOpen={wodModalOpen}
+        onClose={() => setWodModalOpen(false)}
+        initialFormat={decodedWod?.format}
+        initialExerciseIds={decodedWod?.exerciseIds}
+        initialDurationMinutes={decodedWod?.durationMinutes}
+        initialIntervalSeconds={decodedWod?.intervalSeconds}
+        initialWorkSeconds={decodedWod?.workSeconds}
+        initialRestSeconds={decodedWod?.restSeconds}
+        initialTotalRounds={decodedWod?.totalRounds}
+      />
     </>
+  )
+}
+
+export default function WorkoutPage() {
+  return (
+    <Suspense fallback={null}>
+      <HyroxWorkoutPageInner />
+    </Suspense>
   )
 }

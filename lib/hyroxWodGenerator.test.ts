@@ -1,0 +1,154 @@
+import { describe, it, expect } from 'vitest'
+import { generateHyroxWod } from './hyroxWodGenerator'
+import { WorkoutValidationError } from './hyroxWorkoutGenerator'
+import { HYROX_EXERCISES } from './hyroxExerciseData'
+import type { HyroxWod215, HyroxWodAmrap, HyroxWodEmom, HyroxWodIntervals } from '@/types/hyrox'
+
+const sample = (n: number) => HYROX_EXERCISES.slice(0, n)
+const seededRng = () => {
+  let seed = 1
+  return () => {
+    seed = (seed * 1664525 + 1013904223) % 2 ** 32
+    return seed / 2 ** 32
+  }
+}
+
+describe('generateHyroxWod', () => {
+  describe('amrap', () => {
+    it('produces a prescription per selected station', () => {
+      const wod = generateHyroxWod(
+        { format: 'amrap', exercises: sample(3), durationMinutes: 15 },
+        seededRng()
+      ) as HyroxWodAmrap
+
+      expect(wod.format).toBe('amrap')
+      expect(wod.durationMinutes).toBe(15)
+      expect(wod.prescriptions.length).toBe(3)
+      wod.prescriptions.forEach((p) => {
+        expect(p.amount).toBeGreaterThan(0)
+        expect(p.name.length).toBeGreaterThan(0)
+      })
+    })
+
+    it('rejects fewer than 2 stations', () => {
+      expect(() => generateHyroxWod({ format: 'amrap', exercises: sample(1) })).toThrow(
+        WorkoutValidationError
+      )
+    })
+
+    it('rejects more than 4 stations', () => {
+      expect(() => generateHyroxWod({ format: 'amrap', exercises: sample(5) })).toThrow(
+        WorkoutValidationError
+      )
+    })
+
+    it('rejects out-of-range duration', () => {
+      expect(() =>
+        generateHyroxWod({ format: 'amrap', exercises: sample(2), durationMinutes: 0 })
+      ).toThrow(WorkoutValidationError)
+      expect(() =>
+        generateHyroxWod({ format: 'amrap', exercises: sample(2), durationMinutes: 999 })
+      ).toThrow(WorkoutValidationError)
+    })
+  })
+
+  describe('emom', () => {
+    it('builds a rotation with caps respected', () => {
+      const wod = generateHyroxWod(
+        {
+          format: 'emom',
+          exercises: sample(3),
+          durationMinutes: 10,
+          intervalSeconds: 60,
+        },
+        seededRng()
+      ) as HyroxWodEmom
+
+      expect(wod.format).toBe('emom')
+      expect(wod.totalMinutes).toBe(10)
+      expect(wod.intervalSeconds).toBe(60)
+      expect(wod.rotation.length).toBe(3)
+      // No prescription should exceed the upperLimit * standardMeasure of its source.
+      wod.rotation.forEach((p) => {
+        const ex = HYROX_EXERCISES.find((e) => e.name === p.name)!
+        expect(p.amount).toBeLessThanOrEqual(ex.upperLimit * ex.standardMeasure)
+      })
+    })
+
+    it('rejects out-of-range interval', () => {
+      expect(() =>
+        generateHyroxWod({
+          format: 'emom',
+          exercises: sample(2),
+          durationMinutes: 10,
+          intervalSeconds: 5,
+        })
+      ).toThrow(WorkoutValidationError)
+    })
+  })
+
+  describe('21-15-9', () => {
+    it('emits three descending rounds', () => {
+      const wod = generateHyroxWod(
+        { format: '21-15-9', exercises: sample(2) },
+        seededRng()
+      ) as HyroxWod215
+
+      expect(wod.format).toBe('21-15-9')
+      expect(wod.rounds.map((r) => r.reps)).toEqual([21, 15, 9])
+      wod.rounds.forEach((r) => {
+        expect(r.prescriptions.length).toBe(2)
+        r.prescriptions.forEach((p) => expect(p.amount).toBeGreaterThan(0))
+      })
+      // Amount should descend across rounds for the same station.
+      const station0 = wod.rounds.map((r) => r.prescriptions[0].amount)
+      expect(station0[0]).toBeGreaterThanOrEqual(station0[1])
+      expect(station0[1]).toBeGreaterThanOrEqual(station0[2])
+    })
+
+    it('rejects more than 3 stations', () => {
+      expect(() => generateHyroxWod({ format: '21-15-9', exercises: sample(4) })).toThrow(
+        WorkoutValidationError
+      )
+    })
+  })
+
+  describe('intervals', () => {
+    it('generates a rotation with the requested timing', () => {
+      const wod = generateHyroxWod(
+        {
+          format: 'intervals',
+          exercises: sample(3),
+          workSeconds: 45,
+          restSeconds: 15,
+          totalRounds: 6,
+        },
+        seededRng()
+      ) as HyroxWodIntervals
+
+      expect(wod.format).toBe('intervals')
+      expect(wod.workSeconds).toBe(45)
+      expect(wod.restSeconds).toBe(15)
+      expect(wod.totalRounds).toBe(6)
+      expect(wod.rotation.length).toBe(3)
+    })
+
+    it('rejects out-of-range work seconds', () => {
+      expect(() =>
+        generateHyroxWod({
+          format: 'intervals',
+          exercises: sample(2),
+          workSeconds: 5,
+          restSeconds: 15,
+          totalRounds: 8,
+        })
+      ).toThrow(WorkoutValidationError)
+    })
+  })
+
+  it('rejects unknown format at runtime', () => {
+    expect(() =>
+      generateHyroxWod({ format: 'bogus' as unknown as 'amrap', exercises: sample(2) })
+    ).toThrow(WorkoutValidationError)
+  })
+})

@@ -142,6 +142,19 @@ import { Button, Card, Dialog, Input, Select } from '@/components/ui'
 
 Conventions: `cn()` from `@/lib/utils` for className merging; variants via `class-variance-authority`; most components use `React.forwardRef`.
 
+## Code Reuse (DRY)
+
+Apply the **rule of three**: extract shared logic when the same pattern appears in 3+ call sites, not on the first repeat. Two similar blocks is fine — three is a smell.
+
+When adding new code:
+
+- **Before writing**, search for nearby files solving the same problem (e.g. another modal, another route handler, another permalink encoder). If a near-duplicate exists, prefer extending or extracting over copying.
+- **Modal scaffolding** (Dialog shell, exercise-checkbox grid, loading skeleton) lives in dedicated wrappers — don't recreate it inline. If a wrapper is missing, file a bead rather than letting the duplication grow.
+- **API route error handling** follows a fixed shape: `WorkoutValidationError` → 400 `VALIDATION_ERROR`, `SyntaxError` → 400 `PARSE_ERROR`, fallback `console.error` + 500 `INTERNAL_ERROR`. Use the shared helper if one exists; if not and you're authoring the third copy, extract it.
+- **Setup-link encoders** (`lib/setupLink.ts`, `lib/hyroxWodSetupLink.ts`) share `URLSearchParams`-bounded-int idioms — reach for the shared util before reinventing it.
+
+When in doubt, leave a `TODO(dry):` comment at the duplication site and file a beads issue instead of premature extraction. **Don't** abstract speculatively for hypothetical future call sites.
+
 ## Gotchas
 
 - **ESLint 9 flat config**: lint script is `eslint .` (not `next lint`, which was removed in Next 16). Config lives in `eslint.config.mjs`.

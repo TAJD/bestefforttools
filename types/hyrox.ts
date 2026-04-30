@@ -69,3 +69,46 @@ export type HyroxWorkout = {
   restPeriodSeconds: number
   totalTimeWithRest: number
 }
+
+// ---------------- Hyrox WOD mode (discipline-practice generator) ---------------- //
+
+export type HyroxWodFormat = 'amrap' | 'emom' | '21-15-9' | 'intervals'
+
+export interface HyroxWodPrescription {
+  name: string
+  amount: number
+  unit: Unit
+}
+
+export interface HyroxWodAmrap {
+  format: 'amrap'
+  durationMinutes: number
+  prescriptions: HyroxWodPrescription[]
+}
+
+export interface HyroxWodEmom {
+  format: 'emom'
+  totalMinutes: number
+  intervalSeconds: number
+  rotation: HyroxWodPrescription[]
+}
+
+export interface HyroxWod215Round {
+  reps: number
+  prescriptions: HyroxWodPrescription[]
+}
+
+export interface HyroxWod215 {
+  format: '21-15-9'
+  rounds: HyroxWod215Round[]
+}
+
+export interface HyroxWodIntervals {
+  format: 'intervals'
+  workSeconds: number
+  restSeconds: number
+  totalRounds: number
+  rotation: HyroxWodPrescription[]
+}
+
+export type HyroxWodWorkout = HyroxWodAmrap | HyroxWodEmom | HyroxWod215 | HyroxWodIntervals
