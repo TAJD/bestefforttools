@@ -89,4 +89,55 @@ describe('encodeSetup / decodeSetup', () => {
     expect(hasSetupParams(new URLSearchParams('seed=abc123'))).toBe(false)
     expect(hasSetupParams(new URLSearchParams(''))).toBe(false)
   })
+
+  // Exhaustive round-trip across the discrete input space. Catches encoding
+  // drift and any accidental loss when type-conditional fields are added.
+  it('round-trips every focus × type × emomMode combination losslessly', () => {
+    const focuses: SetupInputs['focus'][] = ['total', 'upper', 'lower']
+    const types: SetupInputs['type'][] = ['couplet', 'triplet', 'totalreps', '21-15-9', 'emom']
+    const emomModes: SetupInputs['emomMode'][] = ['single', 'alternating', 'combo']
+    const equipmentSets: SetupInputs['equipment'][] = [
+      ['Body weight'],
+      ['Body weight', 'Bands'],
+      ['Dumbbell', 'Kettlebell', 'Barbell'],
+      ['Body weight', 'Dumbbell', 'Kettlebell', 'Bands', 'Roller', 'Medicine ball'], // home preset
+    ]
+    for (const focus of focuses) {
+      for (const type of types) {
+        for (const emomMode of emomModes) {
+          for (const equipment of equipmentSets) {
+            const inputs: SetupInputs = {
+              focus,
+              type,
+              targetTime: 20,
+              equipment,
+              emomMode,
+              emomInterval: 2,
+              emomTotal: 16,
+            }
+            const decoded = decodeSetup(new URLSearchParams(encodeSetup(inputs)))
+            expect(decoded.focus).toBe(focus)
+            expect(decoded.type).toBe(type)
+            expect(decoded.equipment?.sort()).toEqual([...equipment].sort())
+            // targetTime is intentionally omitted for fixed-rep types
+            if (type === '21-15-9' || type === 'emom') {
+              expect(decoded.targetTime).toBeUndefined()
+            } else {
+              expect(decoded.targetTime).toBe(20)
+            }
+            // EMOM-only fields are intentionally omitted for non-emom types
+            if (type === 'emom') {
+              expect(decoded.emomMode).toBe(emomMode)
+              expect(decoded.emomInterval).toBe(2)
+              expect(decoded.emomTotal).toBe(16)
+            } else {
+              expect(decoded.emomMode).toBeUndefined()
+              expect(decoded.emomInterval).toBeUndefined()
+              expect(decoded.emomTotal).toBeUndefined()
+            }
+          }
+        }
+      }
+    }
+  })
 })
