@@ -122,8 +122,8 @@ export function HomePageContent() {
         </div>
       </section>
 
-      {/* Marquee separator */}
-      <div className="overflow-hidden border-b-2 border-ink bg-lime py-2 dark:border-bone">
+      {/* Marquee — pinned to viewport bottom while scrolling */}
+      <div className="fixed inset-x-0 bottom-0 z-40 overflow-hidden border-t-2 border-ink bg-lime py-2 dark:border-bone">
         <div className="flex animate-[marquee_30s_linear_infinite] whitespace-nowrap font-mono text-xs font-bold uppercase tracking-widest text-ink">
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="mx-6 inline-flex items-center gap-6">
@@ -142,8 +142,8 @@ export function HomePageContent() {
         </div>
       </div>
 
-      {/* Content */}
-      <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-16">
+      {/* Content — pb-12 reserves space so the fixed marquee never hides content */}
+      <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 pb-20 sm:px-6 sm:py-16 sm:pb-24">
         <ContinueLastSession />
         <FadeInUp delay={0.1}>
           <QuickStartGuide />
