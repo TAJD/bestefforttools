@@ -28,6 +28,16 @@ const DEFAULT_INTERVAL_WORK = 40
 const DEFAULT_INTERVAL_REST = 20
 const DEFAULT_INTERVAL_ROUNDS = 8
 
+// AMRAP / 21-15-9 prescriptions are otherwise deterministic from the station
+// list, so regenerating felt static. Jitter the per-station multiplier from a
+// small discrete set to keep round volume varied without drifting too far from
+// the standard measure.
+const VOLUME_JITTER_STEPS = [0.7, 1.0, 1.3] as const
+
+function pickJitter(rng: () => number): number {
+  return VOLUME_JITTER_STEPS[Math.floor(rng() * VOLUME_JITTER_STEPS.length)]
+}
+
 function ensureExercises(exercises: HyroxExercise[], min: number, max: number): HyroxExercise[] {
   if (!exercises || exercises.length < min) {
     throw new WorkoutValidationError(`Need at least ${min} exercise${min === 1 ? '' : 's'}`)
@@ -66,7 +76,7 @@ function generateAmrap(
     throw new WorkoutValidationError('durationMinutes must be between 1 and 60')
   }
   const ordered = fisherYatesShuffle(exercises, rng)
-  const prescriptions = ordered.map((ex) => prescribeForRound(ex, 1))
+  const prescriptions = ordered.map((ex) => prescribeForRound(ex, pickJitter(rng)))
   return { format: 'amrap', durationMinutes, prescriptions }
 }
 
@@ -98,12 +108,14 @@ function generateEmom(
 function generate21_15_9(exercises: HyroxExercise[], rng: () => number): HyroxWod215 {
   ensureExercises(exercises, 2, 3)
   const ordered = fisherYatesShuffle(exercises, rng)
+  // Jitter once per station so descending volume across 21/15/9 is preserved.
+  const stationJitter = ordered.map(() => pickJitter(rng))
   const repBuckets = [21, 15, 9]
   const rounds: HyroxWod215Round[] = repBuckets.map((reps) => ({
     reps,
-    prescriptions: ordered.map((ex) => ({
+    prescriptions: ordered.map((ex, i) => ({
       name: ex.name,
-      amount: Math.max(1, Math.round((reps * ex.standardMeasure) / 10)),
+      amount: Math.max(1, Math.round((reps * ex.standardMeasure * stationJitter[i]) / 10)),
       unit: ex.unit,
     })),
   }))
