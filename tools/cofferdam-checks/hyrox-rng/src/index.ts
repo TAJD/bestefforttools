@@ -21,6 +21,11 @@ import {
   type MemberExpressionNode,
 } from '@cofferdam/check-sdk'
 
+// File paths cofferdam normalises to forward-slashes on every host (per
+// SourceFile.path). Match the same brace-pattern the FileScope above
+// declares — kept in sync deliberately.
+const IN_SCOPE = /\/lib\/(hyrox\w*|geneticAlgorithm)\.ts$/
+
 export default defineCheck({
   id: 'Refactor.HyroxRng',
   category: Category.Refactor,
@@ -37,6 +42,11 @@ export default defineCheck({
   },
   run(file, ctx) {
     if (!file.ast) return
+    // Workaround for cofferdam #20: FileScope.pathPattern is parsed
+    // but doesn't filter at run time, so the engine invokes this
+    // plugin on every TS file. Re-apply the scope ourselves until
+    // the engine fix lands.
+    if (!IN_SCOPE.test(file.path)) return
     for (const call of file.ast.findAll('CallExpression')) {
       if (!isMathRandomCallee(call.callee)) continue
       ctx.report({

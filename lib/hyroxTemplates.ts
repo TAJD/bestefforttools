@@ -37,6 +37,7 @@ export function saveTemplate(
 ): HyroxTransitionTemplate {
   const now = Date.now()
   const newTemplate: HyroxTransitionTemplate = {
+    // cofferdam-ignore: Refactor.HyroxRng: template ID minter — non-deterministic on purpose so concurrent saves can't collide via deterministic RNG
     id: `${now}-${Math.random().toString(36).slice(2, 8)}`,
     createdAt: now,
     ...template,
