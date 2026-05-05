@@ -17,6 +17,9 @@
     "typecheck": "tsc --noEmit",
     "seo": "npx tsx scripts/analyze-seo.ts",
     "seo:live": "npx tsx scripts/analyze-seo-live.ts",
+    "cofferdam": "cofferdam check --since=origin/main --quiet",
+    "cofferdam:full": "cofferdam check",
+    "cofferdam:doctor": "cofferdam doctor",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -73,6 +76,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@cofferdam/check-sdk": "^0.2.2",
     "@eslint/eslintrc": "^3",
     "@next/eslint-plugin-next": "^16.2.4",
     "@playwright/test": "^1.59.1",
@@ -85,6 +89,7 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.0.1",
     "axe-core": "^4.11.3",
+    "cofferdam": "^0.2.2",
     "esbuild": "^0.28.0",
     "eslint": "^9.39.4",
     "eslint-config-next": "16.0.7",
@@ -106,6 +111,9 @@
     "vitest-axe": "^0.1.0"
   },
   "pnpm": {
+    "onlyBuiltDependencies": [
+      "cofferdam"
+    ],
     "overrides": {
       "sucrase": "^3.35.1",
       "glob": "^10.5.0",

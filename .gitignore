@@ -70,3 +70,10 @@ playwright/.cache/
 
 # bv (beads viewer) local config and caches
 .bv/
+
+# cofferdam — keep the baseline tracked, ignore everything else (cache, etc.)
+.cofferdam/*
+!.cofferdam/baseline.json
+# Built plugin artifacts (sources are tracked)
+tools/cofferdam-checks/*/dist/
+tools/cofferdam-checks/*/node_modules/
