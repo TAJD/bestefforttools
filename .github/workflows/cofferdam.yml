@@ -1,0 +1,36 @@
+name: Cofferdam
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Pre-flight doctor
+        run: pnpm exec cofferdam doctor --robot
+
+      - name: Check (PR mode)
+        if: github.event_name == 'pull_request'
+        run: pnpm exec cofferdam check --since=origin/${{ github.base_ref }}
+
+      - name: Check (push mode)
+        if: github.event_name == 'push'
+        run: pnpm exec cofferdam check
