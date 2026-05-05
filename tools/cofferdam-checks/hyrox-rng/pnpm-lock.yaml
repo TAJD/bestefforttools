@@ -1,0 +1,34 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@cofferdam/check-sdk':
+        specifier: ^0.2.2
+        version: 0.2.2
+    devDependencies:
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+packages:
+
+  '@cofferdam/check-sdk@0.2.2':
+    resolution: {integrity: sha512-34Fq8fnZv9s+//FcBYS6nDYQ245EizGiU5PCpp8tQptXiQN7TqMeFJzEDb0rbA74MVjbp43Nz0/gq2H0jwFvjw==}
+    engines: {node: '>=16'}
+
+  typescript@5.9.3:
+    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
+snapshots:
+
+  '@cofferdam/check-sdk@0.2.2': {}
+
+  typescript@5.9.3: {}
