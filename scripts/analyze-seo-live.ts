@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+// cofferdam-ignore-file: Warning.NoConsoleLog: CLI tool — console.* is the intended user-facing output
 /**
  * Live Site SEO Analyzer
  *
