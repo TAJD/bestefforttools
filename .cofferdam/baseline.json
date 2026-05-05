@@ -1962,6 +1962,11 @@
       "rule_signature": "97bfbda21124f5ce4c62e13bab25988a74426cd4b4278f7b52e26b9e790b70b2"
     },
     {
+      "file": "lib/hyroxTemplates.ts",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "1503a9a1f513b0759a4b2b6d03dfe8310339fb8c6f5d5560e603d7fc227cdc73"
+    },
+    {
       "file": "lib/hyroxWodGenerator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
       "rule_signature": "ca0fddf07e767a80555e18d0d26b6989b1e46f5f6f8aed7c5113690dbbba693c"

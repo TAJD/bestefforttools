@@ -27,6 +27,13 @@ limit = 140
 [checks."Readability.MaxFunctionLength"]
 limit = 100
 
+# Next.js App Router exports the same names (metadata, GET, POST, …) in
+# every file by framework convention — each resolves by file path, not
+# import name, so these are not real collisions. Demote to info so they
+# don't appear as actionable signal.
+[checks."Design.DuplicateExportName"]
+severity = "info"
+
 # [checks."Design.MaxParameters"]
 # limit = 5
 # severity = "medium"
