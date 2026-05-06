@@ -135,46 +135,47 @@ export function replaceMovement(
   return { exercise: next, units }
 }
 
-export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
-  // Enforce minimum workout time of 4 minutes (240 seconds) for non-totalreps workouts
-  if (config.type !== 'totalreps' && config.targetTime < 240) {
-    config = { ...config, targetTime: 240 }
+/** Shared closure state threaded into per-type generator functions. */
+interface WorkoutCtx {
+  rng: () => number
+  favorites: Set<string>
+  overload: number
+  filterExercises: (exercises: Exercise[]) => Exercise[]
+  locks: (WorkoutMovement | undefined)[]
+  lockedNames: Set<string>
+  lockedCount: number
+  excludingLocked: (xs: Exercise[]) => Exercise[]
+}
+
+/**
+ * Splice locked movements into their original indices, filling the remaining
+ * slots with newly-generated movements in order.
+ */
+function spliceLockedIntoMovements(
+  numExercises: number,
+  locks: (WorkoutMovement | undefined)[],
+  newMovements: WorkoutMovement[]
+): WorkoutMovement[] {
+  const movements: WorkoutMovement[] = []
+  let nextNew = 0
+  for (let i = 0; i < numExercises; i++) {
+    const locked = locks[i]
+    if (locked) movements.push(locked)
+    else if (nextNew < newMovements.length) movements.push(newMovements[nextNew++])
   }
-  const rng = config.rng ?? Math.random
-  const favorites = new Set(config.favoriteNames ?? [])
-  const overload = config.overloadFactor ?? 0
-  const applyOverload = (units: number, ex: Exercise) => {
-    if (overload === 0) return units
-    if (ex.modality === 'time') return units
-    const max = ex.maxUnits ?? 25
-    const bumped = Math.round(units * (1 + overload))
-    return Math.min(max, bumped)
-  }
-  const selectUniqueExercises = (exercises: Exercise[], count: number) => {
-    const available = [...exercises]
-    const selected: Exercise[] = []
+  return movements
+}
 
-    while (selected.length < count && available.length > 0) {
-      const picked = pickWeighted(available, favorites, rng)
-      if (!picked) break
-      selected.push(picked)
-    }
-
-    return selected
-  }
-
-  // Filter using the centralized rules (equipment + focus + intensity + injuries + bans).
-  const filterExercises = (exercises: Exercise[]) => filterExercisesForConfig(config, exercises)
-
-  if (config.type === 'emom') {
-    return generateEmom(config, filterExercises, selectUniqueExercises)
-  }
-
-  // Pin/lock support: pre-fill any locked positions with their saved
-  // movement, exclude their exercises from the pool so re-rolls don't
-  // duplicate, and only generate the remaining slots. Honored for couplet/
-  // triplet and 21-15-9. Ignored for totalreps (rep redistribution would be
-  // tricky) and emom (schedule shape coupling).
+/**
+ * Resolve pin/lock data from the config for types that honor locks
+ * (21-15-9, couplet, triplet). Returns empty structures for totalreps and emom.
+ */
+function resolveLocks(config: WorkoutGenConfig): {
+  locks: (WorkoutMovement | undefined)[]
+  lockedNames: Set<string>
+  lockedCount: number
+  excludingLocked: (xs: Exercise[]) => Exercise[]
+} {
   const honorLocks =
     config.type === '21-15-9' || config.type === 'couplet' || config.type === 'triplet'
   const locks = honorLocks ? (config.lockedMovements ?? []) : []
@@ -183,96 +184,211 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   )
   const lockedCount = lockedNames.size
   const excludingLocked = (xs: Exercise[]) => xs.filter((ex) => !lockedNames.has(ex.name))
+  return { locks, lockedNames, lockedCount, excludingLocked }
+}
 
-  if (config.type === '21-15-9') {
-    const availableExercises = excludingLocked(
-      filterExercises(EXERCISES.filter((ex) => ex.modality === 'reps' && (ex.maxUnits ?? 20) >= 21))
+/**
+ * Iterative optimizer: tries round counts from 3 to maxRounds and adjusts
+ * per-rep counts to best match `targetTime`. Locked rows (by index) are
+ * never modified. Returns the (rounds, movements) pair that minimises
+ * |totalTime - targetTime|.
+ */
+function fitToTimeBudget(
+  movements: WorkoutMovement[],
+  locks: (WorkoutMovement | undefined)[],
+  targetTime: number
+): { rounds: number; movements: WorkoutMovement[] } {
+  const timePerRound = movements.reduce(
+    (total, m) => total + m.units * m.exercise.timePerStandardMeasure,
+    0
+  )
+  const minPossibleTimePerRound = movements.reduce(
+    (total, m) => total + (m.exercise.minUnits ?? 5) * m.exercise.timePerStandardMeasure,
+    0
+  )
+  const minPossibleTotalTime = minPossibleTimePerRound * 3
+
+  const maxRounds = Math.min(
+    25,
+    Math.max(15, Math.ceil(targetTime / (minPossibleTimePerRound * 0.5)))
+  )
+
+  let bestRounds = 3
+  let bestMovements = movements
+  let bestTimeDiff = Infinity
+
+  for (let tryRounds = 3; tryRounds <= maxRounds; tryRounds++) {
+    const targetTimePerRound = targetTime / tryRounds
+    if (targetTimePerRound < minPossibleTimePerRound * 0.8) continue
+
+    const scaleFactor = targetTimePerRound / timePerRound
+    const clampedScaleFactor = Math.max(0.3, Math.min(3.0, scaleFactor))
+
+    const adjusted = movements.map((m, i) => {
+      if (locks[i]) return m
+      return {
+        exercise: m.exercise,
+        units: Math.max(
+          m.exercise.minUnits ?? 5,
+          Math.min(m.exercise.maxUnits ?? 25, Math.round(m.units * clampedScaleFactor))
+        ),
+      }
+    })
+
+    const adjustedTimePerRound = adjusted.reduce(
+      (total, m) => total + m.units * m.exercise.timePerStandardMeasure,
+      0
     )
+    const timeDiff = Math.abs(adjustedTimePerRound * tryRounds - targetTime)
 
-    // Select 2-3 exercises for 21-15-9 format
-    const numExercises = Math.min(
-      Math.floor(rng() * 2) + 2, // 2-3 exercises
-      availableExercises.length + lockedCount
-    )
-
-    const newExercises = selectUniqueExercises(
-      availableExercises,
-      Math.max(0, numExercises - lockedCount)
-    )
-
-    const newMovements: WorkoutMovement[] = newExercises.map((exercise) => ({
-      exercise,
-      units: applyOverload(21, exercise), // Start with 21 reps per exercise (bumped if overload)
-    }))
-
-    // Splice locked movements into their original indices, fill remaining
-    // slots with newly-generated movements in order.
-    const movements: WorkoutMovement[] = []
-    let nextNew = 0
-    for (let i = 0; i < numExercises; i++) {
-      const locked = locks[i]
-      if (locked) movements.push(locked)
-      else if (nextNew < newMovements.length) movements.push(newMovements[nextNew++])
+    if (timeDiff < bestTimeDiff) {
+      bestTimeDiff = timeDiff
+      bestRounds = tryRounds
+      bestMovements = adjusted
     }
+  }
 
-    // Calculate estimated time for all three rounds (21, 15, 9)
-    const timePerRound21 = movements.reduce(
-      (total, movement) => total + 21 * movement.exercise.timePerStandardMeasure,
+  // Fallback: if no good solution and target is very short, use minimum reps
+  if (bestTimeDiff > targetTime * 0.5 && targetTime < minPossibleTotalTime) {
+    const fallbackRounds = Math.min(
+      maxRounds,
+      Math.ceil(minPossibleTotalTime / minPossibleTimePerRound)
+    )
+    const fallbackMovements = movements.map((m, i) => {
+      if (locks[i]) return m
+      return { exercise: m.exercise, units: m.exercise.minUnits ?? 5 }
+    })
+    const fallbackTimePerRound = fallbackMovements.reduce(
+      (total, m) => total + m.units * m.exercise.timePerStandardMeasure,
       0
     )
-    const timePerRound15 = movements.reduce(
-      (total, movement) => total + 15 * movement.exercise.timePerStandardMeasure,
-      0
-    )
-    const timePerRound9 = movements.reduce(
-      (total, movement) => total + 9 * movement.exercise.timePerStandardMeasure,
-      0
-    )
-
-    const estimatedTime = timePerRound21 + timePerRound15 + timePerRound9
-
-    return {
-      movements,
-      rounds: 3, // Always 3 rounds for 21-15-9
-      estimatedTime,
+    if (Math.abs(fallbackTimePerRound * fallbackRounds - targetTime) < bestTimeDiff) {
+      return { rounds: fallbackRounds, movements: fallbackMovements }
     }
   }
 
-  if (config.type === 'totalreps') {
-    const availableExercises = filterExercises(
-      EXERCISES.filter((ex) => ex.modality === 'reps' || ex.modality === 'calories')
-    )
+  return { rounds: bestRounds, movements: bestMovements }
+}
 
-    const numExercises = Math.min(
-      Math.floor(rng() * 3) + 3, // 3-5 exercises
-      availableExercises.length // but no more than available
-    )
+/** Apply progressive overload to a rep count, clamped to the exercise's maxUnits. */
+function applyOverload(units: number, ex: Exercise, overload: number): number {
+  if (overload === 0) return units
+  if (ex.modality === 'time') return units
+  const max = ex.maxUnits ?? 25
+  const bumped = Math.round(units * (1 + overload))
+  return Math.min(max, bumped)
+}
 
-    const selectedExercises = selectUniqueExercises(availableExercises, numExercises)
-
-    // For totalreps, targetTime is actually the total rep count, not time
-    const totalRepsTarget = config.targetTime
-    const baseRepsPerExercise = Math.floor(totalRepsTarget / selectedExercises.length)
-    const remainingReps = totalRepsTarget % selectedExercises.length
-
-    const movements: WorkoutMovement[] = selectedExercises.map((exercise, index) => ({
-      exercise,
-      // Add an extra rep to early exercises if there are remaining reps
-      units: applyOverload(baseRepsPerExercise + (index < remainingReps ? 1 : 0), exercise),
-    }))
-
-    // Calculate estimated time
-    const estimatedTime = movements.reduce(
-      (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
-      0
-    )
-
-    return {
-      movements,
-      rounds: 1, // Single round for total reps
-      estimatedTime,
-    }
+/** Pick `count` exercises without replacement, honoring favorites (2× weight). */
+function selectUniqueExercises(
+  exercises: Exercise[],
+  count: number,
+  favorites: Set<string>,
+  rng: () => number
+): Exercise[] {
+  const available = [...exercises]
+  const selected: Exercise[] = []
+  while (selected.length < count && available.length > 0) {
+    const picked = pickWeighted(available, favorites, rng)
+    if (!picked) break
+    selected.push(picked)
   }
+  return selected
+}
+
+function generateTwentyOneFifteenNine(
+  _config: WorkoutGenConfig,
+  ctx: WorkoutCtx
+): GeneratedWorkout {
+  const { rng, favorites, overload, filterExercises, locks, lockedCount, excludingLocked } = ctx
+
+  const availableExercises = excludingLocked(
+    filterExercises(EXERCISES.filter((ex) => ex.modality === 'reps' && (ex.maxUnits ?? 20) >= 21))
+  )
+
+  // Select 2-3 exercises for 21-15-9 format
+  const numExercises = Math.min(
+    Math.floor(rng() * 2) + 2, // 2-3 exercises
+    availableExercises.length + lockedCount
+  )
+
+  const newExercises = selectUniqueExercises(
+    availableExercises,
+    Math.max(0, numExercises - lockedCount),
+    favorites,
+    rng
+  )
+
+  const newMovements: WorkoutMovement[] = newExercises.map((exercise) => ({
+    exercise,
+    units: applyOverload(21, exercise, overload), // Start with 21 reps per exercise (bumped if overload)
+  }))
+
+  const movements = spliceLockedIntoMovements(numExercises, locks, newMovements)
+
+  // Calculate estimated time for all three rounds (21, 15, 9)
+  const timePerRound21 = movements.reduce(
+    (total, movement) => total + 21 * movement.exercise.timePerStandardMeasure,
+    0
+  )
+  const timePerRound15 = movements.reduce(
+    (total, movement) => total + 15 * movement.exercise.timePerStandardMeasure,
+    0
+  )
+  const timePerRound9 = movements.reduce(
+    (total, movement) => total + 9 * movement.exercise.timePerStandardMeasure,
+    0
+  )
+
+  const estimatedTime = timePerRound21 + timePerRound15 + timePerRound9
+
+  return {
+    movements,
+    rounds: 3, // Always 3 rounds for 21-15-9
+    estimatedTime,
+  }
+}
+
+function generateTotalReps(config: WorkoutGenConfig, ctx: WorkoutCtx): GeneratedWorkout {
+  const { rng, favorites, overload, filterExercises } = ctx
+
+  const availableExercises = filterExercises(
+    EXERCISES.filter((ex) => ex.modality === 'reps' || ex.modality === 'calories')
+  )
+
+  const numExercises = Math.min(
+    Math.floor(rng() * 3) + 3, // 3-5 exercises
+    availableExercises.length // but no more than available
+  )
+
+  const selectedExercises = selectUniqueExercises(availableExercises, numExercises, favorites, rng)
+
+  // For totalreps, targetTime is actually the total rep count, not time
+  const totalRepsTarget = config.targetTime
+  const baseRepsPerExercise = Math.floor(totalRepsTarget / selectedExercises.length)
+  const remainingReps = totalRepsTarget % selectedExercises.length
+
+  const movements: WorkoutMovement[] = selectedExercises.map((exercise, index) => ({
+    exercise,
+    // Add an extra rep to early exercises if there are remaining reps
+    units: applyOverload(baseRepsPerExercise + (index < remainingReps ? 1 : 0), exercise, overload),
+  }))
+
+  // Calculate estimated time
+  const estimatedTime = movements.reduce(
+    (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
+    0
+  )
+
+  return {
+    movements,
+    rounds: 1, // Single round for total reps
+    estimatedTime,
+  }
+}
+
+function generateCoupletOrTriplet(config: WorkoutGenConfig, ctx: WorkoutCtx): GeneratedWorkout {
+  const { rng, favorites, overload, filterExercises, locks, lockedCount, excludingLocked } = ctx
 
   // For couplet/triplet workouts - targetTime is in seconds
   const availableExercises = excludingLocked(filterExercises(EXERCISES))
@@ -286,7 +402,9 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   const numExercises = config.type === 'couplet' ? 2 : 3
   const newExercises = selectUniqueExercises(
     availableExercises,
-    Math.min(Math.max(0, numExercises - lockedCount), availableExercises.length)
+    Math.min(Math.max(0, numExercises - lockedCount), availableExercises.length),
+    favorites,
+    rng
   )
 
   // Build random-units movements for the unlocked slots; insert locks at
@@ -297,124 +415,20 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
       Math.floor(
         rng() * ((exercise.maxUnits ?? 20) - (exercise.minUnits ?? 5)) + (exercise.minUnits ?? 5)
       ),
-      exercise
+      exercise,
+      overload
     ),
   }))
-  let movements: WorkoutMovement[] = []
-  {
-    let nextNew = 0
-    for (let i = 0; i < numExercises; i++) {
-      const locked = locks[i]
-      if (locked) movements.push(locked)
-      else if (nextNew < newMovements.length) movements.push(newMovements[nextNew++])
-    }
-  }
+  let movements: WorkoutMovement[] = spliceLockedIntoMovements(numExercises, locks, newMovements)
 
-  // Calculate initial time per round
-  let timePerRound = movements.reduce(
-    (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
-    0
-  )
-
-  // Calculate minimum possible time based on exercise constraints
-  const minPossibleTimePerRound = movements.reduce(
-    (total, movement) =>
-      total + (movement.exercise.minUnits ?? 5) * movement.exercise.timePerStandardMeasure,
-    0
-  )
-  const minPossibleTotalTime = minPossibleTimePerRound * 3 // minimum 3 rounds
-
-  // Iterative optimization to hit target time
-  let bestRounds = 3
-  let bestMovements = movements
-  let bestTimeDiff = Infinity
-
-  // Determine round range based on target time and constraints
-  const maxRounds = Math.min(
-    25,
-    Math.max(15, Math.ceil(config.targetTime / (minPossibleTimePerRound * 0.5)))
-  )
-
-  // Try different round counts and rep adjustments
-  for (let tryRounds = 3; tryRounds <= maxRounds; tryRounds++) {
-    const targetTimePerRound = config.targetTime / tryRounds
-
-    // Skip if target time per round is impossible given minimum constraints
-    if (targetTimePerRound < minPossibleTimePerRound * 0.8) {
-      continue
-    }
-
-    const scaleFactor = targetTimePerRound / timePerRound
-
-    // Prevent extreme scale factors that lead to poor results
-    const clampedScaleFactor = Math.max(0.3, Math.min(3.0, scaleFactor))
-
-    // Adjust reps to fit this round count — but never touch locked rows.
-    // Their units are part of what the user pinned.
-    const adjustedMovements = movements.map((movement, i) => {
-      if (locks[i]) return movement
-      return {
-        exercise: movement.exercise,
-        units: Math.max(
-          movement.exercise.minUnits ?? 5,
-          Math.min(
-            movement.exercise.maxUnits ?? 25,
-            Math.round(movement.units * clampedScaleFactor)
-          )
-        ),
-      }
-    })
-
-    // Calculate time for this configuration
-    const adjustedTimePerRound = adjustedMovements.reduce(
-      (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
-      0
-    )
-
-    const totalTime = adjustedTimePerRound * tryRounds
-    const timeDiff = Math.abs(totalTime - config.targetTime)
-
-    // Keep the best configuration
-    if (timeDiff < bestTimeDiff) {
-      bestTimeDiff = timeDiff
-      bestRounds = tryRounds
-      bestMovements = adjustedMovements
-    }
-  }
-
-  // If no good solution found and target is very short, try with maximum rounds and minimum reps
-  if (bestTimeDiff > config.targetTime * 0.5 && config.targetTime < minPossibleTotalTime) {
-    const fallbackRounds = Math.min(
-      maxRounds,
-      Math.ceil(minPossibleTotalTime / minPossibleTimePerRound)
-    )
-    const fallbackMovements = movements.map((movement, i) => {
-      if (locks[i]) return movement
-      return {
-        exercise: movement.exercise,
-        units: movement.exercise.minUnits ?? 5,
-      }
-    })
-
-    const fallbackTimePerRound = fallbackMovements.reduce(
-      (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
-      0
-    )
-    const fallbackTotalTime = fallbackTimePerRound * fallbackRounds
-    const fallbackTimeDiff = Math.abs(fallbackTotalTime - config.targetTime)
-
-    if (fallbackTimeDiff < bestTimeDiff) {
-      bestRounds = fallbackRounds
-      bestMovements = fallbackMovements
-    }
-  }
-
-  // Use the best configuration found
-  movements = bestMovements
-  let rounds = bestRounds
+  // Iterative optimization: scale reps across candidate round counts to best
+  // match targetTime while honoring locked rows.
+  const best = fitToTimeBudget(movements, locks, config.targetTime)
+  movements = best.movements
+  let rounds = best.rounds
 
   // Calculate final time
-  timePerRound = movements.reduce(
+  const timePerRound = movements.reduce(
     (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
     0
   )
@@ -433,6 +447,52 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     rounds,
     estimatedTime,
   }
+}
+
+export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
+  // Enforce minimum workout time of 4 minutes (240 seconds) for non-totalreps workouts
+  if (config.type !== 'totalreps' && config.targetTime < 240) {
+    config = { ...config, targetTime: 240 }
+  }
+  const rng = config.rng ?? Math.random
+  const favorites = new Set(config.favoriteNames ?? [])
+  const overload = config.overloadFactor ?? 0
+
+  // Filter using the centralized rules (equipment + focus + intensity + injuries + bans).
+  const filterExercises = (exercises: Exercise[]) => filterExercisesForConfig(config, exercises)
+
+  if (config.type === 'emom') {
+    return generateEmom(config, filterExercises, (exercises, count) =>
+      selectUniqueExercises(exercises, count, favorites, rng)
+    )
+  }
+
+  // Pin/lock support: pre-fill any locked positions with their saved
+  // movement, exclude their exercises from the pool so re-rolls don't
+  // duplicate, and only generate the remaining slots. Honored for couplet/
+  // triplet and 21-15-9. Ignored for totalreps and emom.
+  const { locks, lockedNames, lockedCount, excludingLocked } = resolveLocks(config)
+
+  const ctx: WorkoutCtx = {
+    rng,
+    favorites,
+    overload,
+    filterExercises,
+    locks,
+    lockedNames,
+    lockedCount,
+    excludingLocked,
+  }
+
+  if (config.type === '21-15-9') {
+    return generateTwentyOneFifteenNine(config, ctx)
+  }
+
+  if (config.type === 'totalreps') {
+    return generateTotalReps(config, ctx)
+  }
+
+  return generateCoupletOrTriplet(config, ctx)
 }
 
 /**
