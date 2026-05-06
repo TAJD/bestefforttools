@@ -1185,15 +1185,18 @@ function checkBrokenInternalLinks(content: string): SEOCheckResult {
 // Schema/Structured Data Check Functions
 // ============================================================================
 
-function checkBlogPostingSchema(
-  title: string,
-  description: string,
-  date: string,
-  author: string,
-  category: string,
-  tags: string[],
+interface CheckBlogPostingSchemaOptions {
+  title: string
+  description: string
+  date: string
+  author: string
+  category: string
+  tags: string[]
   image?: string
-): SEOCheckResult {
+}
+
+function checkBlogPostingSchema(opts: CheckBlogPostingSchemaOptions): SEOCheckResult {
+  const { title, description, date, author, category, tags, image } = opts
   const missingFields: string[] = []
 
   if (!title) missingFields.push('headline')
@@ -1971,15 +1974,15 @@ export function analyzeBlogPost(post: BlogPostData): SEOAnalysisReport {
     checkTwitterCardReadiness(post.title, post.description, post.image),
 
     // Schema/Structured Data checks
-    checkBlogPostingSchema(
-      post.title,
-      post.description,
-      post.date,
-      post.author,
-      post.category,
-      post.tags,
-      post.image
-    ),
+    checkBlogPostingSchema({
+      title: post.title,
+      description: post.description,
+      date: post.date,
+      author: post.author,
+      category: post.category,
+      tags: post.tags,
+      image: post.image,
+    }),
     checkBreadcrumbSchema(post.category),
     checkFAQSchema(post.content, post.faqs),
     checkHowToSchema(post.content, post.howTo),
