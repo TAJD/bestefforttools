@@ -130,12 +130,12 @@ export function getPostBySlug(slug: string): BlogPost | null {
 
     return {
       slug,
-      title: data.title || '',
-      description: data.description || '',
+      title: data.title ?? '',
+      description: data.description ?? '',
       date: data.date || new Date().toISOString(),
-      author: data.author || 'Iron Volume',
-      category: data.category || 'Fitness',
-      tags: data.tags || [],
+      author: data.author ?? 'Iron Volume',
+      category: data.category ?? 'Fitness',
+      tags: data.tags ?? [],
       // Defaults to the per-post dynamic OG card from app/blog/[slug]/opengraph-image.tsx,
       // so BlogPosting JSON-LD, OpenGraph, and Twitter cards always have a branded image
       // without requiring authored hero art per post.

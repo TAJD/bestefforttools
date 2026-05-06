@@ -43,7 +43,7 @@ describe('hyroxWorkoutGenerator', () => {
       const workout = generateHyroxGenericWorkout(validTimeBox, 3, HYROX_EXERCISES, false)
 
       // Check that totalTimeRound has at most 1 decimal place
-      const decimalPlaces = (workout.totalTimeRound.toString().split('.')[1] || '').length
+      const decimalPlaces = (workout.totalTimeRound.toString().split('.')[1] ?? '').length
       expect(decimalPlaces).toBeLessThanOrEqual(1)
     })
 

@@ -2060,12 +2060,12 @@ export function loadBlogPost(slug: string): BlogPostData | null {
 
   return {
     slug,
-    title: data.title || '',
-    description: data.description || '',
-    date: data.date || '',
-    author: data.author || 'Iron Volume',
-    category: data.category || '',
-    tags: data.tags || [],
+    title: data.title ?? '',
+    description: data.description ?? '',
+    date: data.date ?? '',
+    author: data.author ?? 'Iron Volume',
+    category: data.category ?? '',
+    tags: data.tags ?? [],
     // Mirror the runtime default in lib/blog.ts: every post has a per-post
     // dynamic OG card (app/blog/[slug]/opengraph-image.tsx) so featured-image,
     // OpenGraph, Twitter, and BlogPosting Schema checks all see a valid asset
@@ -2118,8 +2118,8 @@ function getAllPostsMetadata(): Array<{
 
     return {
       slug,
-      title: data.title || '',
-      description: data.description || '',
+      title: data.title ?? '',
+      description: data.description ?? '',
     }
   })
 }

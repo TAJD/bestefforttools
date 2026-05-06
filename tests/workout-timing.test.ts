@@ -205,8 +205,8 @@ describe('Workout Generation Timing Logic', () => {
         expect(workout.rounds).toBeLessThanOrEqual(20)
 
         workout.movements.forEach((movement) => {
-          expect(movement.units).toBeGreaterThanOrEqual(movement.exercise.minUnits || 5)
-          expect(movement.units).toBeLessThanOrEqual(movement.exercise.maxUnits || 25)
+          expect(movement.units).toBeGreaterThanOrEqual(movement.exercise.minUnits ?? 5)
+          expect(movement.units).toBeLessThanOrEqual(movement.exercise.maxUnits ?? 25)
         })
       }
     })
@@ -259,8 +259,8 @@ describe('Workout Generation Timing Logic', () => {
       const workout = generateWorkout(config)
 
       workout.movements.forEach((movement) => {
-        const minUnits = movement.exercise.minUnits || 5
-        const maxUnits = movement.exercise.maxUnits || 25
+        const minUnits = movement.exercise.minUnits ?? 5
+        const maxUnits = movement.exercise.maxUnits ?? 25
 
         expect(movement.units).toBeGreaterThanOrEqual(minUnits)
         expect(movement.units).toBeLessThanOrEqual(maxUnits)
@@ -365,8 +365,8 @@ describe('Workout Generation Timing Logic', () => {
 
         // Verify constraints are respected
         workout.movements.forEach((movement) => {
-          expect(movement.units).toBeGreaterThanOrEqual(movement.exercise.minUnits || 5)
-          expect(movement.units).toBeLessThanOrEqual(movement.exercise.maxUnits || 25)
+          expect(movement.units).toBeGreaterThanOrEqual(movement.exercise.minUnits ?? 5)
+          expect(movement.units).toBeLessThanOrEqual(movement.exercise.maxUnits ?? 25)
         })
       }
     })

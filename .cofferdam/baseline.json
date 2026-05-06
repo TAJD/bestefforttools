@@ -554,12 +554,7 @@
     {
       "file": "components/Feedback.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "56a4ec992d166d032f0937ae721b31d6b092ba784884c19f0366d825150ab6c4"
-    },
-    {
-      "file": "components/Feedback.tsx",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "a1af582e3bbea17741f094a92db6cc77b49c94fb6e58567b3294e5e417a076d6"
+      "rule_signature": "a0768e9f339f86fb0bca4486da184452431293a5591067b0607c07b2dac332ed"
     },
     {
       "file": "components/Footer.tsx",
@@ -749,17 +744,12 @@
     {
       "file": "components/HyroxWodModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "dd85547a8b3274909dce7abe0a282b71abfeba0bb44736555fff3a5861a37f45"
+      "rule_signature": "ed7c58f9cdb7e911e7a0fbf5057da6339a3a2f50da1ba296115f6181ceda5718"
     },
     {
       "file": "components/HyroxWodModal.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "c819668022f230e7b62d780b1046fe3a0f8002b12c0fea761ec46248aedb930d"
-    },
-    {
-      "file": "components/HyroxWodModal.tsx",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "268650d81d00ab6d177bcb4cd3abb6b6713c1fba91f52d048a6815c59ea9a0e5"
+      "rule_signature": "fb9dec98263bbadd0e4830a855ed3d004a24b927af742d2c0f857a1f3c194783"
     },
     {
       "file": "components/HyroxWorkoutGenerator.tsx",
@@ -794,7 +784,17 @@
     {
       "file": "components/InteractiveTutorial.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "77096846281a18473c6baf3a35e3127dd748671f20ee738f713465cf2a04fe69"
+      "rule_signature": "aaddfc6fe7e488c7082121d0ee45436738ab7ec4fe915d45980c86a8833b4ab1"
+    },
+    {
+      "file": "components/InteractiveTutorial.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "34b0e5ad9b93412834f6a2990ccd673bb04e6dc6fd76a0f7fa537d0ca033a133"
+    },
+    {
+      "file": "components/InteractiveTutorial.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "4bdf1c1ac1d02559da045e5e61c7eb4a5dc3919efdc3c4448a852689f619c667"
     },
     {
       "file": "components/InteractiveTutorial.tsx",
@@ -805,16 +805,6 @@
       "file": "components/InteractiveTutorial.tsx",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "b104f2ff9081e297b14edf1c9d5f48ae6ba4d7b78b5b047c66c4f29aaa7aa1e9"
-    },
-    {
-      "file": "components/InteractiveTutorial.tsx",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "d6e58ee2fee29fdc5b635d94adbe813d8007bafe1afe351674952e9c926235ef"
-    },
-    {
-      "file": "components/InteractiveTutorial.tsx",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "eeba64b176e9e652d33c9922b6b7a6dcb65e21ee39c2d27ef282e50ff2056448"
     },
     {
       "file": "components/InteractiveTutorial.tsx",
@@ -1814,37 +1804,12 @@
     {
       "file": "lib/blog.ts",
       "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "5d508030cea7ac2ca9d95b22a48a35468866d13fe4f5d8380244521b1cdb3506"
+      "rule_signature": "df5ba1082867dba7d0e802fc474f01586b25ad939e9e8de138269e1545916d01"
     },
     {
       "file": "lib/blog.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "5d508030cea7ac2ca9d95b22a48a35468866d13fe4f5d8380244521b1cdb3506"
-    },
-    {
-      "file": "lib/blog.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "1601c167f4390eb4efbd12d5c64e9d57a910c0d72806d6b634556e01a1ddd534"
-    },
-    {
-      "file": "lib/blog.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "a75bce3e3a58df4bcf88a1160e6e036240e9ef29532a9a516f78a3a04d29ccce"
-    },
-    {
-      "file": "lib/blog.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "aad1e2bfa4a721c01c7e53c5f09ceed2c087cf6def630a44e73d3bac6edd0726"
-    },
-    {
-      "file": "lib/blog.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "f45b9fa7f8acb1812a1449f74e1a6e4fe30b02af9862224fe3f197ca74a878b1"
-    },
-    {
-      "file": "lib/blog.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "f4a248ac0dcc90b2c11d29f6aef3c252d76fceed2aa5782c79cf4b77d1fae50e"
+      "rule_signature": "df5ba1082867dba7d0e802fc474f01586b25ad939e9e8de138269e1545916d01"
     },
     {
       "file": "lib/blog.ts",
@@ -2054,22 +2019,17 @@
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "89454480bf218313a8efd5bf69f343dfea27bc95ad58a37882a704982a700909"
+      "rule_signature": "5ec51e47d6b9e61c00d8cd21d7421aa7b3be9a08cb5ea9f0c0c9539d9bd8b0e7"
     },
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "eff5bfed8d6a3d3b3e84a5446405bceb6977160d45941c770a95cadc72bca0a3"
+      "rule_signature": "8bd1778adc2d7ce7fc338c7bf959ba77c3edeed33e34f0be20b98f51d5bade41"
     },
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",
       "check_id": "Refactor.DuplicateBlock",
       "rule_signature": "f25b807ed2a6684c2bdc10e9837f7495ef3bc20f77ab38d63c4712c56897fc0c"
-    },
-    {
-      "file": "lib/hyroxWorkoutGenerator.test.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "8a32a59e65680e6e0823cd15cdb3a435b87ee458302cf3510766bb31c5a645e9"
     },
     {
       "file": "lib/hyroxWorkoutGenerator.ts",
@@ -2224,7 +2184,7 @@
     {
       "file": "lib/seoAnalyzer.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "7644047d90429706c1cbe4c58d0ad9ab2122de4efafea38e897259dfdb531c38"
+      "rule_signature": "69f6e4be8367c1f0f0e759bfa52e6150f543faa87955430df3969e1dca16a2d2"
     },
     {
       "file": "lib/seoAnalyzer.ts",
@@ -2235,46 +2195,6 @@
       "file": "lib/seoAnalyzer.ts",
       "check_id": "Refactor.DuplicateBlock",
       "rule_signature": "ab51ff5512d07ae760e7a8fcf2ffdd430c39092ce9dbbd181ec80b2ded8c6c0b"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "1601c167f4390eb4efbd12d5c64e9d57a910c0d72806d6b634556e01a1ddd534"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "66a0e2e4adeb2e16fce3bec6bbe92738e0d6d9b07a0920ab0ea438949477cc11"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "a75bce3e3a58df4bcf88a1160e6e036240e9ef29532a9a516f78a3a04d29ccce"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "a75bce3e3a58df4bcf88a1160e6e036240e9ef29532a9a516f78a3a04d29ccce"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "aad1e2bfa4a721c01c7e53c5f09ceed2c087cf6def630a44e73d3bac6edd0726"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "aad1e2bfa4a721c01c7e53c5f09ceed2c087cf6def630a44e73d3bac6edd0726"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "f20f4f47198905db299150c7bc77440e95850d707a039c3371b03f63f8ed5401"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "f45b9fa7f8acb1812a1449f74e1a6e4fe30b02af9862224fe3f197ca74a878b1"
     },
     {
       "file": "lib/seoAnalyzer.ts",
@@ -2549,12 +2469,12 @@
     {
       "file": "lib/workoutGenerator.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "15396b1012f2d742eacf197f50bc4f6393e9dd8de00a3861e8e055c27c7e89ec"
+      "rule_signature": "97d7b9cd8c98835c962570c8185b289c4ee20cad7326b5b073ab9f356a667aae"
     },
     {
       "file": "lib/workoutGenerator.ts",
       "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "671b9c1edb8e52ca72d54ebce448859cd8807de9eae1f4839b9847111547c87f"
+      "rule_signature": "e9a2d76d82914be460ce6c046d511da93971ac83fa3cba8dc6ee088e284a312e"
     },
     {
       "file": "lib/workoutGenerator.ts",
@@ -2569,47 +2489,7 @@
     {
       "file": "lib/workoutGenerator.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "671b9c1edb8e52ca72d54ebce448859cd8807de9eae1f4839b9847111547c87f"
-    },
-    {
-      "file": "lib/workoutGenerator.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "3b2a5a2d4e2f0023c99fd849191d596996db700373c7e80f78662dc889f6df3f"
-    },
-    {
-      "file": "lib/workoutGenerator.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "3b2a5a2d4e2f0023c99fd849191d596996db700373c7e80f78662dc889f6df3f"
-    },
-    {
-      "file": "lib/workoutGenerator.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "3b2a5a2d4e2f0023c99fd849191d596996db700373c7e80f78662dc889f6df3f"
-    },
-    {
-      "file": "lib/workoutGenerator.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "5db7dd4514e8b00363356f953c6f78d5ab1b233f94c1f59b453b6aa911e24c29"
-    },
-    {
-      "file": "lib/workoutGenerator.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "62a62942e33b6bd8d45d79f46743cc8f88e1f6bbc71123a639c3feec1e8f6799"
-    },
-    {
-      "file": "lib/workoutGenerator.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "62a62942e33b6bd8d45d79f46743cc8f88e1f6bbc71123a639c3feec1e8f6799"
-    },
-    {
-      "file": "lib/workoutGenerator.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "a54b1128688119a11d22bf2b974b19957f3fa32602fae5dca52b990a711364b9"
-    },
-    {
-      "file": "lib/workoutGenerator.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "e4ef61280513cd5e9e9636a2d3b75971157891a8f2708518a8e3404e816da040"
+      "rule_signature": "e9a2d76d82914be460ce6c046d511da93971ac83fa3cba8dc6ee088e284a312e"
     },
     {
       "file": "lib/workoutGenerator.ts",
@@ -2764,22 +2644,12 @@
     {
       "file": "tests/21-15-9-workout.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "50f43a2dba7273b1468443aea69bce986df7a75874c6df9460ffa4ef036c5bf1"
+      "rule_signature": "eb0653dc0afd53f35429a4ff59c05eb62f2e1e6513a28f4074069237d3a1d100"
     },
     {
       "file": "tests/21-15-9-workout.test.ts",
       "check_id": "Refactor.DuplicateBlock",
       "rule_signature": "3f18560bd04af22835253e0c882968b2163cdc6129996cd0c7b154322813308f"
-    },
-    {
-      "file": "tests/21-15-9-workout.test.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "5db7dd4514e8b00363356f953c6f78d5ab1b233f94c1f59b453b6aa911e24c29"
-    },
-    {
-      "file": "tests/21-15-9-workout.test.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "762f8995c63df6e5e82ef5afe9e0226ddcf70fc18d2bbca9535a9ad805953d70"
     },
     {
       "file": "tests/HelpTooltip.test.tsx",
@@ -2859,42 +2729,12 @@
     {
       "file": "tests/workout-timing.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "26396ffabb4d7ee5de781759a8cc46a6cb99262ab6b43a951b553aed7a7c894e"
+      "rule_signature": "14cd5ec2cbf45b65ca86ff91643dcdbfebd1158485e86245227d86f5abb39f97"
     },
     {
       "file": "tests/workout-timing.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "ae84e6e6d3f0d445a7ddd25c89e752fa22e18eefcb22a7c8c5ff8cd95a51c809"
-    },
-    {
-      "file": "tests/workout-timing.test.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "3b2a5a2d4e2f0023c99fd849191d596996db700373c7e80f78662dc889f6df3f"
-    },
-    {
-      "file": "tests/workout-timing.test.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "3b2a5a2d4e2f0023c99fd849191d596996db700373c7e80f78662dc889f6df3f"
-    },
-    {
-      "file": "tests/workout-timing.test.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "3b2a5a2d4e2f0023c99fd849191d596996db700373c7e80f78662dc889f6df3f"
-    },
-    {
-      "file": "tests/workout-timing.test.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "e4ef61280513cd5e9e9636a2d3b75971157891a8f2708518a8e3404e816da040"
-    },
-    {
-      "file": "tests/workout-timing.test.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "e4ef61280513cd5e9e9636a2d3b75971157891a8f2708518a8e3404e816da040"
-    },
-    {
-      "file": "tests/workout-timing.test.ts",
-      "check_id": "Refactor.PreferNullishCoalescing",
-      "rule_signature": "e4ef61280513cd5e9e9636a2d3b75971157891a8f2708518a8e3404e816da040"
+      "rule_signature": "8403689818b8ab397479cd4b01083f2120d961493b8c6ea33df95ecdaf3e49a9"
     },
     {
       "file": "tests/workoutHistory.test.ts",

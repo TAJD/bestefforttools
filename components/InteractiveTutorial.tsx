@@ -162,9 +162,11 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
 
               <Button type="button" onClick={handleNext} className="bg-ink text-bone hover:bg-ink">
                 {isLastStep ? (
+                  // cofferdam-ignore: Refactor.PreferNullishCoalescing: button label fallback — empty-string action would render an empty button
                   currentStepData.action || 'Finish'
                 ) : (
                   <>
+                    {/* cofferdam-ignore: Refactor.PreferNullishCoalescing: button label fallback — empty-string action would render an empty button */}
                     {currentStepData.action || 'Next'}
                     <ChevronRight className="ml-1 h-4 w-4" />
                   </>

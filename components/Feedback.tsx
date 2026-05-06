@@ -61,6 +61,7 @@ export function Feedback() {
       const result = await response.json()
 
       if (!response.ok) {
+        // cofferdam-ignore: Refactor.PreferNullishCoalescing: API may return empty-string details; fall back to generic message
         throw new Error(result.details || 'Failed to submit feedback')
       }
 

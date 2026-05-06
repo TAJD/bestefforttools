@@ -32,7 +32,7 @@ describe('21-15-9 Workout Generation', () => {
   it('should only select exercises that can handle 21 reps (maxUnits >= 21)', () => {
     const workout = generateWorkout(config)
     workout.movements.forEach((movement) => {
-      const maxUnits = movement.exercise.maxUnits || 20
+      const maxUnits = movement.exercise.maxUnits ?? 20
       expect(maxUnits).toBeGreaterThanOrEqual(21)
     })
   })
@@ -114,7 +114,7 @@ describe('21-15-9 Workout Generation', () => {
   it('should filter out exercises with maxUnits < 21', () => {
     // Find exercises that should be excluded (maxUnits < 21)
     const excludedExercises = EXERCISES.filter(
-      (ex) => ex.modality === 'reps' && (ex.maxUnits || 20) < 21
+      (ex) => ex.modality === 'reps' && (ex.maxUnits ?? 20) < 21
     )
 
     const workout = generateWorkout(config)

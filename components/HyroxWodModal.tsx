@@ -124,6 +124,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
       })
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
+        // cofferdam-ignore: Refactor.PreferNullishCoalescing: API may return empty-string error; fall back to generic message
         throw new Error(body.error || 'Failed to generate WOD')
       }
       const data: HyroxWodWorkout = await res.json()

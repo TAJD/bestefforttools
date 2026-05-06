@@ -186,7 +186,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
 
   if (config.type === '21-15-9') {
     const availableExercises = excludingLocked(
-      filterExercises(EXERCISES.filter((ex) => ex.modality === 'reps' && (ex.maxUnits || 20) >= 21))
+      filterExercises(EXERCISES.filter((ex) => ex.modality === 'reps' && (ex.maxUnits ?? 20) >= 21))
     )
 
     // Select 2-3 exercises for 21-15-9 format
@@ -295,7 +295,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     exercise,
     units: applyOverload(
       Math.floor(
-        rng() * ((exercise.maxUnits || 20) - (exercise.minUnits || 5)) + (exercise.minUnits || 5)
+        rng() * ((exercise.maxUnits ?? 20) - (exercise.minUnits ?? 5)) + (exercise.minUnits ?? 5)
       ),
       exercise
     ),
@@ -319,7 +319,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   // Calculate minimum possible time based on exercise constraints
   const minPossibleTimePerRound = movements.reduce(
     (total, movement) =>
-      total + (movement.exercise.minUnits || 5) * movement.exercise.timePerStandardMeasure,
+      total + (movement.exercise.minUnits ?? 5) * movement.exercise.timePerStandardMeasure,
     0
   )
   const minPossibleTotalTime = minPossibleTimePerRound * 3 // minimum 3 rounds
@@ -356,9 +356,9 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
       return {
         exercise: movement.exercise,
         units: Math.max(
-          movement.exercise.minUnits || 5,
+          movement.exercise.minUnits ?? 5,
           Math.min(
-            movement.exercise.maxUnits || 25,
+            movement.exercise.maxUnits ?? 25,
             Math.round(movement.units * clampedScaleFactor)
           )
         ),
@@ -392,7 +392,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
       if (locks[i]) return movement
       return {
         exercise: movement.exercise,
-        units: movement.exercise.minUnits || 5,
+        units: movement.exercise.minUnits ?? 5,
       }
     })
 
