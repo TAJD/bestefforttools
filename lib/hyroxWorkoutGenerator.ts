@@ -190,14 +190,26 @@ function validateTransitionWorkoutParams(
   }
 }
 
+export interface GenerateHyroxTransitionWorkoutOptions {
+  selectedTimeBox: TimeBox
+  selectedHyroxExercise: HyroxExercise
+  percentageRaceDistance: number
+  running: boolean
+  strictTransitions?: boolean
+  rng?: () => number
+}
+
 export function generateHyroxTransitionWorkout(
-  selectedTimeBox: TimeBox,
-  selectedHyroxExercise: HyroxExercise,
-  percentageRaceDistance: number,
-  running: boolean,
-  strictTransitions: boolean = true,
-  rng: () => number = Math.random
+  opts: GenerateHyroxTransitionWorkoutOptions
 ): HyroxWorkout {
+  const {
+    selectedTimeBox,
+    selectedHyroxExercise,
+    percentageRaceDistance,
+    running,
+    strictTransitions = true,
+    rng = Math.random,
+  } = opts
   validateTransitionWorkoutParams(selectedTimeBox, selectedHyroxExercise, percentageRaceDistance)
 
   const restPeriodRound = generateRestPeriod(rng)

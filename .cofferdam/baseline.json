@@ -2054,12 +2054,12 @@
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "8b86d7f4cf2ebdd917adc4a3aa318336330f5451f2187ae3c8d13584ee70648e"
+      "rule_signature": "89454480bf218313a8efd5bf69f343dfea27bc95ad58a37882a704982a700909"
     },
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "b4939b748fe5127fda5b8daf9effe10c4f21e08cda741590a71121910d2bd1dd"
+      "rule_signature": "eff5bfed8d6a3d3b3e84a5446405bceb6977160d45941c770a95cadc72bca0a3"
     },
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",
@@ -2070,11 +2070,6 @@
       "file": "lib/hyroxWorkoutGenerator.test.ts",
       "check_id": "Refactor.PreferNullishCoalescing",
       "rule_signature": "8a32a59e65680e6e0823cd15cdb3a435b87ee458302cf3510766bb31c5a645e9"
-    },
-    {
-      "file": "lib/hyroxWorkoutGenerator.ts",
-      "check_id": "Design.MaxParameters",
-      "rule_signature": "9447bc924cc758f3da5a18088dbddb87dfa09480fcdd97b16b211647616eeb6b"
     },
     {
       "file": "lib/hyroxWorkoutGenerator.ts",
@@ -2135,11 +2130,6 @@
       "file": "lib/seo.ts",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "96af2bd7390cba976b3063ba85d2a5a6427cf893a7aacc67e028ee64f22bc0f9"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Design.MaxParameters",
-      "rule_signature": "cb11854821ba29907f8a907c71e449589072100708e5108b6a8c61b2cf1feaa0"
     },
     {
       "file": "lib/seoAnalyzer.ts",
@@ -2224,17 +2214,17 @@
     {
       "file": "lib/seoAnalyzer.ts",
       "check_id": "Refactor.CyclomaticComplexity",
+      "rule_signature": "043dbc4bbb10b50de0de8997f626514ecccdea774ee58e73e765f146e205cd37"
+    },
+    {
+      "file": "lib/seoAnalyzer.ts",
+      "check_id": "Refactor.CyclomaticComplexity",
       "rule_signature": "10327406432b19275762bd23529f60101444773e8fc078cb4e7dd03cad869b8f"
     },
     {
       "file": "lib/seoAnalyzer.ts",
       "check_id": "Refactor.CyclomaticComplexity",
       "rule_signature": "7644047d90429706c1cbe4c58d0ad9ab2122de4efafea38e897259dfdb531c38"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "cb11854821ba29907f8a907c71e449589072100708e5108b6a8c61b2cf1feaa0"
     },
     {
       "file": "lib/seoAnalyzer.ts",

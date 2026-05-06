@@ -40,13 +40,13 @@ export async function POST(request: Request) {
     const validationError = validateRequest(config)
     if (validationError) return validationErrorResponse(validationError)
 
-    const workout = generateHyroxTransitionWorkout(
-      config.selectedTimeBox!,
-      config.selectedExercise!,
-      config.percentageRaceDistance!,
-      config.includeRunning!,
-      config.strictTransitions!
-    )
+    const workout = generateHyroxTransitionWorkout({
+      selectedTimeBox: config.selectedTimeBox!,
+      selectedHyroxExercise: config.selectedExercise!,
+      percentageRaceDistance: config.percentageRaceDistance!,
+      running: config.includeRunning!,
+      strictTransitions: config.strictTransitions!,
+    })
 
     return NextResponse.json(workout)
   } catch (err) {

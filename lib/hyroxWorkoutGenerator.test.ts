@@ -92,8 +92,22 @@ describe('hyroxWorkoutGenerator', () => {
     const validTimeBox = TIME_BOXES[0]
     const validExercise = HYROX_EXERCISES[0] // SkiErg
 
+    // Convenience builder for the common strict-transition, no-running case
+    function makeOpts(
+      overrides: Partial<Parameters<typeof generateHyroxTransitionWorkout>[0]> = {}
+    ) {
+      return {
+        selectedTimeBox: validTimeBox,
+        selectedHyroxExercise: validExercise,
+        percentageRaceDistance: 0.5,
+        running: false,
+        strictTransitions: true,
+        ...overrides,
+      }
+    }
+
     it('should generate a valid transition workout with correct structure', () => {
-      const workout = generateHyroxTransitionWorkout(validTimeBox, validExercise, 0.5, false, true)
+      const workout = generateHyroxTransitionWorkout(makeOpts())
 
       expect(workout).toHaveProperty('totalTimeRound')
       expect(workout).toHaveProperty('exercises')
@@ -105,13 +119,13 @@ describe('hyroxWorkoutGenerator', () => {
     })
 
     it('should include primary exercise as first exercise', () => {
-      const workout = generateHyroxTransitionWorkout(validTimeBox, validExercise, 0.5, false, true)
+      const workout = generateHyroxTransitionWorkout(makeOpts())
 
       expect(workout.exercises[0].name).toBe(validExercise.name)
     })
 
     it('should include running when running is true', () => {
-      const workout = generateHyroxTransitionWorkout(validTimeBox, validExercise, 0.5, true, true)
+      const workout = generateHyroxTransitionWorkout(makeOpts({ running: true }))
 
       // Primary + 2 transitions + running
       expect(workout.exercises.length).toBe(4)
@@ -119,7 +133,7 @@ describe('hyroxWorkoutGenerator', () => {
     })
 
     it('should return rest period information', () => {
-      const workout = generateHyroxTransitionWorkout(validTimeBox, validExercise, 0.5, false, true)
+      const workout = generateHyroxTransitionWorkout(makeOpts())
 
       expect(workout.restPeriodSeconds).toBeGreaterThanOrEqual(30)
       expect(workout.restPeriodSeconds).toBeLessThanOrEqual(120)
@@ -129,7 +143,7 @@ describe('hyroxWorkoutGenerator', () => {
     describe('strict transitions', () => {
       it('should use correct previous and next exercises for SkiErg (first exercise)', () => {
         const skiErg = HYROX_EXERCISES[0] // id: 1
-        const workout = generateHyroxTransitionWorkout(validTimeBox, skiErg, 0.5, false, true)
+        const workout = generateHyroxTransitionWorkout(makeOpts({ selectedHyroxExercise: skiErg }))
 
         const exerciseNames = workout.exercises.map((ex) => ex.name)
         // SkiErg (primary), Farmers Carry (previous - last in list), Sled Push (next)
@@ -140,7 +154,9 @@ describe('hyroxWorkoutGenerator', () => {
 
       it('should use correct previous and next exercises for Farmers Carry (last exercise)', () => {
         const farmersCarry = HYROX_EXERCISES[7] // id: 8
-        const workout = generateHyroxTransitionWorkout(validTimeBox, farmersCarry, 0.5, false, true)
+        const workout = generateHyroxTransitionWorkout(
+          makeOpts({ selectedHyroxExercise: farmersCarry })
+        )
 
         const exerciseNames = workout.exercises.map((ex) => ex.name)
         // Farmers Carry (primary), Wall Balls (previous), SkiErg (next - wraps)
@@ -151,7 +167,7 @@ describe('hyroxWorkoutGenerator', () => {
 
       it('should use correct previous and next for middle exercise', () => {
         const rowing = HYROX_EXERCISES[4] // id: 5, middle of array
-        const workout = generateHyroxTransitionWorkout(validTimeBox, rowing, 0.5, false, true)
+        const workout = generateHyroxTransitionWorkout(makeOpts({ selectedHyroxExercise: rowing }))
 
         const exerciseNames = workout.exercises.map((ex) => ex.name)
         expect(exerciseNames).toContain('Rowing')
@@ -162,13 +178,7 @@ describe('hyroxWorkoutGenerator', () => {
 
     describe('non-strict transitions', () => {
       it('should select random exercises that are not the primary', () => {
-        const workout = generateHyroxTransitionWorkout(
-          validTimeBox,
-          validExercise,
-          0.5,
-          false,
-          false
-        )
+        const workout = generateHyroxTransitionWorkout(makeOpts({ strictTransitions: false }))
 
         // Should not contain primary exercise twice
         const primaryCount = workout.exercises.filter((ex) => ex.name === validExercise.name).length
@@ -179,49 +189,39 @@ describe('hyroxWorkoutGenerator', () => {
     describe('input validation', () => {
       it('should throw error for null time box', () => {
         expect(() =>
-          generateHyroxTransitionWorkout(
-            null as unknown as TimeBox,
-            validExercise,
-            0.5,
-            false,
-            true
-          )
+          generateHyroxTransitionWorkout(makeOpts({ selectedTimeBox: null as unknown as TimeBox }))
         ).toThrow(WorkoutValidationError)
       })
 
       it('should throw error for null exercise', () => {
         expect(() =>
           generateHyroxTransitionWorkout(
-            validTimeBox,
-            null as unknown as HyroxExercise,
-            0.5,
-            false,
-            true
+            makeOpts({ selectedHyroxExercise: null as unknown as HyroxExercise })
           )
         ).toThrow(WorkoutValidationError)
       })
 
       it('should throw error for zero percentage race distance', () => {
         expect(() =>
-          generateHyroxTransitionWorkout(validTimeBox, validExercise, 0, false, true)
+          generateHyroxTransitionWorkout(makeOpts({ percentageRaceDistance: 0 }))
         ).toThrow(WorkoutValidationError)
       })
 
       it('should throw error for negative percentage race distance', () => {
         expect(() =>
-          generateHyroxTransitionWorkout(validTimeBox, validExercise, -0.5, false, true)
+          generateHyroxTransitionWorkout(makeOpts({ percentageRaceDistance: -0.5 }))
         ).toThrow(WorkoutValidationError)
       })
 
       it('should throw error for percentage race distance > 1.5', () => {
         expect(() =>
-          generateHyroxTransitionWorkout(validTimeBox, validExercise, 2.0, false, true)
+          generateHyroxTransitionWorkout(makeOpts({ percentageRaceDistance: 2.0 }))
         ).toThrow(WorkoutValidationError)
       })
 
       it('should accept percentage race distance at boundary (1.5)', () => {
         expect(() =>
-          generateHyroxTransitionWorkout(validTimeBox, validExercise, 1.5, false, true)
+          generateHyroxTransitionWorkout(makeOpts({ percentageRaceDistance: 1.5 }))
         ).not.toThrow()
       })
 
@@ -229,7 +229,7 @@ describe('hyroxWorkoutGenerator', () => {
         const percentages = [0.1, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
         percentages.forEach((pct) => {
           expect(() =>
-            generateHyroxTransitionWorkout(validTimeBox, validExercise, pct, false, true)
+            generateHyroxTransitionWorkout(makeOpts({ percentageRaceDistance: pct }))
           ).not.toThrow()
         })
       })
@@ -237,20 +237,8 @@ describe('hyroxWorkoutGenerator', () => {
 
     describe('primary exercise calculation', () => {
       it('should calculate primary exercise amount based on percentage', () => {
-        const workout50 = generateHyroxTransitionWorkout(
-          validTimeBox,
-          validExercise,
-          0.5,
-          false,
-          true
-        )
-        const workout100 = generateHyroxTransitionWorkout(
-          validTimeBox,
-          validExercise,
-          1.0,
-          false,
-          true
-        )
+        const workout50 = generateHyroxTransitionWorkout(makeOpts({ percentageRaceDistance: 0.5 }))
+        const workout100 = generateHyroxTransitionWorkout(makeOpts({ percentageRaceDistance: 1.0 }))
 
         // At 50%, amount should be half of competition distance
         const expectedAmount50 =
