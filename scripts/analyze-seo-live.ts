@@ -214,6 +214,121 @@ async function fetchPage(url: string): Promise<{
 // HTML Parsing & Metadata Extraction
 // ============================================================================
 
+/** Maps lowercase meta name/property attribute values to ExtractedMetadata keys. */
+const META_NAME_TO_FIELD: Record<string, keyof ExtractedMetadata> = {
+  description: 'description',
+  author: 'author',
+  robots: 'robots',
+  'og:title': 'ogTitle',
+  'og:description': 'ogDescription',
+  'og:image': 'ogImage',
+  'og:type': 'ogType',
+  'og:url': 'ogUrl',
+  'twitter:card': 'twitterCard',
+  'twitter:title': 'twitterTitle',
+  'twitter:description': 'twitterDescription',
+  'twitter:image': 'twitterImage',
+  'article:published_time': 'datePublished',
+  'article:modified_time': 'dateModified',
+}
+
+function extractTitle(html: string): string | undefined {
+  const m = html.match(/<title[^>]*>([^<]+)<\/title>/i)
+  return m ? decodeHtmlEntities(m[1].trim()) : undefined
+}
+
+function extractCanonical(html: string): string | undefined {
+  const m = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)
+  return m ? m[1] : undefined
+}
+
+function extractMetaTags(html: string, metadata: ExtractedMetadata): void {
+  const metaRegex = /<meta\s+([^>]+)>/gi
+  let m
+  while ((m = metaRegex.exec(html)) !== null) {
+    const attrs = m[1]
+    const name =
+      getAttr(attrs, 'name') || getAttr(attrs, 'property') || getAttr(attrs, 'http-equiv')
+    const content = getAttr(attrs, 'content')
+    if (name && content) {
+      const field = META_NAME_TO_FIELD[name.toLowerCase()]
+      if (field) {
+        ;(metadata as unknown as Record<string, unknown>)[field] = content
+      }
+    }
+  }
+}
+
+function extractHeadings(html: string, tag: 'h1' | 'h2'): string[] {
+  const results: string[] = []
+  const regex = new RegExp(`<${tag}[^>]*>([^<]+)<\\/${tag}>`, 'gi')
+  let m
+  while ((m = regex.exec(html)) !== null) {
+    results.push(decodeHtmlEntities(m[1].trim()))
+  }
+  return results
+}
+
+function extractImages(html: string): { src: string; alt: string }[] {
+  const results: { src: string; alt: string }[] = []
+  const imgRegex = /<img[^>]+>/gi
+  let m
+  while ((m = imgRegex.exec(html)) !== null) {
+    const src = getAttr(m[0], 'src') ?? ''
+    const alt = getAttr(m[0], 'alt') ?? ''
+    if (src) results.push({ src, alt })
+  }
+  return results
+}
+
+function extractLinks(
+  html: string,
+  url: string
+): { href: string; text: string; isInternal: boolean }[] {
+  const results: { href: string; text: string; isInternal: boolean }[] = []
+  const baseUrl = new URL(url).origin
+  const linkRegex = /<a[^>]+href=["']([^"']+)["'][^>]*>([^<]*)<\/a>/gi
+  let m
+  while ((m = linkRegex.exec(html)) !== null) {
+    const href = m[1]
+    const text = decodeHtmlEntities(m[2].trim())
+    const isInternal = href.startsWith('/') || href.startsWith(baseUrl) || href.startsWith('#')
+    results.push({ href, text, isInternal })
+  }
+  return results
+}
+
+function extractWordCount(html: string): number {
+  const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i)
+  if (!bodyMatch) return 0
+  const text = bodyMatch[1]
+    .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return text.split(/\s+/).filter((w) => w.length > 0).length
+}
+
+function extractJsonLd(html: string): Record<string, unknown>[] {
+  const results: Record<string, unknown>[] = []
+  const regex = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi
+  let m
+  while ((m = regex.exec(html)) !== null) {
+    try {
+      const parsed = JSON.parse(m[1]) as Record<string, unknown> | Record<string, unknown>[]
+      if (Array.isArray(parsed)) {
+        results.push(...parsed)
+      } else {
+        results.push(parsed)
+      }
+    } catch {
+      // Invalid JSON-LD, skip
+    }
+  }
+  return results
+}
+
 function extractMetadata(
   html: string,
   url: string,
@@ -229,136 +344,15 @@ function extractMetadata(
     responseHeaders: headers,
   }
 
-  // Extract title
-  const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i)
-  metadata.title = titleMatch ? decodeHtmlEntities(titleMatch[1].trim()) : undefined
-
-  // Extract meta tags
-  const metaRegex = /<meta\s+([^>]+)>/gi
-  let metaMatch
-  while ((metaMatch = metaRegex.exec(html)) !== null) {
-    const attrs = metaMatch[1]
-    const name =
-      getAttr(attrs, 'name') || getAttr(attrs, 'property') || getAttr(attrs, 'http-equiv')
-    const content = getAttr(attrs, 'content')
-
-    if (name && content) {
-      switch (name.toLowerCase()) {
-        case 'description':
-          metadata.description = content
-          break
-        case 'author':
-          metadata.author = content
-          break
-        case 'robots':
-          metadata.robots = content
-          break
-        case 'og:title':
-          metadata.ogTitle = content
-          break
-        case 'og:description':
-          metadata.ogDescription = content
-          break
-        case 'og:image':
-          metadata.ogImage = content
-          break
-        case 'og:type':
-          metadata.ogType = content
-          break
-        case 'og:url':
-          metadata.ogUrl = content
-          break
-        case 'twitter:card':
-          metadata.twitterCard = content
-          break
-        case 'twitter:title':
-          metadata.twitterTitle = content
-          break
-        case 'twitter:description':
-          metadata.twitterDescription = content
-          break
-        case 'twitter:image':
-          metadata.twitterImage = content
-          break
-        case 'article:published_time':
-          metadata.datePublished = content
-          break
-        case 'article:modified_time':
-          metadata.dateModified = content
-          break
-      }
-    }
-  }
-
-  // Extract canonical
-  const canonicalMatch = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)
-  if (canonicalMatch) {
-    metadata.canonical = canonicalMatch[1]
-  }
-
-  // Extract H1s
-  const h1Regex = /<h1[^>]*>([^<]+)<\/h1>/gi
-  let h1Match
-  while ((h1Match = h1Regex.exec(html)) !== null) {
-    metadata.h1s.push(decodeHtmlEntities(h1Match[1].trim()))
-  }
-
-  // Extract H2s
-  const h2Regex = /<h2[^>]*>([^<]+)<\/h2>/gi
-  let h2Match
-  while ((h2Match = h2Regex.exec(html)) !== null) {
-    metadata.h2s.push(decodeHtmlEntities(h2Match[1].trim()))
-  }
-
-  // Extract images
-  const imgRegex = /<img[^>]+>/gi
-  let imgMatch
-  while ((imgMatch = imgRegex.exec(html)) !== null) {
-    const src = getAttr(imgMatch[0], 'src') || ''
-    const alt = getAttr(imgMatch[0], 'alt') || ''
-    if (src) {
-      metadata.images.push({ src, alt })
-    }
-  }
-
-  // Extract links
-  const baseUrl = new URL(url).origin
-  const linkRegex = /<a[^>]+href=["']([^"']+)["'][^>]*>([^<]*)<\/a>/gi
-  let linkMatch
-  while ((linkMatch = linkRegex.exec(html)) !== null) {
-    const href = linkMatch[1]
-    const text = decodeHtmlEntities(linkMatch[2].trim())
-    const isInternal = href.startsWith('/') || href.startsWith(baseUrl) || href.startsWith('#')
-    metadata.links.push({ href, text, isInternal })
-  }
-
-  // Calculate word count from body content
-  const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i)
-  if (bodyMatch) {
-    const textContent = bodyMatch[1]
-      .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
-      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-    metadata.wordCount = textContent.split(/\s+/).filter((w) => w.length > 0).length
-  }
-
-  // Extract JSON-LD
-  const jsonLdRegex = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi
-  let jsonLdMatch
-  while ((jsonLdMatch = jsonLdRegex.exec(html)) !== null) {
-    try {
-      const parsed = JSON.parse(jsonLdMatch[1])
-      if (Array.isArray(parsed)) {
-        metadata.jsonLd.push(...parsed)
-      } else {
-        metadata.jsonLd.push(parsed)
-      }
-    } catch {
-      // Invalid JSON-LD, skip
-    }
-  }
+  metadata.title = extractTitle(html)
+  metadata.canonical = extractCanonical(html)
+  extractMetaTags(html, metadata)
+  metadata.h1s = extractHeadings(html, 'h1')
+  metadata.h2s = extractHeadings(html, 'h2')
+  metadata.images = extractImages(html)
+  metadata.links = extractLinks(html, url)
+  metadata.wordCount = extractWordCount(html)
+  metadata.jsonLd = extractJsonLd(html)
 
   return metadata
 }
