@@ -60,8 +60,10 @@ describe('Workout API Route', () => {
     const response = await POST(request)
     const data = await response.json()
 
-    expect(response.status).toBe(500)
-    expect(data).toEqual({ error: 'Failed to generate workout' })
+    // Bad JSON now routes through workoutErrorResponse → 400 PARSE_ERROR.
+    // Previously returned 500 with a generic message; that was a latent bug.
+    expect(response.status).toBe(400)
+    expect(data).toEqual({ error: 'Invalid JSON in request body', code: 'PARSE_ERROR' })
   })
 
   it('should handle generator errors', async () => {
@@ -83,7 +85,7 @@ describe('Workout API Route', () => {
     const data = await response.json()
 
     expect(response.status).toBe(500)
-    expect(data).toEqual({ error: 'Failed to generate workout' })
+    expect(data).toEqual({ error: 'Failed to generate workout', code: 'INTERNAL_ERROR' })
   })
 
   it('should validate required fields', async () => {
@@ -96,7 +98,12 @@ describe('Workout API Route', () => {
     })
 
     const response = await POST(request)
-    expect(response.status).toBe(500)
+    const data = await response.json()
+
+    // Missing required fields now route through WorkoutValidationError → 400 VALIDATION_ERROR.
+    // Previously returned 500; that was a latent bug masked by the inline error handler.
+    expect(response.status).toBe(400)
+    expect(data.code).toBe('VALIDATION_ERROR')
   })
 
   it('should generate a 21-15-9 workout successfully', async () => {

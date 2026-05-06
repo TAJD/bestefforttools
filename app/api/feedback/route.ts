@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { workoutErrorResponse } from '@/lib/apiResponses'
+import { WorkoutValidationError } from '@/lib/hyroxWorkoutGenerator'
 import { getFeedbackDatabaseId, getNotionClient } from '@/lib/notion'
 
 const feedbackSchema = z.object({
@@ -9,16 +11,16 @@ const feedbackSchema = z.object({
 })
 
 export async function POST(request: Request) {
-  const parsed = feedbackSchema.safeParse(await request.json().catch(() => null))
-  if (!parsed.success) {
-    return NextResponse.json(
-      { error: 'Invalid request', issues: parsed.error.flatten() },
-      { status: 400 }
-    )
-  }
-  const { name, email, feedback } = parsed.data
-
   try {
+    // Bad JSON propagates as SyntaxError → workoutErrorResponse routes to 400 PARSE_ERROR.
+    // Bad shape becomes a WorkoutValidationError → 400 VALIDATION_ERROR.
+    const body = await request.json()
+    const parsed = feedbackSchema.safeParse(body)
+    if (!parsed.success) {
+      throw new WorkoutValidationError('Invalid feedback submission')
+    }
+    const { name, email, feedback } = parsed.data
+
     const notion = getNotionClient()
     const response = await notion.pages.create({
       parent: { database_id: getFeedbackDatabaseId() },
@@ -40,12 +42,7 @@ export async function POST(request: Request) {
       pageId: response.id,
       message: 'Feedback submitted successfully',
     })
-  } catch (error) {
-    console.error('Feedback submission failed:', {
-      message: error instanceof Error ? error.message : 'Unknown error',
-      name: error instanceof Error ? error.name : undefined,
-    })
-
-    return NextResponse.json({ error: 'Failed to submit feedback' }, { status: 500 })
+  } catch (err) {
+    return workoutErrorResponse(err, 'submit feedback')
   }
 }
