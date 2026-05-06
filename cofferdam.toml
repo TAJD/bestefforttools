@@ -12,7 +12,10 @@
 # tools/cofferdam-checks/<name>/ for sources. Must be declared at the
 # top of the file (before any [checks."..."] table) so TOML doesn't
 # nest it under the last open table.
-plugins = ["./tools/cofferdam-checks/hyrox-rng"]
+plugins = [
+  "./tools/cofferdam-checks/hyrox-rng",
+  "./tools/cofferdam-checks/api-error-helper",
+]
 
 # Project norms — Prettier already wraps at ~120 visually, but JSX/TS
 # generic signatures and Tailwind className strings push past that often
