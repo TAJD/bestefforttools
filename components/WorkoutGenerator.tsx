@@ -104,6 +104,64 @@ const DEFAULT_PREFS: StoredPrefs = {
   emomTotal: 10,
 }
 
+interface BuildWorkoutConfigOpts {
+  focus: WorkoutFocus
+  type: WorkoutType
+  targetTime: number
+  selectedEquipment: Equipment[]
+  emomMode: EmomMode
+  emomInterval: number
+  emomTotal: number
+  pendingSeed: string | null
+  lockedMovements:
+    | GeneratedWorkout['movements']
+    | (GeneratedWorkout['movements'][number] | undefined)[]
+    | undefined
+  userPrefs: UserPrefs | null
+  overloadOn: boolean
+}
+
+// Pure builder for the /api/workouts request payload. Extracted from
+// generateNewWorkout to keep that callback under cofferdam's
+// Refactor.CognitiveComplexity threshold and to keep the
+// "what shape does the API receive?" answer in one inspectable place.
+function buildWorkoutConfig(opts: BuildWorkoutConfigOpts) {
+  const {
+    focus,
+    type,
+    targetTime,
+    selectedEquipment,
+    emomMode,
+    emomInterval,
+    emomTotal,
+    pendingSeed,
+    lockedMovements,
+    userPrefs,
+    overloadOn,
+  } = opts
+  return {
+    focus,
+    type,
+    targetTime: type === 'totalreps' ? targetTime : targetTime * 60,
+    availableEquipment: selectedEquipment,
+    ...(type === 'emom' && {
+      emomMode,
+      emomIntervalMinutes: emomInterval,
+      emomTotalMinutes: emomTotal,
+    }),
+    // Pass a seed only when one is queued from a ?seed= URL load.
+    // Subsequent generates leave it unset so the server mints a fresh
+    // seed and re-roll produces a different workout.
+    ...(pendingSeed ? { seed: pendingSeed } : {}),
+    ...(lockedMovements ? { lockedMovements } : {}),
+    ...(userPrefs?.favorites.length ? { favoriteNames: userPrefs.favorites } : {}),
+    ...(userPrefs?.banned.length ? { bannedNames: userPrefs.banned } : {}),
+    ...(userPrefs?.injuryFlags.length ? { injuryFlags: userPrefs.injuryFlags } : {}),
+    ...(userPrefs?.intensityTier ? { intensityTier: userPrefs.intensityTier } : {}),
+    ...(overloadOn ? { overloadFactor: 0.025 } : {}),
+  }
+}
+
 const WorkoutGenerator: React.FC = () => {
   const [prefs, setPrefs] = useLocalStorage<StoredPrefs>('ironvolume.prefs.v1', DEFAULT_PREFS)
   const {
@@ -308,28 +366,19 @@ const WorkoutGenerator: React.FC = () => {
           ? workout.movements.map((m, i) => (lockedIndices.has(i) ? m : undefined))
           : undefined
 
-      const prefsForConfig = userPrefsState
-      const config = {
+      const config = buildWorkoutConfig({
         focus,
         type,
-        targetTime: type === 'totalreps' ? targetTime : targetTime * 60,
-        availableEquipment: selectedEquipment,
-        ...(type === 'emom' && {
-          emomMode,
-          emomIntervalMinutes: emomInterval,
-          emomTotalMinutes: emomTotal,
-        }),
-        // Pass a seed only when one is queued from a ?seed= URL load.
-        // Subsequent generates leave it unset so the server mints a fresh
-        // seed and re-roll produces a different workout.
-        ...(pendingSeed ? { seed: pendingSeed } : {}),
-        ...(lockedMovements ? { lockedMovements } : {}),
-        ...(prefsForConfig?.favorites.length ? { favoriteNames: prefsForConfig.favorites } : {}),
-        ...(prefsForConfig?.banned.length ? { bannedNames: prefsForConfig.banned } : {}),
-        ...(prefsForConfig?.injuryFlags.length ? { injuryFlags: prefsForConfig.injuryFlags } : {}),
-        ...(prefsForConfig?.intensityTier ? { intensityTier: prefsForConfig.intensityTier } : {}),
-        ...(overloadOn ? { overloadFactor: 0.025 } : {}),
-      }
+        targetTime,
+        selectedEquipment,
+        emomMode,
+        emomInterval,
+        emomTotal,
+        pendingSeed,
+        lockedMovements,
+        userPrefs: userPrefsState,
+        overloadOn,
+      })
 
       try {
         const response = await fetch('/api/workouts', {

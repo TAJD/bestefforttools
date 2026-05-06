@@ -899,7 +899,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "56538ea8ffb5ac7f41363d12c28fbfe99c01855cd8a5a3687da703c96e194e8c"
+      "rule_signature": "76414eb1f4aa59ac12bb22a419cece2ca2e7293b55ebd14d2fea6feadf9678bb"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
@@ -994,12 +994,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "9d2a78b375399f6da48931a62b6d30c3647daf6103c479c98f3be8fcd2f71a4e"
-    },
-    {
-      "file": "components/WorkoutGenerator.tsx",
-      "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "abacb67a07158b2e14f67239a3f742314d1880ba7156a12a8729213f0d1beab3"
+      "rule_signature": "57c14973c6b323608ac61fa2f6d59a585a99db16749468fa6fa298688547a0ee"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
@@ -1009,12 +1004,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "9d2a78b375399f6da48931a62b6d30c3647daf6103c479c98f3be8fcd2f71a4e"
-    },
-    {
-      "file": "components/WorkoutGenerator.tsx",
-      "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "abacb67a07158b2e14f67239a3f742314d1880ba7156a12a8729213f0d1beab3"
+      "rule_signature": "57c14973c6b323608ac61fa2f6d59a585a99db16749468fa6fa298688547a0ee"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
