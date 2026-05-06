@@ -150,8 +150,11 @@ importers:
         version: 3.25.76
     devDependencies:
       '@cofferdam/check-sdk':
-        specifier: ^0.2.2
-        version: 0.2.2
+        specifier: ^0.3.0
+        version: 0.3.0
+      '@cofferdam/cofferdam':
+        specifier: ^0.3.0
+        version: 0.3.0
       '@eslint/eslintrc':
         specifier: ^3
         version: 3.2.0
@@ -188,9 +191,6 @@ importers:
       axe-core:
         specifier: ^4.11.3
         version: 4.11.3
-      cofferdam:
-        specifier: ^0.2.2
-        version: 0.2.2
       esbuild:
         specifier: ^0.28.0
         version: 0.28.0
@@ -446,9 +446,16 @@ packages:
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
 
-  '@cofferdam/check-sdk@0.2.2':
-    resolution: {integrity: sha512-34Fq8fnZv9s+//FcBYS6nDYQ245EizGiU5PCpp8tQptXiQN7TqMeFJzEDb0rbA74MVjbp43Nz0/gq2H0jwFvjw==}
+  '@cofferdam/check-sdk@0.3.0':
+    resolution: {integrity: sha512-mFaSvnVzRjiCgBHbGPXRq/Ajo7fxNgqM5WWr0owA474qiDIfTASsOSnUysMKUSar6dE8wmCVWHoCU4c1mqRmbw==}
     engines: {node: '>=16'}
+
+  '@cofferdam/cofferdam@0.3.0':
+    resolution: {integrity: sha512-jTyAgVyVLitYBdDcFyEVgAFfGbJoZw8NfdjUl9WYgAnuee8epZCJjZHhdAb1DM2TksqmAgFJa+tFo+ZwywBrZg==}
+    engines: {node: '>=16', npm: '>=7'}
+    cpu: [x64, arm64]
+    os: [linux, darwin, win32]
+    hasBin: true
 
   '@contentlayer2/cli@0.5.4':
     resolution: {integrity: sha512-eU1oc7EEtlQFKHaDEJwkTPKeMqTEgQmWsztQtNMscP1Xn5IKxWGjbJyY+uaGG038j2cWUIgARNnvE4xRrwrMdw==}
@@ -2520,13 +2527,6 @@ packages:
   clsx@2.1.1:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
     engines: {node: '>=6'}
-
-  cofferdam@0.2.2:
-    resolution: {integrity: sha512-uHZ+Kd9nxOgAZ9mTViauKuHH7mFRjLsFDGrbm4mO2O7h9SYk5tegqhAyM15TjAnWhYwpUtqhQpdOEGkLdwbIhQ==}
-    engines: {node: '>=16', npm: '>=7'}
-    cpu: [x64, arm64]
-    os: [linux, darwin, win32]
-    hasBin: true
 
   collapse-white-space@2.1.0:
     resolution: {integrity: sha512-loKTxY1zCOuG4j9f6EPnuyyYkf58RnhhWTvRoZEokgB+WbdXehfjFviyOVYkqzEWz1Q5kRiZdBYS5SwxbQYwzw==}
@@ -5573,7 +5573,9 @@ snapshots:
 
   '@bcoe/v8-coverage@1.0.2': {}
 
-  '@cofferdam/check-sdk@0.2.2': {}
+  '@cofferdam/check-sdk@0.3.0': {}
+
+  '@cofferdam/cofferdam@0.3.0': {}
 
   '@contentlayer2/cli@0.5.4(acorn@8.16.0)(esbuild@0.28.0)':
     dependencies:
@@ -7570,8 +7572,6 @@ snapshots:
       wrap-ansi: 7.0.0
 
   clsx@2.1.1: {}
-
-  cofferdam@0.2.2: {}
 
   collapse-white-space@2.1.0: {}
 
