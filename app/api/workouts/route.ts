@@ -5,6 +5,8 @@ import { WorkoutGenConfig } from '@/types/workouts'
 
 interface WorkoutRequestBody extends WorkoutGenConfig {
   seed?: string
+  // lockedMovements is already on WorkoutGenConfig — re-stating here for
+  // documentation; the request can carry a sparse array of pinned movements.
 }
 
 export async function POST(request: Request) {
@@ -12,10 +14,10 @@ export async function POST(request: Request) {
     const body: WorkoutRequestBody = await request.json()
 
     if (!body.focus || !body.type || !body.availableEquipment) {
-      throw new Error('Missing required fields')
+      throw new Error('Missing required fields: focus, type, and availableEquipment are required')
     }
     if (body.type !== 'emom' && !body.targetTime) {
-      throw new Error('Missing required fields')
+      throw new Error('Missing required field: targetTime is required for non-EMOM workouts')
     }
 
     // If a valid seed comes in, regenerate from it; otherwise mint a fresh
