@@ -7,6 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 
 export const debugLog = (message: string) => {
   if (process.env.NODE_ENV === 'development') {
+    // cofferdam-ignore: Warning.NoConsoleLog: gated by NODE_ENV check; this is the project's intentional dev-only debug helper
     console.log(message)
   }
 }

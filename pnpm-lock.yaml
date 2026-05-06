@@ -150,11 +150,11 @@ importers:
         version: 3.25.76
     devDependencies:
       '@cofferdam/check-sdk':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@cofferdam/cofferdam':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@eslint/eslintrc':
         specifier: ^3
         version: 3.2.0
@@ -446,12 +446,12 @@ packages:
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
 
-  '@cofferdam/check-sdk@0.3.0':
-    resolution: {integrity: sha512-mFaSvnVzRjiCgBHbGPXRq/Ajo7fxNgqM5WWr0owA474qiDIfTASsOSnUysMKUSar6dE8wmCVWHoCU4c1mqRmbw==}
+  '@cofferdam/check-sdk@0.3.1':
+    resolution: {integrity: sha512-EmU34VRMMkYd8Ow5NSafRVOgnFJAXnF89ECQTloDSDoHvXqIgmttKniuCy2Ci/m6qg8Y/FSMfYp4aPP1SWg2QQ==}
     engines: {node: '>=16'}
 
-  '@cofferdam/cofferdam@0.3.0':
-    resolution: {integrity: sha512-jTyAgVyVLitYBdDcFyEVgAFfGbJoZw8NfdjUl9WYgAnuee8epZCJjZHhdAb1DM2TksqmAgFJa+tFo+ZwywBrZg==}
+  '@cofferdam/cofferdam@0.3.1':
+    resolution: {integrity: sha512-/Qf7HEzbvq9x/LtTN6TdnrZEX+T3qqc7UG1cchwDgm0pgt+mJZu46izXEpjbGxMuNgn70RXqzB/5lQbYIBICUg==}
     engines: {node: '>=16', npm: '>=7'}
     cpu: [x64, arm64]
     os: [linux, darwin, win32]
@@ -5573,9 +5573,9 @@ snapshots:
 
   '@bcoe/v8-coverage@1.0.2': {}
 
-  '@cofferdam/check-sdk@0.3.0': {}
+  '@cofferdam/check-sdk@0.3.1': {}
 
-  '@cofferdam/cofferdam@0.3.0': {}
+  '@cofferdam/cofferdam@0.3.1': {}
 
   '@contentlayer2/cli@0.5.4(acorn@8.16.0)(esbuild@0.28.0)':
     dependencies:

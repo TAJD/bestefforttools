@@ -43,7 +43,7 @@ scripts    = ["lib"]
 # Next.js framework conventions or by MDX content).
 [public_api]
 exports = [
-  "components/ui/index.ts",   # shadcn barrel — primitives may be unused today
+  "components/ui/**",         # shadcn barrel + primitives (cofferdam 0.3.1 added glob support)
   "lib/seo.ts",               # cross-page metadata helpers
   "lib/structuredData.ts",    # JSON-LD generators
   "lib/blog.ts",              # MDX frontmatter loader
