@@ -11,6 +11,10 @@ jobs:
     permissions:
       contents: read
       security-events: write
+      # Required by github/codeql-action/upload-sarif@v3's telemetry layer —
+      # without it the upload step fails with "Resource not accessible by
+      # integration" even though the SARIF file uploads successfully.
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
