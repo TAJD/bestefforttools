@@ -3,9 +3,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import * as Icons from 'lucide-react'
 import {
-  ChevronDown,
-  ChevronUp,
-  Heart,
   History,
   Clipboard,
   Image as ImageIcon,
@@ -13,13 +10,11 @@ import {
   Settings2,
   Share2,
   Sparkles,
-  TrendingUp,
-  Trash2,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 
 import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
-import { EQUIPMENT_PRESETS, detectPreset, type EquipmentPresetId } from '@/lib/equipmentPresets'
+import { EQUIPMENT_PRESETS, type EquipmentPresetId } from '@/lib/equipmentPresets'
 import { useLocalStorage } from '@/lib/useLocalStorage'
 import {
   loadHistory,
@@ -41,21 +36,14 @@ import type {
   Equipment,
   Exercise,
   GeneratedWorkout,
-  InjuryFlag,
-  IntensityTier,
   WorkoutFocus,
   WorkoutType,
 } from '@/types/workouts'
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import ActiveWorkoutRunner from '@/components/ActiveWorkoutRunner'
+import { CustomizeDrawer } from '@/components/CustomizeDrawer'
+import { HistoryPanel } from '@/components/HistoryPanel'
 import { MovementsList } from '@/components/MovementsList'
 import { WorkoutShareCard } from '@/components/WorkoutShareCard'
 
@@ -193,7 +181,6 @@ const WorkoutGenerator: React.FC = () => {
   // cleared after one use so subsequent re-rolls produce fresh workouts).
   const [pendingSeed, setPendingSeed] = useState<string | null>(null)
   const [showCustomize, setShowCustomize] = useState(false)
-  const [showEquipment, setShowEquipment] = useState(false)
   const [showHistory, setShowHistory] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -212,7 +199,6 @@ const WorkoutGenerator: React.FC = () => {
     unpin: unpinMovement,
   } = useMovementLocks(focus, type, targetTime, selectedEquipment)
   const reducedMotion = useReducedMotion()
-  const activePreset = detectPreset(selectedEquipment)
 
   // Load shared workout from URL on mount — bridges external state (URL) into React state.
   useEffect(() => {
@@ -549,6 +535,53 @@ const WorkoutGenerator: React.FC = () => {
   const handleToggleFavourite = (id: string) => setHistory(toggleFavourite(id))
   const handleRemove = (id: string) => setHistory(removeEntry(id))
 
+  // CustomizeDrawer change handlers — every config change implicitly clears
+  // the displayed workout so the next generate uses the new inputs.
+  const handleChangeFocus = (v: WorkoutFocus) => {
+    setFocus(v)
+    setWorkout(null)
+  }
+  const handleChangeType = (v: WorkoutType) => {
+    setType(v)
+    setTargetTime(
+      v === 'totalreps'
+        ? WORKOUT_CONFIG.totalRepsOptions[0].value
+        : WORKOUT_CONFIG.timeOptions[1].value
+    )
+    setWorkout(null)
+  }
+  const handleChangeTargetTime = (v: number) => {
+    setTargetTime(v)
+    setWorkout(null)
+  }
+  const handleChangeEmomMode = (v: EmomMode) => {
+    setEmomMode(v)
+    setWorkout(null)
+  }
+  const handleChangeEmomInterval = (v: number) => {
+    setEmomInterval(v)
+    setWorkout(null)
+  }
+  const handleChangeEmomTotal = (v: number) => {
+    setEmomTotal(v)
+    setWorkout(null)
+  }
+  const handleToggleEquipment = (value: Equipment) => {
+    const removing = selectedEquipment.includes(value)
+    const next = removing
+      ? selectedEquipment.filter((e) => e !== value)
+      : [...selectedEquipment, value]
+    setEquipment(() => next)
+    // Removing: try to substitute affected rows in place; otherwise clear.
+    // Adding: clear so next generate uses the wider equipment set.
+    if (removing && workout) {
+      const swapped = trySubstituteForEquipment(next)
+      if (!swapped) setWorkout(null)
+    } else if (!removing) {
+      setWorkout(null)
+    }
+  }
+
   return (
     <div className="rounded-none bg-bone p-4 shadow-brutal dark:bg-ink-2 sm:p-6">
       {/* Hero CTA */}
@@ -599,427 +632,42 @@ const WorkoutGenerator: React.FC = () => {
 
       {/* History panel */}
       {showHistory && (
-        <div className="mt-4 rounded-none border border-ink bg-bone-2 p-3 dark:border-gray-600 dark:bg-gray-700/50">
-          <div className="mb-2 flex items-center justify-between">
-            <div className="text-paynes text-sm font-semibold dark:text-bone">Recent workouts</div>
-            <span className="text-xs text-fg-muted dark:text-fg-muted">{history.length} saved</span>
-          </div>
-          {history.length === 0 ? (
-            <p className="text-sm text-fg-muted dark:text-fg-muted">
-              No saved workouts yet — generate one and it&apos;ll appear here.
-            </p>
-          ) : (
-            <ul className="space-y-1">
-              {history.slice(0, 8).map((entry) => (
-                <li
-                  key={entry.id}
-                  className="flex items-center gap-2 rounded-none bg-bone px-2 py-2 text-sm dark:bg-ink-2"
-                >
-                  <button
-                    type="button"
-                    onClick={() => handleToggleFavourite(entry.id)}
-                    aria-label={entry.favourite ? 'Unfavourite' : 'Favourite'}
-                    aria-pressed={entry.favourite}
-                    className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus:outline-none focus:ring-2 dark:hover:bg-gray-700"
-                  >
-                    <Heart
-                      className={`h-4 w-4 ${entry.favourite ? 'fill-red-500 text-danger' : ''}`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => loadFromHistory(entry)}
-                    className="text-paynes flex-1 truncate text-left hover:underline dark:text-bone"
-                  >
-                    {WORKOUT_CONFIG.focusOptions.find((o) => o.value === entry.focus)?.label} ·{' '}
-                    {WORKOUT_CONFIG.typeOptions.find((o) => o.value === entry.type)?.label}
-                    <span className="ml-1 text-xs text-fg-muted dark:text-fg-muted">
-                      {new Date(entry.createdAt).toLocaleDateString()}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleRemove(entry.id)}
-                    aria-label="Delete saved workout"
-                    className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 hover:text-danger focus:outline-none focus:ring-2 dark:hover:bg-gray-700"
-                  >
-                    <Trash2 className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        <HistoryPanel
+          history={history}
+          onToggleFavourite={handleToggleFavourite}
+          onLoadFromHistory={loadFromHistory}
+          onRemove={handleRemove}
+        />
       )}
 
       {/* Customize drawer */}
       {showCustomize && (
-        <div className="mt-4 space-y-4 rounded-none border border-ink bg-bone-2 p-4 dark:border-gray-600 dark:bg-gray-700/50">
-          <div className="grid gap-3 sm:grid-cols-3">
-            <Select
-              value={focus}
-              onValueChange={(val) => {
-                setFocus(val as WorkoutFocus)
-                setWorkout(null)
-              }}
-            >
-              <SelectTrigger
-                aria-label="Workout focus"
-                className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
-              >
-                <SelectValue placeholder="Select Focus" />
-              </SelectTrigger>
-              <SelectContent className="border-verdigris bg-powder rounded-none border">
-                {WORKOUT_CONFIG.focusOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value} className="text-paynes">
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select
-              value={type}
-              onValueChange={(val) => {
-                const newType = val as WorkoutType
-                setType(newType)
-                if (newType === 'totalreps') {
-                  setTargetTime(WORKOUT_CONFIG.totalRepsOptions[0].value)
-                } else {
-                  setTargetTime(WORKOUT_CONFIG.timeOptions[1].value)
-                }
-                setWorkout(null)
-              }}
-            >
-              <SelectTrigger
-                aria-label="Workout type"
-                className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
-              >
-                <SelectValue placeholder="Select Workout Type" />
-              </SelectTrigger>
-              <SelectContent className="border-verdigris bg-powder rounded-none border">
-                {WORKOUT_CONFIG.typeOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value} className="text-paynes">
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select
-              value={targetTime.toString()}
-              onValueChange={(val) => {
-                setTargetTime(Number(val))
-                setWorkout(null)
-              }}
-              disabled={type === '21-15-9' || type === 'emom'}
-            >
-              <SelectTrigger
-                aria-label="Target time or reps"
-                className={`text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700 ${
-                  type === '21-15-9' || type === 'emom' ? 'cursor-not-allowed opacity-50' : ''
-                }`}
-              >
-                <SelectValue
-                  placeholder={
-                    type === '21-15-9'
-                      ? 'Fixed rep scheme (21-15-9)'
-                      : type === 'emom'
-                        ? 'Configure EMOM below'
-                        : 'Select Time/Reps'
-                  }
-                />
-              </SelectTrigger>
-              <SelectContent className="border-verdigris bg-powder rounded-none border">
-                {(type === 'totalreps'
-                  ? WORKOUT_CONFIG.totalRepsOptions
-                  : WORKOUT_CONFIG.timeOptions
-                ).map((option) => (
-                  <SelectItem
-                    key={option.value}
-                    value={option.value.toString()}
-                    className="text-paynes"
-                  >
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {type === 'emom' && (
-            <div className="grid gap-3 sm:grid-cols-3">
-              <Select
-                value={emomMode}
-                onValueChange={(val) => {
-                  setEmomMode(val as EmomMode)
-                  setWorkout(null)
-                }}
-              >
-                <SelectTrigger
-                  aria-label="EMOM mode"
-                  className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
-                >
-                  <SelectValue placeholder="EMOM Mode" />
-                </SelectTrigger>
-                <SelectContent className="border-verdigris bg-powder rounded-none border">
-                  {WORKOUT_CONFIG.emomModeOptions.map((option) => (
-                    <SelectItem key={option.value} value={option.value} className="text-paynes">
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select
-                value={emomInterval.toString()}
-                onValueChange={(val) => {
-                  setEmomInterval(Number(val))
-                  setWorkout(null)
-                }}
-              >
-                <SelectTrigger
-                  aria-label="EMOM interval"
-                  className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
-                >
-                  <SelectValue placeholder="Interval" />
-                </SelectTrigger>
-                <SelectContent className="border-verdigris bg-powder rounded-none border">
-                  {WORKOUT_CONFIG.emomIntervalOptions.map((option) => (
-                    <SelectItem
-                      key={option.value}
-                      value={option.value.toString()}
-                      className="text-paynes"
-                    >
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select
-                value={emomTotal.toString()}
-                onValueChange={(val) => {
-                  setEmomTotal(Number(val))
-                  setWorkout(null)
-                }}
-              >
-                <SelectTrigger
-                  aria-label="EMOM total time"
-                  className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
-                >
-                  <SelectValue placeholder="Total Time" />
-                </SelectTrigger>
-                <SelectContent className="border-verdigris bg-powder rounded-none border">
-                  {WORKOUT_CONFIG.emomTotalOptions.map((option) => (
-                    <SelectItem
-                      key={option.value}
-                      value={option.value.toString()}
-                      className="text-paynes"
-                    >
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          )}
-
-          {/* Equipment presets */}
-          <div>
-            <div className="text-paynes mb-2 text-sm font-medium dark:text-bone">
-              Where are you training?
-            </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Equipment preset">
-              {EQUIPMENT_PRESETS.map((preset) => {
-                const active = activePreset === preset.id
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => applyPreset(preset.id)}
-                    aria-pressed={active}
-                    className={`focus:ring-paynes min-h-[44px] rounded-none border px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${
-                      active
-                        ? 'border-paynes bg-paynes text-powder'
-                        : 'text-paynes hover:border-paynes border-ink bg-bone dark:border-gray-600 dark:bg-gray-700 dark:text-bone'
-                    }`}
-                    title={preset.description}
-                  >
-                    {preset.label}
-                  </button>
-                )
-              })}
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowEquipment((v) => !v)}
-              aria-expanded={showEquipment}
-              className="hover:text-paynes mt-2 inline-flex items-center gap-1 text-sm text-fg-muted dark:text-bone"
-            >
-              {showEquipment ? (
-                <ChevronUp className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <ChevronDown className="h-4 w-4" aria-hidden="true" />
-              )}
-              Fine-tune equipment ({selectedEquipment.length})
-            </button>
-            {showEquipment && (
-              <div
-                className="mt-2 flex flex-wrap gap-2"
-                role="group"
-                aria-label="Available equipment"
-              >
-                {WORKOUT_CONFIG.equipmentOptions.map((equipment) => {
-                  const active = selectedEquipment.includes(equipment.value)
-                  return (
-                    <button
-                      key={equipment.value}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => {
-                        const removing = selectedEquipment.includes(equipment.value)
-                        const next = removing
-                          ? selectedEquipment.filter((item) => item !== equipment.value)
-                          : [...selectedEquipment, equipment.value]
-                        setEquipment(() => next)
-                        // If removing equipment and a workout is displayed, try
-                        // to substitute affected rows in place. Otherwise (adding
-                        // equipment, or substitution failed) clear the workout
-                        // so the next generate uses the new equipment set.
-                        if (removing && workout) {
-                          const swapped = trySubstituteForEquipment(next)
-                          if (!swapped) setWorkout(null)
-                        } else if (!removing) {
-                          setWorkout(null)
-                        }
-                      }}
-                      className={`focus:ring-paynes min-h-[36px] rounded-none border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${
-                        active
-                          ? 'border-verdigris bg-verdigris/20 text-paynes dark:text-celeste'
-                          : 'hover:border-paynes border-ink bg-bone text-fg-muted dark:border-gray-600 dark:bg-gray-700 dark:text-bone'
-                      }`}
-                    >
-                      {equipment.label}
-                    </button>
-                  )
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Personalization: intensity, injuries, overload */}
-          <div className="space-y-3 border-t-2 border-ink pt-4 dark:border-bone">
-            <div className="text-paynes mb-1 text-sm font-medium dark:text-bone">
-              Personalization
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="intensity-tier"
-                  className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted"
-                >
-                  Intensity tier
-                </label>
-                <select
-                  id="intensity-tier"
-                  value={userPrefsState?.intensityTier ?? ''}
-                  onChange={(e) =>
-                    handleSetIntensityTier(
-                      e.target.value ? (e.target.value as IntensityTier) : undefined
-                    )
-                  }
-                  className="h-10 w-full border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
-                >
-                  <option value="">Any</option>
-                  <option value="light">Light</option>
-                  <option value="medium">Medium</option>
-                  <option value="heavy">Heavy</option>
-                </select>
-              </div>
-
-              <div>
-                <span className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
-                  Injury flags
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {(['knee', 'back', 'shoulder', 'wrist'] as InjuryFlag[]).map((flag) => {
-                    const active = userPrefsState?.injuryFlags.includes(flag) ?? false
-                    return (
-                      <button
-                        key={flag}
-                        type="button"
-                        onClick={() => handleToggleInjury(flag)}
-                        aria-pressed={active}
-                        className={`min-h-[36px] border-2 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest ${
-                          active
-                            ? 'border-ink bg-red-600 text-bone dark:border-bone'
-                            : 'border-ink bg-bone text-fg hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink-2 dark:text-bone'
-                        }`}
-                        title={`Exclude movements that aggravate the ${flag}`}
-                      >
-                        {flag}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <label className="flex cursor-pointer items-center gap-2 pt-2">
-              <input
-                type="checkbox"
-                checked={overloadOn}
-                onChange={(e) => setOverloadOn(e.target.checked)}
-                className="h-4 w-4 accent-current"
-              />
-              <span className="inline-flex items-center gap-1 text-sm text-fg">
-                <TrendingUp className="h-4 w-4" aria-hidden="true" /> Progressive overload (+2.5%)
-              </span>
-            </label>
-            <p className="text-xs text-fg-muted">
-              When on, generated rep/calorie counts are bumped 2.5% so re-rolls trend up over time.
-            </p>
-
-            <label className="flex cursor-pointer items-center gap-2 pt-2">
-              <input
-                type="checkbox"
-                checked={bookendOn}
-                onChange={(e) => setBookendOn(e.target.checked)}
-                className="h-4 w-4 accent-current"
-              />
-              <span className="text-sm text-fg">Include warm-up + cooldown</span>
-            </label>
-            <p className="text-xs text-fg-muted">
-              Adds a focus-specific warm-up before the workout and a cooldown after.
-            </p>
-          </div>
-
-          <div className="border-t-2 border-ink pt-4 dark:border-bone">
-            <button
-              type="button"
-              onClick={copySetupLink}
-              aria-label="Copy setup link"
-              title="Copy a link that re-opens the generator with these inputs (focus, type, time, equipment) — recipient picks their own workout"
-              className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-2 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
-            >
-              <Share2 className="h-4 w-4" aria-hidden="true" />
-              Copy setup link
-            </button>
-            <p className="mt-1 text-xs text-fg-muted">
-              Shares this configuration — recipient lands on the same focus/type/equipment and rolls
-              their own workout.
-            </p>
-            {shareStatus && (
-              <div
-                className="text-verdigris dark:text-celeste mt-2 break-all text-sm"
-                role="status"
-              >
-                {shareStatus}
-              </div>
-            )}
-          </div>
-        </div>
+        <CustomizeDrawer
+          focus={focus}
+          type={type}
+          targetTime={targetTime}
+          selectedEquipment={selectedEquipment}
+          emomMode={emomMode}
+          emomInterval={emomInterval}
+          emomTotal={emomTotal}
+          userPrefs={userPrefsState}
+          overloadOn={overloadOn}
+          bookendOn={bookendOn}
+          shareStatus={shareStatus}
+          onChangeFocus={handleChangeFocus}
+          onChangeType={handleChangeType}
+          onChangeTargetTime={handleChangeTargetTime}
+          onChangeEmomMode={handleChangeEmomMode}
+          onChangeEmomInterval={handleChangeEmomInterval}
+          onChangeEmomTotal={handleChangeEmomTotal}
+          onApplyPreset={applyPreset}
+          onToggleEquipment={handleToggleEquipment}
+          onSetIntensityTier={handleSetIntensityTier}
+          onToggleInjury={handleToggleInjury}
+          onChangeOverload={setOverloadOn}
+          onChangeBookend={setBookendOn}
+          onCopySetupLink={copySetupLink}
+        />
       )}
 
       {error && (
