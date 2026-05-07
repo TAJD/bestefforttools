@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { generateHyroxTransitionWorkout } from '@/lib/hyroxWorkoutGenerator'
 import { validationErrorResponse, workoutErrorResponse } from '@/lib/apiResponses'
+import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
 import { HyroxExercise, TimeBox } from '@/types/hyrox'
 
 interface TransitionWorkoutRequest {
@@ -9,6 +10,7 @@ interface TransitionWorkoutRequest {
   percentageRaceDistance?: number
   includeRunning?: boolean
   strictTransitions?: boolean
+  seed?: string
 }
 
 function validateRequest(config: TransitionWorkoutRequest): string | null {
@@ -40,15 +42,17 @@ export async function POST(request: Request) {
     const validationError = validateRequest(config)
     if (validationError) return validationErrorResponse(validationError)
 
+    const seed = isValidSeed(config.seed) ? config.seed : makeSeed()
     const workout = generateHyroxTransitionWorkout({
       selectedTimeBox: config.selectedTimeBox!,
       selectedHyroxExercise: config.selectedExercise!,
       percentageRaceDistance: config.percentageRaceDistance!,
       running: config.includeRunning!,
       strictTransitions: config.strictTransitions!,
+      rng: rngFromSeed(seed),
     })
 
-    return NextResponse.json(workout)
+    return NextResponse.json({ ...workout, seed })
   } catch (err) {
     return workoutErrorResponse(err, 'generate Hyrox workout')
   }

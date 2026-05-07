@@ -6,6 +6,7 @@ export interface HyroxTransitionSetup {
   /** Whole percent — UI uses 10..150. */
   percentageRaceDistance: number
   includeRunning: boolean
+  seed?: string
 }
 
 export function encodeTransitionSetup(setup: HyroxTransitionSetup): string {
@@ -15,6 +16,7 @@ export function encodeTransitionSetup(setup: HyroxTransitionSetup): string {
   params.set('htt', String(setup.timeBoxValue))
   params.set('htp', String(setup.percentageRaceDistance))
   params.set('htr', setup.includeRunning ? '1' : '0')
+  if (setup.seed) params.set('hts', setup.seed)
   return params.toString()
 }
 
@@ -23,6 +25,7 @@ export interface DecodedTransitionSetup {
   timeBoxValue?: number
   percentageRaceDistance?: number
   includeRunning?: boolean
+  seed?: string
 }
 
 export function decodeTransitionSetup(params: URLSearchParams): DecodedTransitionSetup {
@@ -39,6 +42,9 @@ export function decodeTransitionSetup(params: URLSearchParams): DecodedTransitio
 
   const r = params.get('htr')
   if (r === '1' || r === '0') out.includeRunning = r === '1'
+
+  const s = params.get('hts')
+  if (s && /^[a-z0-9]{6}$/.test(s)) out.seed = s
 
   return out
 }

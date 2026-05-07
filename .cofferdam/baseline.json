@@ -39,12 +39,17 @@
     {
       "file": "app/api/hyroxgeneric/route.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "60fff31e5347ef1d3c6451b7393c42b978ad7827f41767fb329f0303e88a6e31"
+      "rule_signature": "f88880da086a63e0248f6c9800686a6cfb7e0ef2d86cd4dbe89a48db84aefd31"
+    },
+    {
+      "file": "app/api/hyroxgeneric/route.test.ts",
+      "check_id": "Refactor.DuplicateBlock",
+      "rule_signature": "744ba17966ef22012dc0f288543d79e040394ee293444adc0afde8462ca62abe"
     },
     {
       "file": "app/api/hyroxworkouts/route.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "dca52c4e158ac557daf6bb76e6a68df95f493b2536eca4ec1ee3c96c0ba57694"
+      "rule_signature": "87da14611f74e6965cd1dcd6d419298a4f97332901c10bef8be04cdfcc42aa15"
     },
     {
       "file": "app/api/workouts/route.test.ts",
@@ -324,7 +329,7 @@
     {
       "file": "app/hyrox-workout-generator/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "032802ed47747f7d5253140721cde4e40901ae7f91fb13e033c720029dce6705"
+      "rule_signature": "a19f4f7c4a7d978de6a9c83cb2e82dac2c52b8d6907a1c607525ae00733549aa"
     },
     {
       "file": "app/opengraph-image.tsx",
@@ -509,12 +514,7 @@
     {
       "file": "components/CustomizeDrawer.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "eda10ddc969119133a53097c1b7a1680c774937bb1502097b99907b25730cad6"
-    },
-    {
-      "file": "components/CustomizeDrawer.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "67fbd73c08a8274f7ef75c670317b868b1133c4d4caae81eca79324a4b6ecaaf"
+      "rule_signature": "ffaaf51e236b4aebeb7e1bb56bcc52813ef7a5cb6495c0c43929ee1dbe35a5bf"
     },
     {
       "file": "components/CustomizeDrawer.tsx",
@@ -534,7 +534,7 @@
     {
       "file": "components/CustomizeDrawer.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "bc408bca773f8bb877906bb7e4a6e3d679c4a5aaea637a27bfd68bc5da40d0db"
+      "rule_signature": "702a89b1844d997e7d6659571e4a3550457d33b9d804c5a18122abe8904cee5f"
     },
     {
       "file": "components/DeckOfCardsWorkoutGenerator.tsx",
@@ -714,7 +714,7 @@
     {
       "file": "components/HyroxGenericModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "018646b1a911cb998b04fc95674a4cf19ce0fac96088905247d3075eafbca790"
+      "rule_signature": "5febadcff0a68c45d4e53b4a2188355c045eb34521546a8800854c917253dc2c"
     },
     {
       "file": "components/HyroxGenericModal.tsx",
@@ -729,7 +729,7 @@
     {
       "file": "components/HyroxTransitionModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "2b5cbc53968f76ca6fd364f1cb7979e7f0e6e86546b0fb793fba28cc592151d1"
+      "rule_signature": "4517da9abdd3004a417639585be851fd059c23d1e56ea0b40950c25c64c34ff6"
     },
     {
       "file": "components/HyroxTransitionModal.tsx",
@@ -744,12 +744,12 @@
     {
       "file": "components/HyroxWodModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "de874f9a9ab00d6305663e9dacc77f4455ea6331703fa2a56c6e3ac0638c7000"
+      "rule_signature": "79e1ceda5fdf1e3cd1b435be46552c19b501b5bf301723b52925c12144ccbc52"
     },
     {
       "file": "components/HyroxWodModal.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "e19f8a79751090a29aaaca3cb22abacb2191765ecb98639d02dbc8c2343a9572"
+      "rule_signature": "0144fe0b549bf796b3ee08d72fcf20e484d166daf1a7e71a051b1bffb4b2f782"
     },
     {
       "file": "components/HyroxWorkoutGenerator.tsx",
@@ -919,7 +919,7 @@
     {
       "file": "components/WorkoutGenerator.setupLink.test.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "8b03198cd85fd97a39406cc987bec417e214e39690ac6f0dd3ca0acc379908fa"
+      "rule_signature": "9ad2ebb631f82f0403bbc83f05c188c473229a6a470ebdd7191e38e72fb266e7"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
@@ -929,7 +929,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "77b05050a8b987751b9ad017454459a965416cac8eb07944ff1edd6a27ef7cd2"
+      "rule_signature": "b975a2040dab24665934ef3554e58d871b0126cceee271c29b4756f2d4b24858"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
@@ -949,7 +949,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "5a2eb4fbd3466b913019cbfc13711faeeaa0d058b05c729daea975f34b448806"
+      "rule_signature": "79677a402a31a927f140c97eaaaee9a40aaa6b8993d730dba83a9e91036d538d"
     },
     {
       "file": "components/WorkoutShareCard.tsx",
@@ -1515,6 +1515,11 @@
       "file": "lib/hyroxWodGenerator.ts",
       "check_id": "Refactor.CyclomaticComplexity",
       "rule_signature": "24c838cec3b7d2a372c29b8b29bfe0083391a89910e67a683c055b365d630125"
+    },
+    {
+      "file": "lib/hyroxWodSetupLink.test.ts",
+      "check_id": "Readability.MaxFunctionLength",
+      "rule_signature": "07e98279d9423990084851e6c89d09398183c7499a3e495caf8d9859b9335bca"
     },
     {
       "file": "lib/hyroxWodSetupLink.ts",

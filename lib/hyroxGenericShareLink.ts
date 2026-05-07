@@ -5,6 +5,7 @@ export interface HyroxGenericSetup {
   exerciseCount: number
   selectedExerciseIds: number[]
   includeRunning: boolean
+  seed?: string
 }
 
 export function encodeGenericSetup(setup: HyroxGenericSetup): string {
@@ -16,6 +17,7 @@ export function encodeGenericSetup(setup: HyroxGenericSetup): string {
     params.set('hge', setup.selectedExerciseIds.join(','))
   }
   params.set('hgr', setup.includeRunning ? '1' : '0')
+  if (setup.seed) params.set('hgs', setup.seed)
   return params.toString()
 }
 
@@ -24,6 +26,7 @@ export interface DecodedGenericSetup {
   exerciseCount?: number
   selectedExerciseIds?: number[]
   includeRunning?: boolean
+  seed?: string
 }
 
 export function decodeGenericSetup(params: URLSearchParams): DecodedGenericSetup {
@@ -47,6 +50,9 @@ export function decodeGenericSetup(params: URLSearchParams): DecodedGenericSetup
 
   const r = params.get('hgr')
   if (r === '1' || r === '0') out.includeRunning = r === '1'
+
+  const s = params.get('hgs')
+  if (s && /^[a-z0-9]{6}$/.test(s)) out.seed = s
 
   return out
 }

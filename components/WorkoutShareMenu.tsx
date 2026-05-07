@@ -62,6 +62,7 @@ export const WorkoutShareMenu: React.FC<Props> = ({
             onClick={copyLink}
             disabled={disabled}
             aria-label="Copy share link"
+            title="Copy a link that reproduces this exact workout"
             className={className}
           >
             <Share2 className="h-4 w-4" aria-hidden="true" />

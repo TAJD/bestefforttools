@@ -142,6 +142,7 @@ function HyroxWorkoutPageInner() {
         initialTimeBoxValue={decodedTransition?.timeBoxValue}
         initialPercentageRaceDistance={decodedTransition?.percentageRaceDistance}
         initialIncludeRunning={decodedTransition?.includeRunning}
+        initialSeed={decodedTransition?.seed}
       />
 
       <HyroxGenericModal
@@ -151,6 +152,7 @@ function HyroxWorkoutPageInner() {
         initialExerciseCount={decodedGeneric?.exerciseCount}
         initialSelectedExerciseIds={decodedGeneric?.selectedExerciseIds}
         initialIncludeRunning={decodedGeneric?.includeRunning}
+        initialSeed={decodedGeneric?.seed}
       />
 
       <HyroxWodModal
@@ -163,6 +165,7 @@ function HyroxWorkoutPageInner() {
         initialWorkSeconds={decodedWod?.workSeconds}
         initialRestSeconds={decodedWod?.restSeconds}
         initialTotalRounds={decodedWod?.totalRounds}
+        initialSeed={decodedWod?.seed}
       />
     </>
   )

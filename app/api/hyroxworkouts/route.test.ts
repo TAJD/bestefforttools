@@ -57,8 +57,36 @@ describe('Hyrox Workout API Route', () => {
     const data = await response.json()
 
     expect(response.status).toBe(200)
-    expect(data).toEqual(mockWorkout)
+    expect(data).toMatchObject(mockWorkout)
+    expect(data.seed).toMatch(/^[a-z0-9]{6}$/)
     expect(generateHyroxTransitionWorkout).toHaveBeenCalledTimes(1)
+  })
+
+  it('honors a provided seed and round-trips it', async () => {
+    const mockWorkout = {
+      exercises: [{ name: 'Sled Push', amountPerRound: 50, unit: 'distance' }],
+      rounds: 3,
+      totalTimeRound: 30,
+      restPeriodSeconds: 60,
+      totalTimeWithRest: 33,
+    }
+    vi.mocked(generateHyroxTransitionWorkout).mockReturnValue(mockWorkout)
+
+    const request = new Request('http://localhost:3000/api/hyroxworkouts', {
+      method: 'POST',
+      body: JSON.stringify({
+        selectedTimeBox: MOCK_TIME_BOXES[0],
+        selectedExercise: MOCK_HYROX_EXERCISES[0],
+        percentageRaceDistance: 0.5,
+        includeRunning: false,
+        strictTransitions: true,
+        seed: 'abc123',
+      }),
+    })
+
+    const response = await POST(request)
+    const data = await response.json()
+    expect(data.seed).toBe('abc123')
   })
 
   it('should handle invalid JSON payload', async () => {

@@ -133,7 +133,9 @@ describe('WorkoutGenerator — setup-link URL hydration', () => {
     render(<WorkoutGenerator />)
 
     await user.click(screen.getByRole('button', { name: /customize workout/i }))
-    const setupBtn = await screen.findByRole('button', { name: /copy setup link/i })
+    const setupBtn = await screen.findByRole('button', {
+      name: /copy settings(-only)? (share )?link/i,
+    })
     await user.click(setupBtn)
 
     await waitFor(() => expect(writeTextSpy).toHaveBeenCalled())
@@ -179,7 +181,9 @@ describe('WorkoutGenerator — setup-link URL hydration', () => {
     render(<WorkoutGenerator />)
 
     await user.click(screen.getByRole('button', { name: /customize workout/i }))
-    const setupBtn = await screen.findByRole('button', { name: /copy setup link/i })
+    const setupBtn = await screen.findByRole('button', {
+      name: /copy settings(-only)? (share )?link/i,
+    })
     await user.click(setupBtn)
 
     await waitFor(() => expect(writeTextSpy).toHaveBeenCalledTimes(1))

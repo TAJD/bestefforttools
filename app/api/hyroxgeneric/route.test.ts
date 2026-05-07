@@ -60,14 +60,16 @@ describe('Generic HYROX Workout API Route', () => {
     const data = await response.json()
 
     expect(response.status).toBe(200)
-    expect(data).toEqual(mockWorkout)
+    expect(data).toMatchObject(mockWorkout)
+    expect(data.seed).toMatch(/^[a-z0-9]{6}$/)
     expect(generateHyroxGenericWorkout).toHaveBeenCalledTimes(1)
-    expect(generateHyroxGenericWorkout).toHaveBeenCalledWith(
-      MOCK_TIME_BOXES[0],
-      3,
-      MOCK_HYROX_EXERCISES.slice(0, 5),
-      false
-    )
+    // 5th positional arg is the rng (seeded) — assert call shape ignoring it.
+    const call = vi.mocked(generateHyroxGenericWorkout).mock.calls[0]
+    expect(call[0]).toEqual(MOCK_TIME_BOXES[0])
+    expect(call[1]).toBe(3)
+    expect(call[2]).toEqual(MOCK_HYROX_EXERCISES.slice(0, 5))
+    expect(call[3]).toBe(false)
+    expect(typeof call[4]).toBe('function')
   })
 
   it('should return 400 for missing exercise count', async () => {

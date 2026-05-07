@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { HYROX_EXERCISES, TIME_BOXES } from '@/lib/hyroxExerciseData'
 import { encodeGenericSetup } from '@/lib/hyroxGenericShareLink'
 import type { ShareSpec } from '@/lib/sharePayload'
@@ -26,6 +26,7 @@ interface HyroxGenericModalProps {
   initialExerciseCount?: number
   initialSelectedExerciseIds?: number[]
   initialIncludeRunning?: boolean
+  initialSeed?: string
 }
 
 export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
@@ -35,6 +36,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
   initialExerciseCount,
   initialSelectedExerciseIds,
   initialIncludeRunning,
+  initialSeed,
 }) => {
   const [selectedTimeBox, setSelectedTimeBox] = useState<TimeBox>(
     () => TIME_BOXES.find((t) => t.value === initialTimeBoxValue) ?? TIME_BOXES[0]
@@ -43,6 +45,9 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
   const [includeRunning, setIncludeRunning] = useState<boolean>(
     () => initialIncludeRunning ?? false
   )
+  const [seed, setSeed] = useState<string | null>(null)
+  const [pendingSeed, setPendingSeed] = useState<string | null>(initialSeed ?? null)
+  const autogenerateFiredRef = useRef(false)
   const [selectedExercises, setSelectedExercises] = useState<number[]>(
     () => initialSelectedExerciseIds ?? HYROX_EXERCISES.slice(0, 4).map((ex) => ex.id)
   )
@@ -59,8 +64,8 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
 
   const availableExercises = HYROX_EXERCISES.filter((ex) => selectedExercises.includes(ex.id))
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault()
 
     if (availableExercises.length === 0) {
       alert('Please select at least one exercise')
@@ -81,6 +86,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
       exerciseCount,
       availableExercises,
       includeRunning,
+      ...(pendingSeed ? { seed: pendingSeed } : {}),
     }
 
     try {
@@ -96,8 +102,10 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
         throw new Error('Failed to generate workout')
       }
 
-      const data = await response.json()
+      const data: HyroxWorkout & { seed?: string } = await response.json()
       setWorkout(data)
+      if (data.seed) setSeed(data.seed)
+      setPendingSeed(null)
     } catch (err) {
       console.error('Error generating workout:', err)
     } finally {
@@ -123,7 +131,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
 
   const buildShareSpec = useCallback((): ShareSpec | null => {
     if (!workout) return null
-    const eyebrow = `${selectedTimeBox.label} · ${exerciseCount} exercises${
+    const eyebrow = `${selectedTimeBox.value} min · ${exerciseCount} exercises${
       includeRunning ? ' · running' : ''
     }`
     const rows = workout.exercises.map((ex: DimensionedExercise) => ({
@@ -136,24 +144,38 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
       exerciseCount,
       selectedExerciseIds: selectedExercises,
       includeRunning,
+      ...(seed ? { seed } : {}),
     })
+    const footerUrl = seed
+      ? `ironvolume.com/hyrox-workout-generator?hgs=${seed}`
+      : 'ironvolume.com/hyrox-workout-generator'
     return {
       card: {
         badge: 'GENERIC',
         eyebrow,
         headline,
         rows,
-        footnote: `${workout.rounds} rounds · 30–120s rest`,
-        footerUrl: 'ironvolume.com/hyrox-workout-generator',
+        // Headline already mentions rounds — footnote adds non-redundant rest info.
+        footnote: 'Rest 30–120s between rounds',
+        footerUrl,
+        footerPill: seed ? `Seed ${seed}` : undefined,
       },
       textHeader: `HYROX Generic · ${eyebrow}`,
-      textFooter: `${workout.rounds} rounds (rest 30–120s between)`,
+      textFooter: 'Rest 30–120s between rounds',
       buildLink: () => `${window.location.origin}/hyrox-workout-generator?${setupQs}`,
-      fileStem: `ironvolume-hyrox-generic-${Date.now()}`,
+      fileStem: `ironvolume-hyrox-generic-${seed ?? Date.now()}`,
     }
-  }, [workout, selectedTimeBox, exerciseCount, selectedExercises, includeRunning])
+  }, [workout, selectedTimeBox, exerciseCount, selectedExercises, includeRunning, seed])
 
   const share = useWorkoutShare(buildShareSpec)
+
+  // Auto-generate when arriving from a seed share link.
+  useEffect(() => {
+    if (!isOpen || !initialSeed || autogenerateFiredRef.current) return
+    autogenerateFiredRef.current = true
+    void handleSubmit()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, initialSeed])
 
   return (
     <HyroxModalShell isOpen={isOpen} onClose={onClose} title="HYROX Generic Workout Generator">

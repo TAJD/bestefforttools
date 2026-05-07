@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { generateHyroxGenericWorkout } from '@/lib/hyroxWorkoutGenerator'
 import { validationErrorResponse, workoutErrorResponse } from '@/lib/apiResponses'
+import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
 import { HyroxExercise, TimeBox } from '@/types/hyrox'
 
 interface GenericWorkoutRequest {
@@ -8,6 +9,7 @@ interface GenericWorkoutRequest {
   exerciseCount?: number
   availableExercises?: HyroxExercise[]
   includeRunning?: boolean
+  seed?: string
 }
 
 function validateRequest(config: GenericWorkoutRequest): string | null {
@@ -45,14 +47,16 @@ export async function POST(request: Request) {
     const validationError = validateRequest(config)
     if (validationError) return validationErrorResponse(validationError)
 
+    const seed = isValidSeed(config.seed) ? config.seed : makeSeed()
     const workout = generateHyroxGenericWorkout(
       config.selectedTimeBox!,
       config.exerciseCount!,
       config.availableExercises!,
-      config.includeRunning!
+      config.includeRunning!,
+      rngFromSeed(seed)
     )
 
-    return NextResponse.json(workout)
+    return NextResponse.json({ ...workout, seed })
   } catch (err) {
     return workoutErrorResponse(err, 'generate generic HYROX workout')
   }

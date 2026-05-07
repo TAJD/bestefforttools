@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Bookmark, Trash2 } from 'lucide-react'
 
 import { HYROX_EXERCISES, TIME_BOXES } from '@/lib/hyroxExerciseData'
@@ -33,6 +33,7 @@ interface HyroxTransitionModalProps {
   initialTimeBoxValue?: number
   initialPercentageRaceDistance?: number
   initialIncludeRunning?: boolean
+  initialSeed?: string
 }
 
 export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
@@ -42,6 +43,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
   initialTimeBoxValue,
   initialPercentageRaceDistance,
   initialIncludeRunning,
+  initialSeed,
 }) => {
   const [selectedExercise, setSelectedExercise] = useState<HyroxExercise>(
     () => HYROX_EXERCISES.find((e) => e.id === initialExerciseId) ?? HYROX_EXERCISES[0]
@@ -59,6 +61,9 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [templates, setTemplates] = useState<HyroxTransitionTemplate[]>([])
   const [templateName, setTemplateName] = useState<string>('')
+  const [seed, setSeed] = useState<string | null>(null)
+  const [pendingSeed, setPendingSeed] = useState<string | null>(initialSeed ?? null)
+  const autogenerateFiredRef = useRef(false)
 
   useEffect(() => {
     if (!isOpen) return
@@ -97,8 +102,8 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
     setTemplates(removeTemplate(id))
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault()
     setIsLoading(true)
 
     const config = {
@@ -107,6 +112,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
       percentageRaceDistance: percentageRaceDistance / 100,
       includeRunning,
       strictTransitions: true, // Always true for transition workouts
+      ...(pendingSeed ? { seed: pendingSeed } : {}),
     }
 
     try {
@@ -122,8 +128,10 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
         throw new Error('Failed to generate workout')
       }
 
-      const data = await response.json()
+      const data: HyroxWorkout & { seed?: string } = await response.json()
       setWorkout(data)
+      if (data.seed) setSeed(data.seed)
+      setPendingSeed(null)
     } catch (err) {
       console.error('Error generating workout:', err)
     } finally {
@@ -141,7 +149,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
 
   const buildShareSpec = useCallback((): ShareSpec | null => {
     if (!workout) return null
-    const eyebrow = `${selectedExercise.name} · ${selectedTimeBox.label} · ${percentageRaceDistance}%${
+    const eyebrow = `${selectedExercise.name} · ${selectedTimeBox.value} min · ${percentageRaceDistance}%${
       includeRunning ? ' · running' : ''
     }`
     const rows = workout.exercises.map((ex: DimensionedExercise) => ({
@@ -154,24 +162,36 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
       timeBoxValue: selectedTimeBox.value,
       percentageRaceDistance,
       includeRunning,
+      ...(seed ? { seed } : {}),
     })
+    const footerUrl = seed
+      ? `ironvolume.com/hyrox-workout-generator?hts=${seed}`
+      : 'ironvolume.com/hyrox-workout-generator'
     return {
       card: {
         badge: 'TRANSITION',
         eyebrow,
         headline,
+        // No footnote — headline already says "<rounds> rounds".
+        footerUrl,
+        footerPill: seed ? `Seed ${seed}` : undefined,
         rows,
-        footnote: `${workout.rounds} rounds`,
-        footerUrl: 'ironvolume.com/hyrox-workout-generator',
       },
       textHeader: `HYROX Transition · ${eyebrow}`,
-      textFooter: `${workout.rounds} rounds`,
       buildLink: () => `${window.location.origin}/hyrox-workout-generator?${setupQs}`,
-      fileStem: `ironvolume-hyrox-transition-${selectedExercise.id}-${Date.now()}`,
+      fileStem: `ironvolume-hyrox-transition-${selectedExercise.id}-${seed ?? Date.now()}`,
     }
-  }, [workout, selectedExercise, selectedTimeBox, percentageRaceDistance, includeRunning])
+  }, [workout, selectedExercise, selectedTimeBox, percentageRaceDistance, includeRunning, seed])
 
   const share = useWorkoutShare(buildShareSpec)
+
+  // Auto-generate when arriving from a seed share link.
+  useEffect(() => {
+    if (!isOpen || !initialSeed || autogenerateFiredRef.current) return
+    autogenerateFiredRef.current = true
+    void handleSubmit()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, initialSeed])
 
   return (
     <HyroxModalShell

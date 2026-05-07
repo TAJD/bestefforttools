@@ -30,6 +30,12 @@ function unitFor(modality: string): string {
   return UNIT_SUFFIX[modality] ?? ' reps'
 }
 
+// "Couplet (2 movements)" → "Couplet", "21-15-9 (Descending reps)" → "21-15-9".
+// Workout-config labels are tuned for the form UI; share output is tighter.
+function shortLabel(label: string): string {
+  return label.replace(/\s*\([^)]*\)\s*$/, '').trim()
+}
+
 function rowFromMovement(m: GeneratedWorkout['movements'][number]): ShareRow {
   return { primary: `${m.units}${unitFor(m.exercise.modality)}`, secondary: m.exercise.name }
 }
@@ -73,7 +79,8 @@ function footerUrlFor(seed: string | null): string {
 export function buildMainShareSpec(inputs: MainShareInputs): ShareSpec {
   const { workout, focus, type, targetTime, seed } = inputs
   const focusLabel = WORKOUT_CONFIG.focusOptions.find((o) => o.value === focus)?.label ?? focus
-  const typeLabel = WORKOUT_CONFIG.typeOptions.find((o) => o.value === type)?.label ?? type
+  const fullTypeLabel = WORKOUT_CONFIG.typeOptions.find((o) => o.value === type)?.label ?? type
+  const typeLabel = shortLabel(fullTypeLabel)
   const estMinutes = Math.round(workout.estimatedTime / 60)
   const rows = workout.movements.map(rowFromMovement)
   const setupQs = encodeSetup({

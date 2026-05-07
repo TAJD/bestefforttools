@@ -179,6 +179,12 @@ const WorkoutGenerator: React.FC = () => {
   const [error, setError] = useState<string | null>(null)
   const [setupLinkStatus, setSetupLinkStatus] = useState<string | null>(null)
   const [history, setHistory] = useState<HistoryEntry[]>([])
+  // Set on mount when we hydrate from a seed share link AND a setup query.
+  // A separate effect (below) fires the first generateNewWorkout once prefs
+  // have committed, so the recipient sees the workout immediately instead
+  // of having to click Generate themselves.
+  const [shouldAutoGenerate, setShouldAutoGenerate] = useState(false)
+  const autogenerateFiredRef = useRef(false)
   const [runnerOpen, setRunnerOpen] = useState(false)
   const [currentEntryId, setCurrentEntryId] = useState<string | null>(null)
   const [rpeValues, setRpeValues] = useState<(number | undefined)[]>([])
@@ -210,6 +216,10 @@ const WorkoutGenerator: React.FC = () => {
         targetTime: fullWorkout.targetTime,
       }))
       setWorkout(fullWorkout.workout)
+    } else if (hydratedSeed && Object.keys(setupPatch).length > 0) {
+      // Seed + full setup means the sender wanted to share THIS workout.
+      // Auto-generate so the recipient lands on the workout, not the form.
+      setShouldAutoGenerate(true)
     }
     /* eslint-enable react-hooks/set-state-in-effect */
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -318,6 +328,16 @@ const WorkoutGenerator: React.FC = () => {
       overloadOn,
     ]
   )
+
+  // 1co: when a seed link landed and prefs have been hydrated, fire the
+  // first generation automatically. The ref guards against double-fire if
+  // generateNewWorkout's identity changes before the effect runs.
+  useEffect(() => {
+    if (!shouldAutoGenerate || autogenerateFiredRef.current) return
+    autogenerateFiredRef.current = true
+    setShouldAutoGenerate(false)
+    void generateNewWorkout()
+  }, [shouldAutoGenerate, generateNewWorkout])
 
   const handleReplaceMovement = useCallback(
     (index: number) => {

@@ -11,6 +11,7 @@ export interface HyroxWodShareInputs {
   workSeconds: number
   restSeconds: number
   totalRounds: number
+  seed: string | null
 }
 
 const FORMAT_LABEL: Record<HyroxWodFormat, string> = {
@@ -84,7 +85,12 @@ export function buildHyroxWodShareSpec(inputs: HyroxWodShareInputs): ShareSpec {
     workSeconds: inputs.workSeconds,
     restSeconds: inputs.restSeconds,
     totalRounds: inputs.totalRounds,
+    ...(inputs.seed ? { seed: inputs.seed } : {}),
   })
+
+  const footerUrl = inputs.seed
+    ? `ironvolume.com/hyrox-workout-generator?ws=${inputs.seed}`
+    : 'ironvolume.com/hyrox-workout-generator'
 
   return {
     card: {
@@ -93,11 +99,12 @@ export function buildHyroxWodShareSpec(inputs: HyroxWodShareInputs): ShareSpec {
       headline: shape.headline(shape.rows.length),
       rows: shape.rows,
       footnote: shape.footnote,
-      footerUrl: 'ironvolume.com/hyrox-workout-generator',
+      footerUrl,
+      footerPill: inputs.seed ? `Seed ${inputs.seed}` : undefined,
     },
     textHeader: `HYROX WOD · ${shape.eyebrow}`,
     textFooter: shape.footnote,
     buildLink: () => `${window.location.origin}/hyrox-workout-generator?${setupQs}`,
-    fileStem: `ironvolume-hyrox-wod-${workout.format}-${Date.now()}`,
+    fileStem: `ironvolume-hyrox-wod-${workout.format}-${inputs.seed ?? Date.now()}`,
   }
 }

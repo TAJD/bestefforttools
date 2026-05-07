@@ -363,16 +363,20 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
         <button
           type="button"
           onClick={onCopySetupLink}
-          aria-label="Copy setup link"
-          title="Copy a link that re-opens the generator with these inputs (focus, type, time, equipment) — recipient picks their own workout"
+          aria-label="Copy settings-only share link"
+          title={
+            'Copy a settings-only link — recipient lands on the same focus/type/equipment ' +
+            'and rolls their own workout. Use the Share button on a generated workout to ' +
+            'reproduce that exact workout instead.'
+          }
           className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-2 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
         >
           <Share2 className="h-4 w-4" aria-hidden="true" />
-          Copy setup link
+          Copy settings link
         </button>
         <p className="mt-1 text-xs text-fg-muted">
-          Shares this configuration — recipient lands on the same focus/type/equipment and rolls
-          their own workout.
+          Shares this configuration only — recipient generates their own workout. To share the exact
+          workout you see, use the Share button after generating.
         </p>
         {shareStatus && (
           <div className="text-verdigris dark:text-celeste mt-2 break-all text-sm" role="status">

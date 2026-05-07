@@ -60,4 +60,65 @@ describe('hyroxWodSetupLink', () => {
     const decoded = decodeWodSetup(new URLSearchParams('wod=1&wf=a&we=1,1,3,3,5'))
     expect(decoded.exerciseIds).toEqual([1, 3, 5])
   })
+
+  it('omits format-irrelevant timing fields when encoding', () => {
+    // AMRAP has all timing fields populated by defaults but only `wm` is relevant.
+    const amrapQs = encodeWodSetup({
+      format: 'amrap',
+      exerciseIds: [1, 2],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+    })
+    const amrapKeys = Array.from(new URLSearchParams(amrapQs).keys()).sort()
+    expect(amrapKeys).toEqual(['we', 'wf', 'wm', 'wod'])
+
+    const tabataQs = encodeWodSetup({
+      format: '21-15-9',
+      exerciseIds: [1, 2],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+    })
+    expect(Array.from(new URLSearchParams(tabataQs).keys()).sort()).toEqual(['we', 'wf', 'wod'])
+
+    const emomQs = encodeWodSetup({
+      format: 'emom',
+      exerciseIds: [1, 2],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+    })
+    expect(Array.from(new URLSearchParams(emomQs).keys()).sort()).toEqual([
+      'we',
+      'wf',
+      'wi',
+      'wm',
+      'wod',
+    ])
+
+    const intervalsQs = encodeWodSetup({
+      format: 'intervals',
+      exerciseIds: [1, 2],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+    })
+    expect(Array.from(new URLSearchParams(intervalsQs).keys()).sort()).toEqual([
+      'we',
+      'wf',
+      'wn',
+      'wod',
+      'wr',
+      'ww',
+    ])
+  })
 })

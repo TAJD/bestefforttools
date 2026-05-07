@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { HYROX_EXERCISES } from '@/lib/hyroxExerciseData'
 import { HYROX_WOD_DEFAULTS } from '@/lib/hyroxWodGenerator'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
@@ -28,6 +28,7 @@ interface HyroxWodModalProps {
   initialWorkSeconds?: number
   initialRestSeconds?: number
   initialTotalRounds?: number
+  initialSeed?: string
 }
 
 const FORMAT_OPTIONS: { value: HyroxWodFormat; label: string; help: string }[] = [
@@ -86,6 +87,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   initialWorkSeconds,
   initialRestSeconds,
   initialTotalRounds,
+  initialSeed,
 }) => {
   // Initial values from URL/permalink hydrate state once; subsequent prop changes
   // are ignored on purpose (re-opening the modal doesn't reset user edits).
@@ -110,6 +112,12 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   const [workout, setWorkout] = useState<HyroxWodWorkout | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Seed of the currently-displayed workout — drives the share link's `ws` key
+  // so a recipient regenerates exactly the same workout. Set from the API
+  // response after each generate; hydrated from initialSeed on first mount.
+  const [seed, setSeed] = useState<string | null>(null)
+  const [pendingSeed, setPendingSeed] = useState<string | null>(initialSeed ?? null)
+  const autogenerateFiredRef = useRef(false)
 
   const limits = STATION_LIMITS[format]
 
@@ -121,8 +129,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
     }
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault()
     setError(null)
 
     if (selectedIds.length < limits.min) {
@@ -144,6 +152,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
       workSeconds,
       restSeconds,
       totalRounds,
+      ...(pendingSeed ? { seed: pendingSeed } : {}),
     }
 
     setIsLoading(true)
@@ -158,8 +167,10 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
         // cofferdam-ignore: Refactor.PreferNullishCoalescing: API may return empty-string error; fall back to generic message
         throw new Error(body.error || 'Failed to generate WOD')
       }
-      const data: HyroxWodWorkout = await res.json()
+      const data: HyroxWodWorkout & { seed?: string } = await res.json()
       setWorkout(data)
+      if (data.seed) setSeed(data.seed)
+      setPendingSeed(null)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to generate WOD')
     } finally {
@@ -179,6 +190,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
             workSeconds,
             restSeconds,
             totalRounds,
+            seed,
           })
         : null,
     [
@@ -190,10 +202,21 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
       workSeconds,
       restSeconds,
       totalRounds,
+      seed,
     ]
   )
 
   const share = useWorkoutShare(buildShareSpec)
+
+  // Auto-fire when arriving from a seed share link so the recipient sees
+  // the exact workout immediately. Modal opens via parent prop; we fire
+  // once after mount when isOpen + initialSeed are present.
+  useEffect(() => {
+    if (!isOpen || !initialSeed || autogenerateFiredRef.current) return
+    autogenerateFiredRef.current = true
+    void handleSubmit()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, initialSeed])
 
   const handleReset = () => {
     setWorkout(null)
