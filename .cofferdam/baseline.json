@@ -49,7 +49,7 @@
     {
       "file": "app/api/workouts/route.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "a9129aeee8b8000ae2231db20f61b3936bc900ea055037a0a853bb6ce78246d4"
+      "rule_signature": "94f1c566e0a695db8ff1aa10ad97788dfdfedad3110a1ae2cbd90fc3acece7cf"
     },
     {
       "file": "app/atom.xml/route.ts",
@@ -829,7 +829,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "76414eb1f4aa59ac12bb22a419cece2ca2e7293b55ebd14d2fea6feadf9678bb"
+      "rule_signature": "148570d1e1a5f167d8ad5cbb3ec64cfdde573cff25316dceb6c7dd8d9f7f82ec"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
@@ -924,7 +924,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "57c14973c6b323608ac61fa2f6d59a585a99db16749468fa6fa298688547a0ee"
+      "rule_signature": "795353536389bc1eea171de87d7a7b9985a24bb1b1998ac92706a3101f117eb1"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
@@ -934,12 +934,12 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "57c14973c6b323608ac61fa2f6d59a585a99db16749468fa6fa298688547a0ee"
+      "rule_signature": "795353536389bc1eea171de87d7a7b9985a24bb1b1998ac92706a3101f117eb1"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Refactor.LongAndComplex",
-      "rule_signature": "76414eb1f4aa59ac12bb22a419cece2ca2e7293b55ebd14d2fea6feadf9678bb"
+      "rule_signature": "148570d1e1a5f167d8ad5cbb3ec64cfdde573cff25316dceb6c7dd8d9f7f82ec"
     },
     {
       "file": "components/WorkoutShareCard.tsx",
@@ -1785,6 +1785,11 @@
       "file": "lib/useLocalStorage.ts",
       "check_id": "Design.OrphanExport",
       "rule_signature": "f7e1705ee19cf85f10f732a5d53d0a75076534c804f856b5a912a2731ec393f1"
+    },
+    {
+      "file": "lib/useMovementLocks.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "ca5305021cf8ab996833ba4f90604120da7a851015c0d2d0d5a0d05026351ba5"
     },
     {
       "file": "lib/userPrefs.ts",

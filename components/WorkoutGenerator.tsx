@@ -37,6 +37,7 @@ import {
 import { findSubstitute, replaceMovement } from '@/lib/workoutGenerator'
 import { decodeSetup, encodeSetup, hasSetupParams } from '@/lib/setupLink'
 import { formatBookendItem, getCooldown, getWarmup } from '@/lib/warmupCooldown'
+import { useMovementLocks } from '@/lib/useMovementLocks'
 import {
   loadPrefs,
   setInjuryFlags as savePrefsInjuryFlags,
@@ -209,10 +210,11 @@ const WorkoutGenerator: React.FC = () => {
   const resultRef = useRef<HTMLDivElement | null>(null)
   const shareCardRef = useRef<HTMLDivElement | null>(null)
   const [isCapturing, setIsCapturing] = useState(false)
-  // Indices of movements the user has pinned for re-roll. Cleared on any
-  // config change (type/focus/equipment) to avoid stale pins surviving
-  // through a generation that no longer matches.
-  const [lockedIndices, setLockedIndices] = useState<Set<number>>(new Set())
+  const {
+    lockedIndices,
+    togglePin,
+    unpin: unpinMovement,
+  } = useMovementLocks(focus, type, targetTime, selectedEquipment)
   const reducedMotion = useReducedMotion()
   const activePreset = detectPreset(selectedEquipment)
 
@@ -423,23 +425,6 @@ const WorkoutGenerator: React.FC = () => {
     ]
   )
 
-  const togglePin = useCallback((index: number) => {
-    setLockedIndices((prev) => {
-      const next = new Set(prev)
-      if (next.has(index)) next.delete(index)
-      else next.add(index)
-      return next
-    })
-  }, [])
-
-  // Any change to focus/type/equipment/time invalidates pinned rows (their
-  // exercises may no longer be eligible). Clear pins on those changes.
-  useEffect(() => {
-    /* eslint-disable react-hooks/set-state-in-effect */
-    setLockedIndices(new Set())
-    /* eslint-enable react-hooks/set-state-in-effect */
-  }, [focus, type, targetTime, selectedEquipment])
-
   const handleReplaceMovement = useCallback(
     (index: number) => {
       if (!workout) return
@@ -477,15 +462,10 @@ const WorkoutGenerator: React.FC = () => {
       setWorkout({ ...workout, movements: newMovements, estimatedTime })
       // Replacing a pinned movement implicitly unpins it — user clearly
       // wanted a different exercise at that slot.
-      setLockedIndices((prev) => {
-        if (!prev.has(index)) return prev
-        const next = new Set(prev)
-        next.delete(index)
-        return next
-      })
+      unpinMovement(index)
       // Don't save to history — user is iterating, not committing.
     },
-    [workout, focus, type, targetTime, selectedEquipment, userPrefsState]
+    [workout, focus, type, targetTime, selectedEquipment, userPrefsState, unpinMovement]
   )
 
   const copySetupLink = useCallback(async () => {
