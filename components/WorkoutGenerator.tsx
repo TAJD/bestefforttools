@@ -3,17 +3,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import * as Icons from 'lucide-react'
 import {
-  Ban,
   ChevronDown,
   ChevronUp,
   Heart,
   History,
   Clipboard,
   Image as ImageIcon,
-  Lock,
-  LockOpen,
   Play,
-  RefreshCw,
   Settings2,
   Share2,
   Sparkles,
@@ -26,7 +22,6 @@ import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
 import { EQUIPMENT_PRESETS, detectPreset, type EquipmentPresetId } from '@/lib/equipmentPresets'
 import { useLocalStorage } from '@/lib/useLocalStorage'
 import {
-  getExerciseFrequency,
   loadHistory,
   removeEntry,
   saveHistoryEntry,
@@ -61,6 +56,7 @@ import {
 } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import ActiveWorkoutRunner from '@/components/ActiveWorkoutRunner'
+import { MovementsList } from '@/components/MovementsList'
 import { WorkoutShareCard } from '@/components/WorkoutShareCard'
 
 const iconMap: Record<string, Icons.LucideIcon> = {
@@ -1160,143 +1156,19 @@ const WorkoutGenerator: React.FC = () => {
               ))}
             </div>
           ) : (
-            <motion.ul
-              initial="hidden"
-              animate="show"
-              variants={{
-                hidden: {},
-                show: { transition: { staggerChildren: reducedMotion ? 0 : 0.06 } },
-              }}
-              className="space-y-2"
-            >
-              {workout.movements.map((movement, index) => {
-                const isCalories = movement.exercise.modality === 'calories'
-                const unit = isCalories ? 'calories' : 'reps'
-                // The previous-workout (just-saved) is index 0 of history,
-                // so skip it to avoid flagging "this very workout".
-                const recentCount = getExerciseFrequency(
-                  movement.exercise.name,
-                  history.slice(1),
-                  4
-                )
-                const supportsPin = (
-                  ['couplet', 'triplet', '21-15-9'] as readonly string[]
-                ).includes(type)
-                const isLocked = lockedIndices.has(index)
-                return (
-                  <motion.li
-                    key={index}
-                    variants={{
-                      hidden: { opacity: 0, y: reducedMotion ? 0 : 8 },
-                      show: { opacity: 1, y: 0 },
-                    }}
-                    className={`flex items-center gap-3 dark:text-bone${
-                      isLocked ? 'border-l-4 border-lime pl-2' : ''
-                    }`}
-                  >
-                    <IconComponent iconName={movement.exercise.icon} />
-                    <span className="flex-1">
-                      {movement.units} {unit} {movement.exercise.name}
-                    </span>
-                    {(() => {
-                      const exName = movement.exercise.name
-                      const isFav = userPrefsState?.favorites.includes(exName) ?? false
-                      const isBanned = userPrefsState?.banned.includes(exName) ?? false
-                      return (
-                        <>
-                          <button
-                            type="button"
-                            onClick={() => handleToggleFavoriteExercise(exName)}
-                            aria-label={isFav ? `Unfavorite ${exName}` : `Favorite ${exName}`}
-                            aria-pressed={isFav}
-                            title={
-                              isFav
-                                ? 'Favorited — biases generation toward this exercise'
-                                : 'Favorite — biases generation toward this exercise'
-                            }
-                            className={`inline-flex items-center justify-center rounded-none border-2 p-1 ${
-                              isFav
-                                ? 'border-ink bg-bone text-red-600 dark:border-bone dark:bg-ink'
-                                : 'border-transparent text-fg-muted hover:border-ink hover:text-red-600 dark:hover:border-bone'
-                            }`}
-                          >
-                            <Heart
-                              className={`h-4 w-4 ${isFav ? 'fill-current' : ''}`}
-                              aria-hidden="true"
-                            />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleToggleBannedExercise(exName)}
-                            aria-label={isBanned ? `Unban ${exName}` : `Ban ${exName}`}
-                            aria-pressed={isBanned}
-                            title={
-                              isBanned
-                                ? 'Banned — excluded from future generations'
-                                : 'Ban — exclude this exercise from future generations'
-                            }
-                            className={`inline-flex items-center justify-center rounded-none border-2 p-1 ${
-                              isBanned
-                                ? 'border-ink bg-bone text-red-600 dark:border-bone dark:bg-ink'
-                                : 'border-transparent text-fg-muted hover:border-ink hover:text-red-600 dark:hover:border-bone'
-                            }`}
-                          >
-                            <Ban className="h-4 w-4" aria-hidden="true" />
-                          </button>
-                        </>
-                      )
-                    })()}
-                    {supportsPin && (
-                      <button
-                        type="button"
-                        onClick={() => togglePin(index)}
-                        aria-label={
-                          isLocked
-                            ? `Unpin ${movement.exercise.name}`
-                            : `Pin ${movement.exercise.name}`
-                        }
-                        aria-pressed={isLocked}
-                        title={
-                          isLocked
-                            ? 'Pinned — this exercise will survive the next re-roll'
-                            : 'Pin this exercise so it stays through re-rolls'
-                        }
-                        className={`inline-flex items-center justify-center rounded-none border-2 p-1 ${
-                          isLocked
-                            ? 'border-ink bg-lime text-ink dark:border-bone'
-                            : 'border-transparent text-fg-muted hover:border-ink hover:text-ink dark:hover:border-bone dark:hover:text-bone'
-                        }`}
-                      >
-                        {isLocked ? (
-                          <Lock className="h-4 w-4" aria-hidden="true" />
-                        ) : (
-                          <LockOpen className="h-4 w-4" aria-hidden="true" />
-                        )}
-                      </button>
-                    )}
-                    {type !== 'emom' && (
-                      <button
-                        type="button"
-                        onClick={() => handleReplaceMovement(index)}
-                        aria-label={`Replace ${movement.exercise.name}`}
-                        title="Swap this exercise — keeps the rest of the workout"
-                        className="inline-flex items-center justify-center rounded-none border-2 border-transparent p-1 text-fg-muted hover:border-ink hover:text-ink dark:hover:border-bone dark:hover:text-bone"
-                      >
-                        <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    )}
-                    {recentCount >= 3 && (
-                      <span
-                        title={`Appeared in ${recentCount} of your last 4 sessions`}
-                        className="ml-1 inline-flex items-center border-2 border-ink bg-bone px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-ink dark:border-bone dark:bg-ink dark:text-bone"
-                      >
-                        Repeat {recentCount}/4
-                      </span>
-                    )}
-                  </motion.li>
-                )
-              })}
-            </motion.ul>
+            <MovementsList
+              workout={workout}
+              type={type}
+              history={history}
+              lockedIndices={lockedIndices}
+              userPrefs={userPrefsState}
+              reducedMotion={reducedMotion}
+              onToggleFavoriteExercise={handleToggleFavoriteExercise}
+              onToggleBannedExercise={handleToggleBannedExercise}
+              onTogglePin={togglePin}
+              onReplaceMovement={handleReplaceMovement}
+              renderIcon={(iconName) => <IconComponent iconName={iconName} />}
+            />
           )}
 
           {bookendOn &&
