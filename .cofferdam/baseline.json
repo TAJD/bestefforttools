@@ -547,6 +547,11 @@
       "rule_signature": "06f6972f650069cc66cc17021f3120cfad335537194f3616ffdba7ebfb0de39d"
     },
     {
+      "file": "components/EmomDisplay.tsx",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "7683440abe7765f9564430181df2c65aac2942b53ae0a52ffda3210a7250a7fa"
+    },
+    {
       "file": "components/Feedback.tsx",
       "check_id": "Design.OrphanExport",
       "rule_signature": "aac77df347205252b074d45aff7891debdba0ff1466cc0c351416d1662bb71ab"
@@ -867,6 +872,16 @@
       "rule_signature": "c4db8305fbb0560cb14e1d9140e659a235cb30146b74fada95671a0d57f13f4e"
     },
     {
+      "file": "components/RpeLogger.tsx",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "e6ce22fb4957f06f1ace62cd59ad45e417c9cd57d4a742e3a8d817568a4933a3"
+    },
+    {
+      "file": "components/RpeLogger.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "494971f2a7b9943280e968b9b2e96ca9d06941a88a0edfddff40ba40f4c87204"
+    },
+    {
       "file": "components/SmoothScroll.tsx",
       "check_id": "Design.OrphanExport",
       "rule_signature": "dbfac2fd16c40118900460a493a6cb98b519be55db87b4f9af5f85cd4378a694"
@@ -887,6 +902,41 @@
       "rule_signature": "7865d550c1b0073717dad56330eb0c2bbdf98019d1ba1ba33d56cfab9a69abc9"
     },
     {
+      "file": "components/WorkoutDisplay.tsx",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "1e9621555f8c64f2885d103716fe523510bd8c7f0b0812918ebeba26629af58d"
+    },
+    {
+      "file": "components/WorkoutDisplay.tsx",
+      "check_id": "Readability.MaxFunctionLength",
+      "rule_signature": "11ee2eda4fd7b25b04b819e78e2db92a884d2bdf5c01439668dbddd848fda9c6"
+    },
+    {
+      "file": "components/WorkoutDisplay.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "29eca3488eee68241a52e9b3f9be5333dce010b39a3481c16e9fa15a1a5b12d1"
+    },
+    {
+      "file": "components/WorkoutDisplay.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "7693ef735f0bf2fd191b7246bfb196f13307570dc2ac082ff543e91fba902cd9"
+    },
+    {
+      "file": "components/WorkoutDisplay.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "e477020debfe8f101dd8fe7c3ce2cc259609c3917842ba41e967e9b279c595d1"
+    },
+    {
+      "file": "components/WorkoutDisplay.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "e477020debfe8f101dd8fe7c3ce2cc259609c3917842ba41e967e9b279c595d1"
+    },
+    {
+      "file": "components/WorkoutDisplay.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "e477020debfe8f101dd8fe7c3ce2cc259609c3917842ba41e967e9b279c595d1"
+    },
+    {
       "file": "components/WorkoutGenerator.setupLink.test.tsx",
       "check_id": "Readability.MaxFunctionLength",
       "rule_signature": "8b03198cd85fd97a39406cc987bec417e214e39690ac6f0dd3ca0acc379908fa"
@@ -899,7 +949,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "7d7593911aaf10a1a3790d2d7a353d4b33882c301aeb8d8309fb109083d617ae"
+      "rule_signature": "b98acdf58d4ed3198740e47b6c6ead792987e4c63327fc781b448fe981088512"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
@@ -909,57 +959,17 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Readability.MaxLineLength",
-      "rule_signature": "29eca3488eee68241a52e9b3f9be5333dce010b39a3481c16e9fa15a1a5b12d1"
-    },
-    {
-      "file": "components/WorkoutGenerator.tsx",
-      "check_id": "Readability.MaxLineLength",
       "rule_signature": "3d115dccb9136d840c7a33b03b964abbabb2c6ab26255f3c8638a4c82c3c760c"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "3d115dccb9136d840c7a33b03b964abbabb2c6ab26255f3c8638a4c82c3c760c"
-    },
-    {
-      "file": "components/WorkoutGenerator.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "494971f2a7b9943280e968b9b2e96ca9d06941a88a0edfddff40ba40f4c87204"
-    },
-    {
-      "file": "components/WorkoutGenerator.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "7693ef735f0bf2fd191b7246bfb196f13307570dc2ac082ff543e91fba902cd9"
-    },
-    {
-      "file": "components/WorkoutGenerator.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "e477020debfe8f101dd8fe7c3ce2cc259609c3917842ba41e967e9b279c595d1"
-    },
-    {
-      "file": "components/WorkoutGenerator.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "e477020debfe8f101dd8fe7c3ce2cc259609c3917842ba41e967e9b279c595d1"
-    },
-    {
-      "file": "components/WorkoutGenerator.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "e477020debfe8f101dd8fe7c3ce2cc259609c3917842ba41e967e9b279c595d1"
-    },
-    {
-      "file": "components/WorkoutGenerator.tsx",
-      "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "f6bd046df23989a1dcdf8d686674654bb7362e96cf38524adbb79755d300ccb2"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "f6bd046df23989a1dcdf8d686674654bb7362e96cf38524adbb79755d300ccb2"
-    },
-    {
-      "file": "components/WorkoutGenerator.tsx",
-      "check_id": "Refactor.LongAndComplex",
-      "rule_signature": "7d7593911aaf10a1a3790d2d7a353d4b33882c301aeb8d8309fb109083d617ae"
+      "rule_signature": "39dc4679aac0b98c39599d4882e9bfd3a8c75740c834dcc07ef4bba8375dfc30"
     },
     {
       "file": "components/WorkoutShareCard.tsx",

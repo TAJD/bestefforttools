@@ -2,16 +2,8 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import * as Icons from 'lucide-react'
-import {
-  History,
-  Clipboard,
-  Image as ImageIcon,
-  Play,
-  Settings2,
-  Share2,
-  Sparkles,
-} from 'lucide-react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { History, Settings2, Sparkles } from 'lucide-react'
+import { useReducedMotion } from 'framer-motion'
 
 import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
 import { EQUIPMENT_PRESETS, type EquipmentPresetId } from '@/lib/equipmentPresets'
@@ -26,7 +18,6 @@ import {
 } from '@/lib/workoutHistory'
 import { findSubstitute, replaceMovement } from '@/lib/workoutGenerator'
 import { decodeSetup, encodeSetup, hasSetupParams } from '@/lib/setupLink'
-import { formatBookendItem, getCooldown, getWarmup } from '@/lib/warmupCooldown'
 import { useMovementLocks } from '@/lib/useMovementLocks'
 import { useUserPrefs } from '@/lib/useUserPrefs'
 import { type UserPrefs } from '@/lib/userPrefs'
@@ -44,7 +35,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import ActiveWorkoutRunner from '@/components/ActiveWorkoutRunner'
 import { CustomizeDrawer } from '@/components/CustomizeDrawer'
 import { HistoryPanel } from '@/components/HistoryPanel'
-import { MovementsList } from '@/components/MovementsList'
+import { WorkoutDisplay } from '@/components/WorkoutDisplay'
 import { WorkoutShareCard } from '@/components/WorkoutShareCard'
 
 const iconMap: Record<string, Icons.LucideIcon> = {
@@ -566,6 +557,14 @@ const WorkoutGenerator: React.FC = () => {
     setEmomTotal(v)
     setWorkout(null)
   }
+  const handleSaveRpe = () => {
+    if (!currentEntryId) return
+    setEntryRpe(currentEntryId, rpeValues)
+    setHistory(loadHistory())
+    setRpeStatus('Saved')
+    setTimeout(() => setRpeStatus(null), 1500)
+  }
+
   const handleToggleEquipment = (value: Equipment) => {
     const removing = selectedEquipment.includes(value)
     const next = removing
@@ -690,280 +689,35 @@ const WorkoutGenerator: React.FC = () => {
       )}
 
       {!isLoading && workout && (
-        <motion.div
-          ref={resultRef}
-          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-          className="mt-4 space-y-4 rounded-none bg-bone-2 p-4 dark:bg-gray-700"
-        >
-          {bookendOn &&
-            (() => {
-              const warmup = getWarmup(focus)
-              return (
-                <div className="border-2 border-ink p-3 dark:border-bone">
-                  <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
-                    Warm-up · ~{Math.round(warmup.estimatedSeconds / 60)} min
-                  </div>
-                  <ul className="space-y-1 text-sm dark:text-bone">
-                    {warmup.items.map((item, i) => (
-                      <li key={i}>• {formatBookendItem(item)}</li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            })()}
-
-          <div className="text-lg font-bold dark:text-white">
-            {type === 'totalreps'
-              ? `Complete ${targetTime} total reps/calories:`
-              : type === '21-15-9'
-                ? '21-15-9 For Time:'
-                : type === 'emom' && workout.emom
-                  ? `${workout.emom.totalMinutes}-min EMOM, every ${
-                      workout.emom.intervalSeconds / 60
-                    } min${workout.emom.intervalSeconds > 60 ? 's' : ''}:`
-                  : `${workout.rounds} Rounds For Time:`}
-          </div>
-
-          {type === 'emom' && workout.emom ? (
-            <div className="space-y-2">
-              {workout.emom.mode === 'alternating' ? (
-                <motion.div
-                  initial="hidden"
-                  animate="show"
-                  variants={{
-                    hidden: {},
-                    show: { transition: { staggerChildren: reducedMotion ? 0 : 0.04 } },
-                  }}
-                  className="space-y-2"
-                >
-                  {workout.emom.schedule.map((round, i) => (
-                    <motion.div
-                      key={i}
-                      variants={{
-                        hidden: { opacity: 0, y: reducedMotion ? 0 : 6 },
-                        show: { opacity: 1, y: 0 },
-                      }}
-                      className="flex items-center gap-3 dark:text-bone"
-                      aria-label={`Minute ${i * (workout.emom!.intervalSeconds / 60)}`}
-                    >
-                      <span className="w-20 font-mono text-sm text-fg-muted">
-                        Min {i * (workout.emom!.intervalSeconds / 60) + 1}
-                      </span>
-                      {round.map((m, j) => (
-                        <span key={j} className="flex items-center gap-2">
-                          <IconComponent iconName={m.exercise.icon} />
-                          <span>
-                            {m.units} {m.exercise.name}
-                          </span>
-                        </span>
-                      ))}
-                    </motion.div>
-                  ))}
-                </motion.div>
-              ) : (
-                <ul className="space-y-2">
-                  <li className="text-sm text-fg-muted dark:text-fg-muted">
-                    At the top of every{' '}
-                    {workout.emom.intervalSeconds === 60
-                      ? 'minute'
-                      : `${workout.emom.intervalSeconds / 60} minutes`}
-                    , complete:
-                  </li>
-                  {workout.movements.map((movement, index) => (
-                    <li key={index} className="flex items-center gap-3 dark:text-bone">
-                      <IconComponent iconName={movement.exercise.icon} />
-                      <span>
-                        {movement.units} {movement.exercise.name}
-                      </span>
-                    </li>
-                  ))}
-                  <li className="pt-2 text-sm text-fg-muted dark:text-fg-muted">
-                    Rest with whatever time remains before the next interval.
-                  </li>
-                </ul>
-              )}
-            </div>
-          ) : type === '21-15-9' ? (
-            <div className="space-y-4">
-              {[21, 15, 9].map((repCount, roundIndex) => (
-                <div key={roundIndex} className="space-y-2">
-                  <div className="text-md font-semibold dark:text-bone">
-                    Round {roundIndex + 1}: {repCount} reps each
-                  </div>
-                  <ul className="ml-4 space-y-1">
-                    {workout.movements.map((movement, index) => (
-                      <li key={index} className="flex items-center gap-3 dark:text-bone">
-                        <IconComponent iconName={movement.exercise.icon} />
-                        <span>{movement.exercise.name}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <MovementsList
-              workout={workout}
-              type={type}
-              history={history}
-              lockedIndices={lockedIndices}
-              userPrefs={userPrefsState}
-              reducedMotion={reducedMotion}
-              onToggleFavoriteExercise={handleToggleFavoriteExercise}
-              onToggleBannedExercise={handleToggleBannedExercise}
-              onTogglePin={togglePin}
-              onReplaceMovement={handleReplaceMovement}
-              renderIcon={(iconName) => <IconComponent iconName={iconName} />}
-            />
-          )}
-
-          {bookendOn &&
-            (() => {
-              const cooldown = getCooldown()
-              return (
-                <div className="border-2 border-ink p-3 dark:border-bone">
-                  <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
-                    Cooldown · ~{Math.round(cooldown.estimatedSeconds / 60)} min
-                  </div>
-                  <ul className="space-y-1 text-sm dark:text-bone">
-                    {cooldown.items.map((item, i) => (
-                      <li key={i}>• {formatBookendItem(item)}</li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            })()}
-
-          {currentEntryId && type !== 'emom' && (
-            <details className="border-2 border-ink p-3 dark:border-bone">
-              <summary className="cursor-pointer font-mono text-[10px] font-bold uppercase tracking-widest text-fg">
-                Log RPE (rate of perceived exertion)
-              </summary>
-              <div className="mt-3 space-y-2">
-                {workout.movements.map((m, i) => (
-                  <div key={i} className="flex items-center gap-3">
-                    <span className="flex-1 truncate text-sm dark:text-bone">
-                      {m.exercise.name}
-                    </span>
-                    <input
-                      type="number"
-                      min={1}
-                      max={10}
-                      step={1}
-                      value={rpeValues[i] ?? ''}
-                      onChange={(e) => {
-                        const v = e.target.value ? Number(e.target.value) : undefined
-                        setRpeValues((prev) => {
-                          const next = [...prev]
-                          next[i] = v && v >= 1 && v <= 10 ? v : undefined
-                          return next
-                        })
-                      }}
-                      placeholder="1-10"
-                      className="h-9 w-20 border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
-                      aria-label={`RPE for ${m.exercise.name}`}
-                    />
-                  </div>
-                ))}
-                <div className="flex items-center justify-between pt-2">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-                    {(() => {
-                      const filled = rpeValues.filter((v): v is number => typeof v === 'number')
-                      if (filled.length === 0) return 'Workout RPE: —'
-                      let totalWork = 0
-                      let weighted = 0
-                      for (let i = 0; i < workout.movements.length; i++) {
-                        const v = rpeValues[i]
-                        if (typeof v !== 'number') continue
-                        const w =
-                          workout.movements[i].units *
-                          workout.movements[i].exercise.timePerStandardMeasure
-                        totalWork += w
-                        weighted += v * w
-                      }
-                      const avg = totalWork > 0 ? Math.round((weighted / totalWork) * 10) / 10 : 0
-                      return `Workout RPE: ~${avg}`
-                    })()}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!currentEntryId) return
-                      setEntryRpe(currentEntryId, rpeValues)
-                      setHistory(loadHistory())
-                      setRpeStatus('Saved')
-                      setTimeout(() => setRpeStatus(null), 1500)
-                    }}
-                    className="border-2 border-ink bg-bone px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
-                  >
-                    {rpeStatus ?? 'Save RPE'}
-                  </button>
-                </div>
-              </div>
-            </details>
-          )}
-
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <div className="flex flex-wrap items-center gap-3 text-sm text-fg-muted dark:text-fg-muted">
-              <span>Estimated time: {Math.round(workout.estimatedTime / 60)} minutes</span>
-              {seed && (
-                <button
-                  type="button"
-                  onClick={copySeedShareLink}
-                  title="Copy a link that reproduces this exact workout (with the same focus/type/equipment)"
-                  className="inline-flex items-center gap-1 border-2 border-ink bg-bone px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
-                >
-                  Seed {seed}
-                </button>
-              )}
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setRunnerOpen(true)}
-                aria-label="Start active workout"
-                className="bg-verdigris text-paynes hover:bg-celeste focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-offset-2"
-              >
-                <Play className="h-4 w-4" aria-hidden="true" />
-                Start
-              </button>
-              <button
-                type="button"
-                onClick={shareWorkout}
-                aria-label="Copy share link"
-                className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
-              >
-                <Share2 className="h-4 w-4" aria-hidden="true" />
-                Share
-              </button>
-              <button
-                type="button"
-                onClick={copyAsPlaintext}
-                aria-label="Copy workout as plain text"
-                className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
-              >
-                <Clipboard className="h-4 w-4" aria-hidden="true" />
-                Copy text
-              </button>
-              <button
-                type="button"
-                onClick={shareAsImage}
-                aria-label="Save workout as image"
-                className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
-              >
-                <ImageIcon className="h-4 w-4" aria-hidden="true" />
-                Image
-              </button>
-            </div>
-          </div>
-          {shareStatus && (
-            <div className="text-verdigris dark:text-celeste break-all text-sm" role="status">
-              {shareStatus}
-            </div>
-          )}
-        </motion.div>
+        <WorkoutDisplay
+          workout={workout}
+          type={type}
+          focus={focus}
+          targetTime={targetTime}
+          bookendOn={bookendOn}
+          reducedMotion={reducedMotion}
+          history={history}
+          lockedIndices={lockedIndices}
+          userPrefs={userPrefsState}
+          currentEntryId={currentEntryId}
+          rpeValues={rpeValues}
+          rpeStatus={rpeStatus}
+          seed={seed}
+          shareStatus={shareStatus}
+          containerRef={resultRef}
+          onToggleFavoriteExercise={handleToggleFavoriteExercise}
+          onToggleBannedExercise={handleToggleBannedExercise}
+          onTogglePin={togglePin}
+          onReplaceMovement={handleReplaceMovement}
+          onChangeRpe={setRpeValues}
+          onSaveRpe={handleSaveRpe}
+          onStartRunner={() => setRunnerOpen(true)}
+          onShareWorkout={shareWorkout}
+          onCopyAsPlaintext={copyAsPlaintext}
+          onShareAsImage={shareAsImage}
+          onCopySeedShareLink={copySeedShareLink}
+          renderIcon={(iconName) => <IconComponent iconName={iconName} />}
+        />
       )}
 
       {workout && (
