@@ -38,14 +38,8 @@ import { findSubstitute, replaceMovement } from '@/lib/workoutGenerator'
 import { decodeSetup, encodeSetup, hasSetupParams } from '@/lib/setupLink'
 import { formatBookendItem, getCooldown, getWarmup } from '@/lib/warmupCooldown'
 import { useMovementLocks } from '@/lib/useMovementLocks'
-import {
-  loadPrefs,
-  setInjuryFlags as savePrefsInjuryFlags,
-  setIntensityTier as savePrefsIntensityTier,
-  toggleBanned as toggleBannedPref,
-  toggleFavorite as toggleFavoritePref,
-  type UserPrefs,
-} from '@/lib/userPrefs'
+import { useUserPrefs } from '@/lib/useUserPrefs'
+import { type UserPrefs } from '@/lib/userPrefs'
 
 import type {
   EmomMode,
@@ -185,7 +179,13 @@ const WorkoutGenerator: React.FC = () => {
   const setEmomTotal = (v: number) => setPrefs((p) => ({ ...p, emomTotal: v }))
 
   const [workout, setWorkout] = useState<GeneratedWorkout | null>(null)
-  const [userPrefsState, setUserPrefsState] = useState<UserPrefs | null>(null)
+  const {
+    userPrefs: userPrefsState,
+    toggleFavoriteExercise: handleToggleFavoriteExercise,
+    toggleBannedExercise: handleToggleBannedExercise,
+    setIntensityTier: handleSetIntensityTier,
+    toggleInjury: handleToggleInjury,
+  } = useUserPrefs()
   const [overloadOn, setOverloadOn] = useLocalStorage<boolean>(
     'ironvolume.progressiveOverload.v1',
     false
@@ -223,7 +223,6 @@ const WorkoutGenerator: React.FC = () => {
     if (typeof window === 'undefined') return
     /* eslint-disable react-hooks/set-state-in-effect */
     setHistory(loadHistory())
-    setUserPrefsState(loadPrefs())
     const params = new URLSearchParams(window.location.search)
     const seedParam = params.get('seed')
     if (seedParam && /^[a-z0-9]{6}$/.test(seedParam)) setPendingSeed(seedParam)
@@ -552,24 +551,6 @@ const WorkoutGenerator: React.FC = () => {
   }
 
   const handleToggleFavourite = (id: string) => setHistory(toggleFavourite(id))
-
-  const handleToggleFavoriteExercise = (name: string) => {
-    setUserPrefsState(toggleFavoritePref(name))
-  }
-  const handleToggleBannedExercise = (name: string) => {
-    setUserPrefsState(toggleBannedPref(name))
-  }
-  const handleSetIntensityTier = (tier: IntensityTier | undefined) => {
-    setUserPrefsState(savePrefsIntensityTier(tier))
-  }
-  const handleToggleInjury = (flag: InjuryFlag) => {
-    if (!userPrefsState) return
-    const has = userPrefsState.injuryFlags.includes(flag)
-    const next = has
-      ? userPrefsState.injuryFlags.filter((f) => f !== flag)
-      : [...userPrefsState.injuryFlags, flag]
-    setUserPrefsState(savePrefsInjuryFlags(next))
-  }
   const handleRemove = (id: string) => setHistory(removeEntry(id))
 
   return (
