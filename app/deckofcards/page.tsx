@@ -1,6 +1,7 @@
 import React from 'react'
 import { PageTitle } from '@/components/ui/page-title'
 import config from '@/config'
+import { decodeDeckSetup } from '@/lib/deckShareLink'
 import { getSEOTags } from '@/lib/seo'
 import DeckOfCardsWorkoutGenerator from '@/components/DeckOfCardsWorkoutGenerator'
 import { softwareApplicationStructuredData } from '@/lib/structuredData'
@@ -50,7 +51,17 @@ const structuredData = softwareApplicationStructuredData({
   category: 'Fitness Games',
 })
 
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const sp = await searchParams
+  const params = new URLSearchParams()
+  for (const [k, v] of Object.entries(sp)) {
+    if (typeof v === 'string') params.set(k, v)
+  }
+  const decoded = decodeDeckSetup(params)
   return (
     <>
       <script
@@ -59,7 +70,7 @@ export default function Page() {
       />
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
         <PageTitle title="Deck of Cards Workout Generator" />
-        <DeckOfCardsWorkoutGenerator />
+        <DeckOfCardsWorkoutGenerator initialExercises={decoded.exercises} />
       </div>
     </>
   )

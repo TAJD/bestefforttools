@@ -17,10 +17,13 @@ import {
   type HistoryEntry,
 } from '@/lib/workoutHistory'
 import { findSubstitute, replaceMovement } from '@/lib/workoutGenerator'
-import { decodeSetup, encodeSetup, hasSetupParams } from '@/lib/setupLink'
+import { encodeSetup } from '@/lib/setupLink'
+import { hydrateFromUrl } from '@/lib/workoutGeneratorUrlHydration'
 import { useMovementLocks } from '@/lib/useMovementLocks'
 import { useUserPrefs } from '@/lib/useUserPrefs'
 import { type UserPrefs } from '@/lib/userPrefs'
+import { useWorkoutShare } from '@/lib/useWorkoutShare'
+import { buildMainShareSpec } from '@/lib/mainSharePayload'
 
 import type {
   EmomMode,
@@ -36,7 +39,6 @@ import ActiveWorkoutRunner from '@/components/ActiveWorkoutRunner'
 import { CustomizeDrawer } from '@/components/CustomizeDrawer'
 import { HistoryPanel } from '@/components/HistoryPanel'
 import { WorkoutDisplay } from '@/components/WorkoutDisplay'
-import { WorkoutShareCard } from '@/components/WorkoutShareCard'
 
 const iconMap: Record<string, Icons.LucideIcon> = {
   'arrow-down-up': Icons.ArrowDownUp,
@@ -175,15 +177,13 @@ const WorkoutGenerator: React.FC = () => {
   const [showHistory, setShowHistory] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [shareStatus, setShareStatus] = useState<string | null>(null)
+  const [setupLinkStatus, setSetupLinkStatus] = useState<string | null>(null)
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [runnerOpen, setRunnerOpen] = useState(false)
   const [currentEntryId, setCurrentEntryId] = useState<string | null>(null)
   const [rpeValues, setRpeValues] = useState<(number | undefined)[]>([])
   const [rpeStatus, setRpeStatus] = useState<string | null>(null)
   const resultRef = useRef<HTMLDivElement | null>(null)
-  const shareCardRef = useRef<HTMLDivElement | null>(null)
-  const [isCapturing, setIsCapturing] = useState(false)
   const {
     lockedIndices,
     togglePin,
@@ -197,47 +197,19 @@ const WorkoutGenerator: React.FC = () => {
     /* eslint-disable react-hooks/set-state-in-effect */
     setHistory(loadHistory())
     const params = new URLSearchParams(window.location.search)
-    const seedParam = params.get('seed')
-    if (seedParam && /^[a-z0-9]{6}$/.test(seedParam)) setPendingSeed(seedParam)
-
-    // Setup-link params (?f, ?t, ?m, ?eq, ?em, ?ei, ?et) hydrate generator
-    // inputs without an attached output. Skipped silently if the encoded
-    // workout (?w) is also present — the full-output link wins.
-    const encoded = params.get('w')
-    if (!encoded && hasSetupParams(params)) {
-      const setup = decodeSetup(params)
-      if (Object.keys(setup).length > 0) {
-        setPrefs((p) => ({
-          ...p,
-          ...(setup.focus ? { focus: setup.focus } : {}),
-          ...(setup.type ? { type: setup.type } : {}),
-          ...(setup.targetTime ? { targetTime: setup.targetTime } : {}),
-          ...(setup.equipment ? { equipment: setup.equipment } : {}),
-          ...(setup.emomMode ? { emomMode: setup.emomMode } : {}),
-          ...(setup.emomInterval ? { emomInterval: setup.emomInterval } : {}),
-          ...(setup.emomTotal ? { emomTotal: setup.emomTotal } : {}),
-        }))
-      }
-      return
+    const { pendingSeed: hydratedSeed, setupPatch, fullWorkout } = hydrateFromUrl(params)
+    if (hydratedSeed) setPendingSeed(hydratedSeed)
+    if (Object.keys(setupPatch).length > 0) {
+      setPrefs((p) => ({ ...p, ...setupPatch }))
     }
-    if (!encoded) return
-    try {
-      const json = decodeURIComponent(escape(atob(encoded)))
-      const parsed = JSON.parse(json) as {
-        type: WorkoutType
-        focus: WorkoutFocus
-        targetTime: number
-        workout: GeneratedWorkout
-      }
+    if (fullWorkout) {
       setPrefs((p) => ({
         ...p,
-        type: parsed.type,
-        focus: parsed.focus,
-        targetTime: parsed.targetTime,
+        type: fullWorkout.type,
+        focus: fullWorkout.focus,
+        targetTime: fullWorkout.targetTime,
       }))
-      setWorkout(parsed.workout)
-    } catch {
-      // Ignore malformed URLs silently — just show the empty form.
+      setWorkout(fullWorkout.workout)
     }
     /* eslint-enable react-hooks/set-state-in-effect */
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -250,80 +222,30 @@ const WorkoutGenerator: React.FC = () => {
     setWorkout(null)
   }
 
-  const shareWorkout = useCallback(async () => {
-    if (!workout) return
-    const payload = { type, focus, targetTime, workout }
-    const json = JSON.stringify(payload)
-    const encoded = btoa(unescape(encodeURIComponent(json)))
-    const url = `${window.location.origin}${window.location.pathname}?w=${encoded}`
-    try {
-      await navigator.clipboard.writeText(url)
-      setShareStatus('Link copied to clipboard!')
-    } catch {
-      setShareStatus(url)
-    }
-    setTimeout(() => setShareStatus(null), 3000)
-  }, [workout, type, focus, targetTime])
+  // Build a normalized ShareSpec so the shared useWorkoutShare hook can drive
+  // text / image / link uniformly. Returns null when there's nothing to share
+  // yet (no workout generated). The link includes both the seed AND the full
+  // setup query so a recipient lands on the exact same workout regardless of
+  // their last-used settings.
+  const buildShareSpec = useCallback(
+    () =>
+      workout
+        ? buildMainShareSpec({
+            workout,
+            focus,
+            type,
+            targetTime,
+            equipment: selectedEquipment,
+            emomMode,
+            emomInterval,
+            emomTotal,
+            seed,
+          })
+        : null,
+    [workout, type, focus, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal, seed]
+  )
 
-  const copyAsPlaintext = useCallback(async () => {
-    if (!workout) return
-    const focusLabel = WORKOUT_CONFIG.focusOptions.find((o) => o.value === focus)?.label ?? focus
-    const typeLabel = WORKOUT_CONFIG.typeOptions.find((o) => o.value === type)?.label ?? type
-    const minutes = type === 'totalreps' ? targetTime : targetTime
-    const header =
-      type === 'emom'
-        ? `${typeLabel} · ${focusLabel}`
-        : `${typeLabel} · ${focusLabel} · ${minutes} min`
-    const body = workout.movements
-      .map((m) => {
-        const unit =
-          m.exercise.modality === 'time' ? 's' : m.exercise.modality === 'calories' ? ' cal' : ''
-        return `• ${m.units}${unit} ${m.exercise.name}`
-      })
-      .join('\n')
-    const footer = workout.rounds > 1 ? `\n${workout.rounds} rounds` : ''
-    const estimate = `\nEst. ${Math.round(workout.estimatedTime / 60)} min`
-    const text = `${header}\n\n${body}${footer}${estimate}\n\nGenerated at ironvolume.com`
-    try {
-      await navigator.clipboard.writeText(text)
-      setShareStatus('Copied as text!')
-    } catch {
-      setShareStatus(text)
-    }
-    setTimeout(() => setShareStatus(null), 3000)
-  }, [workout, type, focus, targetTime])
-
-  const shareAsImage = useCallback(async () => {
-    // Mount the branded share card off-screen, capture it, unmount. Avoids
-    // polluting the rest of the page (and RTL queries) with duplicate
-    // workout text while the user is just viewing the result.
-    setIsCapturing(true)
-    try {
-      // Wait for React to commit the share-card mount AND for layout to
-      // settle before html-to-image walks the tree.
-      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
-      if (!shareCardRef.current) return
-      const { toPng } = await import('html-to-image')
-      const dataUrl = await toPng(shareCardRef.current, {
-        pixelRatio: 2,
-        backgroundColor: '#F5F2EC',
-        cacheBust: true,
-      })
-      const link = document.createElement('a')
-      link.href = dataUrl
-      const stamp = seed ?? Date.now()
-      link.download = `ironvolume-workout-${stamp}.png`
-      link.click()
-      setShareStatus('Image saved!')
-      setTimeout(() => setShareStatus(null), 3000)
-    } catch (err) {
-      console.error('Image export failed:', err)
-      setShareStatus('Could not save image')
-      setTimeout(() => setShareStatus(null), 3000)
-    } finally {
-      setIsCapturing(false)
-    }
-  }, [seed])
+  const share = useWorkoutShare(buildShareSpec)
 
   const generateNewWorkout = useCallback(
     async (e?: React.FormEvent | React.MouseEvent) => {
@@ -412,8 +334,14 @@ const WorkoutGenerator: React.FC = () => {
       }
       const next = replaceMovement(config, workout.movements, index)
       if (!next) {
-        setShareStatus('No alternative exercises match — widen equipment or focus.')
-        setTimeout(() => setShareStatus(null), 3000)
+        setError('No alternative exercises match — widen equipment or focus.')
+        window.setTimeout(
+          () =>
+            setError((e) =>
+              e === 'No alternative exercises match — widen equipment or focus.' ? null : e
+            ),
+          3000
+        )
         return
       }
       const newMovements = workout.movements.map((m, i) => (i === index ? next : m))
@@ -453,24 +381,12 @@ const WorkoutGenerator: React.FC = () => {
     const url = `${window.location.origin}${window.location.pathname}?${qs}`
     try {
       await navigator.clipboard.writeText(url)
-      setShareStatus('Setup link copied!')
+      setSetupLinkStatus('Setup link copied!')
     } catch {
-      setShareStatus(url)
+      setSetupLinkStatus(url)
     }
-    setTimeout(() => setShareStatus(null), 3000)
+    window.setTimeout(() => setSetupLinkStatus(null), 3000)
   }, [focus, type, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal])
-
-  const copySeedShareLink = useCallback(async () => {
-    if (!seed) return
-    const url = `${window.location.origin}/workout-generator?seed=${seed}`
-    try {
-      await navigator.clipboard.writeText(url)
-      setShareStatus('Seed link copied!')
-    } catch {
-      setShareStatus(url)
-    }
-    setTimeout(() => setShareStatus(null), 3000)
-  }, [seed])
 
   const loadFromHistory = (entry: HistoryEntry) => {
     setPrefs((p) => ({ ...p, type: entry.type, focus: entry.focus, targetTime: entry.targetTime }))
@@ -652,7 +568,7 @@ const WorkoutGenerator: React.FC = () => {
           userPrefs={userPrefsState}
           overloadOn={overloadOn}
           bookendOn={bookendOn}
-          shareStatus={shareStatus}
+          shareStatus={setupLinkStatus}
           onChangeFocus={handleChangeFocus}
           onChangeType={handleChangeType}
           onChangeTargetTime={handleChangeTargetTime}
@@ -703,7 +619,7 @@ const WorkoutGenerator: React.FC = () => {
           rpeValues={rpeValues}
           rpeStatus={rpeStatus}
           seed={seed}
-          shareStatus={shareStatus}
+          share={share}
           containerRef={resultRef}
           onToggleFavoriteExercise={handleToggleFavoriteExercise}
           onToggleBannedExercise={handleToggleBannedExercise}
@@ -712,10 +628,6 @@ const WorkoutGenerator: React.FC = () => {
           onChangeRpe={setRpeValues}
           onSaveRpe={handleSaveRpe}
           onStartRunner={() => setRunnerOpen(true)}
-          onShareWorkout={shareWorkout}
-          onCopyAsPlaintext={copyAsPlaintext}
-          onShareAsImage={shareAsImage}
-          onCopySeedShareLink={copySeedShareLink}
           renderIcon={(iconName) => <IconComponent iconName={iconName} />}
         />
       )}
@@ -728,31 +640,6 @@ const WorkoutGenerator: React.FC = () => {
           type={type}
           targetTime={targetTime}
         />
-      )}
-
-      {/* Branded share card — only mounted during the brief capture window,
-          off-screen so it never appears to the user but still gets a real
-          layout for html-to-image to walk. Lazy-mounting also keeps it out
-          of unrelated DOM queries (RTL tests, screen readers). */}
-      {workout && isCapturing && (
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'fixed',
-            top: -10000,
-            left: -10000,
-            pointerEvents: 'none',
-          }}
-        >
-          <WorkoutShareCard
-            ref={shareCardRef}
-            workout={workout}
-            type={type}
-            focus={focus}
-            targetTime={targetTime}
-            seed={seed}
-          />
-        </div>
       )}
     </div>
   )

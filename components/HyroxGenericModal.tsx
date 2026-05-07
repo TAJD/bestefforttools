@@ -1,7 +1,10 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import { HYROX_EXERCISES, TIME_BOXES } from '@/lib/hyroxExerciseData'
+import { encodeGenericSetup } from '@/lib/hyroxGenericShareLink'
+import type { ShareSpec } from '@/lib/sharePayload'
+import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { TimeBox, HyroxWorkout, DimensionedExercise } from '../types/hyrox'
 import {
   Select,
@@ -14,18 +17,34 @@ import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
+import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 
 interface HyroxGenericModalProps {
   isOpen: boolean
   onClose: () => void
+  initialTimeBoxValue?: number
+  initialExerciseCount?: number
+  initialSelectedExerciseIds?: number[]
+  initialIncludeRunning?: boolean
 }
 
-export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, onClose }) => {
-  const [selectedTimeBox, setSelectedTimeBox] = useState<TimeBox>(TIME_BOXES[0])
-  const [exerciseCount, setExerciseCount] = useState<number>(3)
-  const [includeRunning, setIncludeRunning] = useState<boolean>(false)
+export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
+  isOpen,
+  onClose,
+  initialTimeBoxValue,
+  initialExerciseCount,
+  initialSelectedExerciseIds,
+  initialIncludeRunning,
+}) => {
+  const [selectedTimeBox, setSelectedTimeBox] = useState<TimeBox>(
+    () => TIME_BOXES.find((t) => t.value === initialTimeBoxValue) ?? TIME_BOXES[0]
+  )
+  const [exerciseCount, setExerciseCount] = useState<number>(() => initialExerciseCount ?? 3)
+  const [includeRunning, setIncludeRunning] = useState<boolean>(
+    () => initialIncludeRunning ?? false
+  )
   const [selectedExercises, setSelectedExercises] = useState<number[]>(
-    HYROX_EXERCISES.slice(0, 4).map((ex) => ex.id)
+    () => initialSelectedExerciseIds ?? HYROX_EXERCISES.slice(0, 4).map((ex) => ex.id)
   )
   const [workout, setWorkout] = useState<HyroxWorkout | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -101,6 +120,40 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
   const handleSelectNone = () => {
     setSelectedExercises([])
   }
+
+  const buildShareSpec = useCallback((): ShareSpec | null => {
+    if (!workout) return null
+    const eyebrow = `${selectedTimeBox.label} · ${exerciseCount} exercises${
+      includeRunning ? ' · running' : ''
+    }`
+    const rows = workout.exercises.map((ex: DimensionedExercise) => ({
+      primary: ex.unit === 'distance' ? `${ex.amountPerRound}m` : `${ex.amountPerRound} reps`,
+      secondary: ex.name,
+    }))
+    const headline = `${workout.rounds} rounds · ${rows.length} exercises`
+    const setupQs = encodeGenericSetup({
+      timeBoxValue: selectedTimeBox.value,
+      exerciseCount,
+      selectedExerciseIds: selectedExercises,
+      includeRunning,
+    })
+    return {
+      card: {
+        badge: 'GENERIC',
+        eyebrow,
+        headline,
+        rows,
+        footnote: `${workout.rounds} rounds · 30–120s rest`,
+        footerUrl: 'ironvolume.com/hyrox-workout-generator',
+      },
+      textHeader: `HYROX Generic · ${eyebrow}`,
+      textFooter: `${workout.rounds} rounds (rest 30–120s between)`,
+      buildLink: () => `${window.location.origin}/hyrox-workout-generator?${setupQs}`,
+      fileStem: `ironvolume-hyrox-generic-${Date.now()}`,
+    }
+  }, [workout, selectedTimeBox, exerciseCount, selectedExercises, includeRunning])
+
+  const share = useWorkoutShare(buildShareSpec)
 
   return (
     <HyroxModalShell isOpen={isOpen} onClose={onClose} title="HYROX Generic Workout Generator">
@@ -254,6 +307,9 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({ isOpen, on
               Rest periods are automatically randomized between 30-120 seconds for optimal training
               variation.
             </p>
+          </div>
+          <div className="border-t-2 border-ink pt-4 dark:border-bone">
+            <WorkoutShareMenu controller={share} variant="solid" />
           </div>
         </div>
       )}

@@ -10,17 +10,30 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { ArrowRight, Zap, Settings, Dumbbell } from 'lucide-react'
 import { decodeWodSetup, hasWodSetupParams } from '@/lib/hyroxWodSetupLink'
+import { decodeTransitionSetup, hasTransitionSetupParams } from '@/lib/hyroxTransitionShareLink'
+import { decodeGenericSetup, hasGenericSetupParams } from '@/lib/hyroxGenericShareLink'
 
 function HyroxWorkoutPageInner() {
   const searchParams = useSearchParams()
-  const decodedWod = React.useMemo(() => {
-    const params = new URLSearchParams(searchParams?.toString() ?? '')
-    if (!hasWodSetupParams(params)) return null
-    return decodeWodSetup(params)
-  }, [searchParams])
+  const params = React.useMemo(
+    () => new URLSearchParams(searchParams?.toString() ?? ''),
+    [searchParams]
+  )
+  const decodedWod = React.useMemo(
+    () => (hasWodSetupParams(params) ? decodeWodSetup(params) : null),
+    [params]
+  )
+  const decodedTransition = React.useMemo(
+    () => (hasTransitionSetupParams(params) ? decodeTransitionSetup(params) : null),
+    [params]
+  )
+  const decodedGeneric = React.useMemo(
+    () => (hasGenericSetupParams(params) ? decodeGenericSetup(params) : null),
+    [params]
+  )
 
-  const [transitionModalOpen, setTransitionModalOpen] = useState(false)
-  const [genericModalOpen, setGenericModalOpen] = useState(false)
+  const [transitionModalOpen, setTransitionModalOpen] = useState(() => Boolean(decodedTransition))
+  const [genericModalOpen, setGenericModalOpen] = useState(() => Boolean(decodedGeneric))
   const [wodModalOpen, setWodModalOpen] = useState(() => Boolean(decodedWod))
 
   return (
@@ -125,9 +138,20 @@ function HyroxWorkoutPageInner() {
       <HyroxTransitionModal
         isOpen={transitionModalOpen}
         onClose={() => setTransitionModalOpen(false)}
+        initialExerciseId={decodedTransition?.exerciseId}
+        initialTimeBoxValue={decodedTransition?.timeBoxValue}
+        initialPercentageRaceDistance={decodedTransition?.percentageRaceDistance}
+        initialIncludeRunning={decodedTransition?.includeRunning}
       />
 
-      <HyroxGenericModal isOpen={genericModalOpen} onClose={() => setGenericModalOpen(false)} />
+      <HyroxGenericModal
+        isOpen={genericModalOpen}
+        onClose={() => setGenericModalOpen(false)}
+        initialTimeBoxValue={decodedGeneric?.timeBoxValue}
+        initialExerciseCount={decodedGeneric?.exerciseCount}
+        initialSelectedExerciseIds={decodedGeneric?.selectedExerciseIds}
+        initialIncludeRunning={decodedGeneric?.includeRunning}
+      />
 
       <HyroxWodModal
         isOpen={wodModalOpen}

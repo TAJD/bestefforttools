@@ -1,48 +1,26 @@
 import * as React from 'react'
 
-import type { GeneratedWorkout, WorkoutFocus, WorkoutType } from '@/types/workouts'
-
-const FOCUS_LABEL: Record<WorkoutFocus, string> = {
-  total: 'Total Body',
-  lower: 'Lower',
-  upper: 'Upper',
-}
-
-const TYPE_LABEL: Record<WorkoutType, string> = {
-  couplet: 'Couplet',
-  triplet: 'Triplet',
-  totalreps: 'Total Reps',
-  '21-15-9': '21-15-9',
-  emom: 'EMOM',
-}
+import type { SharePayload } from '@/lib/sharePayload'
 
 interface Props {
-  workout: GeneratedWorkout
-  type: WorkoutType
-  focus: WorkoutFocus
-  /**
-   * Workout-config target. For non-totalreps types this is in MINUTES (the UI
-   * unit), to match what users typed in. Totalreps stores the rep count.
-   */
-  targetTime: number
-  seed?: string | null
+  payload: SharePayload
 }
 
 /**
  * Brutalist-branded card rendered off-screen for `html-to-image` capture.
+ * Generic — driven entirely by `SharePayload`, so every generator (main
+ * workout, Hyrox WOD, Hyrox Transition, Hyrox Generic, Deck of Cards)
+ * uses the same card.
+ *
  * Hard-coded colors (not Tailwind tokens) because html-to-image flattens
  * styles on capture and CSS-variable-based colors don't always resolve
  * reliably in the cloned subtree.
  */
 export const WorkoutShareCard = React.forwardRef<HTMLDivElement, Props>(function WorkoutShareCard(
-  { workout, type, focus, targetTime, seed },
+  { payload },
   ref
 ) {
-  const minutes = type === 'totalreps' ? null : targetTime
-  const reps = type === 'totalreps' ? targetTime : null
-  const focusLabel = FOCUS_LABEL[focus] ?? focus
-  const typeLabel = TYPE_LABEL[type] ?? type
-  const estMinutes = Math.round(workout.estimatedTime / 60)
+  const { badge, eyebrow, headline, rows, footnote, footerUrl, footerPill } = payload
 
   return (
     <div
@@ -58,7 +36,6 @@ export const WorkoutShareCard = React.forwardRef<HTMLDivElement, Props>(function
         boxSizing: 'border-box',
       }}
     >
-      {/* Brand header */}
       <div
         style={{
           display: 'flex',
@@ -91,24 +68,25 @@ export const WorkoutShareCard = React.forwardRef<HTMLDivElement, Props>(function
             border: '2px solid #0A0A0A',
           }}
         >
-          {typeLabel}
+          {badge}
         </div>
       </div>
 
-      {/* Title block */}
       <div style={{ marginBottom: 40 }}>
-        <div
-          style={{
-            fontSize: 16,
-            fontWeight: 700,
-            letterSpacing: '0.25em',
-            textTransform: 'uppercase',
-            color: '#525252',
-            marginBottom: 12,
-          }}
-        >
-          {focusLabel} · {minutes !== null ? `${minutes} min target` : `${reps} reps target`}
-        </div>
+        {eyebrow && (
+          <div
+            style={{
+              fontSize: 16,
+              fontWeight: 700,
+              letterSpacing: '0.25em',
+              textTransform: 'uppercase',
+              color: '#525252',
+              marginBottom: 12,
+            }}
+          >
+            {eyebrow}
+          </div>
+        )}
         <div
           style={{
             fontSize: 64,
@@ -117,54 +95,41 @@ export const WorkoutShareCard = React.forwardRef<HTMLDivElement, Props>(function
             letterSpacing: '-0.02em',
           }}
         >
-          {estMinutes} min · {workout.movements.length} movement
-          {workout.movements.length === 1 ? '' : 's'}
+          {headline}
         </div>
       </div>
 
-      {/* Movements */}
       <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-        {workout.movements.map((m, i) => {
-          const unit =
-            m.exercise.modality === 'time'
-              ? 's'
-              : m.exercise.modality === 'calories'
-                ? ' cal'
-                : ' reps'
-          return (
-            <li
-              key={i}
+        {rows.map((row, i) => (
+          <li
+            key={i}
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: 24,
+              padding: '20px 0',
+              borderBottom: '2px solid #0A0A0A',
+              fontSize: 32,
+              fontWeight: 600,
+            }}
+          >
+            <span
               style={{
-                display: 'flex',
-                alignItems: 'baseline',
-                gap: 24,
-                padding: '20px 0',
-                borderBottom: '2px solid #0A0A0A',
-                fontSize: 32,
-                fontWeight: 600,
+                fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+                fontSize: 24,
+                color: '#525252',
+                minWidth: 36,
               }}
             >
-              <span
-                style={{
-                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-                  fontSize: 24,
-                  color: '#525252',
-                  minWidth: 36,
-                }}
-              >
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span style={{ minWidth: 120, fontWeight: 800 }}>
-                {m.units}
-                {unit}
-              </span>
-              <span style={{ flex: 1 }}>{m.exercise.name}</span>
-            </li>
-          )
-        })}
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span style={{ minWidth: 120, fontWeight: 800 }}>{row.primary}</span>
+            <span style={{ flex: 1 }}>{row.secondary}</span>
+          </li>
+        ))}
       </ul>
 
-      {workout.rounds > 1 && (
+      {footnote && (
         <div
           style={{
             marginTop: 24,
@@ -174,11 +139,10 @@ export const WorkoutShareCard = React.forwardRef<HTMLDivElement, Props>(function
             textTransform: 'uppercase',
           }}
         >
-          {workout.rounds} rounds
+          {footnote}
         </div>
       )}
 
-      {/* Footer */}
       <div
         style={{
           marginTop: 48,
@@ -191,8 +155,8 @@ export const WorkoutShareCard = React.forwardRef<HTMLDivElement, Props>(function
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
         }}
       >
-        <span>ironvolume.com/workout-generator{seed ? `?seed=${seed}` : ''}</span>
-        {seed && (
+        <span>{footerUrl}</span>
+        {footerPill && (
           <span
             style={{
               background: '#0A0A0A',
@@ -203,7 +167,7 @@ export const WorkoutShareCard = React.forwardRef<HTMLDivElement, Props>(function
               textTransform: 'uppercase',
             }}
           >
-            Seed {seed}
+            {footerPill}
           </span>
         )}
       </div>

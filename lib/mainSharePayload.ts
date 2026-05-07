@@ -1,0 +1,108 @@
+import { encodeSetup } from '@/lib/setupLink'
+import type { ShareRow, ShareSpec } from '@/lib/sharePayload'
+import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
+import type {
+  EmomMode,
+  Equipment,
+  GeneratedWorkout,
+  WorkoutFocus,
+  WorkoutType,
+} from '@/types/workouts'
+
+export interface MainShareInputs {
+  workout: GeneratedWorkout
+  focus: WorkoutFocus
+  type: WorkoutType
+  targetTime: number
+  equipment: Equipment[]
+  emomMode: EmomMode
+  emomInterval: number
+  emomTotal: number
+  seed: string | null
+}
+
+const UNIT_SUFFIX: Record<string, string> = {
+  time: 's',
+  calories: ' cal',
+}
+
+function unitFor(modality: string): string {
+  return UNIT_SUFFIX[modality] ?? ' reps'
+}
+
+function rowFromMovement(m: GeneratedWorkout['movements'][number]): ShareRow {
+  return { primary: `${m.units}${unitFor(m.exercise.modality)}`, secondary: m.exercise.name }
+}
+
+function eyebrowFor(focusLabel: string, targetTime: number, type: WorkoutType): string {
+  const suffix = type === 'totalreps' ? 'reps target' : 'min target'
+  return `${focusLabel} · ${targetTime} ${suffix}`
+}
+
+function headlineFor(estMinutes: number, count: number): string {
+  return `${estMinutes} min · ${count} movement${count === 1 ? '' : 's'}`
+}
+
+function textHeaderFor(
+  typeLabel: string,
+  focusLabel: string,
+  targetTime: number,
+  type: WorkoutType
+): string {
+  if (type === 'emom') return `${typeLabel} · ${focusLabel}`
+  const unit = type === 'totalreps' ? 'reps' : 'min'
+  return `${typeLabel} · ${focusLabel} · ${targetTime} ${unit}`
+}
+
+function textFooterFor(rounds: number, estMinutes: number): string {
+  if (rounds > 1) return `${rounds} rounds\nEst. ${estMinutes} min`
+  return `Est. ${estMinutes} min`
+}
+
+function footerUrlFor(seed: string | null): string {
+  const base = 'ironvolume.com/workout-generator'
+  return seed ? `${base}?seed=${seed}` : base
+}
+
+/**
+ * Build the canonical ShareSpec for the main workout generator. Includes the
+ * full setup query string in the share link so a recipient lands on the exact
+ * same workout regardless of their last-used settings (the seed alone is only
+ * deterministic given a matching config).
+ */
+export function buildMainShareSpec(inputs: MainShareInputs): ShareSpec {
+  const { workout, focus, type, targetTime, seed } = inputs
+  const focusLabel = WORKOUT_CONFIG.focusOptions.find((o) => o.value === focus)?.label ?? focus
+  const typeLabel = WORKOUT_CONFIG.typeOptions.find((o) => o.value === type)?.label ?? type
+  const estMinutes = Math.round(workout.estimatedTime / 60)
+  const rows = workout.movements.map(rowFromMovement)
+  const setupQs = encodeSetup({
+    focus,
+    type,
+    targetTime,
+    equipment: inputs.equipment,
+    emomMode: inputs.emomMode,
+    emomInterval: inputs.emomInterval,
+    emomTotal: inputs.emomTotal,
+  })
+
+  return {
+    card: {
+      badge: typeLabel.toUpperCase(),
+      eyebrow: eyebrowFor(focusLabel, targetTime, type),
+      headline: headlineFor(estMinutes, rows.length),
+      rows,
+      footnote: workout.rounds > 1 ? `${workout.rounds} rounds` : undefined,
+      footerUrl: footerUrlFor(seed),
+      footerPill: seed ? `Seed ${seed}` : undefined,
+    },
+    textHeader: textHeaderFor(typeLabel, focusLabel, targetTime, type),
+    textFooter: textFooterFor(workout.rounds, estMinutes),
+    buildLink: () => {
+      const base = `${window.location.origin}/workout-generator`
+      const qs = seed ? `seed=${seed}&${setupQs}` : setupQs
+      return `${base}?${qs}`
+    },
+    fileStem: `ironvolume-workout-${seed ?? Date.now()}`,
+  }
+}

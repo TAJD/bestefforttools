@@ -1,10 +1,10 @@
 'use client'
 
-import React, { useState } from 'react'
-import { Share2, Check } from 'lucide-react'
+import React, { useCallback, useState } from 'react'
 import { HYROX_EXERCISES } from '@/lib/hyroxExerciseData'
 import { HYROX_WOD_DEFAULTS } from '@/lib/hyroxWodGenerator'
-import { encodeWodSetup } from '@/lib/hyroxWodSetupLink'
+import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
+import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import type { HyroxWodFormat, HyroxWodWorkout } from '@/types/hyrox'
 import {
   Select,
@@ -16,6 +16,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
+import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 
 interface HyroxWodModalProps {
   isOpen: boolean
@@ -45,6 +46,36 @@ const STATION_LIMITS: Record<HyroxWodFormat, { min: number; max: number }> = {
 
 const DEFAULT_PICK = HYROX_EXERCISES.slice(0, 2).map((ex) => ex.id)
 
+interface WodInitial {
+  format: HyroxWodFormat
+  selectedIds: number[]
+  durationMinutes: number
+  intervalSeconds: number
+  workSeconds: number
+  restSeconds: number
+  totalRounds: number
+}
+
+function resolveWodInitial(props: {
+  initialFormat?: HyroxWodFormat
+  initialExerciseIds?: number[]
+  initialDurationMinutes?: number
+  initialIntervalSeconds?: number
+  initialWorkSeconds?: number
+  initialRestSeconds?: number
+  initialTotalRounds?: number
+}): WodInitial {
+  return {
+    format: props.initialFormat ?? 'amrap',
+    selectedIds: props.initialExerciseIds ?? DEFAULT_PICK,
+    durationMinutes: props.initialDurationMinutes ?? HYROX_WOD_DEFAULTS.durationMinutes,
+    intervalSeconds: props.initialIntervalSeconds ?? HYROX_WOD_DEFAULTS.intervalSeconds,
+    workSeconds: props.initialWorkSeconds ?? HYROX_WOD_DEFAULTS.workSeconds,
+    restSeconds: props.initialRestSeconds ?? HYROX_WOD_DEFAULTS.restSeconds,
+    totalRounds: props.initialTotalRounds ?? HYROX_WOD_DEFAULTS.totalRounds,
+  }
+}
+
 export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   isOpen,
   onClose,
@@ -58,27 +89,27 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
 }) => {
   // Initial values from URL/permalink hydrate state once; subsequent prop changes
   // are ignored on purpose (re-opening the modal doesn't reset user edits).
-  const [format, setFormat] = useState<HyroxWodFormat>(() => initialFormat ?? 'amrap')
-  const [selectedIds, setSelectedIds] = useState<number[]>(() => initialExerciseIds ?? DEFAULT_PICK)
-  const [durationMinutes, setDurationMinutes] = useState<number>(
-    () => initialDurationMinutes ?? HYROX_WOD_DEFAULTS.durationMinutes
+  const [initial] = useState<WodInitial>(() =>
+    resolveWodInitial({
+      initialFormat,
+      initialExerciseIds,
+      initialDurationMinutes,
+      initialIntervalSeconds,
+      initialWorkSeconds,
+      initialRestSeconds,
+      initialTotalRounds,
+    })
   )
-  const [intervalSeconds, setIntervalSeconds] = useState<number>(
-    () => initialIntervalSeconds ?? HYROX_WOD_DEFAULTS.intervalSeconds
-  )
-  const [workSeconds, setWorkSeconds] = useState<number>(
-    () => initialWorkSeconds ?? HYROX_WOD_DEFAULTS.workSeconds
-  )
-  const [restSeconds, setRestSeconds] = useState<number>(
-    () => initialRestSeconds ?? HYROX_WOD_DEFAULTS.restSeconds
-  )
-  const [totalRounds, setTotalRounds] = useState<number>(
-    () => initialTotalRounds ?? HYROX_WOD_DEFAULTS.totalRounds
-  )
+  const [format, setFormat] = useState<HyroxWodFormat>(initial.format)
+  const [selectedIds, setSelectedIds] = useState<number[]>(initial.selectedIds)
+  const [durationMinutes, setDurationMinutes] = useState<number>(initial.durationMinutes)
+  const [intervalSeconds, setIntervalSeconds] = useState<number>(initial.intervalSeconds)
+  const [workSeconds, setWorkSeconds] = useState<number>(initial.workSeconds)
+  const [restSeconds, setRestSeconds] = useState<number>(initial.restSeconds)
+  const [totalRounds, setTotalRounds] = useState<number>(initial.totalRounds)
   const [workout, setWorkout] = useState<HyroxWodWorkout | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [copied, setCopied] = useState(false)
 
   const limits = STATION_LIMITS[format]
 
@@ -136,27 +167,33 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
     }
   }
 
-  const handleShare = async () => {
-    if (typeof window === 'undefined') return
-    const qs = encodeWodSetup({
+  const buildShareSpec = useCallback(
+    () =>
+      workout
+        ? buildHyroxWodShareSpec({
+            workout,
+            format,
+            exerciseIds: selectedIds,
+            durationMinutes,
+            intervalSeconds,
+            workSeconds,
+            restSeconds,
+            totalRounds,
+          })
+        : null,
+    [
+      workout,
       format,
-      exerciseIds: selectedIds,
+      selectedIds,
       durationMinutes,
       intervalSeconds,
       workSeconds,
       restSeconds,
       totalRounds,
-    })
-    const url = `${window.location.origin}${window.location.pathname}?${qs}`
-    try {
-      await navigator.clipboard.writeText(url)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      // Clipboard may be unavailable; surface the URL via prompt as a fallback.
-      window.prompt('Copy this link', url)
-    }
-  }
+    ]
+  )
+
+  const share = useWorkoutShare(buildShareSpec)
 
   const handleReset = () => {
     setWorkout(null)
@@ -295,22 +332,6 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
           >
             {isLoading ? 'Generating...' : 'Generate WOD'}
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleShare}
-            className="h-12 px-4 py-2 sm:w-auto"
-          >
-            {copied ? (
-              <>
-                <Check className="mr-2 h-4 w-4" /> Copied
-              </>
-            ) : (
-              <>
-                <Share2 className="mr-2 h-4 w-4" /> Share
-              </>
-            )}
-          </Button>
           {workout && (
             <Button
               type="button"
@@ -329,6 +350,9 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
       {workout && (
         <div className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2">
           <WodOutput workout={workout} />
+          <div className="border-t-2 border-ink pt-4 dark:border-bone">
+            <WorkoutShareMenu controller={share} variant="solid" />
+          </div>
         </div>
       )}
     </HyroxModalShell>

@@ -1,15 +1,18 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Bookmark, Trash2 } from 'lucide-react'
 
 import { HYROX_EXERCISES, TIME_BOXES } from '@/lib/hyroxExerciseData'
+import { encodeTransitionSetup } from '@/lib/hyroxTransitionShareLink'
 import {
   loadTemplates,
   removeTemplate,
   saveTemplate,
   type HyroxTransitionTemplate,
 } from '@/lib/hyroxTemplates'
+import type { ShareSpec } from '@/lib/sharePayload'
+import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { HyroxExercise, TimeBox, HyroxWorkout, DimensionedExercise } from '../types/hyrox'
 import {
   Select,
@@ -21,17 +24,37 @@ import {
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
+import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 
 interface HyroxTransitionModalProps {
   isOpen: boolean
   onClose: () => void
+  initialExerciseId?: number
+  initialTimeBoxValue?: number
+  initialPercentageRaceDistance?: number
+  initialIncludeRunning?: boolean
 }
 
-export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOpen, onClose }) => {
-  const [selectedExercise, setSelectedExercise] = useState<HyroxExercise>(HYROX_EXERCISES[0])
-  const [selectedTimeBox, setSelectedTimeBox] = useState<TimeBox>(TIME_BOXES[0])
-  const [percentageRaceDistance, setPercentageRaceDistance] = useState<number>(50)
-  const [includeRunning, setIncludeRunning] = useState<boolean>(false)
+export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
+  isOpen,
+  onClose,
+  initialExerciseId,
+  initialTimeBoxValue,
+  initialPercentageRaceDistance,
+  initialIncludeRunning,
+}) => {
+  const [selectedExercise, setSelectedExercise] = useState<HyroxExercise>(
+    () => HYROX_EXERCISES.find((e) => e.id === initialExerciseId) ?? HYROX_EXERCISES[0]
+  )
+  const [selectedTimeBox, setSelectedTimeBox] = useState<TimeBox>(
+    () => TIME_BOXES.find((t) => t.value === initialTimeBoxValue) ?? TIME_BOXES[0]
+  )
+  const [percentageRaceDistance, setPercentageRaceDistance] = useState<number>(
+    () => initialPercentageRaceDistance ?? 50
+  )
+  const [includeRunning, setIncludeRunning] = useState<boolean>(
+    () => initialIncludeRunning ?? false
+  )
   const [workout, setWorkout] = useState<HyroxWorkout | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [templates, setTemplates] = useState<HyroxTransitionTemplate[]>([])
@@ -115,6 +138,40 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
     setPercentageRaceDistance(50)
     setIncludeRunning(false)
   }
+
+  const buildShareSpec = useCallback((): ShareSpec | null => {
+    if (!workout) return null
+    const eyebrow = `${selectedExercise.name} · ${selectedTimeBox.label} · ${percentageRaceDistance}%${
+      includeRunning ? ' · running' : ''
+    }`
+    const rows = workout.exercises.map((ex: DimensionedExercise) => ({
+      primary: ex.unit === 'distance' ? `${ex.amountPerRound}m` : `${ex.amountPerRound} reps`,
+      secondary: ex.name,
+    }))
+    const headline = `${workout.rounds} rounds · ${rows.length} exercises`
+    const setupQs = encodeTransitionSetup({
+      exerciseId: selectedExercise.id,
+      timeBoxValue: selectedTimeBox.value,
+      percentageRaceDistance,
+      includeRunning,
+    })
+    return {
+      card: {
+        badge: 'TRANSITION',
+        eyebrow,
+        headline,
+        rows,
+        footnote: `${workout.rounds} rounds`,
+        footerUrl: 'ironvolume.com/hyrox-workout-generator',
+      },
+      textHeader: `HYROX Transition · ${eyebrow}`,
+      textFooter: `${workout.rounds} rounds`,
+      buildLink: () => `${window.location.origin}/hyrox-workout-generator?${setupQs}`,
+      fileStem: `ironvolume-hyrox-transition-${selectedExercise.id}-${Date.now()}`,
+    }
+  }, [workout, selectedExercise, selectedTimeBox, percentageRaceDistance, includeRunning])
+
+  const share = useWorkoutShare(buildShareSpec)
 
   return (
     <HyroxModalShell
@@ -299,6 +356,9 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({ isOp
                 ))}
               </ul>
             </div>
+          </div>
+          <div className="border-t-2 border-ink pt-4 dark:border-bone">
+            <WorkoutShareMenu controller={share} variant="solid" />
           </div>
         </div>
       )}

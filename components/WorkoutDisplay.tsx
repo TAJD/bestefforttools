@@ -2,9 +2,10 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Clipboard, Image as ImageIcon, Play, Share2 } from 'lucide-react'
+import { Play } from 'lucide-react'
 
 import { type UserPrefs } from '@/lib/userPrefs'
+import type { UseWorkoutShareResult } from '@/lib/useWorkoutShare'
 import { formatBookendItem, getCooldown, getWarmup } from '@/lib/warmupCooldown'
 import type { HistoryEntry } from '@/lib/workoutHistory'
 import type { GeneratedWorkout, WorkoutFocus, WorkoutType } from '@/types/workouts'
@@ -12,6 +13,7 @@ import type { GeneratedWorkout, WorkoutFocus, WorkoutType } from '@/types/workou
 import { EmomDisplay } from '@/components/EmomDisplay'
 import { MovementsList } from '@/components/MovementsList'
 import { RpeLogger } from '@/components/RpeLogger'
+import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 
 interface WorkoutDisplayProps {
   workout: GeneratedWorkout
@@ -27,7 +29,7 @@ interface WorkoutDisplayProps {
   rpeValues: (number | undefined)[]
   rpeStatus: string | null
   seed: string | null
-  shareStatus: string | null
+  share: UseWorkoutShareResult
   containerRef: React.Ref<HTMLDivElement>
   onToggleFavoriteExercise: (name: string) => void
   onToggleBannedExercise: (name: string) => void
@@ -36,10 +38,6 @@ interface WorkoutDisplayProps {
   onChangeRpe: (next: (number | undefined)[]) => void
   onSaveRpe: () => void
   onStartRunner: () => void
-  onShareWorkout: () => void
-  onCopyAsPlaintext: () => void
-  onShareAsImage: () => void
-  onCopySeedShareLink: () => void
   renderIcon: (iconName: string) => React.ReactNode
 }
 
@@ -89,7 +87,7 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
   rpeValues,
   rpeStatus,
   seed,
-  shareStatus,
+  share,
   containerRef,
   onToggleFavoriteExercise,
   onToggleBannedExercise,
@@ -98,10 +96,6 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
   onChangeRpe,
   onSaveRpe,
   onStartRunner,
-  onShareWorkout,
-  onCopyAsPlaintext,
-  onShareAsImage,
-  onCopySeedShareLink,
   renderIcon,
 }) => {
   return (
@@ -177,8 +171,8 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
           {seed && (
             <button
               type="button"
-              onClick={onCopySeedShareLink}
-              title="Copy a link that reproduces this exact workout (with the same focus/type/equipment)"
+              onClick={share.copyLink}
+              title="Copy a link that reproduces this exact workout"
               className="inline-flex items-center gap-1 border-2 border-ink bg-bone px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
             >
               Seed {seed}
@@ -195,40 +189,9 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
             <Play className="h-4 w-4" aria-hidden="true" />
             Start
           </button>
-          <button
-            type="button"
-            onClick={onShareWorkout}
-            aria-label="Copy share link"
-            className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
-          >
-            <Share2 className="h-4 w-4" aria-hidden="true" />
-            Share
-          </button>
-          <button
-            type="button"
-            onClick={onCopyAsPlaintext}
-            aria-label="Copy workout as plain text"
-            className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
-          >
-            <Clipboard className="h-4 w-4" aria-hidden="true" />
-            Copy text
-          </button>
-          <button
-            type="button"
-            onClick={onShareAsImage}
-            aria-label="Save workout as image"
-            className="border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2"
-          >
-            <ImageIcon className="h-4 w-4" aria-hidden="true" />
-            Image
-          </button>
+          <WorkoutShareMenu controller={share} />
         </div>
       </div>
-      {shareStatus && (
-        <div className="text-verdigris dark:text-celeste break-all text-sm" role="status">
-          {shareStatus}
-        </div>
-      )}
     </motion.div>
   )
 }

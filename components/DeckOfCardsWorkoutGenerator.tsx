@@ -1,6 +1,9 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
+import { encodeDeckSetup } from '@/lib/deckShareLink'
+import type { ShareSpec } from '@/lib/sharePayload'
+import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -12,10 +15,17 @@ import {
 } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import { PlayingCard } from '@/types/DeckOfCards'
 
-const DeckOfCardsWorkoutGenerator = () => {
-  const [exercises, setExercises] = useState(['', '', '', ''])
+interface DeckOfCardsWorkoutGeneratorProps {
+  initialExercises?: [string, string, string, string]
+}
+
+const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = ({
+  initialExercises,
+}) => {
+  const [exercises, setExercises] = useState<string[]>(() => initialExercises ?? ['', '', '', ''])
   const [isWorkoutStarted, setIsWorkoutStarted] = useState(false)
   const [currentCardIndex, setCurrentCardIndex] = useState(0)
   const [deck, setDeck] = useState<PlayingCard[]>([])
@@ -82,6 +92,34 @@ const DeckOfCardsWorkoutGenerator = () => {
     setDeck([])
   }
 
+  const buildShareSpec = useCallback((): ShareSpec | null => {
+    if (!exercises.every((ex) => ex.trim() !== '')) return null
+    const labels = ['Spades ♠', 'Hearts ♥', 'Clubs ♣', 'Diamonds ♦']
+    const rows = exercises.map((ex, i) => ({
+      primary: labels[i],
+      secondary: ex.trim(),
+    }))
+    const setupQs = encodeDeckSetup({
+      exercises: exercises.map((e) => e.trim()) as [string, string, string, string],
+    })
+    return {
+      card: {
+        badge: 'DECK',
+        eyebrow: '52 cards · 2-10 = face value · J/Q/K = 10 · A = 15',
+        headline: 'Deck of Cards Workout',
+        rows,
+        footnote: 'Shuffle a deck — every card = exercise + reps',
+        footerUrl: 'ironvolume.com/deckofcards',
+      },
+      textHeader: 'Deck of Cards Workout',
+      textFooter: '2-10 = face value reps · J/Q/K = 10 reps · A = 15 reps · do 52 cards',
+      buildLink: () => `${window.location.origin}/deckofcards?${setupQs}`,
+      fileStem: `ironvolume-deck-${Date.now()}`,
+    }
+  }, [exercises])
+
+  const share = useWorkoutShare(buildShareSpec)
+
   if (!isWorkoutStarted) {
     return (
       <Card className="mx-auto w-full max-w-md">
@@ -101,6 +139,13 @@ const DeckOfCardsWorkoutGenerator = () => {
               />
             </div>
           ))}
+          <div className="border-t-2 border-ink pt-4 dark:border-bone">
+            <WorkoutShareMenu
+              controller={share}
+              disabled={!exercises.every((ex) => ex.trim() !== '')}
+              variant="solid"
+            />
+          </div>
         </CardContent>
         <CardFooter>
           <Button

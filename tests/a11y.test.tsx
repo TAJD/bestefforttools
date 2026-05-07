@@ -1,40 +1,24 @@
 import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { render } from '@testing-library/react'
-import type { GeneratedWorkout } from '@/types/workouts'
+import type { SharePayload } from '@/lib/sharePayload'
 
 import { WorkoutShareCard } from '@/components/WorkoutShareCard'
 import { ContinueLastSession } from '@/components/ContinueLastSession'
 
-const fakeWorkout: GeneratedWorkout = {
-  movements: [
-    {
-      exercise: {
-        name: 'Push-ups',
-        type: ['upper', 'total'],
-        modality: 'reps',
-        icon: 'arrow-down-up',
-        equipment: 'Body weight',
-        timePerStandardMeasure: 2,
-      } as never,
-      units: 12,
-    },
-  ],
-  rounds: 3,
-  estimatedTime: 360,
+const fakePayload: SharePayload = {
+  badge: 'COUPLET',
+  eyebrow: 'Total Body · 6 min target',
+  headline: '6 min · 1 movement',
+  rows: [{ primary: '12 reps', secondary: 'Push-ups' }],
+  footnote: '3 rounds',
+  footerUrl: 'ironvolume.com/workout-generator?seed=abc123',
+  footerPill: 'Seed abc123',
 }
 
 describe('Accessibility (axe-core)', () => {
   it('WorkoutShareCard has no detectable a11y violations', async () => {
-    const { container } = render(
-      <WorkoutShareCard
-        workout={fakeWorkout}
-        type="couplet"
-        focus="total"
-        targetTime={6}
-        seed="abc123"
-      />
-    )
+    const { container } = render(<WorkoutShareCard payload={fakePayload} />)
     const results = await axe(container)
     expect(results.violations).toEqual([])
   })
