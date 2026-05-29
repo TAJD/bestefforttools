@@ -10,6 +10,7 @@ export const MOCK_HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 1,
     name: 'SkiErg',
+    raceOrder: 1,
     timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 100,
@@ -19,6 +20,7 @@ export const MOCK_HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 2,
     name: 'Sled Push',
+    raceOrder: 2,
     timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 10,
@@ -28,6 +30,7 @@ export const MOCK_HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 3,
     name: 'Sled Pull',
+    raceOrder: 3,
     timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 10,
@@ -37,6 +40,7 @@ export const MOCK_HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 4,
     name: 'Burpee Broad Jumps',
+    raceOrder: 4,
     timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 10,
@@ -46,6 +50,7 @@ export const MOCK_HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 5,
     name: 'Rowing',
+    raceOrder: 5,
     timePerStandardMeasure: 45,
     unit: 'distance',
     standardMeasure: 100,
@@ -54,7 +59,8 @@ export const MOCK_HYROX_EXERCISES: HyroxExercise[] = [
   },
   {
     id: 6,
-    name: 'Lunges',
+    name: 'Sandbag Lunges',
+    raceOrder: 7,
     timePerStandardMeasure: 20,
     unit: 'distance',
     standardMeasure: 10,
@@ -64,6 +70,7 @@ export const MOCK_HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 7,
     name: 'Wall Balls',
+    raceOrder: 8,
     timePerStandardMeasure: 4,
     unit: 'rep',
     standardMeasure: 10,
@@ -73,6 +80,7 @@ export const MOCK_HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 8,
     name: 'Farmers Carry',
+    raceOrder: 6,
     timePerStandardMeasure: 12,
     unit: 'distance',
     standardMeasure: 10,

@@ -62,12 +62,11 @@ describe('HyroxPacingCalculatorPage', () => {
     expect(lastCumulative.textContent).toBe('1:30:00')
   })
 
-  it('shows provisional caveat for Doubles division via share-link params', () => {
+  it('does not show provisional caveat for Doubles (sourced data)', () => {
     // pd=2 = doubles (index 2 in DIVISIONS=['open','pro','doubles','adaptive'])
     mockSearchParamsString = 'pace=1&pg=5400&pb=0&pd=2'
     render(<HyroxPacingCalculatorPage />)
-    expect(screen.getByRole('note')).toBeInTheDocument()
-    expect(screen.getByRole('note').textContent).toContain('provisional')
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
   })
 
   it('does not show provisional caveat for Open division', async () => {

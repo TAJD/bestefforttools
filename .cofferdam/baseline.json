@@ -254,7 +254,7 @@
     {
       "file": "app/hyrox-pacing-calculator/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "caee729d0c12f06cfcaea7b1a46fcd5ccbc49410ca523bd4a9ca3290ab46bb1a"
+      "rule_signature": "080da38a2ec8ea5a7e2b9fbf8ce5b303613db27aed3dd6222c240514ac1035d6"
     },
     {
       "file": "app/hyrox-pacing-calculator/page.tsx",
@@ -1439,6 +1439,11 @@
     {
       "file": "lib/hyroxExerciseData.ts",
       "check_id": "Design.OrphanExport",
+      "rule_signature": "04364390685fb72c4661d412ab565bf6b3c18df4be815464577f4b1e3ffd4a04"
+    },
+    {
+      "file": "lib/hyroxExerciseData.ts",
+      "check_id": "Design.OrphanExport",
       "rule_signature": "3f72e267b75c4c90c47f307bf31c3d7e941b9b44eb4ecebe66c36432cee50d00"
     },
     {
@@ -1469,7 +1474,7 @@
     {
       "file": "lib/hyroxPacingCalculator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "fe3e0ca48a92d0f3453f00a943f201dd62f23b13bdebf470a447e0921a8876a0"
+      "rule_signature": "de239e9b7040f00a8960cf0e34e5cbb758148e4a7ef951601d11e837222de468"
     },
     {
       "file": "lib/hyroxPacingCalculator.ts",
@@ -1609,12 +1614,12 @@
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "5ec51e47d6b9e61c00d8cd21d7421aa7b3be9a08cb5ea9f0c0c9539d9bd8b0e7"
+      "rule_signature": "42aead5047195a6fc8d43ac94f93c4c8a348b806573df076f5a0830b9d657578"
     },
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "8bd1778adc2d7ce7fc338c7bf959ba77c3edeed33e34f0be20b98f51d5bade41"
+      "rule_signature": "89a06ef059a7addfe0d43417ad5496b214b2ea2b81dfa1c43fb6ee43a3c6847e"
     },
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",

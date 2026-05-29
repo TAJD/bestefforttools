@@ -100,9 +100,9 @@ describe('calculatePacing', () => {
     expect(proSledPush.seconds).toBeGreaterThan(openSledPush.seconds)
   })
 
-  it('doubles is flagged as provisional', () => {
+  it('doubles is NOT flagged as provisional (sourced data)', () => {
     const result = calculatePacing({ goalSeconds: 5400, division: 'doubles' })
-    expect(result.isProvisional).toBe(true)
+    expect(result.isProvisional).toBe(false)
   })
 
   it('adaptive is flagged as provisional', () => {

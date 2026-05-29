@@ -1,6 +1,6 @@
 import { HyroxExercise, DimensionedExercise, TimeBox, HyroxWorkout } from '../types/hyrox'
 
-import { HYROX_EXERCISES, RUNNING_EXERCISE } from './hyroxExerciseData'
+import { HYROX_EXERCISES, RACE_ORDERED_STATIONS, RUNNING_EXERCISE } from './hyroxExerciseData'
 import { fisherYatesShuffle } from './utils'
 import { solveWithGeneticAlgorithm } from './geneticAlgorithm'
 
@@ -16,8 +16,8 @@ function roundToDecimal(value: number, decimals: number = 1): number {
   return Math.round(value * factor) / factor
 }
 
-function indexOfExercise(id: number): number {
-  const i = HYROX_EXERCISES.findIndex((ex) => ex.id === id)
+function indexOfExerciseInRaceOrder(id: number): number {
+  const i = RACE_ORDERED_STATIONS.findIndex((ex) => ex.id === id)
   if (i === -1) {
     throw new WorkoutValidationError(`Exercise with id ${id} not found`)
   }
@@ -28,16 +28,18 @@ function indexOfExercise(id: number): number {
  * Previous exercise in race order, wrapping circularly.
  */
 function getPreviousExercise(currentExerciseId: number): HyroxExercise {
-  const i = indexOfExercise(currentExerciseId)
-  return HYROX_EXERCISES[(i - 1 + HYROX_EXERCISES.length) % HYROX_EXERCISES.length]
+  const i = indexOfExerciseInRaceOrder(currentExerciseId)
+  return RACE_ORDERED_STATIONS[
+    (i - 1 + RACE_ORDERED_STATIONS.length) % RACE_ORDERED_STATIONS.length
+  ]
 }
 
 /**
  * Next exercise in race order, wrapping circularly.
  */
 function getNextExercise(currentExerciseId: number): HyroxExercise {
-  const i = indexOfExercise(currentExerciseId)
-  return HYROX_EXERCISES[(i + 1) % HYROX_EXERCISES.length]
+  const i = indexOfExerciseInRaceOrder(currentExerciseId)
+  return RACE_ORDERED_STATIONS[(i + 1) % RACE_ORDERED_STATIONS.length]
 }
 
 /**

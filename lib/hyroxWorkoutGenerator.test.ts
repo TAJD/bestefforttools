@@ -4,7 +4,7 @@ import {
   generateHyroxTransitionWorkout,
   WorkoutValidationError,
 } from './hyroxWorkoutGenerator'
-import { HYROX_EXERCISES, TIME_BOXES } from './hyroxExerciseData'
+import { HYROX_EXERCISES, RACE_ORDERED_STATIONS, TIME_BOXES } from './hyroxExerciseData'
 import { HyroxExercise, TimeBox } from '@/types/hyrox'
 
 describe('hyroxWorkoutGenerator', () => {
@@ -141,38 +141,39 @@ describe('hyroxWorkoutGenerator', () => {
     })
 
     describe('strict transitions', () => {
-      it('should use correct previous and next exercises for SkiErg (first exercise)', () => {
-        const skiErg = HYROX_EXERCISES[0] // id: 1
+      it('should use correct previous and next exercises for SkiErg (raceOrder 1, first)', () => {
+        const skiErg = HYROX_EXERCISES[0] // id: 1, raceOrder: 1
         const workout = generateHyroxTransitionWorkout(makeOpts({ selectedHyroxExercise: skiErg }))
 
         const exerciseNames = workout.exercises.map((ex) => ex.name)
-        // SkiErg (primary), Farmers Carry (previous - last in list), Sled Push (next)
+        // SkiErg (primary); prev wraps to Wall Balls (raceOrder 8); next is Sled Push (raceOrder 2)
         expect(exerciseNames).toContain('SkiErg')
-        expect(exerciseNames).toContain('Farmers Carry') // Last exercise wraps to first
-        expect(exerciseNames).toContain('Sled Push') // Next exercise
+        expect(exerciseNames).toContain('Wall Balls') // Last in race order, wraps to first
+        expect(exerciseNames).toContain('Sled Push') // Next in race order
       })
 
-      it('should use correct previous and next exercises for Farmers Carry (last exercise)', () => {
-        const farmersCarry = HYROX_EXERCISES[7] // id: 8
+      it('should use correct previous and next exercises for Farmers Carry (raceOrder 6)', () => {
+        const farmersCarry = HYROX_EXERCISES[7] // id: 8, raceOrder: 6
         const workout = generateHyroxTransitionWorkout(
           makeOpts({ selectedHyroxExercise: farmersCarry })
         )
 
         const exerciseNames = workout.exercises.map((ex) => ex.name)
-        // Farmers Carry (primary), Wall Balls (previous), SkiErg (next - wraps)
+        // Farmers Carry (primary); prev is Rowing (raceOrder 5); next is Sandbag Lunges (raceOrder 7)
         expect(exerciseNames).toContain('Farmers Carry')
-        expect(exerciseNames).toContain('Wall Balls') // Previous exercise
-        expect(exerciseNames).toContain('SkiErg') // Wraps around to first
+        expect(exerciseNames).toContain('Rowing') // Previous in race order
+        expect(exerciseNames).toContain('Sandbag Lunges') // Next in race order
       })
 
-      it('should use correct previous and next for middle exercise', () => {
-        const rowing = HYROX_EXERCISES[4] // id: 5, middle of array
+      it('should use correct previous and next for middle exercise (Rowing, raceOrder 5)', () => {
+        const rowing = HYROX_EXERCISES[4] // id: 5, raceOrder: 5
         const workout = generateHyroxTransitionWorkout(makeOpts({ selectedHyroxExercise: rowing }))
 
         const exerciseNames = workout.exercises.map((ex) => ex.name)
+        // Rowing (primary); prev is Burpee Broad Jumps (raceOrder 4); next is Farmers Carry (raceOrder 6)
         expect(exerciseNames).toContain('Rowing')
-        expect(exerciseNames).toContain('Burpee Broad Jumps') // Previous
-        expect(exerciseNames).toContain('Lunges') // Next
+        expect(exerciseNames).toContain('Burpee Broad Jumps') // Previous in race order
+        expect(exerciseNames).toContain('Farmers Carry') // Next in race order
       })
     })
 
@@ -251,6 +252,34 @@ describe('hyroxWorkoutGenerator', () => {
         const expectedAmount100 = validExercise.competitionDistance
         expect(workout100.exercises[0].amountPerRound).toBe(expectedAmount100)
       })
+    })
+  })
+
+  describe('RACE_ORDERED_STATIONS guard', () => {
+    it('should list all 8 stations in official race order ending with Wall Balls', () => {
+      const names = RACE_ORDERED_STATIONS.map((ex) => ex.name)
+      expect(names).toEqual([
+        'SkiErg',
+        'Sled Push',
+        'Sled Pull',
+        'Burpee Broad Jumps',
+        'Rowing',
+        'Farmers Carry',
+        'Sandbag Lunges',
+        'Wall Balls',
+      ])
+    })
+
+    it('should preserve original id values (share-link stability)', () => {
+      const idByName = Object.fromEntries(RACE_ORDERED_STATIONS.map((ex) => [ex.name, ex.id]))
+      expect(idByName['SkiErg']).toBe(1)
+      expect(idByName['Sled Push']).toBe(2)
+      expect(idByName['Sled Pull']).toBe(3)
+      expect(idByName['Burpee Broad Jumps']).toBe(4)
+      expect(idByName['Rowing']).toBe(5)
+      expect(idByName['Farmers Carry']).toBe(8)
+      expect(idByName['Sandbag Lunges']).toBe(6)
+      expect(idByName['Wall Balls']).toBe(7)
     })
   })
 

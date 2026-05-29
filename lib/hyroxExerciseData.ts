@@ -1,9 +1,13 @@
 import { HyroxExercise, TimeBox } from '@/types/hyrox'
 
+// Array order and id values are intentionally STABLE — share-link encoders persist
+// exercise ids in URLs, so reordering or renumbering would silently break existing
+// links. Use RACE_ORDERED_STATIONS (below) when you need official race sequence.
 export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 1,
     name: 'SkiErg',
+    raceOrder: 1,
     timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 100,
@@ -13,6 +17,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 2,
     name: 'Sled Push',
+    raceOrder: 2,
     timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 10,
@@ -22,6 +27,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 3,
     name: 'Sled Pull',
+    raceOrder: 3,
     timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 10,
@@ -31,6 +37,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 4,
     name: 'Burpee Broad Jumps',
+    raceOrder: 4,
     timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 10,
@@ -40,6 +47,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 5,
     name: 'Rowing',
+    raceOrder: 5,
     timePerStandardMeasure: 45,
     unit: 'distance',
     standardMeasure: 100,
@@ -48,7 +56,8 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   },
   {
     id: 6,
-    name: 'Lunges',
+    name: 'Sandbag Lunges',
+    raceOrder: 7, // Official order: Farmers Carry(6) → Sandbag Lunges(7) → Wall Balls(8)
     timePerStandardMeasure: 20,
     unit: 'distance',
     standardMeasure: 10,
@@ -58,6 +67,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 7,
     name: 'Wall Balls',
+    raceOrder: 8,
     timePerStandardMeasure: 4,
     unit: 'rep',
     standardMeasure: 10,
@@ -67,6 +77,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   {
     id: 8,
     name: 'Farmers Carry',
+    raceOrder: 6,
     timePerStandardMeasure: 12,
     unit: 'distance',
     standardMeasure: 10,
@@ -75,9 +86,15 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
   },
 ]
 
+/** The 8 stations sorted by official HYROX race position (raceOrder 1–8). */
+export const RACE_ORDERED_STATIONS: HyroxExercise[] = [...HYROX_EXERCISES].sort(
+  (a, b) => a.raceOrder - b.raceOrder
+)
+
 export const RUNNING_EXERCISE: HyroxExercise = {
   id: 9,
   name: 'Running',
+  raceOrder: 0, // 0 = not a numbered race station
   timePerStandardMeasure: 10,
   unit: 'distance',
   standardMeasure: 50, // 50m increments

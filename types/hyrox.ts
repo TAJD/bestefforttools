@@ -3,6 +3,8 @@ export type Unit = 'distance' | 'rep'
 export interface HyroxExercise {
   id: number
   name: string
+  /** Position in the official HYROX race sequence (1 = SkiErg … 8 = Wall Balls). */
+  raceOrder: number
   timePerStandardMeasure: number
   unit: Unit
   standardMeasure: number

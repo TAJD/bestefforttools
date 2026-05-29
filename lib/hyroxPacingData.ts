@@ -12,7 +12,7 @@ export type Division = 'open' | 'pro' | 'doubles' | 'adaptive'
 export const DIVISIONS: Division[] = ['open', 'pro', 'doubles', 'adaptive']
 
 /** Divisions whose multipliers are provisional estimates, not sourced data. */
-export const PROVISIONAL_DIVISIONS = new Set<Division>(['doubles', 'adaptive'])
+export const PROVISIONAL_DIVISIONS = new Set<Division>(['adaptive'])
 
 /** Race stations in official HYROX competition order (1–8). */
 export const RACE_STATIONS = [
@@ -116,15 +116,32 @@ export function divisionMultipliers(division: Division): DivisionMultipliers {
         runs: 1.0,
       }
     case 'doubles':
-      // PROVISIONAL — pending real doubles split data
-      // Stations ×0.62: work shared between two athletes minus transition overhead.
-      // Runs ×1.0: both partners run the full distance.
+      // Sourced from hyroxy.com aggregate (2026) — men/women averages rounded to 2 dp.
+      // Machine stations (SkiErg, Rowing) are ~0.89–0.93: one athlete performs the
+      // full machine distance while the other rests, so time savings are modest.
+      // Rep/bodyweight stations (Burpee, Wall Balls) are ~0.59–0.61: partners split
+      // the work more evenly, approaching the theoretical 0.50 with overhead.
+      // Carry/locomotion stations (Sled Push, Sled Pull, Farmers Carry, Lunges) fall
+      // in between at ~0.63–0.79.
+      // Runs ×1.0: both partners run every lap; Doubles run pace ≈ Open run pace.
       return {
-        stations: [0.62, 0.62, 0.62, 0.62, 0.62, 0.62, 0.62, 0.62],
+        stations: [
+          0.89, // SkiErg — sourced
+          0.63, // Sled Push — sourced
+          0.69, // Sled Pull — sourced
+          0.59, // Burpee Broad Jumps — sourced
+          0.93, // Rowing — sourced
+          0.79, // Farmers Carry — sourced
+          0.67, // Sandbag Lunges — sourced
+          0.61, // Wall Balls — sourced
+        ],
         runs: 1.0,
       }
     case 'adaptive':
-      // PROVISIONAL — adaptive categories vary widely; placeholder = Open
+      // PROVISIONAL — Adaptive has 13+ sub-categories (Upper/Lower Limb, Seated,
+      // Neurological, etc.) with different station volumes and run distances (350m
+      // instead of 1km for some categories). No public per-station split data exists
+      // across sub-categories; placeholder = Open. Do not replace without real data.
       return {
         stations: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
         runs: 1.0,
