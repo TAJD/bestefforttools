@@ -247,6 +247,31 @@
       "rule_signature": "78c10b61882f0c182daa4405b0e7cfef67934e5575c73230b18278518905c83f"
     },
     {
+      "file": "app/hyrox-pacing-calculator/layout.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "c070712c4537ca5a7f87a601016da676196c901c30c144a8943d98273855154b"
+    },
+    {
+      "file": "app/hyrox-pacing-calculator/page.tsx",
+      "check_id": "Readability.MaxFunctionLength",
+      "rule_signature": "caee729d0c12f06cfcaea7b1a46fcd5ccbc49410ca523bd4a9ca3290ab46bb1a"
+    },
+    {
+      "file": "app/hyrox-pacing-calculator/page.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "cac65e4a3622ddc65ed5af2d0213f91a1ecb6a40b1b3aa88ba0d226f5fa56155"
+    },
+    {
+      "file": "app/hyrox-pacing-calculator/page.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "e015f3da9378d498bb391a47bf67afff9f5321228fbe63eb402f5d88be95b049"
+    },
+    {
+      "file": "app/hyrox-pacing-calculator/page.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "eb2031f4ee6312646b20d21ef6babfa51d3ff988b2701bc7a400909206bda23e"
+    },
+    {
       "file": "app/hyrox-workout-generator/layout.tsx",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "3fef065798ef89a86bb35c603bbdf4bbc448cec795ea47a91c25bc84fe12619d"
@@ -1214,6 +1239,11 @@
     {
       "file": "config/navigation.ts",
       "check_id": "Readability.MaxLineLength",
+      "rule_signature": "5e45e958d536cbe392c4fd043e50345f702b0964f6a014dfdf4b9c19806dc3cc"
+    },
+    {
+      "file": "config/navigation.ts",
+      "check_id": "Readability.MaxLineLength",
       "rule_signature": "799bc53a7f64c8c9d9e830ad1f86e351a8ad977078b54f65bdb473ec7c668747"
     },
     {
@@ -1435,6 +1465,66 @@
       "file": "lib/hyroxGenericShareLink.ts",
       "check_id": "Design.OrphanExport",
       "rule_signature": "dcbaf254ca0af50ac1e8120cc3f1335b19c1f62c3e1869922c08e4157d649207"
+    },
+    {
+      "file": "lib/hyroxPacingCalculator.test.ts",
+      "check_id": "Readability.MaxFunctionLength",
+      "rule_signature": "fe3e0ca48a92d0f3453f00a943f201dd62f23b13bdebf470a447e0921a8876a0"
+    },
+    {
+      "file": "lib/hyroxPacingCalculator.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "9d47164d37fe105f42edd375076c55e3bab1df8fc332a98083fe93efa8b082a3"
+    },
+    {
+      "file": "lib/hyroxPacingCalculator.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "d0e361ae963348f990c1405a64fbc5554020c1fd5ed48d71990739973b969bb4"
+    },
+    {
+      "file": "lib/hyroxPacingData.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "3c83ccff53ba54230c6b1224f5859218df0dbdad6c1fe256ecd75af33011a0d5"
+    },
+    {
+      "file": "lib/hyroxPacingData.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "6a4b335d80a5a1f11422e5b38ca842648f853f1cfdf77e604f5020dcd767400f"
+    },
+    {
+      "file": "lib/hyroxPacingData.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "6d72033c0eca0073982292e19a04bfbeaf15cb4d30a454fb0a8912fbce8db9d8"
+    },
+    {
+      "file": "lib/hyroxPacingData.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "b3133eddae9f2a38bbc15a45d3a74661b00323b62a4e9cffca1235f7adc80ef7"
+    },
+    {
+      "file": "lib/hyroxPacingData.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "c3462ef80927b6e0aec48d3010b72430636d50cbab50b7be439a9e0c417f1065"
+    },
+    {
+      "file": "lib/hyroxPacingSetupLink.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "a60dc2da0b514d8a6f00915d2146e43a7bca5c3a50a90f8539b3d4758bb8e940"
+    },
+    {
+      "file": "lib/hyroxPacingSetupLink.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "ca1252f998830e32e254764518cb733e81c855197d684569424c2b1c4bd8baa6"
+    },
+    {
+      "file": "lib/hyroxPacingSetupLink.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "ec75d49568ef30c82e0e5dd6841e9a9a9120fe4ac5c9daf4eb8f2a659a91fd8b"
+    },
+    {
+      "file": "lib/hyroxPacingSharePayload.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "00a63c63449b5b93a6592032e4c0b30788f327fa54430363564ae8249ef233ee"
     },
     {
       "file": "lib/hyroxTemplates.ts",
@@ -1785,6 +1875,11 @@
       "file": "lib/seoConfigs.ts",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "a6eb160a12999a9a44d355d9bf1fecb12b5637584601f383b4d1c45ed8350e63"
+    },
+    {
+      "file": "lib/seoConfigs.ts",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "c4388460beb598411c63ba9a5ea73413299d57733543621eb10da4fca90ad63b"
     },
     {
       "file": "lib/setupLink.test.ts",
