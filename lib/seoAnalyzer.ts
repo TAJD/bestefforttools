@@ -1935,6 +1935,42 @@ export function checkFeaturedSnippetOpportunity(content: string, title: string):
 // Main Analysis Function
 // ============================================================================
 
+export interface SEOScoreSummary {
+  passCount: number
+  warningCount: number
+  failCount: number
+  overallScore: number
+  grade: string
+}
+
+/**
+ * Reduce a list of SEO check results to counts, a weighted 0–100 score, and a
+ * letter grade. Weighted scoring: pass=100, warning=50, fail=0. Accepts any
+ * object exposing a `score` field so both the local-blog analyzer and the
+ * live-site analyzer (which carry slightly different category unions) can share
+ * the computation.
+ */
+export function scoreChecks(checks: ReadonlyArray<{ score: SEOScore }>): SEOScoreSummary {
+  const passCount = checks.filter((c) => c.score === 'pass').length
+  const warningCount = checks.filter((c) => c.score === 'warning').length
+  const failCount = checks.filter((c) => c.score === 'fail').length
+
+  // Weighted scoring: pass=100, warning=50, fail=0
+  const totalScore = passCount * 100 + warningCount * 50
+  const maxScore = checks.length * 100
+  const overallScore = Math.round((totalScore / maxScore) * 100)
+
+  // Grade calculation
+  let grade: string
+  if (overallScore >= 90) grade = 'A'
+  else if (overallScore >= 80) grade = 'B'
+  else if (overallScore >= 70) grade = 'C'
+  else if (overallScore >= 60) grade = 'D'
+  else grade = 'F'
+
+  return { passCount, warningCount, failCount, overallScore, grade }
+}
+
 export function analyzeBlogPost(post: BlogPostData): SEOAnalysisReport {
   const checks: SEOCheckResult[] = [
     // Meta checks
@@ -1992,23 +2028,7 @@ export function analyzeBlogPost(post: BlogPostData): SEOAnalysisReport {
     checkSentenceLength(post.content),
   ]
 
-  // Calculate scores
-  const passCount = checks.filter((c) => c.score === 'pass').length
-  const warningCount = checks.filter((c) => c.score === 'warning').length
-  const failCount = checks.filter((c) => c.score === 'fail').length
-
-  // Weighted scoring: pass=100, warning=50, fail=0
-  const totalScore = passCount * 100 + warningCount * 50
-  const maxScore = checks.length * 100
-  const overallScore = Math.round((totalScore / maxScore) * 100)
-
-  // Grade calculation
-  let grade: string
-  if (overallScore >= 90) grade = 'A'
-  else if (overallScore >= 80) grade = 'B'
-  else if (overallScore >= 70) grade = 'C'
-  else if (overallScore >= 60) grade = 'D'
-  else grade = 'F'
+  const { passCount, warningCount, failCount, overallScore, grade } = scoreChecks(checks)
 
   // Generate summary
   let summary: string

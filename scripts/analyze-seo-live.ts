@@ -1,5 +1,6 @@
 #!/usr/bin/env npx tsx
 // cofferdam-ignore-file: Warning.NoConsoleLog: CLI tool — console.* is the intended user-facing output
+import { scoreChecks } from '../lib/seoAnalyzer'
 /**
  * Live Site SEO Analyzer
  *
@@ -879,20 +880,7 @@ async function analyzePage(url: string): Promise<PageAnalysis> {
     checkContentLength(metadata, url),
   ]
 
-  const passCount = checks.filter((c) => c.score === 'pass').length
-  const warningCount = checks.filter((c) => c.score === 'warning').length
-  const failCount = checks.filter((c) => c.score === 'fail').length
-
-  const totalScore = passCount * 100 + warningCount * 50
-  const maxScore = checks.length * 100
-  const overallScore = Math.round((totalScore / maxScore) * 100)
-
-  let grade: string
-  if (overallScore >= 90) grade = 'A'
-  else if (overallScore >= 80) grade = 'B'
-  else if (overallScore >= 70) grade = 'C'
-  else if (overallScore >= 60) grade = 'D'
-  else grade = 'F'
+  const { passCount, warningCount, failCount, overallScore, grade } = scoreChecks(checks)
 
   return {
     url,

@@ -172,6 +172,18 @@ export function getAllTags(): string[] {
 }
 
 /**
+ * Case-insensitively resolve a URL slug to the canonical label in an arbitrary
+ * taxonomy (categories, tags, etc.). Returns undefined when no match is found.
+ *
+ * Both the category and tag listing pages share the same lookup pattern:
+ *   const original = resolveTaxonomyLabel(slug, getAllCategories)
+ */
+export function resolveTaxonomyLabel(slug: string, getAll: () => string[]): string | undefined {
+  const decoded = decodeURIComponent(slug)
+  return getAll().find((label) => label.toLowerCase() === decoded.toLowerCase())
+}
+
+/**
  * Get posts by category
  */
 export function getPostsByCategory(category: string): BlogPostMetadata[] {
