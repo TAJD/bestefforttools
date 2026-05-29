@@ -97,7 +97,12 @@ export function Feedback() {
             <FormItem>
               <FormLabel>Your Name</FormLabel>
               <FormControl>
-                <Input placeholder="What should we call you?" {...field} />
+                <Input
+                  placeholder="e.g. Alex Morgan…"
+                  autoComplete="name"
+                  spellCheck={false}
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -111,7 +116,15 @@ export function Feedback() {
             <FormItem>
               <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input type="email" placeholder="Where can we reach you?" {...field} />
+                <Input
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="e.g. alex@example.com…"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -126,7 +139,7 @@ export function Feedback() {
               <FormLabel>Share Your Thoughts</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Help us improve your journey - what's working? What could be better?"
+                  placeholder="e.g. The mobile timer is hard to read mid-workout…"
                   className="min-h-[150px] resize-none"
                   {...field}
                 />

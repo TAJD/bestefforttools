@@ -248,9 +248,13 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
 
           {(format === 'amrap' || format === 'emom') && (
             <div>
-              <label className="block text-sm font-medium text-fg">Total minutes</label>
+              <label htmlFor="wod-duration-minutes" className="block text-sm font-medium text-fg">
+                Total minutes
+              </label>
               <input
+                id="wod-duration-minutes"
                 type="number"
+                inputMode="numeric"
                 min={1}
                 max={60}
                 value={durationMinutes}
@@ -262,9 +266,13 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
 
           {format === 'emom' && (
             <div>
-              <label className="block text-sm font-medium text-fg">Interval (sec)</label>
+              <label htmlFor="wod-interval-seconds" className="block text-sm font-medium text-fg">
+                Interval (sec)
+              </label>
               <input
+                id="wod-interval-seconds"
                 type="number"
+                inputMode="numeric"
                 min={30}
                 max={300}
                 step={15}
@@ -278,9 +286,13 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
           {format === 'intervals' && (
             <>
               <div>
-                <label className="block text-sm font-medium text-fg">Work (sec)</label>
+                <label htmlFor="wod-work-seconds" className="block text-sm font-medium text-fg">
+                  Work (sec)
+                </label>
                 <input
+                  id="wod-work-seconds"
                   type="number"
+                  inputMode="numeric"
                   min={15}
                   max={300}
                   step={5}
@@ -290,9 +302,13 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-fg">Rest (sec)</label>
+                <label htmlFor="wod-rest-seconds" className="block text-sm font-medium text-fg">
+                  Rest (sec)
+                </label>
                 <input
+                  id="wod-rest-seconds"
                   type="number"
+                  inputMode="numeric"
                   min={0}
                   max={300}
                   step={5}
@@ -302,9 +318,13 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-fg">Rounds</label>
+                <label htmlFor="wod-total-rounds" className="block text-sm font-medium text-fg">
+                  Rounds
+                </label>
                 <input
+                  id="wod-total-rounds"
                   type="number"
+                  inputMode="numeric"
                   min={1}
                   max={30}
                   value={totalRounds}

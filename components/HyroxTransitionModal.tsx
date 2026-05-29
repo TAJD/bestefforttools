@@ -288,7 +288,10 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
               type="text"
               value={templateName}
               onChange={(e) => setTemplateName(e.target.value)}
-              placeholder="Name this combo (e.g. 'Wall Ball test set')"
+              placeholder="e.g. Wall Ball test set…"
+              aria-label="Template name"
+              autoComplete="off"
+              spellCheck={false}
               className="h-10 flex-1 border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
               maxLength={60}
             />
