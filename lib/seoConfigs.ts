@@ -86,6 +86,21 @@ export const seoConfigs = {
     ],
     canonicalUrlRelative: '/core-activation',
   }),
+
+  hyroxPacing: getSEOTags({
+    title: 'HYROX Pacing Calculator | Race Day Split Targets',
+    description:
+      'Calculate your HYROX race-day split targets for every run and station. Enter your goal time, choose your division, and get per-segment pacing benchmarks that sum exactly to your goal.',
+    keywords: [
+      'HYROX pacing calculator',
+      'HYROX race splits',
+      'HYROX race day pacing',
+      'HYROX split calculator',
+      'HYROX goal time calculator',
+      'HYROX station splits',
+    ],
+    canonicalUrlRelative: '/hyrox-pacing-calculator',
+  }),
 }
 
 // Dynamic SEO configs for future content pages

@@ -19,6 +19,12 @@ export const navigationItems: NavigationItem[] = [
       'Generate workouts to train for your next Hyrox competition. These workouts are focused on improving one of the Hyrox events and transitioning before and after.',
   },
   {
+    href: '/hyrox-pacing-calculator',
+    label: 'Hyrox Pacing Calculator',
+    description:
+      'Calculate per-segment split targets for your HYROX race. Enter your goal time, pick a division, and get a full 16-segment pacing plan with pace targets that sum exactly to your goal.',
+  },
+  {
     href: '/deckofcards',
     label: 'Deck of Cards Workout Generator',
     description:
