@@ -77,3 +77,8 @@ playwright/.cache/
 # Built plugin artifacts (sources are tracked)
 tools/cofferdam-checks/*/dist/
 tools/cofferdam-checks/*/node_modules/
+
+# Agent skills (installed via `npx skills add`, not tracked)
+.agents/
+.claude/skills/
+skills-lock.json
