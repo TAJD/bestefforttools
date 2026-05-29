@@ -77,8 +77,8 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@cofferdam/check-sdk": "^0.3.1",
-    "@cofferdam/cofferdam": "^0.3.1",
+    "@cofferdam/check-sdk": "^0.3.5",
+    "@cofferdam/cofferdam": "^0.3.5",
     "@eslint/eslintrc": "^3",
     "@next/eslint-plugin-next": "^16.2.4",
     "@playwright/test": "^1.59.1",
