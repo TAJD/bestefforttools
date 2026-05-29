@@ -1,7 +1,7 @@
 {
   "database": "dolt",
   "backend": "dolt",
-  "dolt_mode": "server",
+  "dolt_mode": "embedded",
   "dolt_database": "bestefforttools",
   "project_id": "337c925c-f63c-41d0-ad84-fcf2ea592b92"
 }
