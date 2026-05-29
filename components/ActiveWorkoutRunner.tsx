@@ -189,7 +189,7 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
             aria-label="Exit workout"
             className="text-powder/80 hover:text-powder focus:ring-powder flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/10 focus:outline-none focus:ring-2"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
             Exit
           </button>
           <div className="text-powder/80 font-mono text-sm tabular-nums">
@@ -230,7 +230,7 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
             aria-label="Previous step"
             className="text-powder focus:ring-powder flex h-14 w-14 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 focus:outline-none focus:ring-2 disabled:opacity-30"
           >
-            <ChevronLeft className="h-6 w-6" />
+            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
           </button>
 
           <button
@@ -238,7 +238,11 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
             aria-label={running ? 'Pause timer' : 'Resume timer'}
             className="text-powder focus:ring-powder flex h-14 w-14 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 focus:outline-none focus:ring-2"
           >
-            {running ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
+            {running ? (
+              <Pause className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Play className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
 
           <button
@@ -247,7 +251,7 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
             className="bg-verdigris text-paynes hover:bg-celeste focus:ring-powder flex h-14 min-w-[8rem] items-center justify-center gap-2 rounded-full px-6 font-semibold transition focus:outline-none focus:ring-2"
           >
             {isLast ? 'Done' : 'Next'}
-            {!isLast && <ChevronRight className="h-5 w-5" />}
+            {!isLast && <ChevronRight className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </DialogContent>

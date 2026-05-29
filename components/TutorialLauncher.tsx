@@ -49,7 +49,7 @@ export const TutorialLauncher: React.FC = () => {
           onClick={handleStartTutorial}
           className="border-ink text-lime hover:bg-surface-2 dark:border-ink dark:text-lime dark:hover:bg-ink-2"
         >
-          <Play className="mr-2 h-4 w-4" />
+          <Play className="mr-2 h-4 w-4" aria-hidden="true" />
           Tutorial
         </Button>
       </div>

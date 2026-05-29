@@ -26,7 +26,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
             className="flex items-center transition-colors hover:text-fg dark:hover:text-bone"
             aria-label="Home"
           >
-            <Home className="h-4 w-4" />
+            <Home className="h-4 w-4" aria-hidden="true" />
           </Link>
         </li>
 

@@ -112,7 +112,7 @@ const CoreActivation: React.FC = () => {
                 className="inline-flex items-center gap-1 text-sm font-medium text-lime transition-colors hover:text-lime/80 dark:text-lime dark:hover:text-lime/80"
               >
                 View Reference
-                <ExternalLink className="h-3 w-3" />
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             )}
           </div>
@@ -125,7 +125,10 @@ const CoreActivation: React.FC = () => {
         disabled={isRegenerating}
         className="flex w-full items-center justify-center gap-2 rounded-none bg-lime px-6 py-3 font-display tracking-widest text-ink transition-colors hover:bg-lime/80 disabled:opacity-50 dark:bg-lime dark:hover:bg-lime/80"
       >
-        <RefreshCw className={`h-4 w-4 ${isRegenerating ? 'animate-spin' : ''}`} />
+        <RefreshCw
+          className={`h-4 w-4 ${isRegenerating ? 'animate-spin' : ''}`}
+          aria-hidden="true"
+        />
         {isRegenerating ? 'Generating...' : 'Generate New Selection'}
       </button>
 

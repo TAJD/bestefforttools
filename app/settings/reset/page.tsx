@@ -43,7 +43,10 @@ export default function ResetPage() {
       ) : (
         <div className="space-y-6">
           <div className="flex gap-3 border-2 border-amber-600 bg-amber-50 p-4 dark:border-amber-500 dark:bg-amber-950/30">
-            <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-700 dark:text-amber-400" />
+            <AlertTriangle
+              className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-700 dark:text-amber-400"
+              aria-hidden="true"
+            />
             <div className="text-sm text-fg">
               <p className="mb-2 font-semibold">This action cannot be undone.</p>
               <p>

@@ -107,7 +107,7 @@ export const WorkoutTutorial: React.FC = () => {
           onClick={() => setIsDismissed(false)}
           className="text-sm"
         >
-          <HelpCircle className="mr-2 h-4 w-4" />
+          <HelpCircle className="mr-2 h-4 w-4" aria-hidden="true" />
           Show Tutorial
         </Button>
       </div>
@@ -119,7 +119,7 @@ export const WorkoutTutorial: React.FC = () => {
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-lime dark:text-lime" />
+            <HelpCircle className="h-5 w-5 text-lime dark:text-lime" aria-hidden="true" />
             <CardTitle className="text-lg text-fg dark:text-bone">
               How to Use the Workout Generator
             </CardTitle>
@@ -133,7 +133,11 @@ export const WorkoutTutorial: React.FC = () => {
               aria-label={isExpanded ? 'Collapse tutorial' : 'Expand tutorial'}
               className="text-fg dark:text-fg-muted"
             >
-              {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+              {isExpanded ? (
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              )}
             </Button>
             <Button
               type="button"
@@ -143,7 +147,7 @@ export const WorkoutTutorial: React.FC = () => {
               aria-label="Dismiss tutorial"
               className="text-fg dark:text-fg-muted"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
         </div>

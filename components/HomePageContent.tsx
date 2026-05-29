@@ -40,7 +40,7 @@ export function HomePageContent() {
               <div className="flex flex-wrap gap-3">
                 <Link href="/workout-generator" className="btn-primary no-underline">
                   Generate a WOD
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link href="/hyrox-workout-generator" className="btn-outline no-underline">
                   HYROX Prep

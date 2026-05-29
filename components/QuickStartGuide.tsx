@@ -51,7 +51,7 @@ export const QuickStartGuide: React.FC = () => {
           <p className="mt-1 text-sm text-fg-muted">Four steps from zero to workout.</p>
         </div>
         <motion.div animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: 0.2 }}>
-          <ChevronDown className="h-6 w-6 text-fg" />
+          <ChevronDown className="h-6 w-6 text-fg" aria-hidden="true" />
         </motion.div>
       </button>
       <AnimateHeight isOpen={isExpanded}>
@@ -65,7 +65,7 @@ export const QuickStartGuide: React.FC = () => {
                 } ${index % 2 === 0 ? 'sm:border-r-2 sm:border-ink sm:dark:border-bone' : ''}`}
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-lime text-ink dark:border-bone">
-                  <step.icon className="h-5 w-5" strokeWidth={2.5} />
+                  <step.icon className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
                 </div>
                 <div className="flex-1">
                   <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
@@ -83,7 +83,7 @@ export const QuickStartGuide: React.FC = () => {
               href="/workout-generator"
               className="inline-flex items-center gap-2 border-2 border-ink bg-ink px-6 py-3 font-display text-lg tracking-widest text-bone no-underline shadow-brutal transition hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-brutal-lg dark:border-bone dark:bg-lime dark:text-ink"
             >
-              <Play className="h-4 w-4" />
+              <Play className="h-4 w-4" aria-hidden="true" />
               START NOW
             </Link>
           </div>

@@ -154,7 +154,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           href="/blog"
           className="mb-8 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-fg no-underline hover:text-lime"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Blog
         </Link>
 
@@ -181,11 +181,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Meta Info */}
           <div className="flex flex-wrap items-center gap-6 border-b-2 border-ink pb-6 font-mono text-xs uppercase tracking-widest text-fg-muted dark:border-bone">
             <div className="flex items-center gap-2">
-              <User className="h-5 w-5" />
+              <User className="h-5 w-5" aria-hidden="true" />
               <span>{post.author}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Calendar className="h-5 w-5" />
+              <Calendar className="h-5 w-5" aria-hidden="true" />
               <time dateTime={post.date}>
                 {new Date(post.date).toLocaleDateString('en-US', {
                   year: 'numeric',
@@ -195,7 +195,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </time>
             </div>
             <div className="flex items-center gap-2">
-              <Clock className="h-5 w-5" />
+              <Clock className="h-5 w-5" aria-hidden="true" />
               <span>{post.readingTime}</span>
             </div>
           </div>
@@ -220,7 +220,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   href={`/blog/tag/${tag.toLowerCase()}`}
                   className="flex items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-xs uppercase tracking-widest text-fg no-underline transition-colors hover:bg-ink hover:text-bone dark:border-bone dark:hover:bg-lime dark:hover:text-ink"
                 >
-                  <Tag className="h-3 w-3" />
+                  <Tag className="h-3 w-3" aria-hidden="true" />
                   {tag}
                 </Link>
               ))}

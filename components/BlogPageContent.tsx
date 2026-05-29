@@ -109,7 +109,10 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                       <span className="border-2 border-current px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest">
                         {post.category}
                       </span>
-                      <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                      <ArrowUpRight
+                        className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </div>
 
                     <h2 className="mb-3 font-sans text-xl font-bold leading-tight tracking-tight">
@@ -120,7 +123,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
 
                     <div className="border-current/20 flex flex-wrap items-center gap-4 border-t pt-4 font-mono text-[11px] uppercase tracking-widest opacity-70">
                       <div className="flex items-center gap-1">
-                        <Calendar className="h-3 w-3" />
+                        <Calendar className="h-3 w-3" aria-hidden="true" />
                         <time dateTime={post.date}>
                           {new Date(post.date).toLocaleDateString('en-US', {
                             year: 'numeric',
@@ -130,7 +133,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                         </time>
                       </div>
                       <div className="flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
+                        <Clock className="h-3 w-3" aria-hidden="true" />
                         <span>{post.readingTime}</span>
                       </div>
                     </div>
@@ -144,7 +147,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                           href={`/blog/tag/${tag.toLowerCase()}`}
                           className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-inherit no-underline opacity-60 hover:text-inherit hover:opacity-100"
                         >
-                          <Tag className="h-3 w-3" />
+                          <Tag className="h-3 w-3" aria-hidden="true" />
                           {tag}
                         </Link>
                       ))}

@@ -39,7 +39,7 @@ export const HowItWorks: React.FC = () => {
           >
             <div className="mb-4 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-lime text-ink dark:border-bone">
-                <step.icon className="h-5 w-5" strokeWidth={2.5} />
+                <step.icon className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
               </div>
               <span className="font-display text-4xl text-fg/30">0{index + 1}</span>
             </div>

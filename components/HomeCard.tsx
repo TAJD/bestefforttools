@@ -21,7 +21,10 @@ export const HomeCard = ({ href, label, description }: NavigationItem) => {
           <h3 className="mb-2 font-display text-3xl tracking-wide">{label}</h3>
           <p className="max-w-md text-sm leading-relaxed opacity-80">{description}</p>
         </div>
-        <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+        <ArrowUpRight
+          className="h-6 w-6 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+          aria-hidden="true"
+        />
       </div>
     </Link>
   )

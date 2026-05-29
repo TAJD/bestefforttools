@@ -49,14 +49,14 @@ export default async function TagPage({ params }: TagPageProps) {
         href="/blog"
         className="mb-8 inline-flex items-center gap-2 text-lime hover:underline dark:text-lime"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to All Posts
       </Link>
 
       {/* Header */}
       <div className="mb-12">
         <div className="mb-4 flex items-center gap-2">
-          <Tag className="h-8 w-8 text-fg-muted dark:text-fg-muted" />
+          <Tag className="h-8 w-8 text-fg-muted dark:text-fg-muted" aria-hidden="true" />
           <h1 className="text-5xl font-bold tracking-tight text-fg dark:text-bone">
             {originalTag}
           </h1>
@@ -115,7 +115,7 @@ export default async function TagPage({ params }: TagPageProps) {
                 {/* Meta Info */}
                 <div className="mb-4 flex flex-wrap items-center gap-4 text-sm text-fg-muted dark:text-fg-muted">
                   <div className="flex items-center gap-1">
-                    <Calendar className="h-4 w-4" />
+                    <Calendar className="h-4 w-4" aria-hidden="true" />
                     <time dateTime={post.date}>
                       {new Date(post.date).toLocaleDateString('en-US', {
                         year: 'numeric',
@@ -125,7 +125,7 @@ export default async function TagPage({ params }: TagPageProps) {
                     </time>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Clock className="h-4 w-4" />
+                    <Clock className="h-4 w-4" aria-hidden="true" />
                     <span>{post.readingTime}</span>
                   </div>
                 </div>
@@ -143,7 +143,7 @@ export default async function TagPage({ params }: TagPageProps) {
                             : 'text-fg-muted dark:text-fg-muted'
                         }`}
                       >
-                        <Tag className="h-3 w-3" />
+                        <Tag className="h-3 w-3" aria-hidden="true" />
                         {postTag}
                       </Link>
                     ))}

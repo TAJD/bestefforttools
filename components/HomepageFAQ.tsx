@@ -82,7 +82,7 @@ export const HomepageFAQ: React.FC = () => {
                 transition={{ duration: 0.2 }}
                 className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-ink dark:border-bone"
               >
-                <Plus className="h-4 w-4 text-fg" strokeWidth={3} />
+                <Plus className="h-4 w-4 text-fg" strokeWidth={3} aria-hidden="true" />
               </motion.div>
             </button>
             <AnimateHeight isOpen={openIndex === index}>

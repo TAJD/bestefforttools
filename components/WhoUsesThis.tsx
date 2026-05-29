@@ -50,7 +50,7 @@ export const WhoUsesThis: React.FC = () => {
             }`}
           >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-bone text-ink dark:border-bone dark:bg-ink dark:text-bone">
-              <audience.icon className="h-5 w-5" strokeWidth={2} />
+              <audience.icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
             </div>
             <div>
               <h3 className="mb-1 font-display text-xl tracking-wide text-fg">{audience.title}</h3>

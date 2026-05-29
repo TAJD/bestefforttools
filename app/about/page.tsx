@@ -110,7 +110,7 @@ export default function AboutPage() {
             {values.map((value, index) => (
               <div key={index} className="flex gap-4">
                 <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-none bg-lime text-bone">
-                  <value.icon className="h-6 w-6" />
+                  <value.icon className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <div>
                   <h3 className="mb-2 text-lg font-semibold text-fg">{value.title}</h3>

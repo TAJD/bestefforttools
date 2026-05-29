@@ -119,7 +119,7 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
           <CardHeader>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Play className="h-5 w-5 text-lime dark:text-lime" />
+                <Play className="h-5 w-5 text-lime dark:text-lime" aria-hidden="true" />
                 <CardTitle className="text-xl text-fg dark:text-bone">
                   {currentStepData.title}
                 </CardTitle>
@@ -129,9 +129,10 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
                 variant="ghost"
                 size="sm"
                 onClick={handleClose}
+                aria-label="Close tutorial"
                 className="text-fg-muted hover:text-fg dark:text-fg-muted dark:hover:text-fg"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
             <CardDescription className="text-fg dark:text-fg-muted">
@@ -145,7 +146,7 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
               <div className="flex gap-2">
                 {!isFirstStep && (
                   <Button type="button" variant="outline" onClick={handlePrevious} size="sm">
-                    <ChevronLeft className="mr-1 h-4 w-4" />
+                    <ChevronLeft className="mr-1 h-4 w-4" aria-hidden="true" />
                     Previous
                   </Button>
                 )}
@@ -168,7 +169,7 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
                   <>
                     {/* cofferdam-ignore: Refactor.PreferNullishCoalescing: button label fallback — empty-string action would render an empty button */}
                     {currentStepData.action || 'Next'}
-                    <ChevronRight className="ml-1 h-4 w-4" />
+                    <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
                   </>
                 )}
               </Button>

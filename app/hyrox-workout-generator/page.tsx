@@ -45,7 +45,7 @@ function HyroxWorkoutPageInner() {
           <Card className="border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Zap className="h-6 w-6 text-lime dark:text-lime" />
+                <Zap className="h-6 w-6 text-lime dark:text-lime" aria-hidden="true" />
                 <CardTitle className="text-xl text-fg dark:text-bone">
                   Transition Workouts
                 </CardTitle>
@@ -67,7 +67,7 @@ function HyroxWorkoutPageInner() {
                 className="w-full bg-ink text-bone hover:bg-ink"
               >
                 Create Transition Workout
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Button>
             </CardContent>
           </Card>
@@ -75,7 +75,7 @@ function HyroxWorkoutPageInner() {
           <Card className="border-ink bg-surface-2 dark:border-ink dark:bg-ink-2">
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Settings className="h-6 w-6 text-ink dark:text-fg-muted" />
+                <Settings className="h-6 w-6 text-ink dark:text-fg-muted" aria-hidden="true" />
                 <CardTitle className="text-xl text-fg dark:text-fg">Generic Workouts</CardTitle>
               </div>
               <CardDescription className="text-fg dark:text-fg-muted">
@@ -94,7 +94,7 @@ function HyroxWorkoutPageInner() {
                 className="w-full bg-lime text-bone hover:bg-lime/80"
               >
                 Create Generic Workout
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Button>
             </CardContent>
           </Card>
@@ -102,7 +102,7 @@ function HyroxWorkoutPageInner() {
           <Card className="border-ink bg-surface-2 dark:border-ink dark:bg-ink-2">
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Dumbbell className="h-6 w-6 text-ink dark:text-fg-muted" />
+                <Dumbbell className="h-6 w-6 text-ink dark:text-fg-muted" aria-hidden="true" />
                 <CardTitle className="text-xl text-fg dark:text-fg">WOD Mode</CardTitle>
               </div>
               <CardDescription className="text-fg dark:text-fg-muted">
@@ -121,7 +121,7 @@ function HyroxWorkoutPageInner() {
                 className="w-full bg-ink text-bone hover:bg-ink/90"
               >
                 Create WOD
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Button>
             </CardContent>
           </Card>

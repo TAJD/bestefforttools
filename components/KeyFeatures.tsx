@@ -34,7 +34,7 @@ export const KeyFeatures: React.FC = () => {
             }`}
           >
             <div className="flex h-6 w-6 shrink-0 items-center justify-center border-2 border-ink bg-lime dark:border-bone">
-              <Check className="h-4 w-4 text-ink" strokeWidth={3} />
+              <Check className="h-4 w-4 text-ink" strokeWidth={3} aria-hidden="true" />
             </div>
             <div>
               <h3 className="font-display text-lg tracking-wide text-fg">{feature.title}</h3>
