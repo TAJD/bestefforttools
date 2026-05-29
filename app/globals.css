@@ -133,6 +133,30 @@
   a:hover {
     color: rgb(var(--accent));
   }
+
+  /* Global keyboard-focus indicator. Components may layer their own
+     focus-visible:ring on top; this guarantees every interactive element
+     (links, buttons, inputs, custom widgets) shows a visible focus ring
+     even when one isn't set locally. Mouse/touch focus stays quiet. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+/* Respect the user's reduced-motion preference. Near-instant durations
+   (not 0) keep transitionend/animationend listeners firing. Note: JS-driven
+   animations (framer-motion) are gated separately via the reducedMotion prop
+   threaded through components. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @keyframes marquee {
@@ -147,7 +171,7 @@
 @layer components {
   /* Primary CTA — the signature button */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-bold uppercase tracking-wide transition;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-bold uppercase tracking-wide transition-[transform,box-shadow,background-color,color];
     background-color: rgb(var(--brand));
     color: rgb(var(--brand-fg));
     border: 2px solid rgb(var(--brand));
@@ -163,7 +187,7 @@
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold uppercase tracking-wide transition;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold uppercase tracking-wide transition-[background-color,color];
     background-color: transparent;
     color: rgb(var(--fg));
     border: 2px solid rgb(var(--fg));
