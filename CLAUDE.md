@@ -172,6 +172,7 @@ Plugin authoring conventions live in `tools/cofferdam-checks/<name>/` (see `hyro
 - **Hyrox engine uses injectable RNG.** `fisherYatesShuffle`, `solveWithGeneticAlgorithm`, and both `generateHyrox*Workout` functions take an optional `rng: () => number = Math.random`. Thread it through new helpers — don't call `Math.random()` directly inside this code path or you break deterministic-test reproducibility.
 
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:7510c1e2 -->
+
 ## Beads Issue Tracker
 
 This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.
@@ -213,8 +214,27 @@ bd close <id>         # Complete work
 7. **Hand off** - Provide context for next session
 
 **CRITICAL RULES:**
+
 - Work is NOT complete until `git push` succeeds
 - NEVER stop before pushing - that leaves work stranded locally
 - NEVER say "ready to push when you are" - YOU must push
 - If push fails, resolve and retry until it succeeds
 <!-- END BEADS INTEGRATION -->
+
+## Beads — Project Notes
+
+_Kept outside the auto-managed BEADS INTEGRATION block above so `bd init`/sync regeneration does not clobber it._
+
+### Linking children to an epic
+
+`bd dep add <epic> <child>` with the default `blocks` type is rejected (`"epics can only block other epics, not tasks"`). Use the reversed form with the `parent-child` type:
+
+```bash
+bd dep add <child-id> <epic-id> --type=parent-child
+```
+
+Children then appear under the epic's `CHILDREN` section in `bd show`, with progress bars.
+
+### Storage mode
+
+This repo uses **embedded** Dolt (in-process, no daemon) — migrated from shared-server mode on 2026-05-29. The DB lives in `.beads/embeddeddolt/` (gitignored); `.beads/issues.jsonl` is the git-tracked export. No `bd dolt start` needed. Avoid running `bd` from two worktrees of this repo at once (embedded locks the DB to one process).
