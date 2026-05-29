@@ -53,4 +53,4 @@
 # - github.org
 # - github.repo
 
-sync.remote: "git+https://github.com/TAJD/bestefforttools.git"
+sync.remote: 'git+https://github.com/TAJD/bestefforttools.git'
