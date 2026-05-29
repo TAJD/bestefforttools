@@ -154,7 +154,7 @@ export function calculatePacing(input: {
     cumulative += runSec
     segments.push({
       kind: 'run',
-      label: `Run ${i + 1}`,
+      label: `Run ${i + 1} (1 km)`,
       seconds: runSec,
       cumulativeSeconds: cumulative,
       pacePerKm: formatDuration(runSec),

@@ -254,7 +254,7 @@ function PacingPageInner() {
                         isRox
                           ? 'border-t-2 border-ink bg-surface-2 dark:border-bone dark:bg-ink-2'
                           : isRun
-                            ? 'border-t border-ink/20 bg-bone dark:border-bone/20 dark:bg-ink'
+                            ? 'border-t border-ink/20 bg-bone-2 dark:border-bone/20 dark:bg-ink-2'
                             : 'border-t border-ink/20 dark:border-bone/20'
                       }
                     >

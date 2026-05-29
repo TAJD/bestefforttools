@@ -28,7 +28,7 @@ describe('calculatePacing', () => {
     expect(result.segments).toHaveLength(17)
     // First segment is Run 1
     expect(result.segments[0].kind).toBe('run')
-    expect(result.segments[0].label).toBe('Run 1')
+    expect(result.segments[0].label).toBe('Run 1 (1 km)')
     // Second segment is first station (SkiErg)
     expect(result.segments[1].kind).toBe('station')
     expect(result.segments[1].label).toBe('SkiErg')
