@@ -64,7 +64,7 @@ function HyroxWorkoutPageInner() {
               </ul>
               <Button
                 onClick={() => setTransitionModalOpen(true)}
-                className="w-full bg-ink text-bone hover:bg-ink"
+                className="h-auto min-h-10 w-full whitespace-normal bg-ink py-2 text-center leading-tight text-bone hover:bg-ink"
               >
                 Create Transition Workout
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
@@ -91,7 +91,7 @@ function HyroxWorkoutPageInner() {
               </ul>
               <Button
                 onClick={() => setGenericModalOpen(true)}
-                className="w-full bg-lime text-bone hover:bg-lime/80"
+                className="h-auto min-h-10 w-full whitespace-normal bg-lime py-2 text-center leading-tight text-bone hover:bg-lime/80"
               >
                 Create Generic Workout
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
@@ -118,7 +118,7 @@ function HyroxWorkoutPageInner() {
               </ul>
               <Button
                 onClick={() => setWodModalOpen(true)}
-                className="w-full bg-ink text-bone hover:bg-ink/90"
+                className="h-auto min-h-10 w-full whitespace-normal bg-ink py-2 text-center leading-tight text-bone hover:bg-ink/90"
               >
                 Create WOD
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
