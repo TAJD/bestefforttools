@@ -39,7 +39,7 @@ export const EmomDisplay: React.FC<EmomDisplayProps> = ({
                 show: { opacity: 1, y: 0 },
               }}
               className="flex items-center gap-3 dark:text-bone"
-              aria-label={`Minute ${i * intervalMinutes}`}
+              aria-label={`Minute ${i * intervalMinutes + 1}`}
             >
               <span className="w-20 font-mono text-sm text-fg-muted">
                 Min {i * intervalMinutes + 1}

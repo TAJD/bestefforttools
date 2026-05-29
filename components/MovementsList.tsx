@@ -109,7 +109,7 @@ const MovementRow: React.FC<MovementRowProps> = ({
         hidden: { opacity: 0, y: reducedMotion ? 0 : 8 },
         show: { opacity: 1, y: 0 },
       }}
-      className={`flex items-center gap-3 dark:text-bone${
+      className={`flex items-center gap-3 dark:text-bone ${
         isLocked ? 'border-l-4 border-lime pl-2' : ''
       }`}
     >
