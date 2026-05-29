@@ -270,8 +270,14 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
           </div>
 
           <div className="flex items-center justify-between py-2">
-            <label className="text-sm font-medium text-fg">Include Running</label>
+            <label
+              htmlFor="hyrox-transition-include-running"
+              className="flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-fg"
+            >
+              Include Running
+            </label>
             <Switch
+              id="hyrox-transition-include-running"
               checked={includeRunning}
               onCheckedChange={setIncludeRunning}
               className="h-8 w-20 rounded border bg-ink p-2 text-sm text-bone dark:border-bone dark:bg-ink-2 dark:text-bone"
