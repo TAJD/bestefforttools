@@ -111,7 +111,7 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
   const isLastStep = currentStep === tutorialSteps.length - 1
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink bg-opacity-80">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-ink bg-opacity-80">
       <div
         className={`transition-all duration-300 ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
       >

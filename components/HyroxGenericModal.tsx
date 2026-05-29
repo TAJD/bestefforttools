@@ -53,6 +53,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
   )
   const [workout, setWorkout] = useState<HyroxWorkout | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string | null>(null)
 
   const handleExerciseToggle = (exerciseId: number, checked: boolean) => {
     if (checked) {
@@ -66,14 +67,15 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
 
   const handleSubmit = async (e?: React.FormEvent) => {
     e?.preventDefault()
+    setError(null)
 
     if (availableExercises.length === 0) {
-      alert('Please select at least one exercise')
+      setError('Please select at least one exercise')
       return
     }
 
     if (exerciseCount > availableExercises.length) {
-      alert(
+      setError(
         `Cannot select ${exerciseCount} exercises from ${availableExercises.length} available exercises`
       )
       return
@@ -115,6 +117,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
 
   const handleReset = () => {
     setWorkout(null)
+    setError(null)
     setSelectedTimeBox(TIME_BOXES[0])
     setExerciseCount(3)
     setIncludeRunning(false)
@@ -286,6 +289,12 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
             Will use: {Math.min(exerciseCount, selectedExercises.length)} exercises
           </p>
         </div>
+
+        {error && (
+          <p className="text-sm text-red-600 dark:text-red-400" role="alert">
+            {error}
+          </p>
+        )}
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button

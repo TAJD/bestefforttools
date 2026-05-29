@@ -120,8 +120,7 @@ describe('HyroxGenericModal', () => {
     expect(generateButton).toBeDisabled()
   })
 
-  it('should show alert when trying to select more exercises than available', async () => {
-    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {})
+  it('should show an inline alert when trying to select more exercises than available', async () => {
     const user = userEvent.setup()
     render(<HyroxGenericModal isOpen={true} onClose={() => {}} />)
 
@@ -138,9 +137,10 @@ describe('HyroxGenericModal', () => {
     const generateButton = screen.getByRole('button', { name: /Generate Workout/i })
     await user.click(generateButton)
 
-    expect(alertSpy).toHaveBeenCalledWith('Cannot select 3 exercises from 2 available exercises')
-
-    alertSpy.mockRestore()
+    // Non-blocking, screen-reader-announced inline message (no window.alert)
+    const liveMessage = await screen.findByRole('alert')
+    expect(liveMessage).toHaveTextContent('Cannot select 3 exercises from 2 available exercises')
+    expect(fetch).not.toHaveBeenCalled()
   })
 
   it('should generate workout successfully', async () => {

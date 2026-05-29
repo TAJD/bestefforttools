@@ -21,7 +21,9 @@ export const HyroxModalShell: React.FC<HyroxModalShellProps> = ({
 }) => {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className={`max-h-[90vh] w-[95vw] ${maxWidth} overflow-y-auto p-4 sm:p-6`}>
+      <DialogContent
+        className={`max-h-[90vh] w-[95vw] ${maxWidth} overflow-y-auto overscroll-contain p-4 sm:p-6`}
+      >
         <DialogHeader>
           <DialogTitle className="text-xl font-bold text-fg">{title}</DialogTitle>
         </DialogHeader>
