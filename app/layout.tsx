@@ -9,6 +9,8 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import config from '@/config'
 import { getSEOTags } from '@/lib/seo'
 import { Analytics } from '@vercel/analytics/next'
+import Script from 'next/script'
+import { GoatCounterTracker } from '@/components/GoatCounterTracker'
 
 // Self-hosted via next/font — eliminates the fonts.googleapis.com waterfall
 // (the previous @import in globals.css caused a 4-RTT chain that hurt LCP)
@@ -70,6 +72,12 @@ export default function RootLayout({
           <SpeedInsights />
         </ThemeProvider>
         <Analytics />
+        <GoatCounterTracker />
+        <Script
+          data-goatcounter="https://ironvolume.goatcounter.com/count"
+          src="//gc.zgo.at/count.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
