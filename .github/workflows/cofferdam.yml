@@ -24,6 +24,19 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Project-internal cofferdam plugins (declared in cofferdam.toml) are
+      # separate packages whose dist/ + node_modules/ are gitignored. CI must
+      # install and build them, or they fail to load → Warning.PluginLoadFailed.
+      - name: Build cofferdam plugins
+        run: |
+          for plugin in tools/cofferdam-checks/*/; do
+            if [ -f "$plugin/package.json" ]; then
+              echo "Building $plugin"
+              pnpm --dir "$plugin" install --frozen-lockfile
+              pnpm --dir "$plugin" build
+            fi
+          done
+
       - name: Pre-flight doctor
         run: pnpm exec cofferdam doctor --robot
 
