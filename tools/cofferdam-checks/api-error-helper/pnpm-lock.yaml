@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@cofferdam/check-sdk':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.3.1
+        version: 0.3.5
     devDependencies:
       typescript:
         specifier: ^5.9.3
@@ -18,8 +18,8 @@ importers:
 
 packages:
 
-  '@cofferdam/check-sdk@0.3.0':
-    resolution: {integrity: sha512-mFaSvnVzRjiCgBHbGPXRq/Ajo7fxNgqM5WWr0owA474qiDIfTASsOSnUysMKUSar6dE8wmCVWHoCU4c1mqRmbw==}
+  '@cofferdam/check-sdk@0.3.5':
+    resolution: {integrity: sha512-SMO8UMzDXhL9cscLJ6o37moNboDsg+ASIONOoS8JwxxeFK0HUmcgtumNaBd2QOuX9Qof93ooF5hDeQ6ep/9VGw==}
     engines: {node: '>=16'}
 
   typescript@5.9.3:
@@ -29,6 +29,6 @@ packages:
 
 snapshots:
 
-  '@cofferdam/check-sdk@0.3.0': {}
+  '@cofferdam/check-sdk@0.3.5': {}
 
   typescript@5.9.3: {}
