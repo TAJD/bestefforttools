@@ -86,6 +86,9 @@ export const RpeLogger: React.FC<RpeLoggerProps> = ({
             {rpeStatus ?? 'Save RPE'}
           </button>
         </div>
+        <div role="status" aria-live="polite" className="sr-only">
+          {rpeStatus ?? ''}
+        </div>
       </div>
     </details>
   )

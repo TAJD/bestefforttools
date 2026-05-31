@@ -38,5 +38,9 @@ export function CountUp({ value, duration = 600, className }: Props) {
     return () => cancelAnimationFrame(raf)
   }, [value, duration, reducedMotion])
 
-  return <span className={className}>{display}</span>
+  return (
+    <span aria-live="off" className={className}>
+      {display}
+    </span>
+  )
 }

@@ -181,6 +181,9 @@ export default function GoalsPage() {
             </label>
           </section>
 
+          <div role="status" aria-live="polite" className="sr-only">
+            {saved ? 'Goals saved' : ''}
+          </div>
           <div className="flex flex-wrap gap-3">
             <Button onClick={handleSave}>{saved ? 'Saved ✓' : 'Save targets'}</Button>
             <Button asChild variant="ghost">
