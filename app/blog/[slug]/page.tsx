@@ -210,7 +210,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div
           className={cn(
             'prose prose-lg mb-10 max-w-none dark:prose-invert',
-            'prose-headings:font-display prose-headings:tracking-wide',
+            'prose-headings:scroll-mt-20 prose-headings:font-display prose-headings:tracking-wide',
             'prose-a:text-brand prose-a:no-underline hover:prose-a:underline dark:prose-a:text-lime'
           )}
         >

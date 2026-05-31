@@ -206,10 +206,7 @@ function PacingPageInner() {
 
       {/* Provisional caveat */}
       {isProvisionalDivision && (
-        <div
-          role="note"
-          className="border-l-4 border-amber-400 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-900/20 dark:text-amber-300"
-        >
+        <div className="border-l-4 border-amber-400 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-900/20 dark:text-amber-300">
           <strong>{DIVISION_LABELS[division]}</strong> splits are provisional estimates pending
           sourced race data. Use as a rough guide only.
         </div>
@@ -227,6 +224,7 @@ function PacingPageInner() {
         <section aria-label="Pacing split targets">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-sm">
+              <caption className="sr-only">Pacing split targets by segment</caption>
               <thead>
                 <tr className="border-b-2 border-ink dark:border-bone">
                   <th className="py-2 pr-4 text-left font-semibold text-fg dark:text-bone">

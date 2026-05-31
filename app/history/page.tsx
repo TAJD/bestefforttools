@@ -224,7 +224,12 @@ export default function HistoryPage() {
             >
               Last 30 days
             </h2>
-            <div className="flex h-24 items-end gap-1">
+            <p className="sr-only">
+              {counts.filter((c) => c.count > 0).length} active days in the last 30 days,{' '}
+              {counts.reduce((sum, c) => sum + c.count, 0)} workout
+              {counts.reduce((sum, c) => sum + c.count, 0) === 1 ? '' : 's'} total.
+            </p>
+            <div className="flex h-24 items-end gap-1" aria-hidden="true">
               {counts.map((c) => {
                 const heightPct = c.count === 0 ? 0 : Math.max(8, (c.count / maxCount) * 100)
                 const day = new Date(c.date.replace(/-/g, '/'))

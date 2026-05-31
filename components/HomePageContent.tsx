@@ -122,9 +122,17 @@ export function HomePageContent() {
         </div>
       </section>
 
-      {/* Marquee — pinned to viewport bottom while scrolling */}
-      <div className="fixed inset-x-0 bottom-0 z-40 overflow-hidden border-t-2 border-ink bg-lime py-2 dark:border-bone">
-        <div className="flex animate-[marquee_30s_linear_infinite] whitespace-nowrap font-mono text-xs font-bold uppercase tracking-widest text-ink">
+      {/* Marquee — pinned to viewport bottom while scrolling; decorative */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-x-0 bottom-0 z-40 overflow-hidden border-t-2 border-ink bg-lime py-2 dark:border-bone"
+      >
+        <div
+          className={
+            'flex whitespace-nowrap font-mono text-xs font-bold uppercase tracking-widest text-ink' +
+            ' motion-safe:animate-[marquee_30s_linear_infinite]'
+          }
+        >
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="mx-6 inline-flex items-center gap-6">
               <span>WOD</span>

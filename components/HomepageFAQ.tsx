@@ -69,24 +69,30 @@ export const HomepageFAQ: React.FC = () => {
               index < faqData.length - 1 ? 'border-b-2 border-ink dark:border-bone' : ''
             }`}
           >
-            <button
-              onClick={() => toggleFAQ(index)}
-              className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-ink/5 dark:hover:bg-bone/5"
-              aria-expanded={openIndex === index}
-            >
-              <h3 className="font-display text-lg tracking-wide text-fg sm:text-xl">
-                {faq.question}
-              </h3>
-              <motion.div
-                animate={{ rotate: openIndex === index ? 45 : 0 }}
-                transition={{ duration: 0.2 }}
-                className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-ink dark:border-bone"
+            <h3 className="font-display text-lg tracking-wide text-fg sm:text-xl">
+              <button
+                onClick={() => toggleFAQ(index)}
+                className={
+                  'flex w-full items-center justify-between gap-4 p-6 text-left' +
+                  ' transition-colors hover:bg-ink/5 dark:hover:bg-bone/5'
+                }
+                aria-expanded={openIndex === index}
+                aria-controls={`faq-answer-${index}`}
               >
-                <Plus className="h-4 w-4 text-fg" strokeWidth={3} aria-hidden="true" />
-              </motion.div>
-            </button>
+                <span className="font-display text-lg tracking-wide text-fg sm:text-xl">
+                  {faq.question}
+                </span>
+                <motion.div
+                  animate={{ rotate: openIndex === index ? 45 : 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-ink dark:border-bone"
+                >
+                  <Plus className="h-4 w-4 text-fg" strokeWidth={3} aria-hidden="true" />
+                </motion.div>
+              </button>
+            </h3>
             <AnimateHeight isOpen={openIndex === index}>
-              <div className="px-6 pb-6">
+              <div id={`faq-answer-${index}`} className="px-6 pb-6">
                 <p className="text-fg-muted">{faq.answer}</p>
               </div>
             </AnimateHeight>
