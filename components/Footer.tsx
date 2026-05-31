@@ -60,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
           </div>
 
           {footerSections.map((section) => (
-            <div key={section.title}>
+            <nav key={section.title} aria-label={`${section.title} navigation`}>
               <h4 className="mb-4 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
                 / {section.title}
               </h4>
@@ -74,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
                         rel="noopener noreferrer"
                         className="text-sm text-fg no-underline transition-colors hover:text-lime"
                       >
-                        {link.label} ↗
+                        {link.label} <span aria-hidden="true">↗</span>
                       </a>
                     </li>
                   ) : (
@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
                   )
                 )}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
 
@@ -104,7 +104,7 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
                 rel="noopener noreferrer"
                 className="text-fg no-underline transition-colors hover:text-lime"
               >
-                Verdient ↗
+                Verdient <span aria-hidden="true">↗</span>
               </a>
             </p>
           </div>
