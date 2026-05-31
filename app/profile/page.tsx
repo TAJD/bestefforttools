@@ -166,6 +166,9 @@ export default function ProfilePage() {
             )}
           </section>
 
+          <div role="status" aria-live="polite" className="sr-only">
+            {saved ? 'Profile saved' : ''}
+          </div>
           <div className="flex flex-wrap gap-3">
             <Button onClick={handleSave}>{saved ? 'Saved ✓' : 'Save'}</Button>
             <Button variant="outline" onClick={handleClear}>

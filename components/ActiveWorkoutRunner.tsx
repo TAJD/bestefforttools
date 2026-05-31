@@ -70,6 +70,16 @@ function buildSteps(workout: GeneratedWorkout, type: WorkoutType, targetTime: nu
   return steps
 }
 
+function stepAnnouncement(steps: Step[], index: number): string {
+  const s = steps[index]
+  if (!s) return ''
+  return s.detail ? `${s.label}: ${s.detail}` : s.label
+}
+
+function runningAnnouncement(isRunning: boolean): string {
+  return isRunning ? 'Resumed' : 'Paused'
+}
+
 export const ActiveWorkoutRunner: React.FC<Props> = ({
   isOpen,
   onClose,
@@ -81,8 +91,11 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
   const [index, setIndex] = useState(0)
   const [elapsed, setElapsed] = useState(0)
   const [running, setRunning] = useState(true)
+  const [liveAnnouncement, setLiveAnnouncement] = useState('')
   const wakeLockRef = useRef<WakeLockSentinel | null>(null)
   const reducedMotion = useReducedMotion()
+  const prevOpenRef = useRef(false)
+  const prevRunningRef = useRef(true)
 
   // Reset when opening with a fresh workout — bridging dialog-open state into internal progress.
   useEffect(() => {
@@ -171,6 +184,22 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
     return () => window.removeEventListener('keydown', onKey)
   }, [isOpen, next, prev])
 
+  // Announce step transitions and pause/resume (skip the initial dialog open)
+  useEffect(() => {
+    const wasOpen = prevOpenRef.current
+    prevOpenRef.current = isOpen
+    if (!isOpen || !wasOpen) {
+      prevRunningRef.current = running
+      return
+    }
+    if (prevRunningRef.current !== running) {
+      prevRunningRef.current = running
+      setLiveAnnouncement(runningAnnouncement(running))
+    } else {
+      setLiveAnnouncement(stepAnnouncement(steps, index))
+    }
+  }, [index, running, isOpen, steps])
+
   const step = steps[index]
   const mins = Math.floor(elapsed / 60)
   const secs = elapsed % 60
@@ -253,6 +282,9 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
             {isLast ? 'Done' : 'Next'}
             {!isLast && <ChevronRight className="h-5 w-5" aria-hidden="true" />}
           </button>
+        </div>
+        <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+          {liveAnnouncement}
         </div>
       </DialogContent>
     </Dialog>
