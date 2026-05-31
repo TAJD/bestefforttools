@@ -31,13 +31,5 @@
     "public/timer.js",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": [
-    "node_modules",
-    "**/*.test.ts",
-    "**/*.test.tsx",
-    "tests",
-    "a11y-938",
-    "a11y-5et",
-    "a11y-p5j"
-  ]
+  "exclude": ["node_modules", "**/*.test.ts", "**/*.test.tsx", "tests"]
 }

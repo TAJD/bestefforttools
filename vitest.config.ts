@@ -18,10 +18,6 @@ export default defineConfig({
       '.claude/**',
       'dist/**',
       'e2e/**',
-      // bd worktrees live inside the repo root; never scan their copies
-      'a11y-938/**',
-      'a11y-5et/**',
-      'a11y-p5j/**',
     ],
     coverage: {
       provider: 'v8',
