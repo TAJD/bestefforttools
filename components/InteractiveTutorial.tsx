@@ -76,7 +76,6 @@ interface InteractiveTutorialProps {
   onClose: () => void
 }
 
-// cofferdam-ignore: Design.OrphanExport: consumed via dynamic import in TutorialLauncher
 export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen, onClose }) => {
   const [currentStep, setCurrentStep] = useState(0)
 
