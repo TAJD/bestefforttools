@@ -32,19 +32,19 @@ export function BlogPostCard({ post, linkCategory, activeTag }: BlogPostCardProp
           {linkCategory ? (
             <Link
               href={`/blog/category/${post.category.toLowerCase()}`}
-              className="inline-block rounded-none bg-lime px-3 py-1 text-xs font-semibold text-lime transition-colors hover:bg-lime dark:bg-lime/30 dark:text-lime dark:hover:bg-lime/50"
+              className="inline-block rounded-none bg-lime px-3 py-1 text-xs font-semibold text-ink transition-colors hover:bg-lime dark:bg-lime/30 dark:text-lime dark:hover:bg-lime/50"
             >
               {post.category}
             </Link>
           ) : (
-            <span className="inline-block rounded-none bg-lime px-3 py-1 text-xs font-semibold text-lime dark:bg-lime/30 dark:text-lime">
+            <span className="inline-block rounded-none bg-lime px-3 py-1 text-xs font-semibold text-ink dark:bg-lime/30 dark:text-lime">
               {post.category}
             </span>
           )}
         </div>
 
         {/* Title */}
-        <h2 className="mb-3 text-2xl font-bold text-fg transition-colors hover:text-lime dark:text-bone dark:hover:text-lime">
+        <h2 className="mb-3 text-2xl font-bold text-fg transition-colors hover:text-brand dark:text-bone">
           <Link href={`/blog/${post.slug}`}>{post.title}</Link>
         </h2>
 
@@ -76,9 +76,9 @@ export function BlogPostCard({ post, linkCategory, activeTag }: BlogPostCardProp
               <Link
                 key={postTag}
                 href={`/blog/tag/${postTag.toLowerCase()}`}
-                className={`flex items-center gap-1 text-xs transition-colors hover:text-lime dark:hover:text-lime ${
+                className={`flex items-center gap-1 text-xs transition-colors hover:text-brand ${
                   postTag === activeTag
-                    ? 'font-semibold text-lime dark:text-lime'
+                    ? 'font-semibold text-brand'
                     : 'text-fg-muted dark:text-fg-muted'
                 }`}
               >
@@ -92,7 +92,7 @@ export function BlogPostCard({ post, linkCategory, activeTag }: BlogPostCardProp
         {/* Read More Link */}
         <Link
           href={`/blog/${post.slug}`}
-          className="inline-flex items-center font-medium text-lime hover:underline dark:text-lime"
+          className="inline-flex items-center font-medium text-brand hover:underline"
         >
           Read more →
         </Link>

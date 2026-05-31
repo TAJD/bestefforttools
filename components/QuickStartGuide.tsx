@@ -44,7 +44,7 @@ export const QuickStartGuide: React.FC = () => {
         className="flex w-full items-center justify-between p-6 text-left hover:bg-ink/5 dark:hover:bg-bone/5"
       >
         <div>
-          <div className="mb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-lime">
+          <div className="mb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-brand">
             / Getting Started
           </div>
           <h3 className="font-display text-2xl tracking-wide text-fg">Quick Start Guide</h3>

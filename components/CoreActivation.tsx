@@ -109,7 +109,7 @@ const CoreActivation: React.FC = () => {
                 href={exercise.yogaLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-medium text-lime transition-colors hover:text-lime/80 dark:text-lime dark:hover:text-lime/80"
+                className="inline-flex items-center gap-1 text-sm font-medium text-brand transition-colors hover:text-brand/80 dark:text-lime dark:hover:text-lime/80"
               >
                 View Reference
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />

@@ -32,10 +32,7 @@ export function BlogTaxonomyPage({
   return (
     <div className="container mx-auto max-w-6xl px-4 py-12">
       {/* Back Button */}
-      <Link
-        href="/blog"
-        className="mb-8 inline-flex items-center gap-2 text-lime hover:underline dark:text-lime"
-      >
+      <Link href="/blog" className="mb-8 inline-flex items-center gap-2 text-brand hover:underline">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to All Posts
       </Link>
