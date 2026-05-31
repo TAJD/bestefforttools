@@ -13,20 +13,21 @@
     "test:cov": "vitest run --coverage",
     "test:e2e": "playwright test",
     "format:check": "prettier --check .",
-    "check": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run cofferdam:full",
+    "check": "pnpm run cofferdam:plugins && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run cofferdam:full",
     "typecheck": "tsc --noEmit",
     "seo": "npx tsx scripts/analyze-seo.ts",
     "seo:live": "npx tsx scripts/analyze-seo-live.ts",
-    "cofferdam": "cofferdam check --since=origin/main --quiet",
-    "cofferdam:full": "cofferdam check",
+    "cofferdam:plugins": "node scripts/build-cofferdam-plugins.mjs",
+    "cofferdam": "cofferdam check --no-cache",
+    "cofferdam:full": "cofferdam check --no-cache",
+    "cofferdam:fix": "cofferdam baseline write && node -e \"require('node:fs').rmSync('.cofferdam/cache',{recursive:true,force:true})\"",
     "cofferdam:doctor": "cofferdam doctor",
     "prepare": "husky"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs}": [
       "eslint --fix",
-      "prettier --write",
-      "cofferdam check --quiet --max-issues=20 --since=origin/main"
+      "prettier --write"
     ],
     "*.{json,md,mdx,css,yml,yaml}": [
       "prettier --write"
