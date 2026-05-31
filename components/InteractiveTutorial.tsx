@@ -1,9 +1,15 @@
 'use client'
 
 import React, { useState } from 'react'
-import { X, ChevronLeft, ChevronRight, Play } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui'
 
 interface TutorialStep {
   id: string
@@ -73,11 +79,16 @@ interface InteractiveTutorialProps {
 export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen, onClose }) => {
   const [currentStep, setCurrentStep] = useState(0)
 
+  const close = () => {
+    setCurrentStep(0)
+    onClose()
+  }
+
   const handleNext = () => {
     if (currentStep < tutorialSteps.length - 1) {
       setCurrentStep(currentStep + 1)
     } else {
-      handleClose()
+      close()
     }
   }
 
@@ -87,13 +98,6 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
     }
   }
 
-  const handleClose = () => {
-    setCurrentStep(0) // Reset to first step when closing
-    setTimeout(() => {
-      onClose()
-    }, 300)
-  }
-
   const handleSkip = () => {
     try {
       localStorage.setItem('tutorialCompleted', 'true')
@@ -101,93 +105,79 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
       // Handle localStorage errors gracefully
       console.error('Error saving to localStorage:', error)
     }
-    handleClose()
+    close()
   }
-
-  if (!isOpen) return null
 
   const currentStepData = tutorialSteps[currentStep]
   const isFirstStep = currentStep === 0
   const isLastStep = currentStep === tutorialSteps.length - 1
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-ink bg-opacity-80">
-      <div
-        className={`transition-all duration-300 ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
-      >
-        <Card className="mx-4 w-full max-w-md border-2 border-ink bg-bone dark:border-ink dark:bg-ink-2">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Play className="h-5 w-5 text-lime dark:text-lime" aria-hidden="true" />
-                <CardTitle className="text-xl text-fg dark:text-bone">
-                  {currentStepData.title}
-                </CardTitle>
-              </div>
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) close()
+      }}
+    >
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <div className="flex items-center gap-2">
+            <Play className="h-5 w-5 text-lime" aria-hidden="true" />
+            <DialogTitle className="text-fg dark:text-bone">{currentStepData.title}</DialogTitle>
+          </div>
+          <DialogDescription className="text-fg dark:text-fg-muted">
+            Step {currentStep + 1} of {tutorialSteps.length}
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="space-y-4">
+          <p className="leading-relaxed text-fg">{currentStepData.content}</p>
+
+          <div className="flex items-center justify-between pt-4">
+            <div className="flex gap-2">
+              {!isFirstStep && (
+                <Button type="button" variant="outline" onClick={handlePrevious} size="sm">
+                  <ChevronLeft className="mr-1 h-4 w-4" aria-hidden="true" />
+                  Previous
+                </Button>
+              )}
               <Button
                 type="button"
                 variant="ghost"
+                onClick={handleSkip}
                 size="sm"
-                onClick={handleClose}
-                aria-label="Close tutorial"
-                className="text-fg-muted hover:text-fg dark:text-fg-muted dark:hover:text-fg"
+                className="text-fg-muted"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            </div>
-            <CardDescription className="text-fg dark:text-fg-muted">
-              Step {currentStep + 1} of {tutorialSteps.length}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <p className="leading-relaxed text-fg">{currentStepData.content}</p>
-
-            <div className="flex items-center justify-between pt-4">
-              <div className="flex gap-2">
-                {!isFirstStep && (
-                  <Button type="button" variant="outline" onClick={handlePrevious} size="sm">
-                    <ChevronLeft className="mr-1 h-4 w-4" aria-hidden="true" />
-                    Previous
-                  </Button>
-                )}
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={handleSkip}
-                  size="sm"
-                  className="text-fg-muted"
-                >
-                  Skip Tutorial
-                </Button>
-              </div>
-
-              <Button type="button" onClick={handleNext} className="bg-ink text-bone hover:bg-ink">
-                {isLastStep ? (
-                  // cofferdam-ignore: Refactor.PreferNullishCoalescing: button label fallback — empty-string action would render an empty button
-                  currentStepData.action || 'Finish'
-                ) : (
-                  <>
-                    {/* cofferdam-ignore: Refactor.PreferNullishCoalescing: button label fallback — empty-string action would render an empty button */}
-                    {currentStepData.action || 'Next'}
-                    <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
-                  </>
-                )}
+                Skip Tutorial
               </Button>
             </div>
 
-            <div className="flex gap-1 pt-2">
-              {tutorialSteps.map((_, index) => (
-                <div
-                  key={index}
-                  className={`h-2 flex-1 rounded-none transition-colors ${
-                    index <= currentStep ? 'bg-ink dark:bg-lime' : 'bg-surface-2 dark:bg-ink-3'
-                  }`}
-                />
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+            <Button type="button" onClick={handleNext} className="bg-ink text-bone hover:bg-ink">
+              {isLastStep ? (
+                // cofferdam-ignore: Refactor.PreferNullishCoalescing: button label fallback — empty-string action would render an empty button
+                currentStepData.action || 'Finish'
+              ) : (
+                <>
+                  {/* cofferdam-ignore: Refactor.PreferNullishCoalescing: button label fallback — empty-string action would render an empty button */}
+                  {currentStepData.action || 'Next'}
+                  <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
+                </>
+              )}
+            </Button>
+          </div>
+
+          <div className="flex gap-1 pt-2">
+            {tutorialSteps.map((_, index) => (
+              <div
+                key={index}
+                className={`h-2 flex-1 rounded-none transition-colors ${
+                  index <= currentStep ? 'bg-ink dark:bg-lime' : 'bg-surface-2 dark:bg-ink-3'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
   )
 }
