@@ -62,10 +62,25 @@ export default function RootLayout({
       className={`${bebasNeue.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-bone font-sans text-ink antialiased dark:bg-ink dark:text-bone">
+        <a
+          href="#main-content"
+          className={[
+            'sr-only',
+            'focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50',
+            'focus:rounded focus:bg-ink focus:px-4 focus:py-2',
+            'focus:font-mono focus:text-sm focus:font-semibold focus:uppercase focus:tracking-widest',
+            'focus:text-bone focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-lime',
+            'dark:focus:bg-bone dark:focus:text-ink',
+          ].join(' ')}
+        >
+          Skip to main content
+        </a>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <SmoothScroll>
             <Header />
-            <main className="flex-1">{children}</main>
+            <main id="main-content" tabIndex={-1} className="flex-1">
+              {children}
+            </main>
             <Footer />
           </SmoothScroll>
           <Toaster />
