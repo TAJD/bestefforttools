@@ -152,7 +152,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {/* Back Button */}
         <Link
           href="/blog"
-          className="mb-8 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-fg no-underline hover:text-lime"
+          className="mb-8 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-fg no-underline hover:text-brand"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Blog
@@ -206,7 +206,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             app/blog/[slug]/opengraph-image.tsx and is the canonical asset. */}
 
         {/* Article Content */}
-        <div className="prose prose-lg mb-10 max-w-none dark:prose-invert prose-headings:font-display prose-headings:tracking-wide prose-a:text-lime prose-a:no-underline hover:prose-a:underline">
+        <div className="prose prose-lg mb-10 max-w-none dark:prose-invert prose-headings:font-display prose-headings:tracking-wide prose-a:text-brand prose-a:no-underline hover:prose-a:underline dark:prose-a:text-lime">
           <PostContent />
         </div>
 

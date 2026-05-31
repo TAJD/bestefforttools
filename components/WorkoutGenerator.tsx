@@ -608,7 +608,7 @@ const WorkoutGenerator: React.FC = () => {
       {error && (
         <div
           role="alert"
-          className="mt-4 rounded-none bg-danger p-4 text-danger dark:bg-danger/50 dark:text-danger"
+          className="mt-4 rounded-none bg-danger/10 p-4 text-danger-text dark:bg-danger/50 dark:text-danger"
         >
           {error}
         </div>

@@ -11,14 +11,15 @@ const buttonVariants = cva(
       variant: {
         default:
           'border-2 border-ink bg-ink text-bone shadow-brutal hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-brutal-lg active:translate-x-0 active:translate-y-0 active:shadow-brutal dark:border-bone dark:bg-lime dark:text-ink',
-        destructive: 'border-2 border-danger bg-danger text-bone hover:bg-bone hover:text-danger',
+        destructive:
+          'border-2 border-danger bg-danger text-bone hover:bg-bone hover:text-danger-text',
         outline:
           'border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink',
         secondary:
           'border-2 border-ink bg-bone text-ink hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-lime dark:hover:text-ink',
         ghost:
           'bg-transparent text-ink hover:bg-ink hover:text-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink',
-        link: 'text-ink underline decoration-2 underline-offset-4 hover:text-lime dark:text-bone',
+        link: 'text-ink underline decoration-2 underline-offset-4 hover:text-brand dark:text-bone',
       },
       size: {
         default: 'h-10 px-4 py-2',

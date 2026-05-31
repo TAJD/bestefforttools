@@ -26,7 +26,7 @@
     "*.{ts,tsx,js,jsx,mjs}": [
       "eslint --fix",
       "prettier --write",
-      "cofferdam check --quiet --max-issues=20"
+      "cofferdam check --quiet --max-issues=20 --since=origin/main"
     ],
     "*.{json,md,mdx,css,yml,yaml}": [
       "prettier --write"

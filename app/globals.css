@@ -22,7 +22,8 @@
     --lime: 212 255 0; /* #D4FF00 signal accent */
     --lime-2: 167 204 0; /* darker lime for hover */
     --danger: 255 59 48; /* #FF3B30 */
-    --iron: 107 114 120; /* steel grey */
+    --danger-text: 185 28 28; /* #B91C1C — darker red, ≥4.5:1 on bone for text */
+    --iron: 84 89 94; /* #54595E steel grey — darkened for ≥4.5:1 on bone-2 */
 
     /* Light theme (bone background) */
     --bg: var(--bone);
@@ -45,7 +46,8 @@
     --surface-2: var(--ink-3);
     --fg: var(--bone);
     --fg-muted: var(--bone-3);
-    --border: var(--ink-3);
+    --border: 124 124 124; /* #7C7C7C — lightened for ≥3:1 on all dark surfaces */
+    --danger-text: var(--danger); /* bright red is fine on dark bg */
     --brand: var(--lime);
     --brand-fg: var(--ink);
     --accent: var(--lime);
@@ -131,7 +133,7 @@
     color: rgb(var(--fg));
   }
   a:hover {
-    color: rgb(var(--accent));
+    color: rgb(var(--brand)); /* ink in light (accessible), lime in dark */
   }
 
   /* Global keyboard-focus indicator. Components may layer their own

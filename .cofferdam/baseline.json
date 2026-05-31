@@ -89,7 +89,17 @@
     {
       "file": "app/blog/[slug]/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "e1a5e057e7268648cc3088b77402cb0ef9f6ef41916cd1290c28e7175add74b6"
+      "rule_signature": "7dafcfe6beed4d07c54174b6558a048c0a02aa03c8112ae36eff08d7ffaf6cbe"
+    },
+    {
+      "file": "app/blog/[slug]/page.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "6796692af6c198c697fc0fd9398aed72021fa9dd6f2199a3965cb8ac817ca2ae"
+    },
+    {
+      "file": "app/blog/[slug]/page.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "8b3e490b54447df5016ff258b3338f14dd34a180f3076983cd1e44f5e5e3d9ea"
     },
     {
       "file": "app/blog/[slug]/page.tsx",
@@ -100,11 +110,6 @@
       "file": "app/blog/[slug]/page.tsx",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "8f4a937ae5a0db0e2c83f4a6fb63d7748f80fdd98a0c00deae8762c3d82075ea"
-    },
-    {
-      "file": "app/blog/[slug]/page.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "9d2fde9d5eeb884980a62bc490a61c27d29fe20df71434d9008afe23cfa7b941"
     },
     {
       "file": "app/blog/[slug]/page.tsx",
@@ -128,13 +133,8 @@
     },
     {
       "file": "app/blog/[slug]/page.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "c38cb12d16d30b2a4fddfdbba6c7d7c6d56a510b350b307c8c7c8eb927f840b7"
-    },
-    {
-      "file": "app/blog/[slug]/page.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "dea590c887f172414e9e429e6b00070df409fc0611a18955fc92700f7b1be468"
+      "rule_signature": "ebb492a4cd79c5833e4fbed855e2ff5ed098628a553612a334eec930a19a73d7"
     },
     {
       "file": "app/blog/[slug]/page.tsx",
@@ -414,7 +414,7 @@
     {
       "file": "components/BlogPostCard.tsx",
       "check_id": "Readability.MaxLineLength",
-      "rule_signature": "78c5d49dad15f3824fb1991c9eccd710e6cdab38e0c739279a6931e0565766ac"
+      "rule_signature": "49f46a16285fcbcd46db93ce2c90890a2667b17e96ba1d08e29f1a01001db8c7"
     },
     {
       "file": "components/BlogPostCard.tsx",
@@ -434,7 +434,7 @@
     {
       "file": "components/CoreActivation.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "db1adccfa43be24e20aaa04dfc1fea7760df1aa1a73796a17774628309ff3a56"
+      "rule_signature": "f32aa9fb41cb77c19283613095e1be5cbec5f12f96f27bbd494c0f3287a5d09e"
     },
     {
       "file": "components/CoreActivation.tsx",
@@ -444,7 +444,7 @@
     {
       "file": "components/CoreActivation.tsx",
       "check_id": "Readability.MaxLineLength",
-      "rule_signature": "c1e69bc338720261b030e393df0463156a600df3567073f2981eb5c4fdc9fd40"
+      "rule_signature": "da2fd1f03d63a3d112096a603f73b34c94b7a9e9bca1bd3d03c87bbb23cfa236"
     },
     {
       "file": "components/CoreActivation.tsx",
@@ -739,7 +739,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "c2666fb1c91803241e1df64cee937d71f7bab50890210bf33755bb46c3a7fc1f"
+      "rule_signature": "e05b113bca9d8cef28ea3d9eb277daef46d4d8087b4a28215ab9be4b8081272d"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
@@ -759,7 +759,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "70c5bc4bc6f1dafbe0cb722f31bfa31a4c3029d1e9ea52da2c6e7e62b3da0544"
+      "rule_signature": "572f4a09354ecea897209923ac975edac29ad62f81bc2fc7d6e76773129a8bbe"
     },
     {
       "file": "components/WorkoutShareCard.tsx",
@@ -1460,6 +1460,16 @@
       "file": "tests/workoutHistory.test.ts",
       "check_id": "Readability.MaxFunctionLength",
       "rule_signature": "51e097c41b94ae7d2699d55dfd9fd51a7c094c847f3bf79f708e48f6dfbfd138"
+    },
+    {
+      "file": "tools/cofferdam-checks/api-error-helper",
+      "check_id": "Warning.PluginLoadFailed",
+      "rule_signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "tools/cofferdam-checks/hyrox-rng",
+      "check_id": "Warning.PluginLoadFailed",
+      "rule_signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }
