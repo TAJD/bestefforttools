@@ -93,7 +93,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                     <div className="aspect-video border-b-2 border-ink dark:border-bone">
                       <Image
                         src={post.image}
-                        alt={post.title}
+                        alt=""
                         width={800}
                         height={450}
                         className="h-full w-full object-cover"
@@ -145,7 +145,11 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                         <Link
                           key={tag}
                           href={`/blog/tag/${tag.toLowerCase()}`}
-                          className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-inherit no-underline opacity-60 hover:text-inherit hover:opacity-100"
+                          className={
+                            'flex items-center gap-1 px-2 py-2 font-mono text-[10px]' +
+                            ' uppercase tracking-widest text-inherit no-underline' +
+                            ' opacity-60 hover:text-inherit hover:opacity-100'
+                          }
                         >
                           <Tag className="h-3 w-3" aria-hidden="true" />
                           {tag}

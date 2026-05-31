@@ -75,7 +75,7 @@ export default function CoreActivationPage() {
 
         {/* Additional info */}
         <div className="rounded-none bg-surface-2 p-6 dark:bg-ink-2">
-          <h3 className="mb-3 text-lg font-semibold text-fg">About Core Modalities</h3>
+          <h2 className="mb-3 text-lg font-semibold text-fg">About Core Modalities</h2>
           <div className="space-y-2 text-sm text-fg">
             <p>
               <strong>Rotation & Anti-Rotation:</strong> Control and resist twisting forces

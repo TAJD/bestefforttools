@@ -18,7 +18,7 @@ export function BlogPostCard({ post, linkCategory, activeTag }: BlogPostCardProp
         <div className="aspect-video bg-surface-2 dark:bg-ink-2">
           <Image
             src={post.image}
-            alt={post.title}
+            alt=""
             width={800}
             height={450}
             className="h-full w-full object-cover"
@@ -76,7 +76,7 @@ export function BlogPostCard({ post, linkCategory, activeTag }: BlogPostCardProp
               <Link
                 key={postTag}
                 href={`/blog/tag/${postTag.toLowerCase()}`}
-                className={`flex items-center gap-1 text-xs transition-colors hover:text-brand ${
+                className={`flex min-h-[24px] items-center gap-1 px-1 py-1 text-xs transition-colors hover:text-brand ${
                   postTag === activeTag
                     ? 'font-semibold text-brand'
                     : 'text-fg-muted dark:text-fg-muted'

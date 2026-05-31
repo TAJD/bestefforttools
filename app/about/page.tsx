@@ -179,10 +179,11 @@ export default function AboutPage() {
             idea, found a bug, or just want to say hi?
           </p>
           <div className="flex justify-center">
-            <Link href="/feedback">
-              <button className="rounded-none bg-ink px-6 py-3 text-bone transition-colors hover:bg-ink/90">
-                Send Feedback
-              </button>
+            <Link
+              href="/feedback"
+              className="rounded-none bg-ink px-6 py-3 text-bone no-underline transition-colors hover:bg-ink/90"
+            >
+              Send Feedback
             </Link>
           </div>
         </section>
@@ -193,10 +194,11 @@ export default function AboutPage() {
           <p className="mb-6 text-fg">
             Join thousands of athletes using Iron Volume to power their training.
           </p>
-          <Link href="/workout-generator">
-            <button className="rounded-none bg-ink px-8 py-4 text-lg text-bone transition-colors hover:bg-ink/90">
-              Generate Your First Workout
-            </button>
+          <Link
+            href="/workout-generator"
+            className="rounded-none bg-ink px-8 py-4 text-lg text-bone no-underline transition-colors hover:bg-ink/90"
+          >
+            Generate Your First Workout
           </Link>
         </section>
       </div>

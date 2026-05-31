@@ -9,7 +9,7 @@
     {
       "file": "app/about/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "b82d4766b707aeb17bf14dd6c9a4faddca3f102209d3ac00cd59a2f730c08c87"
+      "rule_signature": "86c7ce6726688f949324b900a715f9222afc9c55243640eba586eee197e824ba"
     },
     {
       "file": "app/about/page.tsx",
@@ -89,7 +89,7 @@
     {
       "file": "app/blog/[slug]/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "09bf63c29dc424f92193fc5243a96f4f524e1acb24f8a3d732613a47649ece9c"
+      "rule_signature": "2ad087230a77eba15c28725c051d394a8ae7aa91b6b72da48f97e3a12b95474e"
     },
     {
       "file": "app/blog/[slug]/page.tsx",
@@ -129,7 +129,7 @@
     {
       "file": "app/blog/[slug]/page.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "ac3df5b7d40e4ef75f28f92606c360383a4184b695c7a35e15a54b1f9306c0cb"
+      "rule_signature": "402e0d5b53af372d074171701bf7ea03c911eafed630f3e3b0344c10a198c90e"
     },
     {
       "file": "app/blog/[slug]/page.tsx",
@@ -184,7 +184,7 @@
     {
       "file": "app/history/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "b05ad437db408f40a9b74406e848322823d97b3e9e677f9ec6377de3a5bb5612"
+      "rule_signature": "dd971fb8b22643589d4e1c03615f31e6600fe8cdc3894903ccdda03aec1b909b"
     },
     {
       "file": "app/history/page.tsx",
@@ -249,7 +249,7 @@
     {
       "file": "app/hyrox-pacing-calculator/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "81f2198deda76e0864c655bef121ec9789c5400abd15f520f8d5a5bd713d6446"
+      "rule_signature": "578dd8ce1b53c3158f6563da1bc985a7adfa39e636758b8a67f6fc82ada2dbae"
     },
     {
       "file": "app/hyrox-pacing-calculator/page.tsx",
@@ -374,17 +374,12 @@
     {
       "file": "components/BlogPageContent.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "14409ec984fbb8f42635492e2d2370531b3cf2a4eaa66033a64a1d9a4e9f5c95"
+      "rule_signature": "771353516c18f07687ce9ece139cf66cc2a9d990662c7910e9a32ce5f7eae398"
     },
     {
       "file": "components/BlogPageContent.tsx",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "195242e0fe01a07e563b4cda795fd05af35a74b31a31708385fed0045166461d"
-    },
-    {
-      "file": "components/BlogPageContent.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "6791409715ee8154637d0a8597e8d97338577d4ee8448bcec052adfdd9094dbd"
     },
     {
       "file": "components/BlogPageContent.tsx",
@@ -539,7 +534,7 @@
     {
       "file": "components/HomePageContent.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "16a212aeea7fc99cbc0548fdbde7ca4c83bf085dc1f727e709cc717282c5e8a6"
+      "rule_signature": "ce460ac79cf9a7ffc3c72d1deb55b0ba70df9151e9d6f1f3dfda08064c58f47f"
     },
     {
       "file": "components/HomePageContent.tsx",
@@ -550,11 +545,6 @@
       "file": "components/HomePageContent.tsx",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "666d0a051aa92c86845a7d57c9e8651afc4b1401c3b0662d22ec5f1187bc7268"
-    },
-    {
-      "file": "components/HomePageContent.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "abeb319535feb4cc2fc64135ab34980091f51d4cfa40265cbb830f8163bc7903"
     },
     {
       "file": "components/HomepageFAQ.tsx",
@@ -1435,16 +1425,6 @@
       "file": "tests/workoutHistory.test.ts",
       "check_id": "Readability.MaxFunctionLength",
       "rule_signature": "51e097c41b94ae7d2699d55dfd9fd51a7c094c847f3bf79f708e48f6dfbfd138"
-    },
-    {
-      "file": "tools/cofferdam-checks/api-error-helper",
-      "check_id": "Warning.PluginLoadFailed",
-      "rule_signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "file": "tools/cofferdam-checks/hyrox-rng",
-      "check_id": "Warning.PluginLoadFailed",
-      "rule_signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }
