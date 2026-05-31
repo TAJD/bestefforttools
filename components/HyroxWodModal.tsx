@@ -228,9 +228,14 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-fg">Format</label>
+            <label htmlFor="wod-format-select" className="block text-sm font-medium text-fg">
+              Format
+            </label>
             <Select value={format} onValueChange={(val) => setFormat(val as HyroxWodFormat)}>
-              <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
+              <SelectTrigger
+                id="wod-format-select"
+                className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="rounded-none border border-ink bg-bone">
@@ -336,10 +341,10 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
           )}
         </div>
 
-        <div className="space-y-3">
-          <label className="text-sm font-medium text-fg">
+        <fieldset className="space-y-3">
+          <legend className="text-sm font-medium text-fg">
             Stations ({limits.min}–{limits.max})
-          </label>
+          </legend>
           <div className="grid grid-cols-1 gap-3 rounded-none bg-surface-2 p-4 dark:bg-ink-2 sm:grid-cols-2">
             {HYROX_EXERCISES.map((ex) => (
               <div key={ex.id} className="flex items-center space-x-3 py-1">
@@ -359,7 +364,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
             ))}
           </div>
           <p className="text-xs text-fg-muted">Selected: {selectedIds.length}</p>
-        </div>
+        </fieldset>
 
         {error && (
           <p className="text-sm text-red-600 dark:text-red-400" role="alert">

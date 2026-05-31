@@ -320,7 +320,7 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
                         ? 'border-ink bg-red-600 text-bone dark:border-bone'
                         : 'border-ink bg-bone text-fg hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink-2 dark:text-bone'
                     }`}
-                    title={`Exclude movements that aggravate the ${flag}`}
+                    aria-label={`Exclude movements that aggravate the ${flag}`}
                   >
                     {flag}
                   </button>

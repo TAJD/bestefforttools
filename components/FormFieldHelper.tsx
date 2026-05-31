@@ -7,13 +7,21 @@ interface FormFieldHelperProps {
   label: string
   helpText: string
   children: React.ReactNode
+  id?: string
 }
 
-export const FormFieldHelper: React.FC<FormFieldHelperProps> = ({ label, helpText, children }) => {
+export const FormFieldHelper: React.FC<FormFieldHelperProps> = ({
+  label,
+  helpText,
+  children,
+  id,
+}) => {
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
-        <label className="text-sm font-medium text-fg">{label}</label>
+        <label htmlFor={id} className="text-sm font-medium text-fg">
+          {label}
+        </label>
         <HelpTooltip content={helpText} />
       </div>
       {children}
