@@ -87,9 +87,18 @@ export function Feedback() {
     }
   }
 
+  function onInvalid() {
+    const firstError = Object.keys(form.formState.errors)[0] as keyof z.infer<typeof FormSchema>
+    if (firstError) form.setFocus(firstError)
+  }
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="w-full space-y-6">
+      <form
+        onSubmit={form.handleSubmit(onSubmit, onInvalid)}
+        noValidate
+        className="w-full space-y-6"
+      >
         <FormField
           control={form.control}
           name="name"
@@ -101,6 +110,7 @@ export function Feedback() {
                   placeholder="e.g. Alex Morgan…"
                   autoComplete="name"
                   spellCheck={false}
+                  required
                   {...field}
                 />
               </FormControl>
@@ -123,6 +133,7 @@ export function Feedback() {
                   autoCapitalize="none"
                   spellCheck={false}
                   placeholder="e.g. alex@example.com…"
+                  required
                   {...field}
                 />
               </FormControl>
@@ -141,6 +152,7 @@ export function Feedback() {
                 <Textarea
                   placeholder="e.g. The mobile timer is hard to read mid-workout…"
                   className="min-h-[150px] resize-none"
+                  required
                   {...field}
                 />
               </FormControl>

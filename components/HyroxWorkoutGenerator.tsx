@@ -22,9 +22,13 @@ const HyroxWorkoutGenerator: React.FC = () => {
   const [includeRunning, setIncludeRunning] = useState<boolean>(false)
   const [strictTransitions, setStrictTransitions] = useState<boolean>(true)
   const [workout, setWorkout] = useState<HyroxWorkout | null>(null)
+  const [isLoading, setIsLoading] = useState<boolean>(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setSubmitError(null)
+    setIsLoading(true)
     const config = {
       selectedTimeBox,
       selectedExercise,
@@ -50,6 +54,9 @@ const HyroxWorkoutGenerator: React.FC = () => {
       setWorkout(data)
     } catch (err) {
       console.error('Error generating workout:', err)
+      setSubmitError(err instanceof Error ? err.message : 'Failed to generate workout')
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -73,7 +80,10 @@ const HyroxWorkoutGenerator: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted">
+              <label
+                htmlFor="hyrox-wg-exercise-select"
+                className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted"
+              >
                 Hyrox Exercise
               </label>
               <Select
@@ -84,7 +94,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
                   )
                 }
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger id="hyrox-wg-exercise-select" className="w-full">
                   <SelectValue placeholder="Select Hyrox Exercise" />
                 </SelectTrigger>
                 <SelectContent>
@@ -98,7 +108,10 @@ const HyroxWorkoutGenerator: React.FC = () => {
             </div>
 
             <div>
-              <label className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted">
+              <label
+                htmlFor="hyrox-wg-duration-select"
+                className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted"
+              >
                 Target Duration
               </label>
               <Select
@@ -109,7 +122,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
                   )
                 }
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger id="hyrox-wg-duration-select" className="w-full">
                   <SelectValue placeholder="Select Target Duration" />
                 </SelectTrigger>
                 <SelectContent>
@@ -125,11 +138,15 @@ const HyroxWorkoutGenerator: React.FC = () => {
 
           <div className="space-y-4 border-2 border-ink bg-surface-2 p-4 dark:border-bone">
             <div>
-              <label className="mb-2 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted">
+              <label
+                htmlFor="hyrox-wg-race-distance"
+                className="mb-2 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-widest text-fg-muted"
+              >
                 Race Distance %
                 <span className="font-mono text-lg text-fg">{percentageRaceDistance}</span>
               </label>
               <input
+                id="hyrox-wg-race-distance"
                 type="range"
                 min="10"
                 max="150"
@@ -137,24 +154,29 @@ const HyroxWorkoutGenerator: React.FC = () => {
                 value={percentageRaceDistance}
                 onChange={(e) => setPercentageRaceDistance(Number(e.target.value))}
                 className="slider-brutal w-full accent-lime"
-                aria-label="Race distance percentage"
               />
             </div>
 
             <div className="flex items-center justify-between border-t-2 border-ink pt-4 dark:border-bone">
-              <label className="font-mono text-xs font-semibold uppercase tracking-widest text-fg">
+              <label
+                htmlFor="hyrox-wg-include-running"
+                className="font-mono text-xs font-semibold uppercase tracking-widest text-fg"
+              >
                 Include Running
               </label>
               <Switch
+                id="hyrox-wg-include-running"
                 checked={includeRunning}
                 onCheckedChange={setIncludeRunning}
-                aria-label="Toggle running"
               />
             </div>
 
             <div className="flex items-center justify-between border-t-2 border-ink pt-4 dark:border-bone">
               <div className="flex flex-col">
-                <label className="font-mono text-xs font-semibold uppercase tracking-widest text-fg">
+                <label
+                  htmlFor="hyrox-wg-strict-transitions"
+                  className="font-mono text-xs font-semibold uppercase tracking-widest text-fg"
+                >
                   Strict Transitions
                 </label>
                 <span className="mt-1 text-xs text-fg-muted">
@@ -162,18 +184,26 @@ const HyroxWorkoutGenerator: React.FC = () => {
                 </span>
               </div>
               <Switch
+                id="hyrox-wg-strict-transitions"
                 checked={strictTransitions}
                 onCheckedChange={setStrictTransitions}
-                aria-label="Toggle strict transitions"
               />
             </div>
           </div>
 
+          {submitError && (
+            <div role="alert" className="text-sm text-red-600 dark:text-red-400">
+              {submitError}
+            </div>
+          )}
+
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 border-2 border-ink bg-ink px-4 py-4 font-display text-xl tracking-widest text-bone shadow-brutal transition hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-brutal-lg focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 active:translate-x-0 active:translate-y-0 active:shadow-brutal dark:border-bone dark:bg-lime dark:text-ink"
+            disabled={isLoading}
+            aria-busy={isLoading}
+            className="flex w-full items-center justify-center gap-2 border-2 border-ink bg-ink px-4 py-4 font-display text-xl tracking-widest text-bone shadow-brutal transition hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-brutal-lg focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 active:translate-x-0 active:translate-y-0 active:shadow-brutal disabled:cursor-not-allowed disabled:opacity-60 dark:border-bone dark:bg-lime dark:text-ink"
           >
-            GENERATE
+            {isLoading ? 'GENERATING…' : 'GENERATE'}
             <span aria-hidden="true" className="font-mono text-lime dark:text-ink">
               ↗
             </span>

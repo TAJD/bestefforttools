@@ -185,7 +185,9 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-fg">Target Duration</label>
+            <label htmlFor="generic-duration-select" className="block text-sm font-medium text-fg">
+              Target Duration
+            </label>
             <Select
               value={selectedTimeBox.value.toString()}
               onValueChange={(val) =>
@@ -194,7 +196,10 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
                 )
               }
             >
-              <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
+              <SelectTrigger
+                id="generic-duration-select"
+                className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2"
+              >
                 <SelectValue placeholder="Select Target Duration" />
               </SelectTrigger>
               <SelectContent className="rounded-none border border-ink bg-bone">
@@ -212,12 +217,20 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-fg">Number of Exercises</label>
+            <label
+              htmlFor="generic-exercise-count-select"
+              className="block text-sm font-medium text-fg"
+            >
+              Number of Exercises
+            </label>
             <Select
               value={exerciseCount.toString()}
               onValueChange={(val) => setExerciseCount(Number(val))}
             >
-              <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
+              <SelectTrigger
+                id="generic-exercise-count-select"
+                className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2"
+              >
                 <SelectValue placeholder="Select Exercise Count" />
               </SelectTrigger>
               <SelectContent className="rounded-none border border-ink bg-bone">
@@ -246,9 +259,9 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
           </div>
         </div>
 
-        <div className="space-y-4">
+        <fieldset className="space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <label className="text-sm font-medium text-fg">Available Equipment</label>
+            <legend className="text-sm font-medium text-fg">Available Equipment</legend>
             <div className="flex w-full gap-2 sm:w-auto">
               <Button
                 type="button"
@@ -294,7 +307,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
           <p className="text-xs text-fg-muted">
             Will use: {Math.min(exerciseCount, selectedExercises.length)} exercises
           </p>
-        </div>
+        </fieldset>
 
         {error && (
           <p className="text-sm text-red-600 dark:text-red-400" role="alert">

@@ -203,7 +203,12 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-fg">Select HYROX Exercise</label>
+            <label
+              htmlFor="transition-exercise-select"
+              className="block text-sm font-medium text-fg"
+            >
+              Select HYROX Exercise
+            </label>
             <Select
               value={selectedExercise.id.toString()}
               onValueChange={(val) =>
@@ -212,7 +217,10 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
                 )
               }
             >
-              <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
+              <SelectTrigger
+                id="transition-exercise-select"
+                className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2"
+              >
                 <SelectValue placeholder="Select HYROX Exercise" />
               </SelectTrigger>
               <SelectContent className="rounded-none border border-ink bg-bone">
@@ -226,7 +234,12 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-fg">Target Duration</label>
+            <label
+              htmlFor="transition-duration-select"
+              className="block text-sm font-medium text-fg"
+            >
+              Target Duration
+            </label>
             <Select
               value={selectedTimeBox.value.toString()}
               onValueChange={(val) =>
@@ -235,7 +248,10 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
                 )
               }
             >
-              <SelectTrigger className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2">
+              <SelectTrigger
+                id="transition-duration-select"
+                className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2"
+              >
                 <SelectValue placeholder="Select Target Duration" />
               </SelectTrigger>
               <SelectContent className="rounded-none border border-ink bg-bone">
@@ -255,10 +271,11 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
 
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-fg">
+            <label htmlFor="transition-race-distance" className="block text-sm font-medium text-fg">
               Race Distance Percentage ({percentageRaceDistance}%)
             </label>
             <input
+              id="transition-race-distance"
               type="range"
               min="10"
               max="150"
