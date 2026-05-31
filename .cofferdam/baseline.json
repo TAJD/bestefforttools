@@ -633,6 +633,11 @@
     },
     {
       "file": "components/InteractiveTutorial.tsx",
+      "check_id": "Consistency.UnusedSuppression",
+      "rule_signature": "31634be68cd425dc27c84acc3d8be135f1e1e9e07bd14141e3e134405738bc07"
+    },
+    {
+      "file": "components/InteractiveTutorial.tsx",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "34b0e5ad9b93412834f6a2990ccd673bb04e6dc6fd76a0f7fa537d0ca033a133"
     },
@@ -1450,16 +1455,6 @@
       "file": "tests/workoutHistory.test.ts",
       "check_id": "Readability.MaxFunctionLength",
       "rule_signature": "51e097c41b94ae7d2699d55dfd9fd51a7c094c847f3bf79f708e48f6dfbfd138"
-    },
-    {
-      "file": "tools/cofferdam-checks/api-error-helper",
-      "check_id": "Warning.PluginLoadFailed",
-      "rule_signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "file": "tools/cofferdam-checks/hyrox-rng",
-      "check_id": "Warning.PluginLoadFailed",
-      "rule_signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }
