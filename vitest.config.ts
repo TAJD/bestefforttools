@@ -11,7 +11,18 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./tests/setup.ts'],
     globals: true,
-    exclude: ['node_modules/**', '.next/**', '.claude/**', 'dist/**', 'e2e/**'],
+    exclude: [
+      'node_modules/**',
+      '**/node_modules/**',
+      '.next/**',
+      '.claude/**',
+      'dist/**',
+      'e2e/**',
+      // bd worktrees live inside the repo root; never scan their copies
+      'a11y-938/**',
+      'a11y-5et/**',
+      'a11y-p5j/**',
+    ],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'json-summary'],
