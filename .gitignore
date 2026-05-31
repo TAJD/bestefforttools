@@ -82,3 +82,8 @@ tools/cofferdam-checks/*/node_modules/
 .agents/
 .claude/skills/
 skills-lock.json
+
+# bd worktrees (transient)
+a11y-938/
+a11y-5et/
+a11y-p5j/

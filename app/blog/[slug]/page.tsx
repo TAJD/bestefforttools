@@ -9,6 +9,7 @@ import {
 } from '@/lib/structuredData'
 import { Calendar, Clock, User, ArrowLeft, Tag } from 'lucide-react'
 import config from '@/config'
+import { cn } from '@/lib/utils'
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -206,7 +207,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             app/blog/[slug]/opengraph-image.tsx and is the canonical asset. */}
 
         {/* Article Content */}
-        <div className="prose prose-lg mb-10 max-w-none dark:prose-invert prose-headings:font-display prose-headings:tracking-wide prose-a:text-brand prose-a:no-underline hover:prose-a:underline dark:prose-a:text-lime">
+        <div
+          className={cn(
+            'prose prose-lg mb-10 max-w-none dark:prose-invert',
+            'prose-headings:font-display prose-headings:tracking-wide',
+            'prose-a:text-brand prose-a:no-underline hover:prose-a:underline dark:prose-a:text-lime'
+          )}
+        >
           <PostContent />
         </div>
 
