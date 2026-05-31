@@ -633,11 +633,6 @@
     },
     {
       "file": "components/InteractiveTutorial.tsx",
-      "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "b9c5ed947487f163646566503c64c05480281004534e4809e288c1dd1c635c72"
-    },
-    {
-      "file": "components/InteractiveTutorial.tsx",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "34b0e5ad9b93412834f6a2990ccd673bb04e6dc6fd76a0f7fa537d0ca033a133"
     },
@@ -1465,41 +1460,6 @@
       "file": "tools/cofferdam-checks/hyrox-rng",
       "check_id": "Warning.PluginLoadFailed",
       "rule_signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "file": "components/CustomizeDrawer.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "334746a7dae811dd2200c9230287131611f2eeda00d94e2e6bb1b8c5fcb267b0"
-    },
-    {
-      "file": "components/Feedback.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "aac77df347205252b074d45aff7891debdba0ff1466cc0c351416d1662bb71ab"
-    },
-    {
-      "file": "components/FormFieldHelper.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "123d9739cb86db3321be3fc6acfa9122cf9fe7c5eaa9dfa2158ad02fb51506bb"
-    },
-    {
-      "file": "components/FormFieldHelper.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "4585c2f8d67f98696938e68175cb2198fd843180bfe7bbc375b7b9f4a7c87e0b"
-    },
-    {
-      "file": "components/HyroxGenericModal.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "e760d446f7e311fecff2159a68b22a7faad5ec1c9cd537436b0f47e94b71cf6c"
-    },
-    {
-      "file": "components/HyroxTransitionModal.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "63fdad1ab5bdbba4026c61ef99bf7e7b0e76c10a74c443626e9f0ea839eaee23"
-    },
-    {
-      "file": "components/HyroxWodModal.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "2fbd3e6461ae1956b5ce4657f33534ec45a8c9f8a66e611694405313f847daf4"
     }
   ]
 }
