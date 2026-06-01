@@ -12,6 +12,7 @@ export const getSEOTags = ({
   keywords,
   canonicalUrlRelative,
   extraTags,
+  robots,
 }: Metadata & {
   canonicalUrlRelative?: string
   extraTags?: Record<string, string>
@@ -58,5 +59,6 @@ export const getSEOTags = ({
 
     // If you want to add extra tags, you can pass them here
     ...extraTags,
+    ...(robots !== undefined ? { robots } : {}),
   }
 }

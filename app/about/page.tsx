@@ -179,12 +179,12 @@ export default function AboutPage() {
             idea, found a bug, or just want to say hi?
           </p>
           <div className="flex justify-center">
-            <Link
-              href="/feedback"
-              className="rounded-none bg-ink px-6 py-3 text-bone no-underline transition-colors hover:bg-ink/90"
+            <a
+              href="mailto:feedback@ironvolume.com"
+              className="rounded-none bg-ink px-6 py-3 text-bone no-underline transition-colors hover:bg-ink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              Send Feedback
-            </Link>
+              Email feedback
+            </a>
           </div>
         </section>
 
