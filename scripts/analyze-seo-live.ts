@@ -82,8 +82,8 @@ interface ExtractedMetadata {
 // Configuration
 // ============================================================================
 
-const DEFAULT_SITE = 'https://ironvolume.com'
-const USER_AGENT = 'Mozilla/5.0 (compatible; SEOAnalyzer/1.0; +https://ironvolume.com)'
+const DEFAULT_SITE = 'https://www.ironvolume.com'
+const USER_AGENT = 'Mozilla/5.0 (compatible; SEOAnalyzer/1.0; +https://www.ironvolume.com)'
 const REQUEST_TIMEOUT = 10000
 const CONCURRENT_REQUESTS = 3
 
@@ -995,7 +995,7 @@ ${colorize('Options:', 'cyan')}
 
 ${colorize('Examples:', 'cyan')}
   pnpm seo:live --blog-only
-  pnpm seo:live --url https://ironvolume.com/blog/work-capacity-training-complete-guide
+  pnpm seo:live --url https://www.ironvolume.com/blog/work-capacity-training-complete-guide
   pnpm seo:live https://example.com --json > report.json
 `)
 }
