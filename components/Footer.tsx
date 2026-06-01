@@ -33,7 +33,7 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
     {
       title: 'Company',
       links: [
-        { label: 'Feedback', href: '/feedback' },
+        { label: 'Email feedback', href: 'mailto:feedback@ironvolume.com' },
         {
           label: 'Verdient',
           href: 'https://verdient.co.uk/',
@@ -66,7 +66,16 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
               </h4>
               <ul className="space-y-2">
                 {section.links.map((link) =>
-                  link.external ? (
+                  link.href.startsWith('mailto:') ? (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        className="text-sm text-fg no-underline transition-colors hover:text-lime"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ) : link.external ? (
                     <li key={link.label}>
                       <a
                         href={link.href}

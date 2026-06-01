@@ -1,5 +1,5 @@
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { PageTitle } from '@/components/ui/page-title'
-import { Feedback } from '@/components/Feedback'
 import config from '@/config'
 import { getSEOTags } from '@/lib/seo'
 
@@ -14,11 +14,21 @@ export const metadata = getSEOTags({
 
 export default function Page() {
   return (
-    <>
-      <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
-        <PageTitle title="Feedback" />
-        <Feedback />
-      </div>
-    </>
+    <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
+      <Breadcrumbs items={[{ label: 'Feedback', href: '/feedback' }]} />
+      <PageTitle title="Feedback" />
+      <section className="rounded-none border border-ink bg-bone p-6 shadow-brutal dark:border-bone dark:bg-ink-2">
+        <p className="mb-6 text-lg text-fg">
+          Have an idea, found a bug, or want to share what you think? We&apos;d love to hear from
+          you.
+        </p>
+        <a
+          href="mailto:feedback@ironvolume.com"
+          className="inline-block rounded-none bg-ink px-6 py-3 text-bone no-underline transition-colors hover:bg-ink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          Email feedback
+        </a>
+      </section>
+    </div>
   )
 }
