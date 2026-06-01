@@ -24,8 +24,8 @@ Vercel CLI is installed globally and authenticated as `tajd`. Use for deploy dia
 
 ## Environment
 
-- `NOTION_API_KEY` - Notion integration token for feedback submissions (`app/api/feedback/route.ts`)
-- `DATABASE_ID` - Notion database id that receives feedback rows
+Feedback now uses a `mailto:feedback@ironvolume.com` link — no backend or API keys needed.
+
 - `INDEXNOW_KEY` _(optional)_ - Override the static IndexNow key. If unset, defaults to the hard-coded value in `lib/indexnow.ts`. The value MUST match the contents of `public/<key>.txt`.
 
 ## IndexNow
@@ -120,7 +120,7 @@ This is a Next.js 16 fitness app (React 19) called "Iron Volume" that generates 
 ### Additional Features
 
 - **Deck of Cards**: Alternative workout generator (`components/DeckOfCardsWorkoutGenerator.tsx`)
-- **Feedback System**: `/api/feedback/route.ts` writes to Notion (see Environment)
+- **Feedback System**: `/feedback` page — a static page with a `mailto:feedback@ironvolume.com` link. No API route or backend.
 - **Tutorial / Help**: `components/InteractiveTutorial.tsx`, `HelpTooltip.tsx`, `QuickStartGuide.tsx` — progress persisted in localStorage
 - **Blog**: MDX in `content/blog/*.mdx` — frontmatter parsed by gray-matter in `lib/blog.ts`; bodies compiled at build time by `@next/mdx` (configured in `next.config.ts`); rendered at `app/blog/[slug]/page.tsx` via `await import(\`@/content/blog/${slug}.mdx\`)`. Global MDX components (e.g. `YouTubeEmbed`) live in `mdx-components.tsx`at repo root. Frontmatter accepts an optional`faqs: [{question, answer}]` list which becomes FAQPage JSON-LD.
 - **Feeds**: `app/feed.xml/route.ts` (RSS) and `app/atom.xml/route.ts` (Atom). Autodiscovery `<link rel="alternate">` tags are emitted via `metadata.alternates.types` in `lib/seo.ts` — both routes appear in `<head>` on every page.
@@ -173,7 +173,7 @@ Plugin authoring conventions live in `tools/cofferdam-checks/<name>/` (see `hyro
 ## Gotchas
 
 - **ESLint 9 flat config**: lint script is `eslint .` (not `next lint`, which was removed in Next 16). Config lives in `eslint.config.mjs`.
-- **Notion feedback route** requires both `NOTION_API_KEY` and `DATABASE_ID` — it will 500 silently-ish without them.
+- **Feedback is now a mailto link.** `NOTION_API_KEY` and `DATABASE_ID` have been removed from the codebase; remove them from Vercel environment variables (preview + production) manually.
 - **Turbopack dev** is on by default (`next dev --turbopack`); some webpack-only plugins won't apply.
 - **MDX = `@next/mdx`, not `next-mdx-remote`.** `next-mdx-remote/rsc` v6 deadlocks with `ReadableStream is already closed` after 60s under Next 16 + React 19 dev (both Turbopack and webpack — prod SSG is unaffected). Don't reintroduce it. Adding a remark/rehype plugin = `pnpm add` it, then add a STRING-based ref like `['remark-gfm']` to `next.config.ts` — Turbopack rejects imported plugin function refs because loader options must be JSON-serializable.
 - **Husky pre-commit shebang.** `.husky/pre-commit` needs `#!/usr/bin/env sh` as its first line or git fails with `Exec format error` on Windows / git-bash.

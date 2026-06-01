@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
 import {
+  blogPostingStructuredData,
   breadcrumbStructuredData,
   faqStructuredData,
   howToStructuredData,
@@ -83,35 +84,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const relatedPosts = getRelatedPosts(slug)
 
   // Structured data for SEO
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
+  const structuredData = blogPostingStructuredData({
+    slug,
+    title: post.title,
     description: post.description,
-    image: post.image?.startsWith('http') ? post.image : `${config.appUrl}${post.image}`,
-    datePublished: post.date,
-    dateModified: post.date,
-    author: {
-      '@type': 'Organization',
-      name: post.author,
-      url: 'https://ironvolume.com',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Iron Volume',
-      url: 'https://ironvolume.com',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://ironvolume.com/logo.png',
-      },
-    },
-    keywords: post.tags.join(', '),
-    articleSection: post.category,
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `https://ironvolume.com/blog/${slug}`,
-    },
-  }
+    date: post.date,
+    author: post.author,
+    tags: post.tags,
+    category: post.category,
+    image: post.image ?? `/blog/${slug}/opengraph-image`,
+  })
 
   const breadcrumbData = breadcrumbStructuredData([
     { name: 'Home', url: config.appUrl },

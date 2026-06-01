@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: `${config.appUrl}/history`,
   },
   // Personal data — keep it out of search indexes.
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
 }
 
 export default function HistoryLayout({ children }: { children: React.ReactNode }) {

@@ -237,3 +237,42 @@ export const hyroxEventStructuredData = (event: {
     name: 'HYROX',
   },
 })
+
+export const blogPostingStructuredData = (post: {
+  slug: string
+  title: string
+  description: string
+  date: string
+  author: string
+  tags: string[]
+  category: string
+  image: string
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  image: post.image.startsWith('http') ? post.image : `${config.appUrl}${post.image}`,
+  datePublished: post.date,
+  dateModified: post.date,
+  author: {
+    '@type': 'Organization',
+    name: post.author,
+    url: config.appUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Iron Volume',
+    url: config.appUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${config.appUrl}/logo.png`,
+    },
+  },
+  keywords: post.tags.join(', '),
+  articleSection: post.category,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${config.appUrl}/blog/${post.slug}`,
+  },
+})
