@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import config from '@/config'
-import { getAllPostsMetadata } from '@/lib/blog'
+import { getAllPostsMetadata, getAllCategories, getAllTags } from '@/lib/blog'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
@@ -54,7 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]
 
-  // Add blog post pages
+  // Blog post pages
   const blogPosts = getAllPostsMetadata()
   const blogPages = blogPosts.map((post) => ({
     url: `${config.appUrl}/blog/${post.slug}`,
@@ -63,5 +63,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
-  return [...staticRoutes, ...blogPages]
+  // Blog category pages
+  const categories = getAllCategories()
+  const categoryPages = categories.map((category) => ({
+    url: `${config.appUrl}/blog/category/${encodeURIComponent(category.toLowerCase())}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.5,
+  }))
+
+  // Blog tag pages
+  const tags = getAllTags()
+  const tagPages = tags.map((tag) => ({
+    url: `${config.appUrl}/blog/tag/${encodeURIComponent(tag.toLowerCase())}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.4,
+  }))
+
+  // Excluded (noindex): /history, /goals, /profile, /settings/reset, /feedback (disallowed in robots.txt)
+  return [...staticRoutes, ...blogPages, ...categoryPages, ...tagPages]
 }

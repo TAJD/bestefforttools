@@ -10,6 +10,7 @@ export const metadata = getSEOTags({
     url: config.appUrl,
   },
   canonicalUrlRelative: '/feedback',
+  robots: { index: false, follow: true },
 })
 
 export default function Page() {
