@@ -17,6 +17,7 @@
     "typecheck": "tsc --noEmit",
     "seo": "npx tsx scripts/analyze-seo.ts",
     "seo:live": "npx tsx scripts/analyze-seo-live.ts",
+    "indexnow": "npx tsx scripts/submit-indexnow.ts",
     "cofferdam:plugins": "node scripts/build-cofferdam-plugins.mjs",
     "cofferdam": "cofferdam check --no-cache",
     "cofferdam:full": "cofferdam check --no-cache",

@@ -24,7 +24,19 @@ Vercel CLI is installed globally and authenticated as `tajd`. Use for deploy dia
 
 ## Environment
 
-No required env vars for core app features. Feedback now uses a `mailto:feedback@ironvolume.com` link — no backend or API keys needed.
+Feedback now uses a `mailto:feedback@ironvolume.com` link — no backend or API keys needed.
+
+- `INDEXNOW_KEY` _(optional)_ - Override the static IndexNow key. If unset, defaults to the hard-coded value in `lib/indexnow.ts`. The value MUST match the contents of `public/<key>.txt`.
+
+## IndexNow
+
+IndexNow pings Bing, Yandex, Seznam, Naver, and Yep when URLs change.
+
+- **Key file**: `public/b7e4f2a1c8d39052e6f1a0b3d7c49812.txt` — served at `https://www.ironvolume.com/b7e4f2a1c8d39052e6f1a0b3d7c49812.txt`
+- **Utility**: `lib/indexnow.ts` exports `submitUrls(urlList: string[])` — POSTs to `https://api.indexnow.org/indexnow`
+- **Submit script**: `pnpm indexnow` (runs `scripts/submit-indexnow.ts`) — derives URLs from `lib/blog.ts` + static routes and calls the utility
+
+**Post-deploy step** (owner action): after every production deploy run `pnpm indexnow` from a machine where the key file is already live at the URL above. IndexNow verifies ownership by fetching that file, so submitting before the deploy is live will result in a 403.
 
 ## SEO Analysis Tools
 
