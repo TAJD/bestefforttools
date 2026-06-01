@@ -2,7 +2,11 @@ import React from 'react'
 import CoreActivation from '@/components/CoreActivation'
 import { PageTitle } from '@/components/ui/page-title'
 import { seoConfigs } from '@/lib/seoConfigs'
-import { howToStructuredData, softwareApplicationStructuredData } from '@/lib/structuredData'
+import {
+  howToStructuredData,
+  softwareApplicationStructuredData,
+  faqStructuredData,
+} from '@/lib/structuredData'
 import config from '@/config'
 
 export const metadata = seoConfigs.coreActivation
@@ -48,6 +52,36 @@ const howToData = howToStructuredData({
   ],
 })
 
+const coreFaqs = [
+  {
+    question: 'What is a core activation exercise?',
+    answer:
+      "Core activation exercises prime the stabilising muscles of the trunk — not for maximum strength output, but to establish the bracing patterns you'll rely on during a main training session. The goal is to switch on the core before loading it, reducing the risk of compensatory movement and improving force transfer through the trunk.",
+  },
+  {
+    question: 'How long should a core activation routine take?',
+    answer:
+      "A good core activation session takes 5–8 minutes — enough time to work through three movements with controlled reps but not so long that you accumulate fatigue before training. Iron Volume's daily set is designed for exactly this window: three exercises from distinct modalities that can be completed back to back as a pre-session warm-up.",
+  },
+  {
+    question: 'Why does the tool show different exercises every day?',
+    answer:
+      'The tool rotates exercises daily by drawing from several movement modality categories — rotation, anti-rotation, flexion, anti-extension, lateral flexion, thoracic mobility, and bridge work — and picking one exercise from each. This prevents habituation: if you do the same three movements every day, your nervous system adapts and the activation effect diminishes. Rotating the selection keeps the stimulus fresh.',
+  },
+  {
+    question: 'Can I choose yoga poses instead of gym exercises?',
+    answer:
+      'Yes. The tool includes yoga-based alternatives for each movement modality. Toggle the yoga option to get poses like bird-dog, boat pose, or supine twist instead of loaded exercises — useful on rest days, when gym access is limited, or when you prefer a movement-quality focus.',
+  },
+  {
+    question: 'Is daily core activation safe to do every day?',
+    answer:
+      'Yes — core activation at this volume (3 exercises, bodyweight or lightly loaded, moderate reps) is low-intensity enough to be safe seven days a week. It is not core training, which requires more volume and intensity and should include rest days. Core activation is a primer, not a finisher, and the fatigue cost is minimal.',
+  },
+]
+
+const faqData = faqStructuredData(coreFaqs)
+
 export default function CoreActivationPage() {
   return (
     <>
@@ -59,21 +93,41 @@ export default function CoreActivationPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToData) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+      />
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
-        <PageTitle title="Core Activation" />
+        <PageTitle title="Daily Core Activation Generator" />
 
-        {/* Description */}
-        <div className="rounded-none border border-ink bg-bone p-4 dark:border-bone dark:bg-ink-2/50">
-          <p className="text-sm text-fg">
-            Activate your core with daily exercises targeting different movement patterns. Each day
-            presents 3 exercises from distinct modality categories, ensuring comprehensive core
-            engagement. Choose between exercises or yoga poses.
+        <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+          <p className="text-sm leading-relaxed text-fg">
+            Iron Volume&apos;s daily core activation generator gives you three targeted exercises
+            each session, drawn from distinct movement modalities — rotation, flexion, extension,
+            lateral flexion, and thoracic mobility — so you never double up on the same pattern two
+            days running. The tool rotates the selection daily, keeping the stimulus fresh and
+            preventing the habituation that makes long-standing core routines stop producing
+            results.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-fg">
+            Core activation is different from core training. The goal here is priming the nervous
+            system and establishing the bracing patterns you&apos;ll rely on during a main session,
+            not accumulating fatigue. That is why each set is brief and rep counts are moderate —
+            enough to wake up the stabilisers without loading the spine before it&apos;s ready.
+            Spend five minutes on the daily set before your warm-up and the lifts that follow will
+            feel more controlled.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-fg">
+            Athletes preparing for HYROX will find the core activation set especially useful: every
+            HYROX station demands trunk stiffness under load, and a daily rotation-and-anti-rotation
+            routine builds the midline endurance that protects you in the final run segments when
+            fatigue starts to compromise form. Choose between exercises or yoga poses depending on
+            how your body feels that morning.
           </p>
         </div>
 
         <CoreActivation />
 
-        {/* Additional info */}
         <div className="rounded-none bg-surface-2 p-6 dark:bg-ink-2">
           <h2 className="mb-3 text-lg font-semibold text-fg">About Core Modalities</h2>
           <div className="space-y-2 text-sm text-fg">
@@ -97,6 +151,24 @@ export default function CoreActivationPage() {
             </p>
           </div>
         </div>
+
+        <section aria-labelledby="core-faq-heading" className="space-y-3">
+          <h2 id="core-faq-heading" className="text-xl font-semibold text-fg dark:text-bone">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-2">
+            {coreFaqs.map((faq, i) => (
+              <details key={i} className="rounded-none border border-ink dark:border-bone">
+                <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
+                  {faq.question}
+                </summary>
+                <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
       </div>
     </>
   )

@@ -98,6 +98,29 @@ function PacingPageInner() {
     <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
       <PageTitle title="HYROX Race-Day Pacing Calculator" />
 
+      <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+        <p className="text-sm leading-relaxed text-fg">
+          Iron Volume&apos;s HYROX pacing calculator turns a goal finish time into a full 16-segment
+          race plan — eight runs and eight stations — with per-segment splits that sum exactly to
+          your target. Enter your goal time, select your division (Open, Pro, Doubles, or Adaptive),
+          and hit Calculate. You get a table of splits and kilometre paces for every run leg, plus
+          station time targets calibrated to historical results data for your division.
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-fg">
+          The Run / Station bias slider lets you redistribute time between run segments and work
+          stations without changing your total goal. Slide negative to allocate more time inside the
+          stations — useful if your running is strong but you fade on the ski erg or sled push.
+          Slide positive if you need a conservative station budget and plan to make up time on the 1
+          km runs. Either way, the splits always sum to your goal.
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-fg">
+          Share your pacing plan via the share link — it encodes your goal time, division, and bias
+          setting so training partners and coaches see the same numbers. Use it to build race-week
+          confidence, brief your support crew, or compare planned splits against your actual race
+          download.
+        </p>
+      </div>
+
       <p className="text-sm text-fg-muted">
         Enter your goal time and division to generate per-segment split targets for all 8 runs and 8
         stations. Splits sum exactly to your goal time.
@@ -301,6 +324,71 @@ function PacingPageInner() {
       <p className="mt-6 text-xs text-fg-muted">
         Pacing benchmarks based on aggregated HYROX results data — treat as targets, not guarantees.
       </p>
+
+      <section aria-labelledby="pacing-faq-heading" className="space-y-3">
+        <h2 id="pacing-faq-heading" className="text-xl font-semibold text-fg dark:text-bone">
+          Frequently Asked Questions
+        </h2>
+        <div className="space-y-2">
+          <details className="rounded-none border border-ink dark:border-bone">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
+              What is a HYROX pacing calculator?
+            </summary>
+            <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
+              A HYROX pacing calculator takes your goal finish time and breaks it down into
+              per-segment splits for each of the eight 1 km runs and eight work stations in a
+              standard HYROX race. Iron Volume&apos;s calculator uses division-specific benchmarks
+              from historical results data to distribute your total time in a way that matches how
+              fast athletes in your division typically move through each segment.
+            </div>
+          </details>
+          <details className="rounded-none border border-ink dark:border-bone">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
+              How are the splits calculated?
+            </summary>
+            <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
+              The calculator uses aggregated HYROX results data to model how much time athletes in
+              your division spend on each station and run leg at a given total time. It then scales
+              these ratios to your goal. The splits always sum exactly to your goal time — there is
+              no rounding error or buffer built in.
+            </div>
+          </details>
+          <details className="rounded-none border border-ink dark:border-bone">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
+              What does the Run / Station bias slider do?
+            </summary>
+            <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
+              The bias slider redistributes time between running segments and work stations without
+              changing your total goal time. A negative bias allocates more time to stations and
+              tighter splits to the runs — useful if your running is strong but you fade on the ski
+              erg or sled push. A positive bias gives conservative station targets if you plan to
+              make up time on the run legs.
+            </div>
+          </details>
+          <details className="rounded-none border border-ink dark:border-bone">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
+              How reliable are Doubles and Adaptive splits?
+            </summary>
+            <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
+              Splits for Doubles and Adaptive divisions are marked provisional because the available
+              results dataset is smaller than for Open and Pro. They are useful as a rough guide for
+              pacing, but treat them with more caution than Open/Pro splits, which are based on a
+              larger sample of published race data.
+            </div>
+          </details>
+          <details className="rounded-none border border-ink dark:border-bone">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
+              Can I use the calculator during race week?
+            </summary>
+            <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
+              Absolutely. Print or screenshot the split table and carry it to the event for mid-race
+              reference or to brief your support team. The share link encodes your goal time,
+              division, and bias setting, so your coach or partner can pull up the exact same plan
+              on their phone at the venue.
+            </div>
+          </details>
+        </div>
+      </section>
     </div>
   )
 }

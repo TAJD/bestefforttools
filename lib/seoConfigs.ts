@@ -17,29 +17,31 @@ export const seoConfigs = {
   }),
 
   workouts: getSEOTags({
-    title: 'Workout Generator | Create Custom Fitness Routines Free',
+    title: 'Free WOD Generator | CrossFit & Endurance Workout Builder | Iron Volume',
     description:
-      'Generate personalized workouts with our free fitness tool. Choose focus, equipment, and duration. Perfect for WODs, warm-ups, strength training, and finishers.',
+      "Generate free CrossFit WODs, endurance workouts, and warm-up routines in seconds. Choose focus, equipment, and time cap. Iron Volume's free wod generator supports couplets, triplets, EMOMs, 21-15-9, and more.",
     keywords: [
+      'free wod generator',
+      'crossfit wod generator',
+      'endurance wod generator',
+      'crossfit warm up generator',
       'workout generator',
-      'WOD generator',
       'random WOD creator',
-      'free workout generator online',
-      'CrossFit workout generator',
+      'Iron Volume workout generator',
     ],
     canonicalUrlRelative: '/workout-generator',
   }),
 
   hyroxworkouts: getSEOTags({
-    title: 'HYROX Workout Generator | Competition Training Plans Free',
+    title: 'HYROX Workout Generator | Free Race-Prep WOD Tool | Iron Volume',
     description:
-      'Specialized HYROX training workouts. Generate transition exercises, race prep routines, and competition-specific training. Free HYROX workout planner with expert programming.',
+      "Build free HYROX WODs for race prep, transition drills, and station conditioning. Iron Volume's HYROX workout generator supports transition, generic, and WOD modes — scaled to any race-distance percentage.",
     keywords: [
       'HYROX workout generator',
-      'HYROX training',
+      'hyrox wod generator',
       'HYROX race prep',
       'HYROX transition training',
-      'functional fitness competition',
+      'Iron Volume HYROX',
     ],
     canonicalUrlRelative: '/hyrox-workout-generator',
   }),
@@ -74,30 +76,31 @@ export const seoConfigs = {
   }),
 
   coreActivation: getSEOTags({
-    title: 'Core Activation Exercises | Daily Core Warmup Generator',
+    title: 'Daily Core Activation Generator | Core Warmup Exercises | Iron Volume',
     description:
-      'Daily core activation exercises targeting rotation, anti-rotation, flexion, extension, and lateral movements. Choose between exercises or yoga poses for complete core engagement.',
+      'Daily core activation exercises from distinct movement modalities — rotation, anti-rotation, flexion, extension, and lateral movements. Iron Volume rotates the set each day to prevent habituation.',
     keywords: [
       'core activation exercises',
-      'core warmup routine',
+      'daily core warmup generator',
       'core exercises generator',
       'anti-rotation core exercises',
       'core activation before workout',
+      'Iron Volume core activation',
     ],
     canonicalUrlRelative: '/core-activation',
   }),
 
   hyroxPacing: getSEOTags({
-    title: 'HYROX Pacing Calculator | Race Day Split Targets',
+    title: 'HYROX Pacing Calculator | Free Race-Day Split Targets | Iron Volume',
     description:
-      'Calculate your HYROX race-day split targets for every run and station. Enter your goal time, choose your division, and get per-segment pacing benchmarks that sum exactly to your goal.',
+      'Calculate your HYROX race-day split targets for every run and station. Enter your goal time, choose your division, and get 16 per-segment splits that sum exactly to your goal. Free on Iron Volume.',
     keywords: [
       'HYROX pacing calculator',
       'HYROX race splits',
       'HYROX race day pacing',
       'HYROX split calculator',
       'HYROX goal time calculator',
-      'HYROX station splits',
+      'Iron Volume HYROX pacing',
     ],
     canonicalUrlRelative: '/hyrox-pacing-calculator',
   }),

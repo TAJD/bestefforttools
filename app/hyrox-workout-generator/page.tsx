@@ -41,6 +41,32 @@ function HyroxWorkoutPageInner() {
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
         <PageTitle title="HYROX Workout Generator" />
 
+        <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+          <p className="text-sm leading-relaxed text-fg">
+            Iron Volume&apos;s HYROX workout generator builds race-specific training sessions for
+            every stage of your prep. Whether you&apos;re drilling the exact transition sequence of
+            a real race, mixing stations for general conditioning, or running a format-based WOD,
+            the generator gives you a structured session in seconds — no spreadsheet, no programming
+            experience needed.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-fg">
+            Three modes cover the full prep spectrum. <strong>Transition Workouts</strong> simulate
+            the race order: choose a focal station and the generator builds a sequence with the
+            adjacent stations and a running interval that mirrors what happens on race day.{' '}
+            <strong>Generic Workouts</strong> let you select any combination of HYROX stations
+            scaled to the equipment you have — useful on weeks when you want station fitness without
+            the cognitive load of simulating a race. <strong>WOD Mode</strong> pairs two to four
+            stations with a classic training format — AMRAP, EMOM, 21-15-9, or intervals — for
+            discipline-specific conditioning.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-fg">
+            The race-distance percentage slider scales all volumes to 25%, 50%, 75%, or 100% of race
+            distance, making it straightforward to periodize intensity across a training cycle
+            without manually adjusting every rep count. Whether you&apos;re eight weeks out building
+            base or in peak week, Iron Volume&apos;s HYROX WOD generator has a session ready.
+          </p>
+        </div>
+
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <Card className="border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
             <CardHeader>
@@ -133,6 +159,74 @@ function HyroxWorkoutPageInner() {
             for discipline practice.
           </p>
         </div>
+
+        <section aria-labelledby="hyrox-faq-heading" className="space-y-3">
+          <h2 id="hyrox-faq-heading" className="text-xl font-semibold text-fg dark:text-bone">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-2">
+            <details className="rounded-none border border-ink dark:border-bone">
+              <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
+                What is a HYROX WOD?
+              </summary>
+              <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
+                A HYROX WOD (workout of the day) is a training session built around the eight
+                official HYROX stations — ski erg, sled push, sled pull, burpee broad jumps, rowing,
+                farmers carry, sandbag lunges, and wall balls — combined with running. Unlike
+                generic conditioning workouts, a HYROX WOD is designed to mimic or reinforce the
+                demands of race day: repeated transitions between high-intensity running and heavy
+                functional work.
+              </div>
+            </details>
+            <details className="rounded-none border border-ink dark:border-bone">
+              <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
+                What is the difference between Transition and Generic mode?
+              </summary>
+              <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
+                Transition mode builds a mini race simulation: pick one focal station and the
+                generator constructs a sequence with the adjacent stations from the race order plus
+                a running interval, replicating how those movements feel in sequence on race day.
+                Generic mode lets you mix any stations with the equipment you have, which is better
+                for variety training and station conditioning without the cognitive overhead of race
+                simulation.
+              </div>
+            </details>
+            <details className="rounded-none border border-ink dark:border-bone">
+              <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
+                How does the race-distance percentage slider work?
+              </summary>
+              <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
+                The slider scales all rep counts and run distances to a fraction of official race
+                volumes — 25%, 50%, 75%, or 100%. Use 25–50% for mid-week accessory sessions and
+                early-cycle training; 75–100% for specific prep weeks or peak testing. This makes
+                periodizing across a full HYROX training cycle straightforward without manually
+                recalculating every station&apos;s volume.
+              </div>
+            </details>
+            <details className="rounded-none border border-ink dark:border-bone">
+              <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
+                What equipment do I need for HYROX training?
+              </summary>
+              <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
+                In Generic mode, tick the equipment boxes to match what your gym has; the generator
+                only selects stations whose required equipment you can actually hit. If your gym
+                lacks a sled, untick it and the generator works around it. Transition mode requires
+                whatever equipment the stations in your chosen transition sequence use.
+              </div>
+            </details>
+            <details className="rounded-none border border-ink dark:border-bone">
+              <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
+                Can I share a HYROX workout with my training partner?
+              </summary>
+              <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
+                Yes. Every generated workout can be shared as a link that encodes your settings —
+                station selection, percentage, equipment, and random seed — so your training partner
+                opens the same workout in their browser. Useful for remote training partners or for
+                logging a specific session to repeat in future weeks.
+              </div>
+            </details>
+          </div>
+        </section>
       </div>
 
       <HyroxTransitionModal
