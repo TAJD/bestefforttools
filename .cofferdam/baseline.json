@@ -89,7 +89,7 @@
     {
       "file": "app/blog/[slug]/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "2ad087230a77eba15c28725c051d394a8ae7aa91b6b72da48f97e3a12b95474e"
+      "rule_signature": "d76b70d743d75eb08ff62e010c2867534a60996878cbfa331eeff692ae914e15"
     },
     {
       "file": "app/blog/[slug]/page.tsx",
@@ -129,7 +129,7 @@
     {
       "file": "app/blog/[slug]/page.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "402e0d5b53af372d074171701bf7ea03c911eafed630f3e3b0344c10a198c90e"
+      "rule_signature": "5cc26017758ad67483deaeef6ef0b5f34a8aafce0f20af7e510f94833e8565b1"
     },
     {
       "file": "app/blog/[slug]/page.tsx",
