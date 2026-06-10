@@ -62,24 +62,139 @@
       "rule_signature": "b5e35099ba9b2a62018013342ababe0f20d85a8da35a23117a2ef875fdf8cf8e"
     },
     {
-      "file": "app/atom.xml/route.ts",
-      "check_id": "Design.DuplicateExportName",
-      "rule_signature": "14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8"
+      "file": "app/athx-benchmark-calculator/components/EnduranceInputs.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "b380037423ecb8407e6d9c5854c89de138f104ab7113c2953c3ad9b7a633b9a3"
     },
     {
-      "file": "app/blog/[slug]/opengraph-image.tsx",
+      "file": "app/athx-benchmark-calculator/components/MetconInputs.tsx",
+      "check_id": "Readability.MaxFunctionLength",
+      "rule_signature": "8bf70b9f216af6cb9bd221d074bbd3c1cffe94b4094d9c14b31e71e3d85dbf32"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/components/MetconInputs.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "845c9629508f2294ed4fbcc1eb37259b27daefdcfebe18d201102090837e8482"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/components/ResultPanel.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "7eb9a68e800865e636976a6d61a5d8e50bcde40bd456dac626e1d36ef5c797fa"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/components/ResultPanel.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "7eb9a68e800865e636976a6d61a5d8e50bcde40bd456dac626e1d36ef5c797fa"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/components/ShareBar.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "eca6b7d1f9872e892fe9ed465cd901156263ec3256d90de3251c598e77e4513f"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/components/StrengthInputs.tsx",
+      "check_id": "Readability.MaxFunctionLength",
+      "rule_signature": "13d6086c690094e03c4b1dbc254d66c6196d8241bf432e799a61646fcc3f17d6"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/components/StrengthInputs.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "000c3c44178ef170033f300ade65e0a138adaf06c6f2d67b0808460dbbdfa1a5"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/components/StrengthInputs.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "000c3c44178ef170033f300ade65e0a138adaf06c6f2d67b0808460dbbdfa1a5"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/components/StrengthInputs.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "a31b2d1cedeb1a83c4ebe437e877d309b54b3cfb86fce5842d223abba70dee96"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/layout.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "0d923e455e1719bc3719378e5624e39f93e725ab350cfe3556a1dc44761f53ea"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/layout.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "4eb38d61f0bf270f8e1b3aafcfd799372dd1ace7106e78a1acf05f62dc686c59"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/layout.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "71b28206c97440cdc72f5f462f78b4172c905a01905060fa4df4b2f45e1f0074"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/layout.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "8ec1339f6a65c397c002cf3013f850cfc013a05b30684de04e22df3fe4243504"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/layout.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "d045a94196c60a5a1cbcb29924313cb3b9278b518b7555c1f70684deebb8c9f4"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/layout.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "f13ce6e4914ace160b4ef62342906f7257ba3a5b1942871dc976cbd110938d41"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/opengraph-image.tsx",
       "check_id": "Design.DuplicateExportName",
       "rule_signature": "4d48fba6cf5f7d6abfb35e695f453297870a7a56568ceae968f06d04701b0047"
     },
     {
-      "file": "app/blog/[slug]/opengraph-image.tsx",
+      "file": "app/athx-benchmark-calculator/opengraph-image.tsx",
       "check_id": "Design.DuplicateExportName",
       "rule_signature": "72f3b77b358a9d525fc4209e44eb48913eb6674ef14c447c03d84df515dc8dcc"
     },
     {
-      "file": "app/blog/[slug]/opengraph-image.tsx",
+      "file": "app/athx-benchmark-calculator/opengraph-image.tsx",
       "check_id": "Design.DuplicateExportName",
       "rule_signature": "ccdcbe846f3da4eb044fbdf64bf6b57902388ab72fb0c852ba72280f8d478b40"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/page.tsx",
+      "check_id": "Readability.MaxFunctionLength",
+      "rule_signature": "54cf373ae72910a0fb17dbc9797301760e6223c3208aa079045170682d10183a"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/page.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "15487322252d4f92566b7971604115df5964628b79a54f36d64f7ade8d003f3a"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/page.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "326d7b22934c80ab99408164c359ebd74f9a1e7902a6c6642201642229e20261"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/page.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "b33fc3a074b0807bd3468cb2a49ba55fe8c44ce92c583b89b5c90f7ca19e5447"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/page.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "f1034686a968cb9db7f021138f1abb4c85ad1ec552395757f7c974aea4028ad6"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/page.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "f6884e84f41fb6c601d2185c70a6f477195b0cc8bb3b0f6bf6f8b3dedf55cf80"
+    },
+    {
+      "file": "app/athx-benchmark-calculator/page.tsx",
+      "check_id": "Refactor.CyclomaticComplexity",
+      "rule_signature": "b428c767cf3f447c2e5b534c639da91a2356ffd61635ed0cba8adc51f99d60e7"
+    },
+    {
+      "file": "app/atom.xml/route.ts",
+      "check_id": "Design.DuplicateExportName",
+      "rule_signature": "14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8"
     },
     {
       "file": "app/blog/[slug]/page.tsx",
@@ -1192,6 +1307,11 @@
       "rule_signature": "ba3d4c99596cd0c43ce84dc86e9aedc27cf310cac19befd2c6d6545890a3f3de"
     },
     {
+      "file": "config/navigation.ts",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "bb2f4db23eba02071cbedfd4f806651f833778ad5a823388045551c58ffdccca"
+    },
+    {
       "file": "hooks/use-toast.ts",
       "check_id": "Design.OrphanExport",
       "rule_signature": "a60ec1cf58f49cd2fab6d9e760ff1365f6a25dca50c09e9cfc553ce737a2af60"
@@ -1205,6 +1325,41 @@
       "file": "lib/apiResponses.ts",
       "check_id": "Design.OrphanExport",
       "rule_signature": "e84a032f1bd1d45d531dfc1a7f71e225824c64ae2be912907fbbc3c5dff94341"
+    },
+    {
+      "file": "lib/athx/format-2026.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "2d73fe9d739b6df27a875044b2359119323a045353c9af47bc7beeabe65f6482"
+    },
+    {
+      "file": "lib/athx/format-2026.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "563c7ab915bc230d6a38daeb3512cb7609e0338f01b878dc5bc3f90754330ad6"
+    },
+    {
+      "file": "lib/athx/format-2026.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "84a23d27c14adc36ea8b71548e925004f284e06230d66ecdb91781cbfde5312a"
+    },
+    {
+      "file": "lib/athx/format-2026.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "d4326461f3d7668d174cefa4565344b108c446f67b489b0d05f991a3868c391b"
+    },
+    {
+      "file": "lib/athx/urlState.ts",
+      "check_id": "Design.OrphanExport",
+      "rule_signature": "352a5bc03f8e969cc11296b86d43a37ccc4f4c219a7e52e226bb826eeceaab92"
+    },
+    {
+      "file": "lib/athx/urlState.ts",
+      "check_id": "Refactor.CognitiveComplexity",
+      "rule_signature": "1540442751a140b6428667c9c53873ae61a24e0637cfb330372e2a24c81b3896"
+    },
+    {
+      "file": "lib/athx/urlState.ts",
+      "check_id": "Refactor.CyclomaticComplexity",
+      "rule_signature": "1540442751a140b6428667c9c53873ae61a24e0637cfb330372e2a24c81b3896"
     },
     {
       "file": "lib/blog.ts",
@@ -1365,6 +1520,11 @@
       "file": "lib/seoConfigs.ts",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "0292cb511d1b1490fe58823a4fa66d8f4fa9374e744f274417ae24032b26aea9"
+    },
+    {
+      "file": "lib/seoConfigs.ts",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "26339cc52fd69b7b3112f396032668bbb5ed0e9cca37b475e3889e772a92b06b"
     },
     {
       "file": "lib/seoConfigs.ts",

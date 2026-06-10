@@ -25,6 +25,12 @@ export const navigationItems: NavigationItem[] = [
       'Calculate per-segment split targets for your HYROX race. Enter your goal time, pick a division, and get a full 16-segment pacing plan with pace targets that sum exactly to your goal.',
   },
   {
+    href: '/athx-benchmark-calculator',
+    label: 'ATHX Benchmark Calculator',
+    description:
+      'Estimate your ATHX zone scores: strength total (strict press, back squat, deadlift), endurance distance (alternating run/row), and MetCon X time. Shareable result with per-lift breakdown.',
+  },
+  {
     href: '/deckofcards',
     label: 'Deck of Cards Workout Generator',
     description:

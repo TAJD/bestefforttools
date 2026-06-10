@@ -104,6 +104,21 @@ export const seoConfigs = {
     ],
     canonicalUrlRelative: '/hyrox-pacing-calculator',
   }),
+
+  athxBenchmark: getSEOTags({
+    title: 'ATHX Benchmark Calculator | Free Zone Score Estimator | Iron Volume',
+    description:
+      'Estimate your ATHX zone scores: strength total (strict press, squat, deadlift), endurance distance (run/row), and MetCon X time. Enter your numbers, get a shareable result. Free on Iron Volume.',
+    keywords: [
+      'ATHX benchmark calculator',
+      'ATHX score calculator',
+      'ATHX strength total',
+      'ATHX endurance distance',
+      'ATHX MetCon X time',
+      'Iron Volume ATHX',
+    ],
+    canonicalUrlRelative: '/athx-benchmark-calculator',
+  }),
 }
 
 // Dynamic SEO configs for future content pages
