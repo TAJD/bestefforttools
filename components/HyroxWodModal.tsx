@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import { HYROX_EXERCISES } from '@/lib/hyroxExerciseData'
 import { HYROX_WOD_DEFAULTS } from '@/lib/hyroxWodGenerator'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
@@ -16,6 +16,10 @@ import {
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
+import {
+  useAutogenerateFromSeed,
+  useHyroxSeedState,
+} from '@/components/hyrox/useHyroxSeedAutogenerate'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 
 interface HyroxWodModalProps {
@@ -115,9 +119,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   // Seed of the currently-displayed workout — drives the share link's `ws` key
   // so a recipient regenerates exactly the same workout. Set from the API
   // response after each generate; hydrated from initialSeed on first mount.
-  const [seed, setSeed] = useState<string | null>(null)
-  const [pendingSeed, setPendingSeed] = useState<string | null>(initialSeed ?? null)
-  const autogenerateFiredRef = useRef(false)
+  const { seed, setSeed, pendingSeed, setPendingSeed } = useHyroxSeedState(initialSeed)
 
   const limits = STATION_LIMITS[format]
 
@@ -209,14 +211,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   const share = useWorkoutShare(buildShareSpec)
 
   // Auto-fire when arriving from a seed share link so the recipient sees
-  // the exact workout immediately. Modal opens via parent prop; we fire
-  // once after mount when isOpen + initialSeed are present.
-  useEffect(() => {
-    if (!isOpen || !initialSeed || autogenerateFiredRef.current) return
-    autogenerateFiredRef.current = true
-    void handleSubmit()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, initialSeed])
+  // the exact workout immediately.
+  useAutogenerateFromSeed(isOpen, initialSeed, () => void handleSubmit())
 
   const handleReset = () => {
     setWorkout(null)
@@ -375,8 +371,9 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button
             type="submit"
+            variant="solid"
             disabled={isLoading}
-            className="h-12 flex-1 rounded-none bg-ink px-4 py-2 text-bone hover:bg-ink/90"
+            className="h-12 flex-1 px-4 py-2"
           >
             {isLoading ? 'Generating...' : 'Generate WOD'}
           </Button>

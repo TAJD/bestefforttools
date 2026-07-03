@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Bookmark, Trash2 } from 'lucide-react'
 
 import { HYROX_EXERCISES, TIME_BOXES } from '@/lib/hyroxExerciseData'
@@ -24,6 +24,10 @@ import {
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
+import {
+  useAutogenerateFromSeed,
+  useHyroxSeedState,
+} from '@/components/hyrox/useHyroxSeedAutogenerate'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 
 interface HyroxTransitionModalProps {
@@ -61,9 +65,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [templates, setTemplates] = useState<HyroxTransitionTemplate[]>([])
   const [templateName, setTemplateName] = useState<string>('')
-  const [seed, setSeed] = useState<string | null>(null)
-  const [pendingSeed, setPendingSeed] = useState<string | null>(initialSeed ?? null)
-  const autogenerateFiredRef = useRef(false)
+  const { seed, setSeed, pendingSeed, setPendingSeed } = useHyroxSeedState(initialSeed)
 
   useEffect(() => {
     if (!isOpen) return
@@ -185,13 +187,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
 
   const share = useWorkoutShare(buildShareSpec)
 
-  // Auto-generate when arriving from a seed share link.
-  useEffect(() => {
-    if (!isOpen || !initialSeed || autogenerateFiredRef.current) return
-    autogenerateFiredRef.current = true
-    void handleSubmit()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, initialSeed])
+  useAutogenerateFromSeed(isOpen, initialSeed, () => void handleSubmit())
 
   return (
     <HyroxModalShell
@@ -367,8 +363,9 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button
             type="submit"
+            variant="solid"
             disabled={isLoading}
-            className="focus:ring-paynes h-12 flex-1 rounded-none bg-ink px-4 py-2 text-bone hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-offset-2"
+            className="h-12 flex-1 px-4 py-2"
           >
             {isLoading ? 'Generating...' : 'Generate Transition Workout'}
           </Button>
