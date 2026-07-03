@@ -39,7 +39,7 @@
     {
       "file": "app/api/hyroxgeneric/route.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "31d161218f7b619449408b08c4d82280398067f423e5bd87539cc00aa528df24"
+      "rule_signature": "e34d3925ea64d9bd1486b505e7c9817ffd8f9a3d0489d0c20bf3e7e42fc6a770"
     },
     {
       "file": "app/api/hyroxgeneric/route.test.ts",
@@ -534,7 +534,7 @@
     {
       "file": "app/hyrox-workout-generator/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "73de4bd1f9e3f905d9f1998c4187144c85a330c80dca00c9a838e89775e6b6a0"
+      "rule_signature": "ea0c3b881027ea0664d400fe54e09820cb30352057d1680b3bc93948544edb5a"
     },
     {
       "file": "app/profile/page.tsx",
@@ -779,7 +779,7 @@
     {
       "file": "components/HomePageContent.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "73c85808fabb3b21a2ce045a44525473235dfe387fa10313713ac698862aa8f6"
+      "rule_signature": "a7be7c6dd8db4ee350bd206bdcf4c51dd0849b29e6457bdfa90ad83c57ce33e8"
     },
     {
       "file": "components/HomePageContent.tsx",
@@ -819,7 +819,7 @@
     {
       "file": "components/HyroxGenericModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "5ae75fa4b83c5799009cbb8a5614b9874753a722802b84695fdc034f14375104"
+      "rule_signature": "94652be8d8b0f31b0b67f7421057cab8814e2136fd34e0317949a55f950697e9"
     },
     {
       "file": "components/HyroxGenericModal.tsx",
@@ -829,12 +829,12 @@
     {
       "file": "components/HyroxTransitionModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "f5b60eff8c0ee0029cd54220d0a4e2709ae2faac11deec8c5bb7dfd23b22d5c8"
+      "rule_signature": "e969e48a9a72b5f2d5340626353d21a47299a00589327b624a1326fd51df078b"
     },
     {
       "file": "components/HyroxWodModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "4c851d4e1ba53d9679152750b27133507d01708f735b17cc09e760b0e402f93a"
+      "rule_signature": "f07184df8ad8d7aeb2f9d76ff2811ecb66dfa2443fb645c74cd311305ad9e013"
     },
     {
       "file": "components/HyroxWorkoutGenerator.tsx",
