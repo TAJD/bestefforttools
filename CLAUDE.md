@@ -17,6 +17,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Vercel CLI is installed globally and authenticated as `tajd`. Use for deploy diagnostics — **not** `vercel deploy` without confirmation.
 
+**Auto-deploy**: pushing to `main` triggers a production deployment via the Vercel Git integration — a manual `vercel --prod` after pushing is redundant. After the auto-deploy is live, run `pnpm indexnow` (see below).
+
 - `vercel ls` — list recent deployments (newest first; status column shows Ready / Building / Error).
 - `vercel inspect <url>` — deployment metadata, aliases, build output summary, final status.
 - `vercel inspect <url> --logs` — full build log (use this to diagnose Error deploys).
