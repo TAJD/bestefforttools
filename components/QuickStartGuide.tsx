@@ -1,11 +1,18 @@
 'use client'
 
 import React, { useState } from 'react'
-import { ChevronDown, Play, Target, Timer, Dumbbell } from 'lucide-react'
+import { ChevronDown, Play, Target, Timer, Dumbbell, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import { AnimateHeight, motion } from '@/components/animations'
 
-const quickStartSteps = [
+export interface QuickStartStep {
+  icon: LucideIcon
+  title: string
+  description: string
+  example?: string
+}
+
+const quickStartSteps: QuickStartStep[] = [
   {
     icon: Target,
     title: 'Choose Focus',
@@ -32,23 +39,64 @@ const quickStartSteps = [
   },
 ]
 
-export const QuickStartGuide: React.FC = () => {
-  const [isExpanded, setIsExpanded] = useState(false)
+// Only 2 and 3-column layouts are used; Tailwind needs static class names.
+const gridColsClass: Record<number, string> = {
+  2: 'sm:grid-cols-2',
+  3: 'sm:grid-cols-3',
+}
+
+export interface QuickStartGuideProps {
+  eyebrow?: string
+  title?: string
+  subtitle?: string
+  steps?: QuickStartStep[]
+  ctaHref?: string
+  ctaLabel?: string
+  showCta?: boolean
+  headingLevel?: 'h2' | 'h3'
+  /** When set, expand/collapse state persists in localStorage under this key. */
+  storageKey?: string
+}
+
+export const QuickStartGuide: React.FC<QuickStartGuideProps> = ({
+  eyebrow = '/ Getting Started',
+  title = 'Quick Start Guide',
+  subtitle = 'Four steps from zero to workout.',
+  steps = quickStartSteps,
+  ctaHref = '/workout-generator',
+  ctaLabel = 'START NOW',
+  showCta = true,
+  headingLevel = 'h3',
+  storageKey,
+}) => {
+  const [isExpanded, setIsExpanded] = useState(() => {
+    if (!storageKey || typeof window === 'undefined') return false
+    return window.localStorage.getItem(storageKey) === '1'
+  })
+
+  const toggleExpanded = () => {
+    const next = !isExpanded
+    setIsExpanded(next)
+    if (storageKey) window.localStorage.setItem(storageKey, next ? '1' : '0')
+  }
+
+  const columns = steps.length === 4 ? 2 : Math.min(steps.length, 3)
+  const Heading = headingLevel
 
   return (
     <div className="border-2 border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
       <button
         type="button"
-        onClick={() => setIsExpanded(!isExpanded)}
+        onClick={toggleExpanded}
         aria-expanded={isExpanded}
         className="flex w-full items-center justify-between p-6 text-left hover:bg-ink/5 dark:hover:bg-bone/5"
       >
         <div>
           <div className="mb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-brand">
-            / Getting Started
+            {eyebrow}
           </div>
-          <h3 className="font-display text-2xl tracking-wide text-fg">Quick Start Guide</h3>
-          <p className="mt-1 text-sm text-fg-muted">Four steps from zero to workout.</p>
+          <Heading className="font-display text-2xl tracking-wide text-fg">{title}</Heading>
+          <p className="mt-1 text-sm text-fg-muted">{subtitle}</p>
         </div>
         <motion.div animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: 0.2 }}>
           <ChevronDown className="h-6 w-6 text-fg" aria-hidden="true" />
@@ -56,37 +104,50 @@ export const QuickStartGuide: React.FC = () => {
       </button>
       <AnimateHeight isOpen={isExpanded}>
         <div className="border-t-2 border-ink p-6 dark:border-bone">
-          <div className="grid gap-0 border-2 border-ink dark:border-bone sm:grid-cols-2">
-            {quickStartSteps.map((step, index) => (
-              <div
-                key={index}
-                className={`flex items-start gap-4 bg-bone p-4 dark:bg-ink ${
-                  index < 2 ? 'sm:border-b-2 sm:border-ink sm:dark:border-bone' : ''
-                } ${index % 2 === 0 ? 'sm:border-r-2 sm:border-ink sm:dark:border-bone' : ''}`}
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-lime text-ink dark:border-bone">
-                  <step.icon className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
-                </div>
-                <div className="flex-1">
-                  <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
-                    Step {index + 1}
+          <div
+            className={`grid gap-0 border-2 border-ink dark:border-bone ${gridColsClass[columns]}`}
+          >
+            {steps.map((step, index) => {
+              const rows = Math.ceil(steps.length / columns)
+              const isLastRow = index >= (rows - 1) * columns
+              const isLastCol = (index + 1) % columns === 0
+              return (
+                <div
+                  key={index}
+                  className={`flex items-start gap-4 bg-bone p-4 dark:bg-ink ${
+                    !isLastRow ? 'sm:border-b-2 sm:border-ink sm:dark:border-bone' : ''
+                  } ${!isLastCol ? 'sm:border-r-2 sm:border-ink sm:dark:border-bone' : ''}`}
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-lime text-ink dark:border-bone">
+                    <step.icon className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
                   </div>
-                  <h4 className="font-display text-lg tracking-wide text-fg">{step.title}</h4>
-                  <p className="text-sm text-fg-muted">{step.description}</p>
-                  <p className="mt-1 font-mono text-[11px] text-fg-muted">e.g., {step.example}</p>
+                  <div className="flex-1">
+                    <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
+                      Step {index + 1}
+                    </div>
+                    <h4 className="font-display text-lg tracking-wide text-fg">{step.title}</h4>
+                    <p className="text-sm text-fg-muted">{step.description}</p>
+                    {step.example && (
+                      <p className="mt-1 font-mono text-[11px] text-fg-muted">
+                        e.g., {step.example}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
-          <div className="mt-6 text-center">
-            <Link
-              href="/workout-generator"
-              className="inline-flex items-center gap-2 border-2 border-ink bg-ink px-6 py-3 font-display text-lg tracking-widest text-bone no-underline shadow-brutal transition hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-brutal-lg dark:border-bone dark:bg-lime dark:text-ink"
-            >
-              <Play className="h-4 w-4" aria-hidden="true" />
-              START NOW
-            </Link>
-          </div>
+          {showCta && (
+            <div className="mt-6 text-center">
+              <Link
+                href={ctaHref}
+                className="inline-flex items-center gap-2 border-2 border-ink bg-ink px-6 py-3 font-display text-lg tracking-widest text-bone no-underline shadow-brutal transition hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-brutal-lg dark:border-bone dark:bg-lime dark:text-ink"
+              >
+                <Play className="h-4 w-4" aria-hidden="true" />
+                {ctaLabel}
+              </Link>
+            </div>
+          )}
         </div>
       </AnimateHeight>
     </div>

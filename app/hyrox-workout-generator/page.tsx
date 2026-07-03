@@ -9,7 +9,16 @@ import { HyroxWodModal } from '@/components/HyroxWodModal'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { ArrowRight, Zap, Settings, Dumbbell } from 'lucide-react'
+import { QuickStartGuide } from '@/components/QuickStartGuide'
+import {
+  ArrowRight,
+  Zap,
+  Settings,
+  Dumbbell,
+  ListChecks,
+  SlidersHorizontal,
+  Play,
+} from 'lucide-react'
 import { decodeWodSetup, hasWodSetupParams } from '@/lib/hyroxWodSetupLink'
 import { decodeTransitionSetup, hasTransitionSetupParams } from '@/lib/hyroxTransitionShareLink'
 import { decodeGenericSetup, hasGenericSetupParams } from '@/lib/hyroxGenericShareLink'
@@ -67,6 +76,32 @@ function HyroxWorkoutPageInner() {
             base or in peak week, Iron Volume&apos;s HYROX WOD generator has a session ready.
           </p>
         </div>
+
+        <QuickStartGuide
+          eyebrow="/ How This Works"
+          title="How This Works"
+          subtitle="Three steps from picking a mode to a finished session."
+          headingLevel="h2"
+          storageKey="hyrox-quick-start-dismissed"
+          showCta={false}
+          steps={[
+            {
+              icon: ListChecks,
+              title: 'Pick a mode',
+              description: 'Match the tool to your goal — not sure? Start with Generic.',
+            },
+            {
+              icon: SlidersHorizontal,
+              title: 'Configure it',
+              description: 'Set stations, equipment, and race-distance percentage in the modal.',
+            },
+            {
+              icon: Play,
+              title: 'Generate & go',
+              description: 'Get your session instantly and run it — no setup required.',
+            },
+          ]}
+        />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <Card className="border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
