@@ -192,7 +192,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
           </div>
 
           {submitError && (
-            <div role="alert" className="text-sm text-red-600 dark:text-red-400">
+            <div role="alert" className="text-sm text-danger-text">
               {submitError}
             </div>
           )}

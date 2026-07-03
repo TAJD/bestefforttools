@@ -352,7 +352,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleRemoveTemplate(tpl.id)}
-                      className="p-1 text-fg-muted hover:text-red-600"
+                      className="p-1 text-fg-muted hover:text-danger-text"
                       aria-label={`Remove template ${tpl.name}`}
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />

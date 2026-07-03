@@ -307,7 +307,7 @@ export default function HistoryPage() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex min-h-[36px] items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted hover:border-red-600 hover:text-red-600 dark:border-bone"
+                  className="inline-flex min-h-[36px] items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted hover:border-danger hover:text-danger-text dark:border-bone"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Clear all
                 </button>

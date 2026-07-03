@@ -89,12 +89,12 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
   const targetOptions =
     type === 'totalreps' ? WORKOUT_CONFIG.totalRepsOptions : WORKOUT_CONFIG.timeOptions
   return (
-    <div className="mt-4 space-y-4 rounded-none border border-ink bg-bone-2 p-4 dark:border-gray-600 dark:bg-gray-700/50">
+    <div className="mt-4 space-y-4 rounded-none border border-ink bg-bone-2 p-4 dark:border-bone dark:bg-ink-2/50">
       <div className="grid gap-3 sm:grid-cols-3">
         <Select value={focus} onValueChange={(val) => onChangeFocus(val as WorkoutFocus)}>
           <SelectTrigger
             aria-label="Workout focus"
-            className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
+            className="text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
           >
             <SelectValue placeholder="Select Focus" />
           </SelectTrigger>
@@ -110,7 +110,7 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
         <Select value={type} onValueChange={(val) => onChangeType(val as WorkoutType)}>
           <SelectTrigger
             aria-label="Workout type"
-            className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
+            className="text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
           >
             <SelectValue placeholder="Select Workout Type" />
           </SelectTrigger>
@@ -130,7 +130,7 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
         >
           <SelectTrigger
             aria-label="Target time or reps"
-            className={`text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700 ${
+            className={`text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2 ${
               targetDisabled ? 'cursor-not-allowed opacity-50' : ''
             }`}
           >
@@ -155,7 +155,7 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
           <Select value={emomMode} onValueChange={(val) => onChangeEmomMode(val as EmomMode)}>
             <SelectTrigger
               aria-label="EMOM mode"
-              className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
+              className="text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
             >
               <SelectValue placeholder="EMOM Mode" />
             </SelectTrigger>
@@ -173,7 +173,7 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
           >
             <SelectTrigger
               aria-label="EMOM interval"
-              className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
+              className="text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
             >
               <SelectValue placeholder="Interval" />
             </SelectTrigger>
@@ -195,7 +195,7 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
           >
             <SelectTrigger
               aria-label="EMOM total time"
-              className="text-paynes min-h-[44px] w-full rounded-none dark:border-gray-600 dark:bg-gray-700"
+              className="text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
             >
               <SelectValue placeholder="Total Time" />
             </SelectTrigger>
@@ -230,7 +230,7 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
                 className={`focus:ring-paynes min-h-[44px] rounded-none border px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${
                   active
                     ? 'border-paynes bg-paynes text-powder'
-                    : 'text-paynes hover:border-paynes border-ink bg-bone dark:border-gray-600 dark:bg-gray-700 dark:text-bone'
+                    : 'text-paynes hover:border-paynes border-ink bg-bone dark:border-bone dark:bg-ink-2 dark:text-bone'
                 }`}
                 title={preset.description}
               >
@@ -265,7 +265,7 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
                   className={`focus:ring-paynes min-h-[36px] rounded-none border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${
                     active
                       ? 'border-verdigris bg-verdigris/20 text-paynes dark:text-celeste'
-                      : 'hover:border-paynes border-ink bg-bone text-fg-muted dark:border-gray-600 dark:bg-gray-700 dark:text-bone'
+                      : 'hover:border-paynes border-ink bg-bone text-fg-muted dark:border-bone dark:bg-ink-2 dark:text-bone'
                   }`}
                 >
                   {equipment.label}
@@ -317,7 +317,7 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
                     aria-pressed={active}
                     className={`min-h-[36px] border-2 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest ${
                       active
-                        ? 'border-ink bg-red-600 text-bone dark:border-bone'
+                        ? 'border-ink bg-danger text-bone dark:border-bone'
                         : 'border-ink bg-bone text-fg hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink-2 dark:text-bone'
                     }`}
                     aria-label={`Exclude movements that aggravate the ${flag}`}

@@ -56,4 +56,24 @@ export default [
       '@typescript-eslint/no-explicit-any': 'off',
     },
   },
+  {
+    files: ['components/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'JSXAttribute[name.name="className"] Literal[value=/\\b(?:bg|text|border|ring|fill|stroke)-(?:gray|red|amber|slate|zinc|neutral|stone)-\\d+\\b/]',
+          message:
+            'Raw Tailwind palette color in className — use a semantic design token instead (ink/bone/fg/surface/danger/warning/etc, see app/globals.css).',
+        },
+        {
+          selector:
+            'JSXAttribute[name.name="className"] TemplateElement[value.raw=/\\b(?:bg|text|border|ring|fill|stroke)-(?:gray|red|amber|slate|zinc|neutral|stone)-\\d+\\b/]',
+          message:
+            'Raw Tailwind palette color in className — use a semantic design token instead (ink/bone/fg/surface/danger/warning/etc, see app/globals.css).',
+        },
+      ],
+    },
+  },
 ]

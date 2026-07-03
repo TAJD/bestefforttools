@@ -76,9 +76,9 @@ const ToggleIconButton: React.FC<ToggleIconButtonProps> = ({
   </button>
 )
 
-const FAVORITE_ACTIVE_CLASS = 'border-ink bg-bone text-red-600 dark:border-bone dark:bg-ink'
+const FAVORITE_ACTIVE_CLASS = 'border-ink bg-bone text-danger-text dark:border-bone dark:bg-ink'
 const FAVORITE_INACTIVE_CLASS =
-  'border-transparent text-fg-muted hover:border-ink hover:text-red-600 dark:hover:border-bone'
+  'border-transparent text-fg-muted hover:border-ink hover:text-danger-text dark:hover:border-bone'
 const BAN_ACTIVE_CLASS = FAVORITE_ACTIVE_CLASS
 const BAN_INACTIVE_CLASS = FAVORITE_INACTIVE_CLASS
 const PIN_ACTIVE_CLASS = 'border-ink bg-lime text-ink dark:border-bone'

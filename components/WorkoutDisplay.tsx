@@ -104,7 +104,7 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
       initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="mt-4 space-y-4 rounded-none bg-bone-2 p-4 dark:bg-gray-700"
+      className="mt-4 space-y-4 rounded-none bg-bone-2 p-4 dark:bg-ink-2"
     >
       <Bookend label="Warm-up" data={bookendOn ? getWarmup(focus) : null} />
 

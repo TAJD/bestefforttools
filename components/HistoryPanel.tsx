@@ -19,7 +19,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
   onLoadFromHistory,
   onRemove,
 }) => (
-  <div className="mt-4 rounded-none border border-ink bg-bone-2 p-3 dark:border-gray-600 dark:bg-gray-700/50">
+  <div className="mt-4 rounded-none border border-ink bg-bone-2 p-3 dark:border-bone dark:bg-ink-2/50">
     <div className="mb-2 flex items-center justify-between">
       <div className="text-paynes text-sm font-semibold dark:text-bone">Recent workouts</div>
       <span className="text-xs text-fg-muted dark:text-fg-muted">{history.length} saved</span>
@@ -40,10 +40,10 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               onClick={() => onToggleFavourite(entry.id)}
               aria-label={entry.favourite ? 'Unfavourite' : 'Favourite'}
               aria-pressed={entry.favourite}
-              className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus:outline-none focus:ring-2 dark:hover:bg-gray-700"
+              className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus:outline-none focus:ring-2 dark:hover:bg-ink-2"
             >
               <Heart
-                className={`h-4 w-4 ${entry.favourite ? 'fill-red-500 text-danger' : ''}`}
+                className={`h-4 w-4 ${entry.favourite ? 'fill-danger text-danger' : ''}`}
                 aria-hidden="true"
               />
             </button>
@@ -62,7 +62,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               type="button"
               onClick={() => onRemove(entry.id)}
               aria-label="Delete saved workout"
-              className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 hover:text-danger focus:outline-none focus:ring-2 dark:hover:bg-gray-700"
+              className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 hover:text-danger focus:outline-none focus:ring-2 dark:hover:bg-ink-2"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
             </button>

@@ -39,7 +39,7 @@ interface HyroxLoadingSkeletonProps {
 }
 
 export const HyroxLoadingSkeleton: React.FC<HyroxLoadingSkeletonProps> = ({ srLabel }) => (
-  <div className="mt-8 space-y-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-700">
+  <div className="mt-8 space-y-3 rounded-xl bg-bone-2 p-4 dark:bg-ink-2">
     <Skeleton className="h-5 w-1/3" />
     <Skeleton className="h-4 w-2/3" />
     <Skeleton className="h-4 w-1/2" />

@@ -537,7 +537,7 @@ const WorkoutGenerator: React.FC = () => {
             onClick={() => setShowHistory((v) => !v)}
             aria-label="View workout history"
             aria-expanded={showHistory}
-            className="text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-700 dark:text-bone dark:hover:bg-gray-600"
+            className="text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-ink-3"
           >
             <History className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">History</span>
@@ -547,7 +547,7 @@ const WorkoutGenerator: React.FC = () => {
             onClick={() => setShowCustomize((v) => !v)}
             aria-label="Customize workout"
             aria-expanded={showCustomize}
-            className="text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-700 dark:text-bone dark:hover:bg-gray-600"
+            className="text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-ink-3"
           >
             <Settings2 className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Customize</span>
@@ -615,7 +615,7 @@ const WorkoutGenerator: React.FC = () => {
       )}
 
       {isLoading && (
-        <div className="mt-4 space-y-3 rounded-none bg-bone-2 p-4 dark:bg-gray-700">
+        <div className="mt-4 space-y-3 rounded-none bg-bone-2 p-4 dark:bg-ink-2">
           <Skeleton className="h-6 w-1/2" />
           <Skeleton className="h-5 w-3/4" />
           <Skeleton className="h-5 w-2/3" />
