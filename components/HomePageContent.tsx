@@ -1,7 +1,8 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Pause, Play } from 'lucide-react'
 
 import { ContinueLastSession } from '@/components/ContinueLastSession'
 import { HomeCard } from '@/components/HomeCard'
@@ -14,6 +15,8 @@ import { navigationItems } from '@/config/navigation'
 import { FadeInUp, FadeInView, StaggerContainerView, StaggerItem } from '@/components/animations'
 
 export function HomePageContent() {
+  const [isMarqueePaused, setIsMarqueePaused] = useState(false)
+
   return (
     <div>
       {/* Hero — brutalist, full-bleed, heavy type */}
@@ -123,15 +126,14 @@ export function HomePageContent() {
       </section>
 
       {/* Marquee — pinned to viewport bottom while scrolling; decorative */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-x-0 bottom-0 z-40 overflow-hidden border-t-2 border-ink bg-lime py-2 dark:border-bone"
-      >
+      <div className="fixed inset-x-0 bottom-0 z-40 overflow-hidden border-t-2 border-ink bg-lime py-2 dark:border-bone">
         <div
+          aria-hidden="true"
           className={
             'flex whitespace-nowrap font-mono text-xs font-bold uppercase tracking-widest text-ink' +
             ' motion-safe:animate-[marquee_30s_linear_infinite]'
           }
+          style={isMarqueePaused ? { animationPlayState: 'paused' } : undefined}
         >
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="mx-6 inline-flex items-center gap-6">
@@ -148,6 +150,18 @@ export function HomePageContent() {
             </span>
           ))}
         </div>
+        <button
+          type="button"
+          onClick={() => setIsMarqueePaused((paused) => !paused)}
+          aria-label={isMarqueePaused ? 'Resume scrolling ticker' : 'Pause scrolling ticker'}
+          className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center border-2 border-ink bg-bone text-ink"
+        >
+          {isMarqueePaused ? (
+            <Play className="h-3 w-3" aria-hidden="true" />
+          ) : (
+            <Pause className="h-3 w-3" aria-hidden="true" />
+          )}
+        </button>
       </div>
 
       {/* Content — pb-12 reserves space so the fixed marquee never hides content */}

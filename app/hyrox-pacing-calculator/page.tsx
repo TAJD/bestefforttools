@@ -250,16 +250,25 @@ function PacingPageInner() {
               <caption className="sr-only">Pacing split targets by segment</caption>
               <thead>
                 <tr className="border-b-2 border-ink dark:border-bone">
-                  <th className="py-2 pr-4 text-left font-semibold text-fg dark:text-bone">
+                  <th
+                    scope="col"
+                    className="py-2 pr-4 text-left font-semibold text-fg dark:text-bone"
+                  >
                     Segment
                   </th>
-                  <th className="py-2 pr-4 text-right font-semibold text-fg dark:text-bone">
+                  <th
+                    scope="col"
+                    className="py-2 pr-4 text-right font-semibold text-fg dark:text-bone"
+                  >
                     Split
                   </th>
-                  <th className="py-2 pr-4 text-right font-semibold text-fg dark:text-bone">
+                  <th
+                    scope="col"
+                    className="py-2 pr-4 text-right font-semibold text-fg dark:text-bone"
+                  >
                     Pace
                   </th>
-                  <th className="py-2 text-right font-semibold text-fg dark:text-bone">
+                  <th scope="col" className="py-2 text-right font-semibold text-fg dark:text-bone">
                     Race clock
                   </th>
                 </tr>
