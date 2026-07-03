@@ -819,22 +819,22 @@
     {
       "file": "components/HyroxGenericModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "9cb61be5eb5ea6417cdbb56e2e0e42848d6ceb991d3193b187f7abff833291cc"
+      "rule_signature": "5ae75fa4b83c5799009cbb8a5614b9874753a722802b84695fdc034f14375104"
+    },
+    {
+      "file": "components/HyroxGenericModal.tsx",
+      "check_id": "Refactor.DuplicateBlock",
+      "rule_signature": "5c9273238311849814f5bf0dc22ce484b46e196b00fb90dc0de2c66552ba469e"
     },
     {
       "file": "components/HyroxTransitionModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "3237258ce316fc13c1cb77eadf6f3943a5d1d439877956070bbd06eed588e882"
+      "rule_signature": "f5b60eff8c0ee0029cd54220d0a4e2709ae2faac11deec8c5bb7dfd23b22d5c8"
     },
     {
       "file": "components/HyroxWodModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "31929c6e56d59b9bae7f6085dd7bc50f1d7d0eb9c62436b844e36453f628598d"
-    },
-    {
-      "file": "components/HyroxWodModal.tsx",
-      "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "1969102d7c627f73e508f36091ce67d1b8c38f7d9f587c5aeb4a9408d1d6395b"
+      "rule_signature": "4c851d4e1ba53d9679152750b27133507d01708f735b17cc09e760b0e402f93a"
     },
     {
       "file": "components/HyroxWorkoutGenerator.tsx",
@@ -844,7 +844,7 @@
     {
       "file": "components/HyroxWorkoutGenerator.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "f59a68744009f0bda91841b783e8f7d779ca3c3edfa9b04fd4f06602e25fdcc5"
+      "rule_signature": "a0517a867444a96f6b2fe6d27c5b53ef67c8a2c8b0a05c088910d5c50e3fd2c6"
     },
     {
       "file": "components/HyroxWorkoutGenerator.tsx",
