@@ -7,6 +7,7 @@ import { HyroxTransitionModal } from '@/components/HyroxTransitionModal'
 import { HyroxGenericModal } from '@/components/HyroxGenericModal'
 import { HyroxWodModal } from '@/components/HyroxWodModal'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { ArrowRight, Zap, Settings, Dumbbell } from 'lucide-react'
 import { decodeWodSetup, hasWodSetupParams } from '@/lib/hyroxWodSetupLink'
@@ -82,6 +83,9 @@ function HyroxWorkoutPageInner() {
               </CardDescription>
             </CardHeader>
             <CardContent>
+              <p className="mb-3 text-sm italic text-fg-muted">
+                When to use: practice running between stations like race day.
+              </p>
               <ul className="mb-4 space-y-1 text-sm text-fg dark:text-fg-muted">
                 <li>• Select a primary HYROX exercise</li>
                 <li>• Train with previous/next exercises</li>
@@ -98,17 +102,23 @@ function HyroxWorkoutPageInner() {
             </CardContent>
           </Card>
 
-          <Card className="border-ink bg-surface-2 dark:border-ink dark:bg-ink-2">
+          <Card className="border-2 border-lime bg-surface-2 dark:bg-ink-2">
             <CardHeader>
-              <div className="flex items-center gap-2">
-                <Settings className="h-6 w-6 text-ink dark:text-fg-muted" aria-hidden="true" />
-                <CardTitle className="text-xl text-fg dark:text-fg">Generic Workouts</CardTitle>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Settings className="h-6 w-6 text-ink dark:text-fg-muted" aria-hidden="true" />
+                  <CardTitle className="text-xl text-fg dark:text-fg">Generic Workouts</CardTitle>
+                </div>
+                <Badge variant="accent">Start Here</Badge>
               </div>
               <CardDescription className="text-fg dark:text-fg-muted">
                 Customize your training with any combination of HYROX exercises and equipment
               </CardDescription>
             </CardHeader>
             <CardContent>
+              <p className="mb-3 text-sm italic text-fg-muted">
+                When to use: build a custom HYROX-style session from any stations.
+              </p>
               <ul className="mb-4 space-y-1 text-sm text-fg dark:text-fg-muted">
                 <li>• Choose number of exercises</li>
                 <li>• Select available equipment</li>
@@ -136,6 +146,9 @@ function HyroxWorkoutPageInner() {
               </CardDescription>
             </CardHeader>
             <CardContent>
+              <p className="mb-3 text-sm italic text-fg-muted">
+                When to use: run a ready-made HYROX workout of the day.
+              </p>
               <ul className="mb-4 space-y-1 text-sm text-fg dark:text-fg-muted">
                 <li>• Format-driven, not race-time-driven</li>
                 <li>• AMRAP / EMOM / 21-15-9 / intervals</li>
