@@ -21,6 +21,7 @@ const staticPaths = [
   '/workout-generator',
   '/hyrox-workout-generator',
   '/hyrox-pacing-calculator',
+  '/athx-benchmark-calculator',
   '/about',
   '/deckofcards',
   '/core-activation',
