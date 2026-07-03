@@ -39,6 +39,8 @@
     --accent: var(--lime);
     --accent-fg: var(--ink);
     --ring: var(--ink);
+    --lime-dim: 235 246 165; /* lime 30% over bone, flattened */
+    --lime-dim-2: 229 249 118; /* lime 50% over bone, flattened */
   }
 
   .dark {
@@ -57,6 +59,8 @@
     --accent: var(--lime);
     --accent-fg: var(--ink);
     --ring: var(--lime);
+    --lime-dim: 80 93 17; /* lime 30% over ink-2, flattened */
+    --lime-dim-2: 118 140 12; /* lime 50% over ink-2, flattened */
   }
 }
 

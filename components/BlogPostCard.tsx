@@ -32,12 +32,12 @@ export function BlogPostCard({ post, linkCategory, activeTag }: BlogPostCardProp
           {linkCategory ? (
             <Link
               href={`/blog/category/${post.category.toLowerCase()}`}
-              className="inline-block rounded-none bg-lime px-3 py-1 text-xs font-semibold text-ink transition-colors hover:bg-lime dark:bg-lime/30 dark:text-lime dark:hover:bg-lime/50"
+              className="inline-block rounded-none bg-lime px-3 py-1 text-xs font-semibold text-ink transition-colors hover:bg-lime dark:bg-lime-dim dark:text-lime dark:hover:bg-lime-dim-2"
             >
               {post.category}
             </Link>
           ) : (
-            <span className="inline-block rounded-none bg-lime px-3 py-1 text-xs font-semibold text-ink dark:bg-lime/30 dark:text-lime">
+            <span className="inline-block rounded-none bg-lime px-3 py-1 text-xs font-semibold text-ink dark:bg-lime-dim dark:text-lime">
               {post.category}
             </span>
           )}

@@ -27,6 +27,10 @@ export default {
           DEFAULT: 'rgb(var(--lime) / <alpha-value>)',
           2: 'rgb(var(--lime-2) / <alpha-value>)',
         },
+        'lime-dim': {
+          DEFAULT: 'rgb(var(--lime-dim) / <alpha-value>)',
+          2: 'rgb(var(--lime-dim-2) / <alpha-value>)',
+        },
         iron: 'rgb(var(--iron) / <alpha-value>)',
         danger: 'rgb(var(--danger) / <alpha-value>)',
         'danger-text': 'rgb(var(--danger-text) / <alpha-value>)',

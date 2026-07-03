@@ -35,7 +35,7 @@ NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName
 const NavigationMenuItem = NavigationMenuPrimitive.Item
 
 const navigationMenuTriggerStyle = cva(
-  'group inline-flex h-9 w-max items-center justify-center rounded-none bg-bone dark:bg-ink px-4 py-2 text-sm font-medium transition-colors hover:bg-ink hover:text-bone dark:hover:bg-lime dark:hover:text-ink hover: focus:bg-ink focus:text-bone dark:focus:bg-lime dark:focus:text-ink focus: focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-lime/30 data-[state=open]:bg-lime/30'
+  'group inline-flex h-9 w-max items-center justify-center rounded-none bg-bone dark:bg-ink px-4 py-2 text-sm font-medium transition-colors hover:bg-ink hover:text-bone dark:hover:bg-lime dark:hover:text-ink focus:bg-ink focus:text-bone dark:focus:bg-lime dark:focus:text-ink focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-lime-dim data-[state=open]:bg-lime-dim'
 )
 
 const NavigationMenuTrigger = React.forwardRef<
