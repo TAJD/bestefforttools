@@ -181,6 +181,7 @@ describe('WorkoutGenerator — setup-link URL hydration', () => {
     render(<WorkoutGenerator />)
 
     await user.click(screen.getByRole('button', { name: /customize workout/i }))
+    await user.click(screen.getByRole('button', { name: /advanced settings/i }))
     const setupBtn = await screen.findByRole('button', {
       name: /copy settings(-only)? (share )?link/i,
     })

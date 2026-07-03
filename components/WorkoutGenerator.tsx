@@ -36,6 +36,7 @@ import type {
 
 import { Skeleton } from '@/components/ui/skeleton'
 import ActiveWorkoutRunner from '@/components/ActiveWorkoutRunner'
+import { ActiveSettingsChips } from '@/components/ActiveSettingsChips'
 import { CustomizeDrawer } from '@/components/CustomizeDrawer'
 import { HistoryPanel } from '@/components/HistoryPanel'
 import { WorkoutDisplay } from '@/components/WorkoutDisplay'
@@ -517,6 +518,11 @@ const WorkoutGenerator: React.FC = () => {
     }
   }
 
+  const headerButtonClassName =
+    'text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none ' +
+    'border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none ' +
+    'focus:ring-2 focus:ring-offset-2 dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-ink-3'
+
   return (
     <div className="rounded-none bg-bone p-4 shadow-brutal dark:bg-ink-2 sm:p-6">
       {/* Hero CTA */}
@@ -537,7 +543,7 @@ const WorkoutGenerator: React.FC = () => {
             onClick={() => setShowHistory((v) => !v)}
             aria-label="View workout history"
             aria-expanded={showHistory}
-            className="text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-ink-3"
+            className={headerButtonClassName}
           >
             <History className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">History</span>
@@ -547,13 +553,25 @@ const WorkoutGenerator: React.FC = () => {
             onClick={() => setShowCustomize((v) => !v)}
             aria-label="Customize workout"
             aria-expanded={showCustomize}
-            className="text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-ink-3"
+            className={headerButtonClassName}
           >
             <Settings2 className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Customize</span>
           </button>
         </div>
       </div>
+
+      <ActiveSettingsChips
+        type={type}
+        selectedEquipment={selectedEquipment}
+        emomMode={emomMode}
+        emomInterval={emomInterval}
+        emomTotal={emomTotal}
+        userPrefs={userPrefsState}
+        overloadOn={overloadOn}
+        bookendOn={bookendOn}
+        onClick={() => setShowCustomize(true)}
+      />
 
       <button
         type="button"
