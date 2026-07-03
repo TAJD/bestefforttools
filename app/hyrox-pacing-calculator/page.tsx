@@ -229,7 +229,7 @@ function PacingPageInner() {
 
       {/* Provisional caveat */}
       {isProvisionalDivision && (
-        <div className="border-l-4 border-amber-400 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-900/20 dark:text-amber-300">
+        <div className="border-l-4 border-warning bg-warning px-4 py-3 text-sm text-warning-text">
           <strong>{DIVISION_LABELS[division]}</strong> splits are provisional estimates pending
           sourced race data. Use as a rough guide only.
         </div>

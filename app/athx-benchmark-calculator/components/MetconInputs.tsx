@@ -53,7 +53,7 @@ function NumInput({
         />
         <span className="text-xs text-fg-muted">{unit}</span>
       </div>
-      {note && <p className="text-xs text-amber-600 dark:text-amber-400">{note}</p>}
+      {note && <p className="text-xs text-warning-text">{note}</p>}
     </div>
   )
 }

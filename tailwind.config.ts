@@ -30,6 +30,8 @@ export default {
         iron: 'rgb(var(--iron) / <alpha-value>)',
         danger: 'rgb(var(--danger) / <alpha-value>)',
         'danger-text': 'rgb(var(--danger-text) / <alpha-value>)',
+        warning: 'rgb(var(--warning) / <alpha-value>)',
+        'warning-text': 'rgb(var(--warning-text) / <alpha-value>)',
         surface: {
           DEFAULT: 'rgb(var(--surface) / <alpha-value>)',
           2: 'rgb(var(--surface-2) / <alpha-value>)',

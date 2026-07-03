@@ -42,9 +42,9 @@ export default function ResetPage() {
         </div>
       ) : (
         <div className="space-y-6">
-          <div className="flex gap-3 border-2 border-amber-600 bg-amber-50 p-4 dark:border-amber-500 dark:bg-amber-950/30">
+          <div className="flex gap-3 border-2 border-warning-text bg-warning p-4">
             <AlertTriangle
-              className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-700 dark:text-amber-400"
+              className="mt-0.5 h-5 w-5 flex-shrink-0 text-warning-text"
               aria-hidden="true"
             />
             <div className="text-sm text-fg">

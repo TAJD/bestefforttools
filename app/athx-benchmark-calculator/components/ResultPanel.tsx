@@ -56,7 +56,7 @@ export function ResultPanel({ strength, enduranceMetres, metcon, division, gende
             </div>
           </div>
         )}
-        <div className="border-t border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-700 dark:border-amber-700/30 dark:bg-amber-900/10 dark:text-amber-400">
+        <div className="border-t border-warning bg-warning px-4 py-2 text-xs text-warning-text">
           ⚠ Scoring interpretation unverified — the &ldquo;total weight lifted&rdquo; formula is
           based on public information, not an official ATHX source.
         </div>
@@ -96,14 +96,12 @@ export function ResultPanel({ strength, enduranceMetres, metcon, division, gende
                 <span className="font-mono text-lg font-bold text-fg dark:text-bone">
                   {formatDuration(metcon.seconds)}
                 </span>
-                {metcon.capped && (
-                  <p className="text-xs text-amber-600 dark:text-amber-400">capped at 25:00</p>
-                )}
+                {metcon.capped && <p className="text-xs text-warning-text">capped at 25:00</p>}
               </div>
             )}
           </div>
         </div>
-        <div className="border-t border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-700 dark:border-amber-700/30 dark:bg-amber-900/10 dark:text-amber-400">
+        <div className="border-t border-warning bg-warning px-4 py-2 text-xs text-warning-text">
           ⚠ Station 7 (closing ski erg) and lunge / burpee reps are estimates — verify against{' '}
           <em>athxgames.com/workouts/2026</em> before competing.
         </div>

@@ -23,6 +23,8 @@
     --lime-2: 167 204 0; /* darker lime for hover */
     --danger: 255 59 48; /* #FF3B30 */
     --danger-text: 185 28 28; /* #B91C1C — darker red, ≥4.5:1 on bone for text */
+    --warning: 254 243 199; /* #FEF3C7 amber-100 — subtle background tint */
+    --warning-text: 146 64 14; /* #92400E amber-800 — 6.3:1 on bone for text */
     --iron: 84 89 94; /* #54595E steel grey — darkened for ≥4.5:1 on bone-2 */
 
     /* Light theme (bone background) */
@@ -48,6 +50,8 @@
     --fg-muted: var(--bone-3);
     --border: 124 124 124; /* #7C7C7C — lightened for ≥3:1 on all dark surfaces */
     --danger-text: var(--danger); /* bright red is fine on dark bg */
+    --warning: 69 26 3; /* #451A03 amber-950 — low-luminance background tint */
+    --warning-text: 251 191 36; /* #FBBF24 amber-400 — 11.9:1 on ink for text */
     --brand: var(--lime);
     --brand-fg: var(--ink);
     --accent: var(--lime);
