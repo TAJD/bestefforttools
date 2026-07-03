@@ -166,7 +166,7 @@ When adding new code:
 - **API route error handling** follows a fixed shape: `WorkoutValidationError` → 400 `VALIDATION_ERROR`, `SyntaxError` → 400 `PARSE_ERROR`, fallback `console.error` + 500 `INTERNAL_ERROR`. Use the shared helper if one exists; if not and you're authoring the third copy, extract it. _(eligible for a custom cofferdam check)_
 - **[mechanized via Refactor.DuplicateBlock — third occurrence triggers automatically]** **Setup-link encoders** (`lib/setupLink.ts`, `lib/hyroxWodSetupLink.ts`) share `URLSearchParams`-bounded-int idioms — reach for the shared util before reinventing it.
 
-When in doubt, leave a `TODO(dry):` comment at the duplication site and file a beads issue instead of premature extraction. **Don't** abstract speculatively for hypothetical future call sites.
+When in doubt, leave a `TODO(dry):` comment at the duplication site and file a projektor issue instead of premature extraction. **Don't** abstract speculatively for hypothetical future call sites.
 
 Plugin authoring conventions live in `tools/cofferdam-checks/<name>/` (see `hyrox-rng` for the canonical example).
 
@@ -183,28 +183,16 @@ Plugin authoring conventions live in `tools/cofferdam-checks/<name>/` (see `hyro
 - **Hyrox engine uses injectable RNG.** `fisherYatesShuffle`, `solveWithGeneticAlgorithm`, and both `generateHyrox*Workout` functions take an optional `rng: () => number = Math.random`. Thread it through new helpers — don't call `Math.random()` directly inside this code path or you break deterministic-test reproducibility.
 - **Cofferdam runs full-tree, in one place, everywhere.** There is a single CI workflow (`.github/workflows/pr-check.yml`, "CI") that runs `pnpm check` on both `pull_request` and `push` to `main`. `pnpm check` builds the project-internal plugins (`pnpm run cofferdam:plugins`) then runs `cofferdam check` full-tree (`pnpm cofferdam` / `pnpm cofferdam:full` are both full-tree — PR-mode `--since` is no longer used anywhere, which avoids the partial-graph false positives, e.g. `Design.OrphanExport` on symbols only reached via dynamic `import()`). The `pre-push` hook runs the SAME gate (`test` + `cofferdam:plugins` + `cofferdam:full`), so green-local = green-CI and cofferdam findings surface before the push, not as a red PR check. The `cofferdam`/`cofferdam:full` scripts pass `--no-cache`: the disk cache has a poisoning bug that intermittently reports every baselined finding as "new" (`N new, 0 baselined`), and `--no-cache` is deterministic at negligible cold cost for this tree. **Plugins must be built or they emit `Warning.PluginLoadFailed`** — `cofferdam:plugins` (used by `check`, pre-push, and CI) is the single source of truth for that build; never hand-roll it. When you intentionally accept new findings, run `pnpm cofferdam:fix` (= `cofferdam baseline write` + clears the `.cofferdam/cache` to avoid the stale-cache poisoning footgun) and commit the updated `.cofferdam/baseline.json`.
 
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:7510c1e2 -->
+## Projektor Issue Tracker
 
-## Beads Issue Tracker
+This project uses **projektor** (MCP-native tracker) for issue tracking. Project: **Iron Volume**, key **IV**, projectId `e04bf5ba-682b-4596-b6c9-ac8dfbb3144a`.
 
-This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.
+- Use the `mcp__projektor__*` tools for ALL task tracking — do NOT use bd/beads, TodoWrite, or markdown TODO lists
+- `get_issue` accepts refs like `IV-42`; `get_prioritized_issues` answers "what next?"; `search_issues`/`search_wiki` before creating to avoid duplicates
+- Epics are issues labeled `epic`; children link via `parentId`
+- Persistent engineering knowledge lives in the IV project wiki (see the `engineering-notes` page), not in bd remember or MEMORY.md files
 
-### Quick Reference
-
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>         # Complete work
-```
-
-### Rules
-
-- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
-- Run `bd prime` for detailed command reference and session close protocol
-- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
-
-**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md for details and anti-patterns.
+**History:** migrated from beads (bd) on 2026-07-03 (IV-6). `.beads/issues.jsonl` remains as a read-only historical export; do not run bd mutations in this repo.
 
 ## Session Completion
 
@@ -231,22 +219,3 @@ bd close <id>         # Complete work
 - NEVER stop before pushing - that leaves work stranded locally
 - NEVER say "ready to push when you are" - YOU must push
 - If push fails, resolve and retry until it succeeds
-<!-- END BEADS INTEGRATION -->
-
-## Beads — Project Notes
-
-_Kept outside the auto-managed BEADS INTEGRATION block above so `bd init`/sync regeneration does not clobber it._
-
-### Linking children to an epic
-
-`bd dep add <epic> <child>` with the default `blocks` type is rejected (`"epics can only block other epics, not tasks"`). Use the reversed form with the `parent-child` type:
-
-```bash
-bd dep add <child-id> <epic-id> --type=parent-child
-```
-
-Children then appear under the epic's `CHILDREN` section in `bd show`, with progress bars.
-
-### Storage mode
-
-This repo uses **embedded** Dolt (in-process, no daemon) — migrated from shared-server mode on 2026-05-29. The DB lives in `.beads/embeddeddolt/` (gitignored); `.beads/issues.jsonl` is the git-tracked export. No `bd dolt start` needed. Avoid running `bd` from two worktrees of this repo at once (embedded locks the DB to one process).
