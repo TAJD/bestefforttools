@@ -1,8 +1,19 @@
 'use client'
 
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import * as Icons from 'lucide-react'
-import { History, Settings2, Sparkles } from 'lucide-react'
+import {
+  ArrowDownUp,
+  ArrowLeftRight,
+  Dumbbell,
+  Waves,
+  Bike,
+  MountainSnow,
+  HelpCircle,
+  History,
+  Settings2,
+  Sparkles,
+  type LucideIcon,
+} from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 
 import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
@@ -41,17 +52,17 @@ import { CustomizeDrawer } from '@/components/CustomizeDrawer'
 import { HistoryPanel } from '@/components/HistoryPanel'
 import { WorkoutDisplay } from '@/components/WorkoutDisplay'
 
-const iconMap: Record<string, Icons.LucideIcon> = {
-  'arrow-down-up': Icons.ArrowDownUp,
-  'arrow-left-right': Icons.ArrowLeftRight,
-  dumbbell: Icons.Dumbbell,
-  waves: Icons.Waves,
-  bike: Icons.Bike,
-  'mountain-snow': Icons.MountainSnow,
+const iconMap: Record<string, LucideIcon> = {
+  'arrow-down-up': ArrowDownUp,
+  'arrow-left-right': ArrowLeftRight,
+  dumbbell: Dumbbell,
+  waves: Waves,
+  bike: Bike,
+  'mountain-snow': MountainSnow,
 }
 
 const IconComponent = ({ iconName }: { iconName: string }) => {
-  const Icon = iconMap[iconName] || Icons.HelpCircle
+  const Icon = iconMap[iconName] || HelpCircle
   return <Icon className="text-ink-500 dark:text-ink-400 h-5 w-5" aria-hidden="true" />
 }
 
