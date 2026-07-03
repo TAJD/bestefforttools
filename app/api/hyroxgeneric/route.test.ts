@@ -222,6 +222,59 @@ describe('Generic HYROX Workout API Route', () => {
     expect(data.code).toBe('VALIDATION_ERROR')
   })
 
+  it('should cache generation results for identical requests with the same seed', async () => {
+    const mockWorkout = {
+      exercises: [{ name: 'SkiErg', amountPerRound: 100, unit: 'distance' }],
+      rounds: 4,
+      totalTimeRound: 25,
+      restPeriodSeconds: 60,
+      totalTimeWithRest: 29,
+    }
+
+    vi.mocked(generateHyroxGenericWorkout).mockReturnValue(mockWorkout)
+
+    const body = JSON.stringify({
+      selectedTimeBox: MOCK_TIME_BOXES[1],
+      exerciseCount: 3,
+      availableExercises: MOCK_HYROX_EXERCISES.slice(0, 5),
+      includeRunning: false,
+      seed: 'cache1',
+    })
+
+    const response1 = await POST(
+      new Request('http://localhost:3000/api/hyroxgeneric', { method: 'POST', body })
+    )
+    const data1 = await response1.json()
+
+    const response2 = await POST(
+      new Request('http://localhost:3000/api/hyroxgeneric', { method: 'POST', body })
+    )
+    const data2 = await response2.json()
+
+    expect(generateHyroxGenericWorkout).toHaveBeenCalledTimes(1)
+    expect(data1).toEqual(data2)
+    expect(data1.seed).toBe('cache1')
+
+    const bodyDifferentSeed = JSON.stringify({
+      selectedTimeBox: MOCK_TIME_BOXES[1],
+      exerciseCount: 3,
+      availableExercises: MOCK_HYROX_EXERCISES.slice(0, 5),
+      includeRunning: false,
+      seed: 'cache2',
+    })
+
+    const response3 = await POST(
+      new Request('http://localhost:3000/api/hyroxgeneric', {
+        method: 'POST',
+        body: bodyDifferentSeed,
+      })
+    )
+    const data3 = await response3.json()
+
+    expect(generateHyroxGenericWorkout).toHaveBeenCalledTimes(2)
+    expect(data3.seed).toBe('cache2')
+  })
+
   it('should return 400 for non-number exerciseCount', async () => {
     const request = new Request('http://localhost:3000/api/hyroxgeneric', {
       method: 'POST',
