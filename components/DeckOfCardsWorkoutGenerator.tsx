@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useId, useState } from 'react'
 import { encodeDeckSetup } from '@/lib/deckShareLink'
 import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
+import { EXERCISES } from '@/lib/workoutConstants'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -22,10 +23,24 @@ interface DeckOfCardsWorkoutGeneratorProps {
   initialExercises?: [string, string, string, string]
 }
 
+const DEFAULT_EXERCISES: [string, string, string, string] = [
+  'Push-ups',
+  'Squats',
+  'Sit-ups',
+  'Burpees',
+]
+
+const BODYWEIGHT_EXERCISE_NAMES = EXERCISES.filter(
+  (exercise) => exercise.equipment === 'Body weight'
+).map((exercise) => exercise.name)
+
+const EXERCISE_NAMES = EXERCISES.map((exercise) => exercise.name)
+
 const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = ({
   initialExercises,
 }) => {
-  const [exercises, setExercises] = useState<string[]>(() => initialExercises ?? ['', '', '', ''])
+  const [exercises, setExercises] = useState<string[]>(() => initialExercises ?? DEFAULT_EXERCISES)
+  const exerciseListId = useId()
   const [isWorkoutStarted, setIsWorkoutStarted] = useState(false)
   const [currentCardIndex, setCurrentCardIndex] = useState(0)
   const [deck, setDeck] = useState<PlayingCard[]>([])
@@ -57,12 +72,18 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
     setExercises(newExercises)
   }
 
+  const surpriseMe = () => {
+    const pool = BODYWEIGHT_EXERCISE_NAMES.length >= 4 ? BODYWEIGHT_EXERCISE_NAMES : EXERCISE_NAMES
+    const shuffled = [...pool].sort(() => Math.random() - 0.5)
+    setExercises(shuffled.slice(0, 4))
+  }
+
   const startWorkout = () => {
-    if (exercises.every((ex) => ex.trim() !== '')) {
-      setDeck(initializeDeck())
-      setIsWorkoutStarted(true)
-      setCurrentCardIndex(0)
-    }
+    const filledExercises = exercises.map((ex, i) => (ex.trim() === '' ? DEFAULT_EXERCISES[i] : ex))
+    setExercises(filledExercises)
+    setDeck(initializeDeck())
+    setIsWorkoutStarted(true)
+    setCurrentCardIndex(0)
   }
 
   const getRepCount = (value: string) => {
@@ -77,7 +98,7 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
   }
 
   const getSuitColor = (suit: string) => {
-    return ['♥', '♦'].includes(suit) ? 'text-danger' : 'text-ink'
+    return ['♥', '♦'].includes(suit) ? 'text-danger-text' : 'text-ink'
   }
 
   const nextCard = () => {
@@ -128,11 +149,26 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
           <CardDescription>Assign exercises to suits to begin your workout</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
+          <datalist id={exerciseListId}>
+            {EXERCISE_NAMES.map((name) => (
+              <option key={name} value={name} />
+            ))}
+          </datalist>
+          <Button
+            type="button"
+            onClick={surpriseMe}
+            variant="outline"
+            className="w-full"
+            aria-label="Fill exercises with a random selection"
+          >
+            Surprise me
+          </Button>
           {['Spades ♠', 'Hearts ♥', 'Clubs ♣', 'Diamonds ♦'].map((suit, index) => (
             <div key={suit} className="space-y-2">
               <Label htmlFor={`exercise-${index}`}>{suit}</Label>
               <Input
                 id={`exercise-${index}`}
+                list={exerciseListId}
                 placeholder="Enter exercise"
                 value={exercises[index]}
                 onChange={(e) => handleExerciseChange(index, e.target.value)}
@@ -148,11 +184,7 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
           </div>
         </CardContent>
         <CardFooter>
-          <Button
-            onClick={startWorkout}
-            disabled={!exercises.every((ex) => ex.trim() !== '')}
-            className="w-full"
-          >
+          <Button onClick={startWorkout} className="w-full">
             Start Workout
           </Button>
         </CardFooter>
