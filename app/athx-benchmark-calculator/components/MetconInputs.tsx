@@ -1,4 +1,5 @@
 import type { MetconRates, MetconSplits, MetconInputMode } from '@/lib/athx/types'
+import { HelpTooltip } from '@/components/HelpTooltip'
 
 interface MetconState {
   mode: MetconInputMode
@@ -21,6 +22,7 @@ function NumInput({
   unit,
   onChange,
   note,
+  helpText,
 }: {
   id: string
   label: string
@@ -31,12 +33,16 @@ function NumInput({
   unit: string
   onChange: (v: number) => void
   note?: string
+  helpText?: string
 }) {
   return (
     <div className="space-y-0.5">
-      <label htmlFor={id} className="text-xs text-fg">
-        {label}
-      </label>
+      <div className="flex items-center gap-1">
+        <label htmlFor={id} className="text-xs text-fg">
+          {label}
+        </label>
+        {helpText && <HelpTooltip content={helpText} />}
+      </div>
       <div className="flex items-center gap-1.5">
         <input
           id={id}
@@ -63,11 +69,14 @@ export function MetconInputs({ metcon, onChange }: Props) {
 
   return (
     <fieldset className="space-y-4">
-      <legend className="text-sm font-medium text-fg">MetCon X zone</legend>
+      <legend className="flex items-center gap-1 text-sm font-medium text-fg">
+        MetCon X zone
+        <HelpTooltip content="MetCon = metabolic conditioning: a timed, mixed-modal workout combining multiple exercises back to back." />
+      </legend>
       <p className="text-xs text-fg-muted">25-min cap (1,500 s) · 7 stations</p>
 
       {/* Mode toggle */}
-      <div className="flex gap-2">
+      <div className="flex items-center gap-2">
         {(['rates', 'splits'] as MetconInputMode[]).map((m) => (
           <button
             key={m}
@@ -83,6 +92,7 @@ export function MetconInputs({ metcon, onChange }: Props) {
             {m === 'rates' ? 'Rates (estimated)' : 'Known splits'}
           </button>
         ))}
+        <HelpTooltip content="Rates: enter your pace per station (e.g. cal/min) and we estimate total time. Known splits: enter the actual seconds each station took, for a more accurate total." />
       </div>
 
       {mode === 'rates' && (
@@ -103,6 +113,7 @@ export function MetconInputs({ metcon, onChange }: Props) {
             min={1}
             max={60}
             unit="reps/min"
+            helpText="G2OH = ground-to-overhead: any method of moving the bar from the floor to locked out overhead."
             onChange={(v) => onChange({ ...metcon, rates: { ...rates, gtohRepsPerMin: v } })}
           />
           <NumInput
@@ -165,6 +176,7 @@ export function MetconInputs({ metcon, onChange }: Props) {
             min={10}
             max={900}
             unit="s"
+            helpText="G2OH = ground-to-overhead: any method of moving the bar from the floor to locked out overhead."
             onChange={(v) => onChange({ ...metcon, splits: { ...splits, gtohSec: v } })}
           />
           <NumInput

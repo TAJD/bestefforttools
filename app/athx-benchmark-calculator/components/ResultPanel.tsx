@@ -1,6 +1,7 @@
 import type { StrengthBreakdown, MetconResult } from '@/lib/athx/scoring'
 import type { Division, Gender } from '@/lib/athx/types'
 import { SKI_CALS } from '@/lib/athx/format-2026'
+import { HelpTooltip } from '@/components/HelpTooltip'
 
 function formatDuration(seconds: number): string {
   const s = Math.round(seconds)
@@ -108,10 +109,13 @@ export function ResultPanel({ strength, enduranceMetres, metcon, division, gende
       </div>
 
       {/* Scoring note */}
-      <p className="text-xs text-fg-muted">
-        ATHX ranks athletes by rank-sum across all three zones (lower = better). Rank-sum is
-        strongly corroborated by leaderboard data but has not been stated verbatim on the official
-        site.
+      <p className="flex items-start gap-1 text-xs text-fg-muted">
+        <span>
+          ATHX ranks athletes by rank-sum across all three zones (lower = better). Rank-sum is
+          strongly corroborated by leaderboard data but has not been stated verbatim on the official
+          site.
+        </span>
+        <HelpTooltip content="Rank-sum: your placing (rank) in each zone is added up across all three zones. The athlete with the lowest total wins — you don't need the best raw score in every zone." />
       </p>
     </section>
   )

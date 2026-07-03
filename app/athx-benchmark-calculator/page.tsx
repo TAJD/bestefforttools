@@ -69,6 +69,7 @@ function AthxPageInner() {
     if (hasAthxStateParams(params)) return decodeAthxState(params)
     return DEFAULT_INPUTS
   })
+  const [showMetcon, setShowMetcon] = useState(false)
 
   const scores = useMemo(() => computeScores(inputs), [inputs])
 
@@ -129,10 +130,24 @@ function AthxPageInner() {
         </div>
 
         <div className="pt-6">
-          <MetconInputs
-            metcon={inputs.metcon}
-            onChange={(metcon) => setInputs((prev) => ({ ...prev, metcon }))}
-          />
+          <button
+            type="button"
+            onClick={() => setShowMetcon((v) => !v)}
+            aria-expanded={showMetcon}
+            aria-controls="metcon-section"
+            className="flex items-center gap-2 text-sm font-medium text-fg hover:underline dark:text-bone"
+          >
+            <span aria-hidden="true">{showMetcon ? '▾' : '▸'}</span>
+            Add MetCon scores (optional — refines your estimate)
+          </button>
+          {showMetcon && (
+            <div id="metcon-section" className="mt-4">
+              <MetconInputs
+                metcon={inputs.metcon}
+                onChange={(metcon) => setInputs((prev) => ({ ...prev, metcon }))}
+              />
+            </div>
+          )}
         </div>
       </div>
 
