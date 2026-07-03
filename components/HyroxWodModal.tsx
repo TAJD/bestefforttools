@@ -34,6 +34,7 @@ interface HyroxWodModalProps {
   initialRestSeconds?: number
   initialTotalRounds?: number
   initialSeed?: string
+  triggerRef?: React.RefObject<HTMLElement | null>
 }
 
 const FORMAT_OPTIONS: { value: HyroxWodFormat; label: string; help: string }[] = [
@@ -93,6 +94,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   initialRestSeconds,
   initialTotalRounds,
   initialSeed,
+  triggerRef,
 }) => {
   // Initial values from URL/permalink hydrate state once; subsequent prop changes
   // are ignored on purpose (re-opening the modal doesn't reset user edits).
@@ -221,7 +223,13 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   }
 
   return (
-    <HyroxModalShell isOpen={isOpen} onClose={onClose} title="HYROX WOD Mode — Discipline Practice">
+    <HyroxModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      title="HYROX WOD Mode — Discipline Practice"
+      description="Pick a training format and 2–4 HYROX stations to generate a workout of the day."
+      triggerRef={triggerRef}
+    >
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -390,7 +398,12 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
       {isLoading && !workout && <HyroxLoadingSkeleton />}
 
       {workout && (
-        <div className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2">
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2"
+        >
           <WodOutput workout={workout} />
           <div className="border-t-2 border-ink pt-4 dark:border-bone">
             <WorkoutShareMenu controller={share} variant="solid" />

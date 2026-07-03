@@ -1,5 +1,11 @@
 import React from 'react'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 
 type MaxWidth = 'max-w-2xl' | 'max-w-3xl'
@@ -8,7 +14,10 @@ interface HyroxModalShellProps {
   isOpen: boolean
   onClose: () => void
   title: string
+  description: string
   maxWidth?: MaxWidth
+  /** Element to restore focus to when the modal closes (e.g. the CTA button that opened it). */
+  triggerRef?: React.RefObject<HTMLElement | null>
   children: React.ReactNode
 }
 
@@ -16,16 +25,25 @@ export const HyroxModalShell: React.FC<HyroxModalShellProps> = ({
   isOpen,
   onClose,
   title,
+  description,
   maxWidth = 'max-w-3xl',
+  triggerRef,
   children,
 }) => {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent
         className={`max-h-[90vh] w-[95vw] ${maxWidth} overflow-y-auto overscroll-contain p-4 sm:p-6`}
+        onCloseAutoFocus={(e) => {
+          if (triggerRef?.current) {
+            e.preventDefault()
+            triggerRef.current.focus()
+          }
+        }}
       >
         <DialogHeader>
           <DialogTitle className="text-xl font-bold text-fg">{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         {children}
       </DialogContent>

@@ -168,7 +168,7 @@ export function HomePageContent() {
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 pb-20 sm:px-6 sm:py-16 sm:pb-24">
         <ContinueLastSession />
         <FadeInUp delay={0.1}>
-          <QuickStartGuide />
+          <QuickStartGuide headingLevel="h2" />
         </FadeInUp>
 
         <section>

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { Suspense, useState } from 'react'
+import React, { Suspense, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { PageTitle } from '@/components/ui/page-title'
 import { HyroxTransitionModal } from '@/components/HyroxTransitionModal'
@@ -45,6 +45,10 @@ function HyroxWorkoutPageInner() {
   const [transitionModalOpen, setTransitionModalOpen] = useState(() => Boolean(decodedTransition))
   const [genericModalOpen, setGenericModalOpen] = useState(() => Boolean(decodedGeneric))
   const [wodModalOpen, setWodModalOpen] = useState(() => Boolean(decodedWod))
+
+  const transitionTriggerRef = useRef<HTMLButtonElement>(null)
+  const genericTriggerRef = useRef<HTMLButtonElement>(null)
+  const wodTriggerRef = useRef<HTMLButtonElement>(null)
 
   return (
     <>
@@ -128,6 +132,7 @@ function HyroxWorkoutPageInner() {
                 <li>• Perfect for competition prep</li>
               </ul>
               <Button
+                ref={transitionTriggerRef}
                 onClick={() => setTransitionModalOpen(true)}
                 className="h-auto min-h-10 w-full whitespace-normal bg-ink py-2 text-center leading-tight text-bone hover:bg-ink"
               >
@@ -161,8 +166,9 @@ function HyroxWorkoutPageInner() {
                 <li>• Perfect for general training</li>
               </ul>
               <Button
+                ref={genericTriggerRef}
                 onClick={() => setGenericModalOpen(true)}
-                className="h-auto min-h-10 w-full whitespace-normal bg-lime py-2 text-center leading-tight text-bone hover:bg-lime/80"
+                className="h-auto min-h-10 w-full whitespace-normal bg-lime py-2 text-center leading-tight text-ink hover:bg-lime-dim-2"
               >
                 Create Generic Workout
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
@@ -191,6 +197,7 @@ function HyroxWorkoutPageInner() {
                 <li>• Perfect for discipline practice</li>
               </ul>
               <Button
+                ref={wodTriggerRef}
                 onClick={() => setWodModalOpen(true)}
                 className="h-auto min-h-10 w-full whitespace-normal bg-ink py-2 text-center leading-tight text-bone hover:bg-ink/90"
               >
@@ -285,6 +292,7 @@ function HyroxWorkoutPageInner() {
         initialPercentageRaceDistance={decodedTransition?.percentageRaceDistance}
         initialIncludeRunning={decodedTransition?.includeRunning}
         initialSeed={decodedTransition?.seed}
+        triggerRef={transitionTriggerRef}
       />
 
       <HyroxGenericModal
@@ -295,6 +303,7 @@ function HyroxWorkoutPageInner() {
         initialSelectedExerciseIds={decodedGeneric?.selectedExerciseIds}
         initialIncludeRunning={decodedGeneric?.includeRunning}
         initialSeed={decodedGeneric?.seed}
+        triggerRef={genericTriggerRef}
       />
 
       <HyroxWodModal
@@ -308,6 +317,7 @@ function HyroxWorkoutPageInner() {
         initialRestSeconds={decodedWod?.restSeconds}
         initialTotalRounds={decodedWod?.totalRounds}
         initialSeed={decodedWod?.seed}
+        triggerRef={wodTriggerRef}
       />
     </>
   )

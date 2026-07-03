@@ -82,6 +82,7 @@ export const QuickStartGuide: React.FC<QuickStartGuideProps> = ({
 
   const columns = steps.length === 4 ? 2 : Math.min(steps.length, 3)
   const Heading = headingLevel
+  const StepHeading = headingLevel === 'h2' ? 'h3' : 'h4'
 
   return (
     <div className="border-2 border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
@@ -125,7 +126,9 @@ export const QuickStartGuide: React.FC<QuickStartGuideProps> = ({
                     <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
                       Step {index + 1}
                     </div>
-                    <h4 className="font-display text-lg tracking-wide text-fg">{step.title}</h4>
+                    <StepHeading className="font-display text-lg tracking-wide text-fg">
+                      {step.title}
+                    </StepHeading>
                     <p className="text-sm text-fg-muted">{step.description}</p>
                     {step.example && (
                       <p className="mt-1 font-mono text-[11px] text-fg-muted">

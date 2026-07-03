@@ -39,6 +39,7 @@ interface HyroxTransitionModalProps {
   initialPercentageRaceDistance?: number
   initialIncludeRunning?: boolean
   initialSeed?: string
+  triggerRef?: React.RefObject<HTMLElement | null>
 }
 
 export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
@@ -49,6 +50,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
   initialPercentageRaceDistance,
   initialIncludeRunning,
   initialSeed,
+  triggerRef,
 }) => {
   const [selectedExercise, setSelectedExercise] = useState<HyroxExercise>(
     () => HYROX_EXERCISES.find((e) => e.id === initialExerciseId) ?? HYROX_EXERCISES[0]
@@ -199,7 +201,9 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       title="HYROX Transition Workout Generator"
+      description="Simulate race-day transitions around a chosen HYROX station."
       maxWidth="max-w-2xl"
+      triggerRef={triggerRef}
     >
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -392,7 +396,12 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
       {isLoading && !workout && <HyroxLoadingSkeleton srLabel="Generating transition workout…" />}
 
       {workout && (
-        <div className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2">
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2"
+        >
           <div className="space-y-2">
             <p>{workout.rounds} rounds, do:</p>
 

@@ -32,6 +32,7 @@ interface HyroxGenericModalProps {
   initialSelectedExerciseIds?: number[]
   initialIncludeRunning?: boolean
   initialSeed?: string
+  triggerRef?: React.RefObject<HTMLElement | null>
 }
 
 export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
@@ -42,6 +43,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
   initialSelectedExerciseIds,
   initialIncludeRunning,
   initialSeed,
+  triggerRef,
 }) => {
   const [selectedTimeBox, setSelectedTimeBox] = useState<TimeBox>(
     () => TIME_BOXES.find((t) => t.value === initialTimeBoxValue) ?? TIME_BOXES[0]
@@ -179,7 +181,13 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
   useAutogenerateFromSeed(isOpen, initialSeed, () => void handleSubmit())
 
   return (
-    <HyroxModalShell isOpen={isOpen} onClose={onClose} title="HYROX Generic Workout Generator">
+    <HyroxModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      title="HYROX Generic Workout Generator"
+      description="Select stations, equipment, and duration to build a custom HYROX-style workout."
+      triggerRef={triggerRef}
+    >
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -334,7 +342,12 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
       {isLoading && !workout && <HyroxLoadingSkeleton srLabel="Generating workout…" />}
 
       {workout && (
-        <div className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2">
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2"
+        >
           <div className="space-y-2">
             <p>{workout.rounds} rounds, do:</p>
 
