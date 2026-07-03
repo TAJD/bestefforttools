@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { CountUp } from '@/components/CountUp'
+import { FormErrorAlert } from '@/components/FormErrorAlert'
 
 const HyroxWorkoutGenerator: React.FC = () => {
   const [selectedExercise, setSelectedExercise] = useState<HyroxExercise>(HYROX_EXERCISES[0])
@@ -191,11 +192,7 @@ const HyroxWorkoutGenerator: React.FC = () => {
             </div>
           </div>
 
-          {submitError && (
-            <div role="alert" className="text-sm text-danger-text">
-              {submitError}
-            </div>
-          )}
+          <FormErrorAlert error={submitError} />
 
           <button
             type="submit"

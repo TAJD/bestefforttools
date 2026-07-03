@@ -16,6 +16,7 @@ import {
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { FormErrorAlert } from '@/components/FormErrorAlert'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
 import {
   useAutogenerateFromSeed,
@@ -112,6 +113,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
       setPendingSeed(null)
     } catch (err) {
       console.error('Error generating workout:', err)
+      setError(err instanceof Error ? err.message : 'Failed to generate workout')
     } finally {
       setIsLoading(false)
     }
@@ -305,11 +307,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
           </p>
         </fieldset>
 
-        {error && (
-          <p className="text-sm text-danger-text" role="alert">
-            {error}
-          </p>
-        )}
+        <FormErrorAlert error={error} />
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button

@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { FormErrorAlert } from '@/components/FormErrorAlert'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
 import {
   useAutogenerateFromSeed,
@@ -362,11 +363,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
           <p className="text-xs text-fg-muted">Selected: {selectedIds.length}</p>
         </fieldset>
 
-        {error && (
-          <p className="text-sm text-danger-text" role="alert">
-            {error}
-          </p>
-        )}
+        <FormErrorAlert error={error} />
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button

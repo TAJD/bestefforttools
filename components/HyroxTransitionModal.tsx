@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
+import { FormErrorAlert } from '@/components/FormErrorAlert'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
 import {
   useAutogenerateFromSeed,
@@ -63,6 +64,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
   )
   const [workout, setWorkout] = useState<HyroxWorkout | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string | null>(null)
   const [templates, setTemplates] = useState<HyroxTransitionTemplate[]>([])
   const [templateName, setTemplateName] = useState<string>('')
   const { seed, setSeed, pendingSeed, setPendingSeed } = useHyroxSeedState(initialSeed)
@@ -106,6 +108,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
 
   const handleSubmit = async (e?: React.FormEvent) => {
     e?.preventDefault()
+    setError(null)
     setIsLoading(true)
 
     const config = {
@@ -136,6 +139,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
       setPendingSeed(null)
     } catch (err) {
       console.error('Error generating workout:', err)
+      setError(err instanceof Error ? err.message : 'Failed to generate workout')
     } finally {
       setIsLoading(false)
     }
@@ -143,6 +147,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
 
   const handleReset = () => {
     setWorkout(null)
+    setError(null)
     setSelectedExercise(HYROX_EXERCISES[0])
     setSelectedTimeBox(TIME_BOXES[0])
     setPercentageRaceDistance(50)
@@ -359,6 +364,8 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
             </ul>
           )}
         </div>
+
+        <FormErrorAlert error={error} />
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button
