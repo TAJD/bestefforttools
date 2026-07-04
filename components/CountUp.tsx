@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion'
 
 interface Props {
   value: number
@@ -15,7 +15,7 @@ interface Props {
  * rendered instantly.
  */
 export function CountUp({ value, duration = 600, className }: Props) {
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
   const [display, setDisplay] = useState(reducedMotion ? value : 0)
 
   useEffect(() => {

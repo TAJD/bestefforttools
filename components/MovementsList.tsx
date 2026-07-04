@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react'
-import { motion } from 'framer-motion'
 import { Ban, Heart, Lock, LockOpen, RefreshCw } from 'lucide-react'
 
 import { getExerciseFrequency, type HistoryEntry } from '@/lib/workoutHistory'
@@ -14,7 +13,6 @@ interface MovementsListProps {
   history: HistoryEntry[]
   lockedIndices: Set<number>
   userPrefs: UserPrefs | null
-  reducedMotion: boolean | null
   onToggleFavoriteExercise: (name: string) => void
   onToggleBannedExercise: (name: string) => void
   onTogglePin: (index: number) => void
@@ -31,7 +29,6 @@ interface MovementRowProps {
   supportsPin: boolean
   isFav: boolean
   isBanned: boolean
-  reducedMotion: boolean | null
   onToggleFavoriteExercise: (name: string) => void
   onToggleBannedExercise: (name: string) => void
   onTogglePin: (index: number) => void
@@ -94,7 +91,6 @@ const MovementRow: React.FC<MovementRowProps> = ({
   supportsPin,
   isFav,
   isBanned,
-  reducedMotion,
   onToggleFavoriteExercise,
   onToggleBannedExercise,
   onTogglePin,
@@ -104,11 +100,13 @@ const MovementRow: React.FC<MovementRowProps> = ({
   const exName = movement.exercise.name
   const unit = movement.exercise.modality === 'calories' ? 'calories' : 'reps'
   return (
-    <motion.li
-      variants={{
-        hidden: { opacity: 0, y: reducedMotion ? 0 : 8 },
-        show: { opacity: 1, y: 0 },
-      }}
+    <li
+      style={
+        {
+          animation: `fade-in-up 0.3s ease-out ${index * 0.06}s both`,
+          '--fade-y': '8px',
+        } as React.CSSProperties
+      }
       className={`flex items-center gap-3 dark:text-bone ${
         isLocked ? 'border-l-4 border-lime pl-2' : ''
       }`}
@@ -184,7 +182,7 @@ const MovementRow: React.FC<MovementRowProps> = ({
           Repeat {recentCount}/4
         </span>
       )}
-    </motion.li>
+    </li>
   )
 }
 
@@ -194,7 +192,6 @@ export const MovementsList: React.FC<MovementsListProps> = ({
   history,
   lockedIndices,
   userPrefs,
-  reducedMotion,
   onToggleFavoriteExercise,
   onToggleBannedExercise,
   onTogglePin,
@@ -203,15 +200,7 @@ export const MovementsList: React.FC<MovementsListProps> = ({
 }) => {
   const supportsPin = PIN_SUPPORTED_TYPES.includes(type)
   return (
-    <motion.ul
-      initial="hidden"
-      animate="show"
-      variants={{
-        hidden: {},
-        show: { transition: { staggerChildren: reducedMotion ? 0 : 0.06 } },
-      }}
-      className="space-y-2"
-    >
+    <ul className="space-y-2">
       {workout.movements.map((movement, index) => (
         <MovementRow
           key={index}
@@ -225,7 +214,6 @@ export const MovementsList: React.FC<MovementsListProps> = ({
           supportsPin={supportsPin}
           isFav={userPrefs?.favorites.includes(movement.exercise.name) ?? false}
           isBanned={userPrefs?.banned.includes(movement.exercise.name) ?? false}
-          reducedMotion={reducedMotion}
           onToggleFavoriteExercise={onToggleFavoriteExercise}
           onToggleBannedExercise={onToggleBannedExercise}
           onTogglePin={onTogglePin}
@@ -233,6 +221,6 @@ export const MovementsList: React.FC<MovementsListProps> = ({
           renderIcon={renderIcon}
         />
       ))}
-    </motion.ul>
+    </ul>
   )
 }

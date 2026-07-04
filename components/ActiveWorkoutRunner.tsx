@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import type { GeneratedWorkout, WorkoutType } from '@/types/workouts'
@@ -80,6 +79,17 @@ function runningAnnouncement(isRunning: boolean): string {
   return isRunning ? 'Resumed' : 'Paused'
 }
 
+// Crossfades the step content via the View Transitions API where supported;
+// falls back to an instant swap (Firefox, or reduced-motion where the browser
+// skips the transition itself).
+function withStepTransition(update: () => void) {
+  if (typeof document !== 'undefined' && 'startViewTransition' in document) {
+    document.startViewTransition(update)
+  } else {
+    update()
+  }
+}
+
 export const ActiveWorkoutRunner: React.FC<Props> = ({
   isOpen,
   onClose,
@@ -93,7 +103,6 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
   const [running, setRunning] = useState(true)
   const [liveAnnouncement, setLiveAnnouncement] = useState('')
   const wakeLockRef = useRef<WakeLockSentinel | null>(null)
-  const reducedMotion = useReducedMotion()
   const prevOpenRef = useRef(false)
   const prevRunningRef = useRef(true)
 
@@ -155,15 +164,19 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
   }, [])
 
   const next = useCallback(() => {
-    setIndex((i) => {
-      const n = Math.min(i + 1, steps.length - 1)
-      if (n !== i) vibrate(30)
-      return n
+    withStepTransition(() => {
+      setIndex((i) => {
+        const n = Math.min(i + 1, steps.length - 1)
+        if (n !== i) vibrate(30)
+        return n
+      })
     })
   }, [steps.length, vibrate])
 
   const prev = useCallback(() => {
-    setIndex((i) => Math.max(i - 1, 0))
+    withStepTransition(() => {
+      setIndex((i) => Math.max(i - 1, 0))
+    })
   }, [])
 
   // Keyboard shortcuts
@@ -236,21 +249,13 @@ export const ActiveWorkoutRunner: React.FC<Props> = ({
           />
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={index}
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="flex flex-1 flex-col items-center justify-center gap-4 text-center"
-          >
-            <div className="text-celeste text-sm uppercase tracking-widest">{step?.label}</div>
-            <div className="text-4xl font-bold leading-tight sm:text-5xl">
-              {step?.detail ?? '—'}
-            </div>
-          </motion.div>
-        </AnimatePresence>
+        <div
+          style={{ viewTransitionName: 'workout-step' } as React.CSSProperties}
+          className="flex flex-1 flex-col items-center justify-center gap-4 text-center"
+        >
+          <div className="text-celeste text-sm uppercase tracking-widest">{step?.label}</div>
+          <div className="text-4xl font-bold leading-tight sm:text-5xl">{step?.detail ?? '—'}</div>
+        </div>
 
         <div className="flex items-center justify-between gap-2">
           <button

@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react'
-import { motion } from 'framer-motion'
 import { Play } from 'lucide-react'
 
 import { type UserPrefs } from '@/lib/userPrefs'
@@ -21,7 +20,6 @@ interface WorkoutDisplayProps {
   focus: WorkoutFocus
   targetTime: number
   bookendOn: boolean
-  reducedMotion: boolean | null
   history: HistoryEntry[]
   lockedIndices: Set<number>
   userPrefs: UserPrefs | null
@@ -79,7 +77,6 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
   focus,
   targetTime,
   bookendOn,
-  reducedMotion,
   history,
   lockedIndices,
   userPrefs,
@@ -99,11 +96,11 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
   renderIcon,
 }) => {
   return (
-    <motion.div
+    <div
       ref={containerRef}
-      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25 }}
+      style={
+        { animation: 'fade-in-up 0.25s ease-out both', '--fade-y': '10px' } as React.CSSProperties
+      }
       className="mt-4 space-y-4 rounded-none bg-bone-2 p-4 dark:bg-ink-2"
     >
       <Bookend label="Warm-up" data={bookendOn ? getWarmup(focus) : null} />
@@ -113,12 +110,7 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
       </div>
 
       {type === 'emom' && workout.emom ? (
-        <EmomDisplay
-          emom={workout.emom}
-          movements={workout.movements}
-          reducedMotion={reducedMotion}
-          renderIcon={renderIcon}
-        />
+        <EmomDisplay emom={workout.emom} movements={workout.movements} renderIcon={renderIcon} />
       ) : type === '21-15-9' ? (
         <div className="space-y-4">
           {[21, 15, 9].map((repCount, roundIndex) => (
@@ -144,7 +136,6 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
           history={history}
           lockedIndices={lockedIndices}
           userPrefs={userPrefs}
-          reducedMotion={reducedMotion}
           onToggleFavoriteExercise={onToggleFavoriteExercise}
           onToggleBannedExercise={onToggleBannedExercise}
           onTogglePin={onTogglePin}
@@ -192,6 +183,6 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
           <WorkoutShareMenu controller={share} />
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }

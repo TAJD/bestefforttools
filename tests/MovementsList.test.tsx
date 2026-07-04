@@ -33,7 +33,6 @@ const renderList = (lockedIndices: Set<number>) =>
       history={[]}
       lockedIndices={lockedIndices}
       userPrefs={null}
-      reducedMotion={true}
       onToggleFavoriteExercise={noop}
       onToggleBannedExercise={noop}
       onTogglePin={noop}
