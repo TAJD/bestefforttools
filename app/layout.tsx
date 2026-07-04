@@ -4,7 +4,6 @@ import { Footer } from '@/components/Footer'
 import Header from '@/components/Header'
 import { Toaster } from '@/components/ui/toaster'
 import { ThemeProvider } from '@/components/theme-provider'
-import { SmoothScroll } from '@/components/SmoothScroll'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import config from '@/config'
 import { getSEOTags } from '@/lib/seo'
@@ -76,13 +75,11 @@ export default function RootLayout({
           Skip to main content
         </a>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <SmoothScroll>
-            <Header />
-            <main id="main-content" tabIndex={-1} className="flex-1">
-              {children}
-            </main>
-            <Footer />
-          </SmoothScroll>
+          <Header />
+          <main id="main-content" tabIndex={-1} className="flex-1">
+            {children}
+          </main>
+          <Footer />
           <Toaster />
           <SpeedInsights />
         </ThemeProvider>
