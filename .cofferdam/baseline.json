@@ -39,7 +39,7 @@
     {
       "file": "app/api/hyroxgeneric/route.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "e34d3925ea64d9bd1486b505e7c9817ffd8f9a3d0489d0c20bf3e7e42fc6a770"
+      "rule_signature": "08c5279026fa02d59eec26bb8a1772009160f3f851f6db05adf088836b5d9834"
     },
     {
       "file": "app/api/hyroxgeneric/route.test.ts",
