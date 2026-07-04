@@ -1,10 +1,14 @@
 import { ImageResponse } from 'next/og'
-import { getPostBySlug } from '@/lib/blog'
+import { getAllPosts, getPostBySlug } from '@/lib/blog'
 import { renderOgCard, OG_SIZE, OG_CONTENT_TYPE, INK, IRON, LIME } from '@/lib/ogCard'
 
 export const alt = 'Iron Volume blog post'
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
+
+export async function generateStaticParams() {
+  return getAllPosts().map((post) => ({ slug: post.slug }))
+}
 
 interface Props {
   params: Promise<{ slug: string }>

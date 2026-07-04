@@ -1,6 +1,8 @@
 import { getAllPostsMetadata } from '@/lib/blog'
 import config from '@/config'
 
+export const revalidate = 3600
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
