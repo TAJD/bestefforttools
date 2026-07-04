@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { ChevronDown, Play, Target, Timer, Dumbbell, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
-import { AnimateHeight, motion } from '@/components/animations'
+import { AnimateHeight } from '@/components/animations'
 
 export interface QuickStartStep {
   icon: LucideIcon
@@ -99,9 +99,12 @@ export const QuickStartGuide: React.FC<QuickStartGuideProps> = ({
           <Heading className="font-display text-2xl tracking-wide text-fg">{title}</Heading>
           <p className="mt-1 text-sm text-fg-muted">{subtitle}</p>
         </div>
-        <motion.div animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: 0.2 }}>
+        <div
+          className="transition-transform duration-200"
+          style={{ transform: `rotate(${isExpanded ? 180 : 0}deg)` }}
+        >
           <ChevronDown className="h-6 w-6 text-fg" aria-hidden="true" />
-        </motion.div>
+        </div>
       </button>
       <AnimateHeight isOpen={isExpanded}>
         <div className="border-t-2 border-ink p-6 dark:border-bone">

@@ -14,7 +14,6 @@ import {
   Sparkles,
   type LucideIcon,
 } from 'lucide-react'
-import { useReducedMotion } from 'framer-motion'
 
 import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
 import { EQUIPMENT_PRESETS, type EquipmentPresetId } from '@/lib/equipmentPresets'
@@ -207,7 +206,6 @@ const WorkoutGenerator: React.FC = () => {
     togglePin,
     unpin: unpinMovement,
   } = useMovementLocks(focus, type, targetTime, selectedEquipment)
-  const reducedMotion = useReducedMotion()
 
   // Load shared workout from URL on mount — bridges external state (URL) into React state.
   useEffect(() => {
@@ -660,7 +658,6 @@ const WorkoutGenerator: React.FC = () => {
           focus={focus}
           targetTime={targetTime}
           bookendOn={bookendOn}
-          reducedMotion={reducedMotion}
           history={history}
           lockedIndices={lockedIndices}
           userPrefs={userPrefsState}

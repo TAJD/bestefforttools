@@ -4,24 +4,6 @@ import userEvent from '@testing-library/user-event'
 import WorkoutGenerator from './WorkoutGenerator'
 import type { GeneratedWorkout } from '@/types/workouts'
 
-// Stub framer-motion → plain divs/uls/lis. Keeps jsdom out of measurement /
-// keyframe code paths that don't matter for these assertions.
-vi.mock('framer-motion', () => ({
-  motion: new Proxy(
-    {},
-    {
-      get:
-        (_t, tag: string) =>
-        ({ children, ...props }: Record<string, unknown> & { children?: React.ReactNode }) => {
-          const Tag = tag as keyof JSX.IntrinsicElements
-          return <Tag {...props}>{children}</Tag>
-        },
-    }
-  ),
-  useReducedMotion: () => true,
-  AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-}))
-
 function setUrl(search: string) {
   window.history.replaceState({}, '', `/${search}`)
 }

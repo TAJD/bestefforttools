@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { Plus } from 'lucide-react'
 import Link from 'next/link'
-import { AnimateHeight, motion } from '@/components/animations'
+import { AnimateHeight } from '@/components/animations'
 
 interface FAQItem {
   question: string
@@ -82,13 +82,15 @@ export const HomepageFAQ: React.FC = () => {
                 <span className="font-display text-lg tracking-wide text-fg sm:text-xl">
                   {faq.question}
                 </span>
-                <motion.div
-                  animate={{ rotate: openIndex === index ? 45 : 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-ink dark:border-bone"
+                <div
+                  className={
+                    'flex h-8 w-8 shrink-0 items-center justify-center border-2 border-ink' +
+                    ' transition-transform duration-200 dark:border-bone'
+                  }
+                  style={{ transform: `rotate(${openIndex === index ? 45 : 0}deg)` }}
                 >
                   <Plus className="h-4 w-4 text-fg" strokeWidth={3} aria-hidden="true" />
-                </motion.div>
+                </div>
               </button>
             </h3>
             <AnimateHeight isOpen={openIndex === index}>

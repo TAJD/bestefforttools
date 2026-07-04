@@ -1,43 +1,30 @@
 'use client'
 
 import React from 'react'
-import { motion } from 'framer-motion'
 
 import type { GeneratedWorkout } from '@/types/workouts'
 
 interface EmomDisplayProps {
   emom: NonNullable<GeneratedWorkout['emom']>
   movements: GeneratedWorkout['movements']
-  reducedMotion: boolean | null
   renderIcon: (iconName: string) => React.ReactNode
 }
 
-export const EmomDisplay: React.FC<EmomDisplayProps> = ({
-  emom,
-  movements,
-  reducedMotion,
-  renderIcon,
-}) => {
+export const EmomDisplay: React.FC<EmomDisplayProps> = ({ emom, movements, renderIcon }) => {
   if (emom.mode === 'alternating') {
     const intervalMinutes = emom.intervalSeconds / 60
     return (
       <div className="space-y-2">
-        <motion.div
-          initial="hidden"
-          animate="show"
-          variants={{
-            hidden: {},
-            show: { transition: { staggerChildren: reducedMotion ? 0 : 0.04 } },
-          }}
-          className="space-y-2"
-        >
+        <div className="space-y-2">
           {emom.schedule.map((round, i) => (
-            <motion.div
+            <div
               key={i}
-              variants={{
-                hidden: { opacity: 0, y: reducedMotion ? 0 : 6 },
-                show: { opacity: 1, y: 0 },
-              }}
+              style={
+                {
+                  animation: `fade-in-up 0.3s ease-out ${i * 0.04}s both`,
+                  '--fade-y': '6px',
+                } as React.CSSProperties
+              }
               className="flex items-center gap-3 dark:text-bone"
             >
               <span className="w-20 font-mono text-sm text-fg-muted">
@@ -51,9 +38,9 @@ export const EmomDisplay: React.FC<EmomDisplayProps> = ({
                   </span>
                 </span>
               ))}
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     )
   }

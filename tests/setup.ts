@@ -70,7 +70,7 @@ class ResizeObserverMock {
 
 global.ResizeObserver = ResizeObserverMock
 
-// jsdom doesn't implement scrollTo; framer-motion calls it on keyframe measurement
+// jsdom doesn't implement scrollTo
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
 Element.prototype.scrollTo = vi.fn() as unknown as typeof Element.prototype.scrollTo
 

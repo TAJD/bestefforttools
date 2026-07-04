@@ -165,9 +165,9 @@
 }
 
 /* Respect the user's reduced-motion preference. Near-instant durations
-   (not 0) keep transitionend/animationend listeners firing. Note: JS-driven
-   animations (framer-motion) are gated separately via the reducedMotion prop
-   threaded through components. */
+   (not 0) keep transitionend/animationend listeners firing. This also
+   collapses the entrance/stagger animations below to a snap-to-final-state,
+   since they're plain CSS animation-duration under the hood. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -185,6 +185,73 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* Shared entrance animations used by components/animations and list/stagger
+   items — see components/animations/index.tsx. --fade-y customizes travel
+   distance per call site. */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--fade-y, 20px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Pure-CSS hover lift for cards — --hover-scale/--hover-y set inline per call site. */
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hover-lift:hover {
+  transform: scale(var(--hover-scale, 1.02)) translateY(var(--hover-y, -5px));
+}
+
+/* ActiveWorkoutRunner step crossfade — driven by document.startViewTransition. */
+::view-transition-old(workout-step),
+::view-transition-new(workout-step) {
+  animation-duration: 0.2s;
+  animation-timing-function: ease;
+}
+::view-transition-old(workout-step) {
+  animation-name: workout-step-exit;
+}
+::view-transition-new(workout-step) {
+  animation-name: workout-step-enter;
+}
+@keyframes workout-step-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+@keyframes workout-step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
 }
 

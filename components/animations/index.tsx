@@ -1,22 +1,38 @@
 'use client'
 
-import { motion, type Variants } from 'framer-motion'
-import { type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 
-// Shared animation variants
-const fadeInUpVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-}
+// Fires once, the first time the element enters the viewport (rootMargin
+// widens the trigger point) — mirrors framer-motion's whileInView + once:true.
+function useInView(rootMargin: string): [React.RefObject<HTMLDivElement | null>, boolean] {
+  const ref = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(false)
 
-const fadeInVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1 },
-}
+  useEffect(() => {
+    const el = ref.current
+    if (!el || inView) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [rootMargin, inView])
 
-const scaleInVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: { opacity: 1, scale: 1 },
+  return [ref, inView]
 }
 
 // Fade in with upward motion - great for hero text, headings
@@ -32,15 +48,12 @@ export function FadeInUp({
   className?: string
 }) {
   return (
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      variants={fadeInUpVariants}
-      transition={{ duration, delay, ease: 'easeOut' }}
+    <div
       className={className}
+      style={{ animation: `fade-in-up ${duration}s ease-out ${delay}s both` } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -58,16 +71,21 @@ export function FadeInView({
   className?: string
   y?: number
 }) {
+  const [ref, inView] = useInView('-50px')
   return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration, delay, ease: 'easeOut' }}
+    <div
+      ref={ref}
       className={className}
+      style={
+        {
+          '--fade-y': `${y}px`,
+          opacity: inView ? undefined : 0,
+          animation: inView ? `fade-in-up ${duration}s ease-out ${delay}s both` : undefined,
+        } as CSSProperties
+      }
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -84,15 +102,12 @@ export function FadeIn({
   className?: string
 }) {
   return (
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      variants={fadeInVariants}
-      transition={{ duration, delay, ease: 'easeOut' }}
+    <div
       className={className}
+      style={{ animation: `fade-in ${duration}s ease-out ${delay}s both` } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -109,17 +124,22 @@ export function ScaleIn({
   className?: string
 }) {
   return (
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      variants={scaleInVariants}
-      transition={{ duration, delay, ease: 'easeOut' }}
+    <div
       className={className}
+      style={{ animation: `scale-in ${duration}s ease-out ${delay}s both` } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
+
+interface StaggerCtx {
+  active: boolean
+  staggerDelay: number
+  nextIndex: () => number
+}
+
+const StaggerContext = createContext<StaggerCtx | null>(null)
 
 // Container for staggered children animations
 export function StaggerContainer({
@@ -131,23 +151,16 @@ export function StaggerContainer({
   staggerDelay?: number
   className?: string
 }) {
+  const counter = { value: 0 }
+  const ctx: StaggerCtx = {
+    active: true,
+    staggerDelay,
+    nextIndex: () => counter.value++,
+  }
   return (
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      variants={{
-        hidden: { opacity: 0 },
-        visible: {
-          opacity: 1,
-          transition: {
-            staggerChildren: staggerDelay,
-          },
-        },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div className={className}>
+      <StaggerContext.Provider value={ctx}>{children}</StaggerContext.Provider>
+    </div>
   )
 }
 
@@ -161,28 +174,21 @@ export function StaggerContainerView({
   staggerDelay?: number
   className?: string
 }) {
+  const [ref, inView] = useInView('-50px')
+  const counter = { value: 0 }
+  const ctx: StaggerCtx = {
+    active: inView,
+    staggerDelay,
+    nextIndex: () => counter.value++,
+  }
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-50px' }}
-      variants={{
-        hidden: { opacity: 0 },
-        visible: {
-          opacity: 1,
-          transition: {
-            staggerChildren: staggerDelay,
-          },
-        },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={className}>
+      <StaggerContext.Provider value={ctx}>{children}</StaggerContext.Provider>
+    </div>
   )
 }
 
-// Individual stagger item - use inside StaggerContainer
+// Individual stagger item - use inside StaggerContainer / StaggerContainerView
 export function StaggerItem({
   children,
   className = '',
@@ -190,10 +196,20 @@ export function StaggerItem({
   children: ReactNode
   className?: string
 }) {
+  const ctx = useContext(StaggerContext)
+  const index = ctx ? ctx.nextIndex() : 0
+  const active = ctx ? ctx.active : true
+  const staggerDelay = ctx ? ctx.staggerDelay : 0
   return (
-    <motion.div variants={fadeInUpVariants} className={className}>
+    <div
+      className={className}
+      style={{
+        opacity: active ? undefined : 0,
+        animation: active ? `fade-in-up 0.4s ease-out ${index * staggerDelay}s both` : undefined,
+      }}
+    >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -210,13 +226,12 @@ export function HoverLift({
   y?: number
 }) {
   return (
-    <motion.div
-      whileHover={{ scale, y }}
-      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-      className={className}
+    <div
+      className={`hover-lift ${className}`}
+      style={{ '--hover-scale': scale, '--hover-y': `${y}px` } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -229,14 +244,9 @@ export function PageTransition({
   className?: string
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
-      className={className}
-    >
+    <div className={className} style={{ animation: 'fade-in 0.3s ease-out both' }}>
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -251,19 +261,13 @@ export function AnimateHeight({
   className?: string
 }) {
   return (
-    <motion.div
-      initial={false}
-      animate={{
-        height: isOpen ? 'auto' : 0,
-        opacity: isOpen ? 1 : 0,
-      }}
-      transition={{ duration: 0.3, ease: 'easeInOut' }}
-      className={`overflow-hidden ${className}`}
+    <div
+      className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-in-out ${className}`}
+      style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
     >
-      {children}
-    </motion.div>
+      <div className="min-h-0 transition-opacity duration-300" style={{ opacity: isOpen ? 1 : 0 }}>
+        {children}
+      </div>
+    </div>
   )
 }
-
-// Export motion for custom use cases
-export { motion }

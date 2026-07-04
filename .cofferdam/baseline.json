@@ -599,7 +599,7 @@
     {
       "file": "components/ActiveWorkoutRunner.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "bd7c29588d39448c132af25bf812b3eb8b70b42ada6a948195ac03f8fa39c637"
+      "rule_signature": "35b41b1830a118dcd5e0070af6ebb1058e72ba335459255a927311307d71781f"
     },
     {
       "file": "components/ActiveWorkoutRunner.tsx",
@@ -625,11 +625,6 @@
       "file": "components/ActiveWorkoutRunner.tsx",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "fa729381cf619fbf6cc0b4251c5e19dbca58308b3aff61eb55077ef71185aac0"
-    },
-    {
-      "file": "components/ActiveWorkoutRunner.tsx",
-      "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "4e022ea873f09159f806b2a2fc60210d0f6f46023b6ccb03d9ba540077ba4bca"
     },
     {
       "file": "components/BlogPageContent.tsx",
@@ -919,7 +914,7 @@
     {
       "file": "components/MovementsList.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "71e0e00d615a6afd9211f54a7341e449ed91a13d6e20d7339ef770b380983175"
+      "rule_signature": "274a8d9bffa1b5e4070da458d898471ce30e02ee9d028da74c14e9614fd97d57"
     },
     {
       "file": "components/QuickStartGuide.tsx",
@@ -959,7 +954,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "df0576c60714c690bed4eac8b37240f184ee1b1d311c46a28844fae9dd182f4e"
+      "rule_signature": "c047a1388784b0f250e86d79a34212ade1aa3d7d039151190cbb1c1bfb5eb2b4"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
@@ -969,7 +964,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "fb6724526a818d231456c97c4065a1aded15b6394bafc15afe63531692da1dda"
+      "rule_signature": "06063b84c2e4f24959af3693930d149ec9759b72ea804d3b6a54b89ad244477e"
     },
     {
       "file": "components/WorkoutShareCard.tsx",
