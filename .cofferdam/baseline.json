@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "findings": [
     {
       "file": "app/about/page.tsx",
@@ -9,7 +9,7 @@
     {
       "file": "app/about/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "1e66e61869de64e6c8a138648ca4f35336349a98186c4bd29c68e04011013d50"
+      "rule_signature": "09ace2ad4cc9a1c8f1eb41d419bc3f13866ae538f308fc677fbed82d1a207bd4"
     },
     {
       "file": "app/about/page.tsx",
@@ -39,7 +39,7 @@
     {
       "file": "app/api/hyroxgeneric/route.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "08c5279026fa02d59eec26bb8a1772009160f3f851f6db05adf088836b5d9834"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "app/api/hyroxgeneric/route.test.ts",
@@ -54,12 +54,12 @@
     {
       "file": "app/api/hyroxworkouts/route.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "0684c5dfc23d930552f13b1c87fff7892e4a6678d45ede59497cde139a86331e"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "app/api/workouts/route.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "b5e35099ba9b2a62018013342ababe0f20d85a8da35a23117a2ef875fdf8cf8e"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "app/athx-benchmark-calculator/components/EnduranceInputs.tsx",
@@ -69,7 +69,7 @@
     {
       "file": "app/athx-benchmark-calculator/components/MetconInputs.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "5356f4a01b778573eb4f964653ab049e638ee94a3e5ca35e88eef8200487a22c"
+      "rule_signature": "d4d1c0105e1f065560050558166bf7e35d68b15c00d5de6879fcf374c32712f2"
     },
     {
       "file": "app/athx-benchmark-calculator/components/MetconInputs.tsx",
@@ -94,7 +94,7 @@
     {
       "file": "app/athx-benchmark-calculator/components/StrengthInputs.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "13d6086c690094e03c4b1dbc254d66c6196d8241bf432e799a61646fcc3f17d6"
+      "rule_signature": "2c5925d1f7e7bd88c2740296402f8a551e89e312817eccea636fd3152992254a"
     },
     {
       "file": "app/athx-benchmark-calculator/components/StrengthInputs.tsx",
@@ -159,7 +159,7 @@
     {
       "file": "app/athx-benchmark-calculator/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "e8740056be797d26a0a64790cbc4837453518411133825780cca2e43a1e82ec1"
+      "rule_signature": "428092638a97768220b6e6e37db4fca9eea02247491fd4d473675a574c8e299a"
     },
     {
       "file": "app/athx-benchmark-calculator/page.tsx",
@@ -189,7 +189,7 @@
     {
       "file": "app/athx-benchmark-calculator/page.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "b428c767cf3f447c2e5b534c639da91a2356ffd61635ed0cba8adc51f99d60e7"
+      "rule_signature": "4ac46f6707ab475480e33a28541760005187ac55b83a2399a8be8e79b0065503"
     },
     {
       "file": "app/atom.xml/route.ts",
@@ -197,7 +197,12 @@
       "rule_signature": "14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8"
     },
     {
-      "file": "app/blog/[slug]/page.tsx",
+      "file": "app/atom.xml/route.ts",
+      "check_id": "Design.DuplicateExportName",
+      "rule_signature": "32deefbff50622ee7ad212ed9f40de0e61f430e98d5cd5761f6d301e2f15c971"
+    },
+    {
+      "file": "app/blog/[slug]/opengraph-image.tsx",
       "check_id": "Design.DuplicateExportName",
       "rule_signature": "358b4419f1584de6f8603f3d7839b5eb0ca049e8d2ea1562aabfd3bec2d55dad"
     },
@@ -209,7 +214,7 @@
     {
       "file": "app/blog/[slug]/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "d76b70d743d75eb08ff62e010c2867534a60996878cbfa331eeff692ae914e15"
+      "rule_signature": "290b3e93b669d07c4001d3a05ea0e152dae770bd99ac63e2a8e9503c8a5cad65"
     },
     {
       "file": "app/blog/[slug]/page.tsx",
@@ -249,7 +254,7 @@
     {
       "file": "app/blog/[slug]/page.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "5cc26017758ad67483deaeef6ef0b5f34a8aafce0f20af7e510f94833e8565b1"
+      "rule_signature": "290b3e93b669d07c4001d3a05ea0e152dae770bd99ac63e2a8e9503c8a5cad65"
     },
     {
       "file": "app/blog/[slug]/page.tsx",
@@ -364,12 +369,12 @@
     {
       "file": "app/goals/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "85ee85be1cc63df5b561d205dafe8dd7ffacb124a37e6f2b93729cbea4e7101c"
+      "rule_signature": "275fa2e970912d0346c0a7bca2bb675e866422d9cb0c09916d7634d556d5936a"
     },
     {
       "file": "app/history/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "640ec10d840215836099a076596f2a4f4ffe4b99c37bee9973a33020149a8248"
+      "rule_signature": "bae872307cbd6d3ecb12810f2df2abc82a2f2fbdc9b6b4013fb5eb3746bb131e"
     },
     {
       "file": "app/history/page.tsx",
@@ -459,7 +464,7 @@
     {
       "file": "app/hyrox-pacing-calculator/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "16107d2d9b4a952a4ef3b896341276a66cce4cc715f42bfd24f543ca600477d9"
+      "rule_signature": "ef29fd8eb4aaba580e6dc3409542bb1792b8d81411ce3aad3cd4ca46c9dcf045"
     },
     {
       "file": "app/hyrox-pacing-calculator/page.tsx",
@@ -534,12 +539,12 @@
     {
       "file": "app/hyrox-workout-generator/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "ea0c3b881027ea0664d400fe54e09820cb30352057d1680b3bc93948544edb5a"
+      "rule_signature": "896d8037db6b7b9937628799d474b319317ad09f94e45359ef6952e855e67850"
     },
     {
       "file": "app/profile/page.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "517a24570887a85a534fb1d2e2463a5ba95371b2485ad7c8acaea3d1d248fac4"
+      "rule_signature": "8d3926a9482bad6c365100c923d70ba7b48cde4caeea592a152c0ef7f3acf0d5"
     },
     {
       "file": "app/workout-generator/page.tsx",
@@ -599,7 +604,7 @@
     {
       "file": "components/ActiveWorkoutRunner.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "35b41b1830a118dcd5e0070af6ebb1058e72ba335459255a927311307d71781f"
+      "rule_signature": "3469ee31ec8b21bcf078695670b9869f6bda2cee31e07bd4267398b25b334b89"
     },
     {
       "file": "components/ActiveWorkoutRunner.tsx",
@@ -629,7 +634,7 @@
     {
       "file": "components/BlogPageContent.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "bd4c0cd8793705ffa057baa119d1f591f2cdf8fa9fadf1b9febd4c5fe4255c2e"
+      "rule_signature": "d4a34db7faf193571873a663fc9a7755e89db77feedf7bde86c58b80ec856902"
     },
     {
       "file": "components/BlogPageContent.tsx",
@@ -679,7 +684,7 @@
     {
       "file": "components/CoreActivation.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "f32aa9fb41cb77c19283613095e1be5cbec5f12f96f27bbd494c0f3287a5d09e"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "components/CoreActivation.tsx",
@@ -709,7 +714,7 @@
     {
       "file": "components/DeckOfCardsWorkoutGenerator.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "ea007dff8bd1cb4f55b3be7438a6ca92ad5854e6dcedc55e305c86c42f82249a"
+      "rule_signature": "0c004023479fa5758067aa46fbbfa666d06e42c2a5bc179c6fa59927162c63a5"
     },
     {
       "file": "components/Footer.tsx",
@@ -719,7 +724,7 @@
     {
       "file": "components/Footer.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "c01b1f2219170ff144c07b8ef698755cfc2a8eeca336793bd5815ffca512cca4"
+      "rule_signature": "f5cbfef84969e09c80cdbbb5e2ca2cf97de7162375dd591edfc66f70286d6032"
     },
     {
       "file": "components/Footer.tsx",
@@ -774,7 +779,7 @@
     {
       "file": "components/HomePageContent.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "a7be7c6dd8db4ee350bd206bdcf4c51dd0849b29e6457bdfa90ad83c57ce33e8"
+      "rule_signature": "1b85c9bff6c92d3fa53beba785a76da91b715b457f6f6e08a5a691262d61645d"
     },
     {
       "file": "components/HomePageContent.tsx",
@@ -814,7 +819,7 @@
     {
       "file": "components/HyroxGenericModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "94652be8d8b0f31b0b67f7421057cab8814e2136fd34e0317949a55f950697e9"
+      "rule_signature": "86a4e79c66a47575bd8d0f278b944c25780c556ad8c15863e52ca1a0508b6286"
     },
     {
       "file": "components/HyroxGenericModal.tsx",
@@ -824,12 +829,12 @@
     {
       "file": "components/HyroxTransitionModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "e969e48a9a72b5f2d5340626353d21a47299a00589327b624a1326fd51df078b"
+      "rule_signature": "36cb9fd0a12c80ad18289b0820fed4a1264beb5326bc70a35d13c34b9f3e373e"
     },
     {
       "file": "components/HyroxWodModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "f07184df8ad8d7aeb2f9d76ff2811ecb66dfa2443fb645c74cd311305ad9e013"
+      "rule_signature": "1d375ba9fb63396b7c0cc49be5d99f97f57ef204e45125b0cbb3d434ee4be5a9"
     },
     {
       "file": "components/HyroxWorkoutGenerator.tsx",
@@ -839,7 +844,7 @@
     {
       "file": "components/HyroxWorkoutGenerator.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "a0517a867444a96f6b2fe6d27c5b53ef67c8a2c8b0a05c088910d5c50e3fd2c6"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "components/HyroxWorkoutGenerator.tsx",
@@ -914,7 +919,7 @@
     {
       "file": "components/MovementsList.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "274a8d9bffa1b5e4070da458d898471ce30e02ee9d028da74c14e9614fd97d57"
+      "rule_signature": "71163daf2a9626ed54496b60d1b2e5defa82dd5bccf4f2e9dd5468ab38855839"
     },
     {
       "file": "components/QuickStartGuide.tsx",
@@ -949,12 +954,12 @@
     {
       "file": "components/WorkoutGenerator.setupLink.test.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "46266abb3464fc1ece2155af150ea721a34c12af718d2d8e59dda1564284f5bf"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "c047a1388784b0f250e86d79a34212ade1aa3d7d039151190cbb1c1bfb5eb2b4"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
@@ -964,17 +969,17 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "06063b84c2e4f24959af3693930d149ec9759b72ea804d3b6a54b89ad244477e"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "components/WorkoutShareCard.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "5d911811266f41de9b6b38b6a4e2e666eab818ccf425cda5e582168024694c7c"
+      "rule_signature": "a3da077683cae44c730c83219c60db66c8484a7ca6e4fd53ae4ee829ca6b5bd5"
     },
     {
       "file": "components/WorkoutTutorial.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "08d8d9371570b8111c5bd852ce4831bc5014bed3f3dea86d80b3333cbf4e48e1"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "components/animations/index.tsx",
@@ -999,7 +1004,7 @@
     {
       "file": "components/theme-toggle.test.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "7b04d2cce2cb8fe9e0da3d773a0f2a9448715c624da8ef469e27be6408ceb3c4"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "components/ui/badge.tsx",
@@ -1324,22 +1329,22 @@
     {
       "file": "lib/athx/urlState.ts",
       "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "1540442751a140b6428667c9c53873ae61a24e0637cfb330372e2a24c81b3896"
+      "rule_signature": "ab919507b55b26ee4bfd28773802bc6fddfc1b1c7f35753e9607e42711563805"
     },
     {
       "file": "lib/athx/urlState.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "1540442751a140b6428667c9c53873ae61a24e0637cfb330372e2a24c81b3896"
+      "rule_signature": "ab919507b55b26ee4bfd28773802bc6fddfc1b1c7f35753e9607e42711563805"
     },
     {
       "file": "lib/blog.ts",
       "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "09ff73d0da5f2be1bd2778ff9f8aa5dcc06d419ce2ab39a6614d55670bc278aa"
+      "rule_signature": "7903450f1695a772dd92a1399b9fb7f81df0045742d2f73e4e3d7f4d5d95c906"
     },
     {
       "file": "lib/blog.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "09ff73d0da5f2be1bd2778ff9f8aa5dcc06d419ce2ab39a6614d55670bc278aa"
+      "rule_signature": "7903450f1695a772dd92a1399b9fb7f81df0045742d2f73e4e3d7f4d5d95c906"
     },
     {
       "file": "lib/exerciseData.ts",
@@ -1374,12 +1379,12 @@
     {
       "file": "lib/geneticAlgorithm.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "ab7e89fa66dddbea4265fbe8114326616b69483e8df36bd3c9235718a8c88184"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "lib/geneticAlgorithm.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "c2f11767a4293daa66e25a23e8e2d49c5ebdcc4b70746278a4a018e486008e3e"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "lib/geneticAlgorithm.ts",
@@ -1389,7 +1394,7 @@
     {
       "file": "lib/hyroxPacingCalculator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "bce8ac25412c84690d3e9f5fc7a59996c6d15f178d6550ca4f626964779e87a5"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "lib/hyroxTemplates.ts",
@@ -1399,27 +1404,27 @@
     {
       "file": "lib/hyroxWodGenerator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "c32a6477fb725d10f2551043803a63f01b07729dd21f5dd0e2c0f1b86edbf571"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "lib/hyroxWodGenerator.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "79e43aff737d6a3a54925e0b3843d3dd231058750b25da6c9e9eed108ae0f3b9"
+      "rule_signature": "9c2e4040eb3ab6d2b4ece9df6e0b1d8a4d573558dfccda77fa328ea190df9098"
     },
     {
       "file": "lib/hyroxWodSetupLink.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "4c9808842a74fb0a10a7c1cb57ba7e7ee3a5c116f683316049934374ba0cb945"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "180b48e10f4666a0b3c85c84ac4ca0fbd3300b8876a87204758ea79d43b7c297"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "3ae64555d2f3868c995f0ebadc39bdd477f9a1dfdde69b9481bb0e60d388199f"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "lib/hyroxWorkoutGenerator.test.ts",
@@ -1449,27 +1454,27 @@
     {
       "file": "lib/seoAnalyzer.ts",
       "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "edb0059d45e2879b17da3ad388eb86f59cc81e27df332684e8160c5352077841"
+      "rule_signature": "5dfcc49ec9e23984b8be8395641c314339fbd60b09d1cd315cc343e3f27eee12"
     },
     {
       "file": "lib/seoAnalyzer.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "111624e948fdd257112bc0e5d0ecc0dfbeed448220acda834d530888ce585100"
+      "rule_signature": "154291d74ad157d210619ad6ced7929c11568d0803b05f55d59cfe33a6e7b4c0"
     },
     {
       "file": "lib/seoAnalyzer.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "4e7cfc6bb6869e8cf779b9ce13c9cc58e339c1796546c57f2330ec3fa2577ccf"
+      "rule_signature": "1c83cb10e6d9623b2311c7362b19c2b0357577afc7dc36b0278424481af05cdd"
     },
     {
       "file": "lib/seoAnalyzer.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "edb0059d45e2879b17da3ad388eb86f59cc81e27df332684e8160c5352077841"
+      "rule_signature": "4363104e97b7b7626dd46979f040ec2b72b205af3830998ed7078db5dc74c5c5"
     },
     {
       "file": "lib/seoAnalyzer.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "fe3af799c95c1f2f47196ac6332dfd5442f99cb5efe730353e97d1c5c4ac5be5"
+      "rule_signature": "5dfcc49ec9e23984b8be8395641c314339fbd60b09d1cd315cc343e3f27eee12"
     },
     {
       "file": "lib/seoAnalyzer.ts",
@@ -1534,17 +1539,17 @@
     {
       "file": "lib/setupLink.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "6acd346803c33921a20a2eeaae61949c191a8fe8deb2a2d527eb3f9cb8117c04"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "lib/setupLink.test.ts",
       "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "db91d5a01bafff5722f5cc3f5986cbae86bd7b8daec50c9053dc1217e3f3c432"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "lib/setupLink.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "df9a2c56f94eca03a3ef6a0f6dc1226ce2c6ed6051bb0bc59dfd5de24e88c0b6"
+      "rule_signature": "c3048892521e3b58c390b9945c87097e0fa561c4039bc0bdfdf968d7244d6b58"
     },
     {
       "file": "lib/userPrefs.ts",
@@ -1569,12 +1574,12 @@
     {
       "file": "lib/workoutGenerator.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "541bc0b6b72655545f38912466c9c352e5b0817654081e393f89670b74dc0a4e"
+      "rule_signature": "373b0c1d3f735416b02ceefc9a12dcd7b95b4d5407b3cf6d5eb339277fed1584"
     },
     {
       "file": "lib/workoutGenerator.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "625ef5bb4fc4756b2a4de41dc0703c268002688a3647c2b1f6005391517fb3a7"
+      "rule_signature": "c5c6db71a888388584ce3df74f7a3d4fe9680ca897a620e083b0243cda8271c2"
     },
     {
       "file": "lib/workoutTypeColors.ts",
@@ -1599,12 +1604,12 @@
     {
       "file": "scripts/analyze-seo-live.ts",
       "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "195452b8e91b8175d80eb28b19e78e7f68b69c5d638eb84719708d7fd8259f40"
+      "rule_signature": "e9efe18acfc7ffa6e192a26fc227749d45363ce029579cc8f89874b57e3996db"
     },
     {
       "file": "scripts/analyze-seo-live.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "195452b8e91b8175d80eb28b19e78e7f68b69c5d638eb84719708d7fd8259f40"
+      "rule_signature": "e9efe18acfc7ffa6e192a26fc227749d45363ce029579cc8f89874b57e3996db"
     },
     {
       "file": "scripts/analyze-seo.ts",
@@ -1614,22 +1619,22 @@
     {
       "file": "scripts/analyze-seo.ts",
       "check_id": "Refactor.CognitiveComplexity",
-      "rule_signature": "d92d2ffd506ede95fc3524c84d4659e28dadbca49993af5515a3f88d2d6a071a"
+      "rule_signature": "5f7b376c0d8d2896bbaf619cf832254ed33869ec90b16aed1772da1f0f0715f2"
     },
     {
       "file": "scripts/analyze-seo.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "6d0d7599e96ecaa23c6e6003df4cf08f8aac37603791d176f4f9386acf3cdff8"
+      "rule_signature": "5f7b376c0d8d2896bbaf619cf832254ed33869ec90b16aed1772da1f0f0715f2"
     },
     {
       "file": "scripts/analyze-seo.ts",
       "check_id": "Refactor.CyclomaticComplexity",
-      "rule_signature": "d92d2ffd506ede95fc3524c84d4659e28dadbca49993af5515a3f88d2d6a071a"
+      "rule_signature": "e9efe18acfc7ffa6e192a26fc227749d45363ce029579cc8f89874b57e3996db"
     },
     {
       "file": "tests/21-15-9-ui.test.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "766fa92d7843daeb906b964999536ee25db66fabb781af3d164f1129954d2aa0"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "tests/21-15-9-ui.test.tsx",
@@ -1649,7 +1654,7 @@
     {
       "file": "tests/HyroxGenericModal.test.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "2d6ad1be41196b853f529d0d85bd023cd646cc2137cf418e94df93ff45e3a4ba"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "tests/HyroxGenericModal.test.tsx",
@@ -1664,22 +1669,22 @@
     {
       "file": "tests/HyroxTransitionModal.test.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "84c693bc5f4cbf066758585f2a4833b7eaa68940043cbc23821e091f0f7dc7b7"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "tests/InteractiveTutorial.test.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "4f0e8c559f18eb9dd5d7953831e075d24426c9e9263054c29d7960bc1420a751"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "tests/WorkoutTutorial.test.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "6eed33bb2ae9837ed53a69cdb336d559fb21562db6fa91b2f17f751949746337"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "tests/dark-mode-integration.test.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "60bb097909a52d04fdc34200970e7631ff1caa17cabbe2abd0fb31cd4be9605f"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "tests/dark-mode-integration.test.tsx",
@@ -1694,17 +1699,17 @@
     {
       "file": "tests/workout-timing.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "0c4d3ad008df3f9871bbffeb001f34085dfad3e45fc366b81de448ab6ab8adc1"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "tests/workout-timing.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "236776d127e6122836c914befa0c37775be907a8ec6a13f057e083bf632173ac"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
       "file": "tests/workoutHistory.test.ts",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "51e097c41b94ae7d2699d55dfd9fd51a7c094c847f3bf79f708e48f6dfbfd138"
+      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     }
   ]
 }
