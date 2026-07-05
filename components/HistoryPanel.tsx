@@ -21,7 +21,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
 }) => (
   <div className="mt-4 rounded-none border border-ink bg-bone-2 p-3 dark:border-bone dark:bg-ink-2/50">
     <div className="mb-2 flex items-center justify-between">
-      <div className="text-paynes text-sm font-semibold dark:text-bone">Recent workouts</div>
+      <div className="text-sm font-semibold text-ink dark:text-bone">Recent workouts</div>
       <span className="text-xs text-fg-muted dark:text-fg-muted">{history.length} saved</span>
     </div>
     {history.length === 0 ? (
@@ -40,7 +40,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               onClick={() => onToggleFavourite(entry.id)}
               aria-label={entry.favourite ? 'Unfavourite' : 'Favourite'}
               aria-pressed={entry.favourite}
-              className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus:outline-none focus:ring-2 dark:hover:bg-ink-2"
+              className="flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-ink dark:hover:bg-ink-2"
             >
               <Heart
                 className={`h-4 w-4 ${entry.favourite ? 'fill-danger text-danger' : ''}`}
@@ -50,7 +50,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
             <button
               type="button"
               onClick={() => onLoadFromHistory(entry)}
-              className="text-paynes flex-1 truncate text-left hover:underline dark:text-bone"
+              className="flex-1 truncate text-left text-ink hover:underline dark:text-bone"
             >
               {WORKOUT_CONFIG.focusOptions.find((o) => o.value === entry.focus)?.label} ·{' '}
               {WORKOUT_CONFIG.typeOptions.find((o) => o.value === entry.type)?.label}
@@ -62,7 +62,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               type="button"
               onClick={() => onRemove(entry.id)}
               aria-label="Delete saved workout"
-              className="focus:ring-paynes flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 hover:text-danger focus:outline-none focus:ring-2 dark:hover:bg-ink-2"
+              className="flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 hover:text-danger focus:outline-none focus:ring-2 focus:ring-ink dark:hover:bg-ink-2"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
             </button>

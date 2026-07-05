@@ -26,7 +26,7 @@ export const CustomizeDrawerEquipment: React.FC<CustomizeDrawerEquipmentProps> =
 
   return (
     <div>
-      <div className="text-paynes mb-2 text-sm font-medium dark:text-bone">
+      <div className="mb-2 text-sm font-medium text-ink dark:text-bone">
         Where are you training?
       </div>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Equipment preset">
@@ -38,10 +38,10 @@ export const CustomizeDrawerEquipment: React.FC<CustomizeDrawerEquipmentProps> =
               type="button"
               onClick={() => onApplyPreset(preset.id)}
               aria-pressed={active}
-              className={`focus:ring-paynes min-h-[44px] rounded-none border px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+              className={`min-h-[44px] rounded-none border px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 ${
                 active
-                  ? 'border-paynes bg-paynes text-powder'
-                  : 'text-paynes hover:border-paynes border-ink bg-bone dark:border-bone dark:bg-ink-2 dark:text-bone'
+                  ? 'border-ink bg-ink text-bone'
+                  : 'border-ink bg-bone text-ink hover:border-ink dark:border-bone dark:bg-ink-2 dark:text-bone'
               }`}
               title={preset.description}
             >
@@ -54,7 +54,7 @@ export const CustomizeDrawerEquipment: React.FC<CustomizeDrawerEquipmentProps> =
         type="button"
         onClick={() => setShowEquipment((v) => !v)}
         aria-expanded={showEquipment}
-        className="hover:text-paynes mt-2 inline-flex items-center gap-1 text-sm text-fg-muted dark:text-bone"
+        className="mt-2 inline-flex items-center gap-1 text-sm text-fg-muted hover:text-ink dark:text-bone"
       >
         {showEquipment ? (
           <ChevronUp className="h-4 w-4" aria-hidden="true" />
@@ -73,10 +73,10 @@ export const CustomizeDrawerEquipment: React.FC<CustomizeDrawerEquipmentProps> =
                 type="button"
                 aria-pressed={active}
                 onClick={() => onToggleEquipment(equipment.value)}
-                className={`focus:ring-paynes min-h-[36px] rounded-none border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+                className={`min-h-[36px] rounded-none border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 ${
                   active
-                    ? 'border-verdigris bg-verdigris/20 text-paynes dark:text-celeste'
-                    : 'hover:border-paynes border-ink bg-bone text-fg-muted dark:border-bone dark:bg-ink-2 dark:text-bone'
+                    ? 'border-lime bg-lime/20 text-ink dark:text-lime'
+                    : 'border-ink bg-bone text-fg-muted hover:border-ink dark:border-bone dark:bg-ink-2 dark:text-bone'
                 }`}
               >
                 {equipment.label}

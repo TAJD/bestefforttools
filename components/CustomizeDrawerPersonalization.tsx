@@ -43,7 +43,7 @@ export const CustomizeDrawerPersonalization: React.FC<CustomizeDrawerPersonaliza
 }) => {
   return (
     <div className="space-y-3 border-t-2 border-ink pt-4 dark:border-bone">
-      <div className="text-paynes mb-1 text-sm font-medium dark:text-bone">Personalization</div>
+      <div className="mb-1 text-sm font-medium text-ink dark:text-bone">Personalization</div>
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div>

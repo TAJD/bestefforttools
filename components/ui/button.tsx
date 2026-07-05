@@ -21,7 +21,7 @@ const buttonVariants = cva(
           'bg-transparent text-ink hover:bg-ink hover:text-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink',
         link: 'text-ink underline decoration-2 underline-offset-4 hover:text-brand dark:text-bone',
         solid:
-          'rounded-none bg-ink text-bone hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-paynes focus:ring-offset-2',
+          'rounded-none bg-ink text-bone hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2',
       },
       size: {
         default: 'h-10 px-4 py-2',

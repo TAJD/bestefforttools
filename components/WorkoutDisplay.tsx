@@ -175,7 +175,7 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
             type="button"
             onClick={onStartRunner}
             aria-label="Start active workout"
-            className="bg-verdigris text-paynes hover:bg-celeste focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-offset-2"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-none bg-lime px-3 py-2 text-sm font-semibold text-ink hover:bg-lime-2 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2"
           >
             <Play className="h-4 w-4" aria-hidden="true" />
             Start

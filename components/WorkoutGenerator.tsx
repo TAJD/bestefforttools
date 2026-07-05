@@ -528,7 +528,7 @@ const WorkoutGenerator: React.FC = () => {
   }
 
   const headerButtonClassName =
-    'text-paynes focus:ring-paynes inline-flex min-h-[44px] items-center gap-1 rounded-none ' +
+    'text-ink focus:ring-ink inline-flex min-h-[44px] items-center gap-1 rounded-none ' +
     'border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none ' +
     'focus:ring-2 focus:ring-offset-2 dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-ink-3'
 
@@ -537,7 +537,7 @@ const WorkoutGenerator: React.FC = () => {
       {/* Hero CTA */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-paynes text-lg font-semibold dark:text-bone sm:text-xl">
+          <h2 className="text-lg font-semibold text-ink dark:text-bone sm:text-xl">
             Ready to move?
           </h2>
           <p className="text-sm text-fg-muted dark:text-fg-muted">
@@ -586,7 +586,7 @@ const WorkoutGenerator: React.FC = () => {
         type="button"
         onClick={generateNewWorkout}
         disabled={isLoading}
-        className="bg-paynes text-powder hover:bg-paynes/90 focus:ring-paynes mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-none px-4 py-3 text-base font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60"
+        className="mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-none bg-ink px-4 py-3 text-base font-semibold text-bone transition hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 disabled:opacity-60"
       >
         <Sparkles className="h-5 w-5" aria-hidden="true" />
         {isLoading ? 'Generating…' : workout ? 'Generate Another' : 'Generate Workout'}
