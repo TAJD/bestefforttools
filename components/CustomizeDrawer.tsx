@@ -97,8 +97,8 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
         onClick={() => setShowAdvanced((v) => !v)}
         aria-expanded={showAdvanced}
         className={
-          'hover:text-paynes mt-2 inline-flex items-center gap-1 border-t-2 border-ink pt-4 ' +
-          'text-paynes text-sm font-medium dark:border-bone dark:text-bone'
+          'mt-2 inline-flex items-center gap-1 border-t-2 border-ink pt-4 hover:text-ink ' +
+          'text-sm font-medium text-ink dark:border-bone dark:text-bone'
         }
       >
         {showAdvanced ? (

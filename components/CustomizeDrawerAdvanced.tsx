@@ -83,7 +83,7 @@ export const CustomizeDrawerAdvanced: React.FC<CustomizeDrawerAdvancedProps> = (
             'reproduce that exact workout instead.'
           }
           className={
-            'border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes ' +
+            'border-ink text-ink hover:bg-ink hover:text-bone focus:ring-ink ' +
             'inline-flex min-h-[44px] items-center gap-2 rounded-none border px-3 py-2 text-sm' +
             'focus:outline-none focus:ring-2 focus:ring-offset-2'
           }
@@ -96,7 +96,7 @@ export const CustomizeDrawerAdvanced: React.FC<CustomizeDrawerAdvancedProps> = (
           workout you see, use the Share button after generating.
         </p>
         {shareStatus && (
-          <div className="text-verdigris dark:text-celeste mt-2 break-all text-sm" role="status">
+          <div className="mt-2 break-all text-sm text-ink dark:text-lime" role="status">
             {shareStatus}
           </div>
         )}

@@ -13,13 +13,13 @@ interface Props {
   disabled?: boolean
   /**
    * Visual variant. `inline` matches the legacy WorkoutDisplay button bar
-   * (paynes outline). `solid` matches the Hyrox modals (ink outline).
+   * (ink outline). `solid` matches the Hyrox modals (ink outline).
    */
   variant?: 'inline' | 'solid'
 }
 
 const INLINE_STYLE = [
-  'border-paynes text-paynes hover:bg-paynes hover:text-powder focus:ring-paynes',
+  'border-ink text-ink hover:bg-ink hover:text-bone focus:ring-ink',
   'inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm',
   'focus:outline-none focus:ring-2 focus:ring-offset-2',
 ].join(' ')
@@ -90,7 +90,7 @@ export const WorkoutShareMenu: React.FC<Props> = ({
           </button>
         </div>
         {status && (
-          <div className="text-verdigris dark:text-celeste break-all text-sm" role="status">
+          <div className="break-all text-sm text-ink dark:text-lime" role="status">
             {status}
           </div>
         )}
