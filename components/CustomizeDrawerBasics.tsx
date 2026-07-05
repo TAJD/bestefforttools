@@ -54,30 +54,30 @@ export const CustomizeDrawerBasics: React.FC<CustomizeDrawerBasicsProps> = ({
       <Select value={focus} onValueChange={(val) => onChangeFocus(val as WorkoutFocus)}>
         <SelectTrigger
           aria-label="Workout focus"
-          className="text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
+          className="min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
         >
           <SelectValue placeholder="Select Focus" />
         </SelectTrigger>
-        <SelectContent className="border-verdigris bg-powder rounded-none border">
+        <SelectContent className="rounded-none border border-ink bg-bone">
           {WORKOUT_CONFIG.focusOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value} className="text-paynes">
+            <SelectItem key={option.value} value={option.value}>
               {option.label}
             </SelectItem>
           ))}
         </SelectContent>
       </Select>
 
-      <div className="flex items-center gap-1">
+      <div className="flex min-w-0 items-center gap-1">
         <Select value={type} onValueChange={(val) => onChangeType(val as WorkoutType)}>
           <SelectTrigger
             aria-label="Workout type"
-            className="text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
+            className="min-h-[44px] w-full min-w-0 rounded-none dark:border-bone dark:bg-ink-2"
           >
             <SelectValue placeholder="Select Workout Type" />
           </SelectTrigger>
-          <SelectContent className="border-verdigris bg-powder rounded-none border">
+          <SelectContent className="rounded-none border border-ink bg-bone">
             {WORKOUT_CONFIG.typeOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value} className="text-paynes">
+              <SelectItem key={option.value} value={option.value}>
                 {option.label}
               </SelectItem>
             ))}
@@ -93,15 +93,15 @@ export const CustomizeDrawerBasics: React.FC<CustomizeDrawerBasicsProps> = ({
       >
         <SelectTrigger
           aria-label="Target time or reps"
-          className={`text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2 ${
+          className={`min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2 ${
             targetDisabled ? 'cursor-not-allowed opacity-50' : ''
           }`}
         >
           <SelectValue placeholder={targetPlaceholder} />
         </SelectTrigger>
-        <SelectContent className="border-verdigris bg-powder rounded-none border">
+        <SelectContent className="rounded-none border border-ink bg-bone">
           {targetOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value.toString()} className="text-paynes">
+            <SelectItem key={option.value} value={option.value.toString()}>
               {option.label}
             </SelectItem>
           ))}

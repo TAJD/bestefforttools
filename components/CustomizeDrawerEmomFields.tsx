@@ -38,13 +38,13 @@ export const CustomizeDrawerEmomFields: React.FC<CustomizeDrawerEmomFieldsProps>
       <Select value={emomMode} onValueChange={(val) => onChangeEmomMode(val as EmomMode)}>
         <SelectTrigger
           aria-label="EMOM mode"
-          className="text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
+          className="min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
         >
           <SelectValue placeholder="EMOM Mode" />
         </SelectTrigger>
-        <SelectContent className="border-verdigris bg-powder rounded-none border">
+        <SelectContent className="rounded-none border border-ink bg-bone">
           {WORKOUT_CONFIG.emomModeOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value} className="text-paynes">
+            <SelectItem key={option.value} value={option.value}>
               {option.label}
             </SelectItem>
           ))}
@@ -56,13 +56,13 @@ export const CustomizeDrawerEmomFields: React.FC<CustomizeDrawerEmomFieldsProps>
       >
         <SelectTrigger
           aria-label="EMOM interval"
-          className="text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
+          className="min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
         >
           <SelectValue placeholder="Interval" />
         </SelectTrigger>
-        <SelectContent className="border-verdigris bg-powder rounded-none border">
+        <SelectContent className="rounded-none border border-ink bg-bone">
           {WORKOUT_CONFIG.emomIntervalOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value.toString()} className="text-paynes">
+            <SelectItem key={option.value} value={option.value.toString()}>
               {option.label}
             </SelectItem>
           ))}
@@ -71,13 +71,13 @@ export const CustomizeDrawerEmomFields: React.FC<CustomizeDrawerEmomFieldsProps>
       <Select value={emomTotal.toString()} onValueChange={(val) => onChangeEmomTotal(Number(val))}>
         <SelectTrigger
           aria-label="EMOM total time"
-          className="text-paynes min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
+          className="min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
         >
           <SelectValue placeholder="Total Time" />
         </SelectTrigger>
-        <SelectContent className="border-verdigris bg-powder rounded-none border">
+        <SelectContent className="rounded-none border border-ink bg-bone">
           {WORKOUT_CONFIG.emomTotalOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value.toString()} className="text-paynes">
+            <SelectItem key={option.value} value={option.value.toString()}>
               {option.label}
             </SelectItem>
           ))}

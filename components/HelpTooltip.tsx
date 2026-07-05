@@ -18,7 +18,7 @@ export const HelpTooltip: React.FC<HelpTooltipProps> = ({ content, children }) =
   const hide = () => setIsVisible(false)
 
   return (
-    <div className="relative inline-block">
+    <div className="relative inline-block shrink-0">
       <Button
         type="button"
         variant="ghost"
