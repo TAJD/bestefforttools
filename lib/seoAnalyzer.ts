@@ -16,13 +16,7 @@ import config from '../config'
 
 export type SEOScore = 'pass' | 'warning' | 'fail'
 export type SEOCategory =
-  | 'meta'
-  | 'content'
-  | 'structure'
-  | 'readability'
-  | 'technical'
-  | 'social'
-  | 'schema'
+  'meta' | 'content' | 'structure' | 'readability' | 'technical' | 'social' | 'schema'
 
 export interface SEOCheckResult {
   name: string
