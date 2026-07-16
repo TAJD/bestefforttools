@@ -14,8 +14,10 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
+// cofferdam-ignore: Refactor.DuplicateBlock: shared UI-kit imports, identical across sibling Hyrox modals by convention
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { FormErrorAlert } from '@/components/FormErrorAlert'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
 import {
@@ -369,6 +371,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
           <div className="border-t-2 border-ink pt-4 dark:border-bone">
             <WorkoutShareMenu controller={share} variant="solid" />
           </div>
+          <FeedbackWidget key={seed} />
         </div>
       )}
     </HyroxModalShell>

@@ -10,6 +10,7 @@ import type { HistoryEntry } from '@/lib/workoutHistory'
 import type { GeneratedWorkout, WorkoutFocus, WorkoutType } from '@/types/workouts'
 
 import { EmomDisplay } from '@/components/EmomDisplay'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { MovementsList } from '@/components/MovementsList'
 import { RpeLogger } from '@/components/RpeLogger'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
@@ -27,6 +28,7 @@ interface WorkoutDisplayProps {
   rpeValues: (number | undefined)[]
   rpeStatus: string | null
   seed: string | null
+  shareUrl?: string
   share: UseWorkoutShareResult
   containerRef: React.Ref<HTMLDivElement>
   onToggleFavoriteExercise: (name: string) => void
@@ -84,6 +86,7 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
   rpeValues,
   rpeStatus,
   seed,
+  shareUrl,
   share,
   containerRef,
   onToggleFavoriteExercise,
@@ -183,6 +186,8 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
           <WorkoutShareMenu controller={share} />
         </div>
       </div>
+
+      <FeedbackWidget key={seed} sourceUrl={shareUrl} />
     </div>
   )
 }

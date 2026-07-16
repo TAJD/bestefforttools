@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { FormErrorAlert } from '@/components/FormErrorAlert'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
 import {
@@ -408,6 +409,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
           <div className="border-t-2 border-ink pt-4 dark:border-bone">
             <WorkoutShareMenu controller={share} variant="solid" />
           </div>
+          <FeedbackWidget key={seed} />
         </div>
       )}
     </HyroxModalShell>
