@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { FormErrorAlert } from '@/components/FormErrorAlert'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
 import {
@@ -419,6 +420,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
           <div className="border-t-2 border-ink pt-4 dark:border-bone">
             <WorkoutShareMenu controller={share} variant="solid" />
           </div>
+          <FeedbackWidget key={seed} />
         </div>
       )}
     </HyroxModalShell>

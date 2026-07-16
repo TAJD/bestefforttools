@@ -266,6 +266,9 @@ const WorkoutGenerator: React.FC = () => {
   )
 
   const share = useWorkoutShare(buildShareSpec)
+  // Reuse the same spec the share menu builds so the feedback widget's
+  // sourceUrl matches the seed permalink without duplicating link logic.
+  const feedbackSourceUrl = buildShareSpec()?.buildLink()
 
   const generateNewWorkout = useCallback(
     async (e?: React.FormEvent | React.MouseEvent) => {
@@ -665,6 +668,7 @@ const WorkoutGenerator: React.FC = () => {
           rpeValues={rpeValues}
           rpeStatus={rpeStatus}
           seed={seed}
+          shareUrl={feedbackSourceUrl}
           share={share}
           containerRef={resultRef}
           onToggleFavoriteExercise={handleToggleFavoriteExercise}
