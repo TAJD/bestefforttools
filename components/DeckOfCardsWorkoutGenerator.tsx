@@ -6,6 +6,7 @@ import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { EXERCISES } from '@/lib/workoutConstants'
 import { Button } from '@/components/ui/button'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import {
   Card,
   CardContent,
@@ -44,6 +45,7 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
   const [isWorkoutStarted, setIsWorkoutStarted] = useState(false)
   const [currentCardIndex, setCurrentCardIndex] = useState(0)
   const [deck, setDeck] = useState<PlayingCard[]>([])
+  const [workoutId, setWorkoutId] = useState(0)
 
   // Create and shuffle deck
   const initializeDeck = (): PlayingCard[] => {
@@ -84,6 +86,7 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
     setDeck(initializeDeck())
     setIsWorkoutStarted(true)
     setCurrentCardIndex(0)
+    setWorkoutId((id) => id + 1)
   }
 
   const getRepCount = (value: string) => {
@@ -229,6 +232,9 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
           </Button>
         )}
       </CardFooter>
+      <div className="px-6 pb-6">
+        <FeedbackWidget key={workoutId} sourceUrl={buildShareSpec()?.buildLink()} />
+      </div>
     </Card>
   )
 }

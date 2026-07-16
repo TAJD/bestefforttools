@@ -1,4 +1,5 @@
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { PageTitle } from '@/components/ui/page-title'
 import config from '@/config'
 import { getSEOTags } from '@/lib/seo'
@@ -29,6 +30,10 @@ export default function Page() {
         >
           Email feedback
         </a>
+        <div className="mt-6 border-t border-ink pt-6 dark:border-bone">
+          <p className="mb-3 text-sm text-fg-muted">Or leave a quick note here instead:</p>
+          <FeedbackWidget mode="comment-only" sourceUrl="https://www.ironvolume.com/feedback" />
+        </div>
       </section>
     </div>
   )

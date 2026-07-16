@@ -8,6 +8,8 @@ import { isFeedbackEnabled, submitFeedback } from '@/lib/feedbackClient'
 interface FeedbackWidgetProps {
   sourceUrl?: string
   className?: string
+  /** 'rate' (default): thumbs + optional comment. 'comment-only': no rating, just a comment box. */
+  mode?: 'rate' | 'comment-only'
 }
 
 type Stage = 'idle' | 'rated' | 'commenting' | 'done'
@@ -82,8 +84,79 @@ const CommentBox: React.FC<{
   </div>
 )
 
-export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({ sourceUrl, className }) => {
-  const [stage, setStage] = useState<Stage>('idle')
+const CommentOnlyBody: React.FC<{
+  stage: Stage
+  comment: string
+  onChangeComment: (value: string) => void
+  onSend: () => void
+  sendDisabled: boolean
+}> = ({ stage, comment, onChangeComment, onSend, sendDisabled }) => (
+  <>
+    {stage === 'commenting' && (
+      <CommentBox
+        comment={comment}
+        onChangeComment={onChangeComment}
+        onSend={onSend}
+        sendDisabled={sendDisabled}
+      />
+    )}
+    {stage === 'done' && <span className={LABEL_CLASSES}>Sent — thanks!</span>}
+  </>
+)
+
+const RateModeBody: React.FC<{
+  stage: Stage
+  rating: -1 | 1 | null
+  onRate: (value: -1 | 1) => void
+  onStartComment: () => void
+  comment: string
+  onChangeComment: (value: string) => void
+  onSend: () => void
+  sendDisabled: boolean
+}> = ({
+  stage,
+  rating,
+  onRate,
+  onStartComment,
+  comment,
+  onChangeComment,
+  onSend,
+  sendDisabled,
+}) => (
+  <>
+    {stage === 'idle' && <IdleRow onRate={onRate} />}
+
+    {stage !== 'idle' && (
+      <>
+        <RatedThumb rating={rating} />
+        {stage === 'rated' && (
+          <>
+            <span className={LABEL_CLASSES}>Thanks!</span>
+            <button type="button" onClick={onStartComment} className={COMMENT_TOGGLE_CLASSES}>
+              Add a comment
+            </button>
+          </>
+        )}
+        {stage === 'commenting' && (
+          <CommentBox
+            comment={comment}
+            onChangeComment={onChangeComment}
+            onSend={onSend}
+            sendDisabled={sendDisabled}
+          />
+        )}
+        {stage === 'done' && <span className={LABEL_CLASSES}>Sent — thanks!</span>}
+      </>
+    )}
+  </>
+)
+
+export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
+  sourceUrl,
+  className,
+  mode = 'rate',
+}) => {
+  const [stage, setStage] = useState<Stage>(mode === 'comment-only' ? 'commenting' : 'idle')
   const [rating, setRating] = useState<-1 | 1 | null>(null)
   const [comment, setComment] = useState('')
   const [sendDisabled, setSendDisabled] = useState(false)
@@ -111,33 +184,25 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({ sourceUrl, class
 
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className ?? ''}`}>
-      {stage === 'idle' && <IdleRow onRate={handleRate} />}
-
-      {stage !== 'idle' && (
-        <>
-          <RatedThumb rating={rating} />
-          {stage === 'rated' && (
-            <>
-              <span className={LABEL_CLASSES}>Thanks!</span>
-              <button
-                type="button"
-                onClick={() => setStage('commenting')}
-                className={COMMENT_TOGGLE_CLASSES}
-              >
-                Add a comment
-              </button>
-            </>
-          )}
-          {stage === 'commenting' && (
-            <CommentBox
-              comment={comment}
-              onChangeComment={setComment}
-              onSend={() => void handleSendComment()}
-              sendDisabled={sendDisabled}
-            />
-          )}
-          {stage === 'done' && <span className={LABEL_CLASSES}>Sent — thanks!</span>}
-        </>
+      {mode === 'comment-only' ? (
+        <CommentOnlyBody
+          stage={stage}
+          comment={comment}
+          onChangeComment={setComment}
+          onSend={() => void handleSendComment()}
+          sendDisabled={sendDisabled}
+        />
+      ) : (
+        <RateModeBody
+          stage={stage}
+          rating={rating}
+          onRate={handleRate}
+          onStartComment={() => setStage('commenting')}
+          comment={comment}
+          onChangeComment={setComment}
+          onSend={() => void handleSendComment()}
+          sendDisabled={sendDisabled}
+        />
       )}
     </div>
   )

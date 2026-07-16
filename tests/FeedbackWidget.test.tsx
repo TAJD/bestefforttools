@@ -96,4 +96,28 @@ describe('FeedbackWidget', () => {
 
     expect(screen.getByLabelText(/rate this workout up/i)).toBeInTheDocument()
   })
+
+  describe('comment-only mode', () => {
+    it('renders a comment box directly, with no rating thumbs', () => {
+      render(<FeedbackWidget mode="comment-only" sourceUrl="https://ironvolume.com/feedback" />)
+      expect(screen.getByRole('textbox')).toBeInTheDocument()
+      expect(screen.queryByLabelText(/rate this workout up/i)).not.toBeInTheDocument()
+      expect(screen.queryByLabelText(/rate this workout down/i)).not.toBeInTheDocument()
+    })
+
+    it('sends a body-only post with no rating field', async () => {
+      render(<FeedbackWidget mode="comment-only" sourceUrl="https://ironvolume.com/feedback" />)
+
+      await user.type(screen.getByRole('textbox'), 'Love the hyrox generator!')
+      await user.click(screen.getByRole('button', { name: /send/i }))
+
+      await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1))
+      const [, init] = (fetch as ReturnType<typeof vi.fn>).mock.calls[0]
+      const body = JSON.parse(init.body)
+      expect(body.body).toBe('Love the hyrox generator!')
+      expect(body).not.toHaveProperty('rating')
+
+      await waitFor(() => expect(screen.getByText(/sent/i)).toBeInTheDocument())
+    })
+  })
 })
