@@ -1,9 +1,32 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useSyncExternalStore } from 'react'
 import { ChevronDown, ChevronUp, HelpCircle, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+
+const DISMISS_KEY = 'workoutTutorialDismissed'
+
+function subscribeToDismissed(callback: () => void) {
+  window.addEventListener('storage', callback)
+  return () => window.removeEventListener('storage', callback)
+}
+
+function getDismissedSnapshot() {
+  try {
+    return localStorage.getItem(DISMISS_KEY) === 'true'
+  } catch (error) {
+    console.error('Error accessing localStorage:', error)
+    return false
+  }
+}
+
+// Server never has localStorage; matching this on first client render avoids
+// a hydration mismatch (useSyncExternalStore reconciles the real value right
+// after hydration without React treating it as a mismatch).
+function getServerDismissedSnapshot() {
+  return false
+}
 
 interface TutorialStep {
   id: string
@@ -70,23 +93,20 @@ const tutorialSteps: TutorialStep[] = [
 
 export const WorkoutTutorial: React.FC = () => {
   const [isExpanded, setIsExpanded] = useState(false)
-  const [isDismissed, setIsDismissed] = useState(() => {
-    // Initialize from localStorage (only on client)
-    if (typeof window === 'undefined') return false
-    try {
-      const dismissed = localStorage.getItem('workoutTutorialDismissed')
-      return dismissed === 'true'
-    } catch (error) {
-      // Handle localStorage errors gracefully
-      console.error('Error accessing localStorage:', error)
-      return false
-    }
-  })
+  const persistedDismissed = useSyncExternalStore(
+    subscribeToDismissed,
+    getDismissedSnapshot,
+    getServerDismissedSnapshot
+  )
+  // Lets "Show Tutorial" bring it back for this session without touching the
+  // persisted flag; null means "defer to the persisted value".
+  const [sessionOverride, setSessionOverride] = useState<boolean | null>(null)
+  const isDismissed = sessionOverride ?? persistedDismissed
 
   const handleDismiss = () => {
-    setIsDismissed(true)
+    setSessionOverride(true)
     try {
-      localStorage.setItem('workoutTutorialDismissed', 'true')
+      localStorage.setItem(DISMISS_KEY, 'true')
     } catch (error) {
       // Handle localStorage errors gracefully
       console.error('Error saving to localStorage:', error)
@@ -104,7 +124,7 @@ export const WorkoutTutorial: React.FC = () => {
           type="button"
           variant="outline"
           size="sm"
-          onClick={() => setIsDismissed(false)}
+          onClick={() => setSessionOverride(false)}
           className="text-sm"
         >
           <HelpCircle className="mr-2 h-4 w-4" aria-hidden="true" />
