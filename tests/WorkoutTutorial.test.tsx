@@ -1,6 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { act } from 'react'
+import { renderToString } from 'react-dom/server'
+import { hydrateRoot } from 'react-dom/client'
 import { WorkoutTutorial } from '@/components/WorkoutTutorial'
 
 // Mock localStorage
@@ -163,5 +166,41 @@ describe('WorkoutTutorial', () => {
     })
 
     expect(() => render(<WorkoutTutorial />)).not.toThrow()
+  })
+
+  it('should hydrate without a mismatch when localStorage is already dismissed', async () => {
+    // Regression test: previously isDismissed was seeded from localStorage inside
+    // the useState initializer, so a client with a pre-existing "dismissed" flag
+    // rendered a different tree than the server (which always sees no window) and
+    // React threw a hydration-mismatch error that broke interactivity on the page.
+    localStorageMock.getItem.mockReturnValue('true')
+
+    const serverHtml = renderToString(<WorkoutTutorial />)
+    // Server always renders the full tutorial card (no window at request time).
+    expect(serverHtml).toContain('How to Use the Workout Generator')
+
+    const container = document.createElement('div')
+    container.innerHTML = serverHtml
+    document.body.appendChild(container)
+
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+    try {
+      await act(async () => {
+        hydrateRoot(container, <WorkoutTutorial />)
+      })
+
+      const hydrationMismatch = consoleError.mock.calls.some((args) =>
+        args.some((arg) => typeof arg === 'string' && /hydrat/i.test(arg))
+      )
+      expect(hydrationMismatch).toBe(false)
+
+      // After mount, it syncs from localStorage and dismisses as expected.
+      await waitFor(() => {
+        expect(screen.getByRole('button', { name: /show tutorial/i })).toBeInTheDocument()
+      })
+    } finally {
+      consoleError.mockRestore()
+      container.remove()
+    }
   })
 })
