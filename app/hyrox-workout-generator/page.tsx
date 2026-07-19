@@ -176,7 +176,7 @@ function HyroxWorkoutPageInner() {
             </CardContent>
           </Card>
 
-          <Card className="border-ink bg-surface-2 dark:border-ink dark:bg-ink-2">
+          <Card className="border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Dumbbell className="h-6 w-6 text-ink dark:text-fg-muted" aria-hidden="true" />

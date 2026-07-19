@@ -58,7 +58,7 @@ export default function Header() {
             <DropdownMenu>
               <DropdownMenuTrigger
                 aria-label="Open menu"
-                className="flex h-10 w-10 items-center justify-center border-2 border-ink text-ink dark:border-bone dark:text-bone"
+                className="flex h-11 w-11 items-center justify-center border-2 border-ink text-ink dark:border-bone dark:text-bone"
               >
                 <Menu className="h-5 w-5" aria-hidden="true" />
               </DropdownMenuTrigger>

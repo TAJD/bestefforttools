@@ -109,7 +109,7 @@ export default function AboutPage() {
           <div className="grid gap-6 sm:grid-cols-2">
             {values.map((value, index) => (
               <div key={index} className="flex gap-4">
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-none bg-lime text-bone">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-none bg-lime text-ink">
                   <value.icon className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <div>

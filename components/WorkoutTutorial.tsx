@@ -179,9 +179,9 @@ export const WorkoutTutorial: React.FC = () => {
         <CardContent className="pt-0">
           <div className="space-y-4">
             {tutorialSteps.map((step, index) => (
-              <div key={step.id} className="border-l-2 border-ink pl-4 dark:border-ink">
+              <div key={step.id} className="border-l-2 border-ink pl-4 dark:border-bone">
                 <div className="mb-2 flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-none bg-ink text-sm font-semibold text-bone">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-none bg-ink text-sm font-semibold text-bone dark:bg-lime dark:text-ink">
                     {index + 1}
                   </span>
                   <h3 className="font-semibold text-fg dark:text-bone">{step.title}</h3>
