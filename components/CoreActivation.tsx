@@ -95,7 +95,7 @@ const CoreActivation: React.FC = () => {
               <span
                 className={`inline-block rounded-none px-3 py-1 text-xs font-medium ${
                   exercise.type === 'yoga'
-                    ? 'bg-lime text-fg dark:bg-ink-2 dark:text-fg'
+                    ? 'bg-lime text-fg dark:bg-lime/20 dark:text-lime'
                     : 'bg-surface-2 text-fg dark:bg-ink-3 dark:text-fg-muted'
                 }`}
               >

@@ -25,7 +25,7 @@ export function ThemeToggle() {
   // (which doesn't know the resolved theme) matches the first client render.
   if (!mounted) {
     return (
-      <Button variant="outline" size="icon" className="h-9 w-9" aria-hidden="true" tabIndex={-1}>
+      <Button variant="outline" size="icon" className="h-11 w-11" aria-hidden="true" tabIndex={-1}>
         <Sun className="h-[1.2rem] w-[1.2rem]" aria-hidden="true" />
         <span className="sr-only">Toggle theme</span>
       </Button>
@@ -35,7 +35,7 @@ export function ThemeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" className="h-9 w-9">
+        <Button variant="outline" size="icon" className="h-11 w-11">
           <Sun
             className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0"
             aria-hidden="true"
