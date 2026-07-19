@@ -957,6 +957,11 @@
       "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
     },
     {
+      "file": "components/WorkoutTutorial.tsx",
+      "check_id": "Readability.MaxLineLength",
+      "rule_signature": "fd36b8ad9d28d30307096fa2271ce4ab2c11f8b234b1312d5439273076890957"
+    },
+    {
       "file": "components/animations/index.tsx",
       "check_id": "Design.OrphanExport",
       "rule_signature": "5b4713dd48bb5826561f9ee3afe1d2492d0f1116a9bcb84ff16b54875d38f2c6"
