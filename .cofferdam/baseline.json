@@ -764,7 +764,7 @@
     {
       "file": "components/HistoryPanel.tsx",
       "check_id": "Readability.MaxLineLength",
-      "rule_signature": "96a5258260316e13d6f81586d85c22779bb0c28987d4bbc827d3bb26a2d16c50"
+      "rule_signature": "c7a5e27992a03f932fbdbc713a74e0ae864fa45e71301a8fcbc1113db5e24974"
     },
     {
       "file": "components/HomeCard.tsx",
@@ -822,11 +822,6 @@
       "rule_signature": "86a4e79c66a47575bd8d0f278b944c25780c556ad8c15863e52ca1a0508b6286"
     },
     {
-      "file": "components/HyroxGenericModal.tsx",
-      "check_id": "Refactor.DuplicateBlock",
-      "rule_signature": "5c9273238311849814f5bf0dc22ce484b46e196b00fb90dc0de2c66552ba469e"
-    },
-    {
       "file": "components/HyroxTransitionModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
       "rule_signature": "36cb9fd0a12c80ad18289b0820fed4a1264beb5326bc70a35d13c34b9f3e373e"
@@ -835,26 +830,6 @@
       "file": "components/HyroxWodModal.tsx",
       "check_id": "Readability.MaxFunctionLength",
       "rule_signature": "1d375ba9fb63396b7c0cc49be5d99f97f57ef204e45125b0cbb3d434ee4be5a9"
-    },
-    {
-      "file": "components/HyroxWorkoutGenerator.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "d8f543a149e529dfda1283c76d8ec9056aec63ff3313bc0a974098ead3da0480"
-    },
-    {
-      "file": "components/HyroxWorkoutGenerator.tsx",
-      "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
-    },
-    {
-      "file": "components/HyroxWorkoutGenerator.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "a5bbc824f229d4aa9b3c507823d102c94211b117f3e7062626cd2e8fa377c8c4"
-    },
-    {
-      "file": "components/HyroxWorkoutGenerator.tsx",
-      "check_id": "Readability.MaxLineLength",
-      "rule_signature": "a826219227170d567b5cb34324d8da05019d3d107e81150ce996e8f7d8fdd068"
     },
     {
       "file": "components/InteractiveTutorial.tsx",
@@ -1064,7 +1039,7 @@
     {
       "file": "components/ui/dialog.tsx",
       "check_id": "Readability.MaxLineLength",
-      "rule_signature": "073f23a4dea255492f36e6906218e884037181774069fbeeb5077ee3ba1d417b"
+      "rule_signature": "25d8030dbb4738afc8f76feb0d79a2b4a0f19d40069acf7c538448c1dc1bd969"
     },
     {
       "file": "components/ui/dialog.tsx",
