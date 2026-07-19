@@ -84,7 +84,7 @@ export const CustomizeDrawerPersonalization: React.FC<CustomizeDrawerPersonaliza
                   type="button"
                   onClick={() => onToggleInjury(flag)}
                   aria-pressed={active}
-                  className={`min-h-[36px] border-2 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest ${
+                  className={`min-h-[44px] border-2 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest ${
                     active
                       ? 'border-ink bg-danger text-bone dark:border-bone'
                       : 'border-ink bg-bone text-fg hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink-2 dark:text-bone'
