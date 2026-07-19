@@ -40,7 +40,7 @@ export const CustomizeDrawerEquipment: React.FC<CustomizeDrawerEquipmentProps> =
               aria-pressed={active}
               className={`min-h-[44px] rounded-none border px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 ${
                 active
-                  ? 'border-ink bg-ink text-bone'
+                  ? 'border-ink bg-ink text-bone dark:border-bone dark:bg-bone dark:text-ink'
                   : 'border-ink bg-bone text-ink hover:border-ink dark:border-bone dark:bg-ink-2 dark:text-bone'
               }`}
               title={preset.description}
@@ -73,7 +73,7 @@ export const CustomizeDrawerEquipment: React.FC<CustomizeDrawerEquipmentProps> =
                 type="button"
                 aria-pressed={active}
                 onClick={() => onToggleEquipment(equipment.value)}
-                className={`min-h-[36px] rounded-none border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 ${
+                className={`min-h-[44px] rounded-none border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 ${
                   active
                     ? 'border-lime bg-lime/20 text-ink dark:text-lime'
                     : 'border-ink bg-bone text-fg-muted hover:border-ink dark:border-bone dark:bg-ink-2 dark:text-bone'

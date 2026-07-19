@@ -55,7 +55,7 @@ function NumInput({
             const n = parseFloat(e.target.value)
             if (Number.isFinite(n) && n >= min && n <= max) onChange(n)
           }}
-          className="h-9 w-20 rounded-none border border-ink/40 bg-bone px-2 text-right text-sm text-fg focus:border-ink dark:border-bone/40 dark:bg-ink-2 dark:text-bone dark:focus:border-bone"
+          className="h-11 w-20 rounded-none border-2 border-ink/40 bg-bone px-2 text-right text-sm text-fg focus:border-ink dark:border-bone/40 dark:bg-ink-2 dark:text-bone dark:focus:border-bone"
         />
         <span className="text-xs text-fg-muted">{unit}</span>
       </div>
