@@ -74,12 +74,12 @@
     {
       "file": "app/athx-benchmark-calculator/components/MetconInputs.tsx",
       "check_id": "Readability.MaxLineLength",
-      "rule_signature": "5a5a1a1e001e6fd4b2d0f06da1ee83ee116b28815081a9da5e2fbe28af1a31e0"
+      "rule_signature": "228e988f48a4e238a0e19bb0759c47bf8793d4fb04600acf98814bc232b04510"
     },
     {
       "file": "app/athx-benchmark-calculator/components/MetconInputs.tsx",
       "check_id": "Readability.MaxLineLength",
-      "rule_signature": "845c9629508f2294ed4fbcc1eb37259b27daefdcfebe18d201102090837e8482"
+      "rule_signature": "5a5a1a1e001e6fd4b2d0f06da1ee83ee116b28815081a9da5e2fbe28af1a31e0"
     },
     {
       "file": "app/athx-benchmark-calculator/components/ResultPanel.tsx",
@@ -704,7 +704,7 @@
     {
       "file": "components/CustomizeDrawerEquipment.tsx",
       "check_id": "Readability.MaxLineLength",
-      "rule_signature": "384933eaa559de9100f431c1e30d70019098aa4d59059fbe397763593ca43d0c"
+      "rule_signature": "178dfc38db68e71d33166132213adbdde8711d7df6856c2b62905d0c81e3e8fb"
     },
     {
       "file": "components/CustomizeDrawerEquipment.tsx",
