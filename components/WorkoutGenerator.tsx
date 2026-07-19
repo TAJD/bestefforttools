@@ -589,7 +589,7 @@ const WorkoutGenerator: React.FC = () => {
         type="button"
         onClick={generateNewWorkout}
         disabled={isLoading}
-        className="mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-none bg-ink px-4 py-3 text-base font-semibold text-bone transition hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 disabled:opacity-60"
+        className="mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-none bg-ink px-4 py-3 text-base font-semibold text-bone transition hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 disabled:opacity-60 dark:border-2 dark:border-bone dark:bg-lime dark:text-ink dark:hover:bg-lime/90"
       >
         <Sparkles className="h-5 w-5" aria-hidden="true" />
         {isLoading ? 'Generating…' : workout ? 'Generate Another' : 'Generate Workout'}

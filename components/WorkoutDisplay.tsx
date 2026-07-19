@@ -108,7 +108,7 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
     >
       <Bookend label="Warm-up" data={bookendOn ? getWarmup(focus) : null} />
 
-      <div className="text-lg font-bold dark:text-white">
+      <div className="text-lg font-bold dark:text-bone">
         {renderHeader(workout, type, targetTime)}
       </div>
 
