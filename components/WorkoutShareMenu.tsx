@@ -20,6 +20,7 @@ interface Props {
 
 const INLINE_STYLE = [
   'border-ink text-ink hover:bg-ink hover:text-bone focus:ring-ink',
+  'dark:border-bone dark:text-bone dark:hover:bg-bone dark:hover:text-ink dark:focus:ring-bone',
   'inline-flex min-h-[44px] items-center gap-1 rounded-none border px-3 py-2 text-sm',
   'focus:outline-none focus:ring-2 focus:ring-offset-2',
 ].join(' ')

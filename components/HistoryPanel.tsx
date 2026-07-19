@@ -40,7 +40,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               onClick={() => onToggleFavourite(entry.id)}
               aria-label={entry.favourite ? 'Unfavourite' : 'Favourite'}
               aria-pressed={entry.favourite}
-              className="flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-ink dark:hover:bg-ink-2"
+              className="flex h-11 w-11 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-ink dark:hover:bg-ink-2"
             >
               <Heart
                 className={`h-4 w-4 ${entry.favourite ? 'fill-danger text-danger' : ''}`}

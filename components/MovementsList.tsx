@@ -48,7 +48,8 @@ interface ToggleIconButtonProps {
 
 const PIN_SUPPORTED_TYPES: readonly string[] = ['couplet', 'triplet', '21-15-9']
 
-const TOGGLE_BUTTON_BASE = 'inline-flex items-center justify-center rounded-none border-2 p-1'
+const TOGGLE_BUTTON_BASE =
+  'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border-2 p-1'
 
 // Shared shell for the favorite / banned / pin row buttons. Centralizes the
 // active vs inactive class swap so MovementRow doesn't accumulate ternaries.

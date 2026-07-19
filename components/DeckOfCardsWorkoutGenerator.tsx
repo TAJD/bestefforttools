@@ -101,7 +101,7 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
   }
 
   const getSuitColor = (suit: string) => {
-    return ['♥', '♦'].includes(suit) ? 'text-danger-text' : 'text-ink'
+    return ['♥', '♦'].includes(suit) ? 'text-danger-text' : 'text-fg'
   }
 
   const nextCard = () => {
