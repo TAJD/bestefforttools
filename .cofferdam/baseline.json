@@ -939,7 +939,7 @@
     {
       "file": "components/WorkoutGenerator.tsx",
       "check_id": "Readability.MaxLineLength",
-      "rule_signature": "afeb79fb82be4fabae4fc198f6fc58387a4cfca41d9bd3372cd0e5bac1b15834"
+      "rule_signature": "916b2e9c205a01f4b62c0fae5a0faee160d503d8f0bc9dbd0edf5b291cacd8ba"
     },
     {
       "file": "components/WorkoutGenerator.tsx",
