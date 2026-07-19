@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 
+import { Button } from '@/components/ui/button'
+
 interface Props {
   buildLink: () => string
 }
@@ -30,13 +32,9 @@ export function ShareBar({ buildLink }: Props) {
 
   return (
     <div className="flex items-center gap-3">
-      <button
-        type="button"
-        onClick={handleCopy}
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-none border-2 border-ink bg-bone px-4 py-2 text-sm font-medium text-fg hover:bg-ink/5 dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-bone/5"
-      >
+      <Button type="button" variant="secondary" size="lg" onClick={handleCopy}>
         {copied ? '✓ Copied' : 'Copy share link'}
-      </button>
+      </Button>
       <p className="text-xs text-fg-muted">Link encodes your inputs for sharing.</p>
     </div>
   )
