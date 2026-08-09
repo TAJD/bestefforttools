@@ -90,13 +90,7 @@ function withStepTransition(update: () => void) {
   }
 }
 
-const ActiveWorkoutRunner: React.FC<Props> = ({
-  isOpen,
-  onClose,
-  workout,
-  type,
-  targetTime,
-}) => {
+const ActiveWorkoutRunner: React.FC<Props> = ({ isOpen, onClose, workout, type, targetTime }) => {
   const steps = useMemo(() => buildSteps(workout, type, targetTime), [workout, type, targetTime])
   const [index, setIndex] = useState(0)
   const [elapsed, setElapsed] = useState(0)

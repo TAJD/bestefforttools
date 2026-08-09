@@ -239,7 +239,7 @@
     {
       "file": "components/ActiveWorkoutRunner.tsx",
       "check_id": "Readability.MaxFunctionLength",
-      "rule_signature": "3469ee31ec8b21bcf078695670b9869f6bda2cee31e07bd4267398b25b334b89"
+      "rule_signature": "2aa4e9172e348dabd5a49bc9f0160e70144745a59d7ad4637f4e6c87bf67e771"
     },
     {
       "file": "components/ActiveWorkoutRunner.tsx",
