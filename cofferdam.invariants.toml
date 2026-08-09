@@ -1,3 +1,5 @@
+schema_version = "1.0"
+
 # Project-wide architectural spec.
 # Read by Design.LayerViolation, Design.ImportCycle, Design.OrphanExport,
 # Design.BoundaryFrozen, Design.InvariantViolation.
@@ -27,8 +29,12 @@ app        = ["app/**"]
 scripts    = ["scripts/**"]
 
 [layers.allow]
-# `aui` omitted → leaf, must not import upward.
 # `lib` omitted → pure, must not import from anywhere else in the project.
+# `aui` may reach `lib` and nothing else: every shadcn/ui component is
+# generated with `import { cn } from '@/lib/utils'`, and `lib` sits below
+# it, so this is a downward edge the model always meant to permit. Leaving
+# it out made all 16 generated components permanent violations.
+aui        = ["lib"]
 hooks      = ["aui", "lib"]
 components = ["aui", "hooks", "lib"]
 api        = ["lib"]
