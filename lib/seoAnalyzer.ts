@@ -63,7 +63,7 @@ export interface BlogPostData {
 // SEO Criteria Configuration
 // ============================================================================
 
-export const SEO_CRITERIA = {
+const SEO_CRITERIA = {
   title: {
     minLength: 30,
     maxLength: 60,
@@ -2156,97 +2156,3 @@ export function analyzeAllBlogPosts(): SEOAnalysisReport[] {
 // Report Formatting
 // ============================================================================
 
-export function formatReportAsText(report: SEOAnalysisReport): string {
-  const lines: string[] = []
-
-  lines.push('═'.repeat(70))
-  lines.push(`SEO ANALYSIS: ${report.title}`)
-  lines.push(`Slug: /blog/${report.slug}`)
-  lines.push('═'.repeat(70))
-  lines.push('')
-  lines.push(`SCORE: ${report.overallScore}/100 (Grade: ${report.grade})`)
-  lines.push(
-    `✓ ${report.passCount} passed | ⚠ ${report.warningCount} warnings | ✗ ${report.failCount} failed`
-  )
-  lines.push('')
-  lines.push(report.summary)
-  lines.push('')
-  lines.push('─'.repeat(70))
-  lines.push('DETAILED CHECKS')
-  lines.push('─'.repeat(70))
-
-  // Group by category
-  const categories: SEOCategory[] = [
-    'meta',
-    'content',
-    'structure',
-    'technical',
-    'social',
-    'schema',
-    'readability',
-  ]
-  const categoryNames: Record<SEOCategory, string> = {
-    meta: 'Meta & Keywords',
-    content: 'Content Quality',
-    structure: 'Document Structure',
-    technical: 'Technical SEO',
-    social: 'Social Sharing',
-    schema: 'Structured Data',
-    readability: 'Readability',
-  }
-
-  for (const category of categories) {
-    const categoryChecks = report.checks.filter((c) => c.category === category)
-    if (categoryChecks.length === 0) continue
-
-    lines.push('')
-    lines.push(`▸ ${categoryNames[category].toUpperCase()}`)
-
-    for (const check of categoryChecks) {
-      const icon = check.score === 'pass' ? '✓' : check.score === 'warning' ? '⚠' : '✗'
-      lines.push(`  ${icon} ${check.name}: ${check.message}`)
-      if (check.suggestion) {
-        lines.push(`    └─ ${check.suggestion}`)
-      }
-    }
-  }
-
-  lines.push('')
-  lines.push('═'.repeat(70))
-
-  return lines.join('\n')
-}
-
-export function formatSummaryTable(reports: SEOAnalysisReport[]): string {
-  const lines: string[] = []
-
-  lines.push('')
-  lines.push('═'.repeat(80))
-  lines.push('BLOG SEO ANALYSIS SUMMARY')
-  lines.push('═'.repeat(80))
-  lines.push('')
-  lines.push('| Score | Grade | Post                                              | Issues  |')
-  lines.push('|-------|-------|---------------------------------------------------|---------|')
-
-  for (const report of reports) {
-    const title =
-      report.title.length > 47 ? report.title.substring(0, 44) + '...' : report.title.padEnd(47)
-    const issues = `${report.warningCount}W/${report.failCount}F`
-    lines.push(
-      `| ${String(report.overallScore).padStart(3)}%  |   ${report.grade}   | ${title} | ${issues.padStart(7)} |`
-    )
-  }
-
-  lines.push('')
-
-  // Overall stats
-  const avgScore = Math.round(reports.reduce((sum, r) => sum + r.overallScore, 0) / reports.length)
-  const totalFails = reports.reduce((sum, r) => sum + r.failCount, 0)
-  const totalWarnings = reports.reduce((sum, r) => sum + r.warningCount, 0)
-
-  lines.push(`Average Score: ${avgScore}%`)
-  lines.push(`Total Issues: ${totalWarnings} warnings, ${totalFails} failures`)
-  lines.push('')
-
-  return lines.join('\n')
-}

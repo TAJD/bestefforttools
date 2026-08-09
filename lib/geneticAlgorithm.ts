@@ -19,7 +19,7 @@ export interface GAConfig {
   rng: () => number
 }
 
-export const DEFAULT_GA_CONFIG: GAConfig = {
+const DEFAULT_GA_CONFIG: GAConfig = {
   populationSize: 100,
   maxGenerations: 200,
   mutationRate: 0.05,

@@ -121,35 +121,3 @@ export const seoConfigs = {
   }),
 }
 
-// Dynamic SEO configs for future content pages
-export const dynamicSeoConfigs = {
-  exercise: (exerciseName: string, category: string) =>
-    getSEOTags({
-      title: `${exerciseName} Exercise Guide | Proper Form & Variations`,
-      description: `Complete ${exerciseName} guide: proper form, common mistakes, variations, and muscles worked. Free exercise instruction for better workouts and results.`,
-      keywords: [
-        exerciseName.toLowerCase(),
-        'exercise guide',
-        'proper form',
-        category,
-        'workout technique',
-        'fitness instruction',
-      ],
-      canonicalUrlRelative: `/exercises/${exerciseName.toLowerCase().replace(/\s+/g, '-')}`,
-    }),
-
-  workoutTemplate: (templateName: string, duration: string, focus: string) =>
-    getSEOTags({
-      title: `${templateName} | ${duration} ${focus} Workout`,
-      description: `Free ${templateName} workout plan. ${duration} ${focus} routine with detailed instructions. Perfect for ${focus.toLowerCase()} training and fitness goals.`,
-      keywords: [
-        templateName.toLowerCase(),
-        `${duration} workout`,
-        `${focus} training`,
-        'workout plan',
-        'fitness routine',
-        'free workout',
-      ],
-      canonicalUrlRelative: `/workout-templates/${templateName.toLowerCase().replace(/\s+/g, '-')}`,
-    }),
-}

@@ -90,7 +90,7 @@ function withStepTransition(update: () => void) {
   }
 }
 
-export const ActiveWorkoutRunner: React.FC<Props> = ({
+const ActiveWorkoutRunner: React.FC<Props> = ({
   isOpen,
   onClose,
   workout,

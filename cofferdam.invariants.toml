@@ -56,6 +56,12 @@ exports = [
   "mdx-components.tsx",       # global MDX components (YouTubeEmbed, etc.)
   "config.ts",                # app-wide config consumed implicitly
   "next.config.ts",
+
+  # Deliberately-partial surfaces. Each is a cohesive module whose unused
+  # members are the point, not an oversight:
+  "lib/athx/format-2026.ts",        # constants encoding the published 2026 ATHX format
+  "lib/exerciseData.ts",            # exercise library; also mocked by app/api/hyroxworkouts/route.test.ts
+  "components/animations/index.tsx",# animation kit, six of ten members in use
 ]
 
 # ---------------------------------------------------------------------------

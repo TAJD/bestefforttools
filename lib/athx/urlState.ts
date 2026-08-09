@@ -2,7 +2,7 @@ import { readBoundedInt } from '@/lib/searchParamReader'
 import type { AthleteInputs, Division, Gender, MetconInputMode } from './types'
 import { DEFAULT_METCON_RATES } from './format-2026'
 
-export const URL_VERSION = '1'
+const URL_VERSION = '1'
 const SENTINEL = 'athx'
 
 const DIVISIONS: Division[] = ['individual', 'pro']

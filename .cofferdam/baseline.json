@@ -229,12 +229,7 @@
     {
       "file": "components/ActiveWorkoutRunner.tsx",
       "check_id": "Design.MissingTestFile",
-      "rule_signature": "d810617f6b93cc45aed7308ddb56ba26cda1b964ac3f313d5d7e89ba87e764b4"
-    },
-    {
-      "file": "components/ActiveWorkoutRunner.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "d810617f6b93cc45aed7308ddb56ba26cda1b964ac3f313d5d7e89ba87e764b4"
+      "rule_signature": "d0fdd74a15e409221f92392b32edcc7573cad7f6acdde68e02e0d7fd34ce9a2a"
     },
     {
       "file": "components/ActiveWorkoutRunner.tsx",
@@ -355,11 +350,6 @@
       "file": "components/Footer.tsx",
       "check_id": "Design.MissingTestFile",
       "rule_signature": "26c87bb51e6978fe3987340c0056537a696a85a7d46c8bf3291ed13c45b34958"
-    },
-    {
-      "file": "components/Footer.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "28fd5195bd70f7acff802f5930e5f439e396f7650bd9389f9932ecc041a29423"
     },
     {
       "file": "components/Footer.tsx",
@@ -602,26 +592,6 @@
       "rule_signature": "e1e6af4cf82decaabb1549abd33d37034829942ca84cf3148a19fca4b170d62b"
     },
     {
-      "file": "components/animations/index.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "5b4713dd48bb5826561f9ee3afe1d2492d0f1116a9bcb84ff16b54875d38f2c6"
-    },
-    {
-      "file": "components/animations/index.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "5f7adef08e722d1337deaa4cb1d651edac180a416bbd45253be1776ae4fd79f0"
-    },
-    {
-      "file": "components/animations/index.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "722ea277eb12479eaabeb64bf3470d11a91db46281317e7d946db56669d87aa1"
-    },
-    {
-      "file": "components/animations/index.tsx",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "f2d2c31412c88bd2a94d58fa21bc37f3a73c4c3d0a431e962d24e1cf2812de9a"
-    },
-    {
       "file": "components/hyrox/HyroxModalShell.tsx",
       "check_id": "Design.MissingTestFile",
       "rule_signature": "5ad1074b7e8a4493fd56975aac701d824fc6758c4514cb8c4395242e0db0d94e"
@@ -754,52 +724,12 @@
     {
       "file": "hooks/use-toast.ts",
       "check_id": "Design.MissingTestFile",
-      "rule_signature": "d5bb10afb69497ffae6d0e05a7fe5b27ba2a0b2cf5c1b00093f212fcf1db6f5a"
-    },
-    {
-      "file": "hooks/use-toast.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "a60ec1cf58f49cd2fab6d9e760ff1365f6a25dca50c09e9cfc553ce737a2af60"
-    },
-    {
-      "file": "hooks/use-toast.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "d5bb10afb69497ffae6d0e05a7fe5b27ba2a0b2cf5c1b00093f212fcf1db6f5a"
-    },
-    {
-      "file": "lib/apiResponses.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "e84a032f1bd1d45d531dfc1a7f71e225824c64ae2be912907fbbc3c5dff94341"
+      "rule_signature": "eca948f1f22c68e0ff070ed58a40015aa6227fd531a8b47e72ebc131c153b735"
     },
     {
       "file": "lib/athx/format-2026.ts",
       "check_id": "Design.MissingTestFile",
       "rule_signature": "563c7ab915bc230d6a38daeb3512cb7609e0338f01b878dc5bc3f90754330ad6"
-    },
-    {
-      "file": "lib/athx/format-2026.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "2d73fe9d739b6df27a875044b2359119323a045353c9af47bc7beeabe65f6482"
-    },
-    {
-      "file": "lib/athx/format-2026.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "563c7ab915bc230d6a38daeb3512cb7609e0338f01b878dc5bc3f90754330ad6"
-    },
-    {
-      "file": "lib/athx/format-2026.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "84a23d27c14adc36ea8b71548e925004f284e06230d66ecdb91781cbfde5312a"
-    },
-    {
-      "file": "lib/athx/format-2026.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "d4326461f3d7668d174cefa4565344b108c446f67b489b0d05f991a3868c391b"
-    },
-    {
-      "file": "lib/athx/urlState.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "352a5bc03f8e969cc11296b86d43a37ccc4f4c219a7e52e226bb826eeceaab92"
     },
     {
       "file": "lib/athx/urlState.ts",
@@ -867,36 +797,6 @@
       "rule_signature": "7063bc3e7ff9682a503bb5727e4198ccc454b2e6d2a69911cd493085ee0538e7"
     },
     {
-      "file": "lib/exerciseData.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "480f2cfdaf9b6ba79e5b660d757c6533c8f156d20da609e2a432491fbdcbda7c"
-    },
-    {
-      "file": "lib/exerciseData.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "6ee8bb45ef014f404beaefd9a0cc8ad90d572a5e156f397ced0e989713899f3f"
-    },
-    {
-      "file": "lib/exerciseData.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "7063bc3e7ff9682a503bb5727e4198ccc454b2e6d2a69911cd493085ee0538e7"
-    },
-    {
-      "file": "lib/exerciseData.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "7f7c1f396c3094f00dc7ceeda853aaf1f6c989520e478b2a540a6b610749b5d6"
-    },
-    {
-      "file": "lib/exerciseData.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "eb0a9fae93c49910f94997cc3f9b9a64efb1ef77c115fcefbd79ac1b66017250"
-    },
-    {
-      "file": "lib/exerciseData.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "ff10e73e43a5beab41ed9adb19d4ad4a20c9b1d4f6b633fd3f6f626238d3af43"
-    },
-    {
       "file": "lib/geneticAlgorithm.test.ts",
       "check_id": "Readability.MaxFunctionLength",
       "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
@@ -910,11 +810,6 @@
       "file": "lib/geneticAlgorithm.test.ts",
       "check_id": "Refactor.PreferArrayMethodOverLoop",
       "rule_signature": "bbc51bf0b6f92d94b893717259d5d5286abdeaec3381bae6bb8ee14854cafe90"
-    },
-    {
-      "file": "lib/geneticAlgorithm.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "841ebd22ec4d0307be3c3f935572281dbe517a2a2594f0ed9d1ff4247690304b"
     },
     {
       "file": "lib/geneticAlgorithm.ts",
@@ -1119,22 +1014,7 @@
     {
       "file": "lib/seoAnalyzer.ts",
       "check_id": "Design.MissingTestFile",
-      "rule_signature": "f84e56d4a654c9442d928c11ba9d9b7458f8399d7a5ef51bcfed072c42f8b4bd"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "7b9b769880769a1568a8e8aae87f74d544d2837cf273c52fcb14ead37c8db8d1"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "bc8b05ef8b857648981c3c791e593a336f8e0eda333b7422b27c4b2596ce4352"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "f84e56d4a654c9442d928c11ba9d9b7458f8399d7a5ef51bcfed072c42f8b4bd"
+      "rule_signature": "ac3d3acea8962cde61ed365fe7e833e1d5849cb149e95ac32c2a58e16e879987"
     },
     {
       "file": "lib/seoAnalyzer.ts",
@@ -1155,11 +1035,6 @@
       "file": "lib/seoAnalyzer.ts",
       "check_id": "Design.ReadonlyArrayParam",
       "rule_signature": "51ae3258ab35ab3b6ced5e58bf2a325f21ed13cfee93abd849510915e10aead9"
-    },
-    {
-      "file": "lib/seoAnalyzer.ts",
-      "check_id": "Design.ReadonlyArrayParam",
-      "rule_signature": "c0e19861da40ddb8103694fce70f3d3a4e3a27ee58fbc938c5ef9f6044b174b3"
     },
     {
       "file": "lib/seoAnalyzer.ts",
@@ -1220,11 +1095,6 @@
       "file": "lib/seoConfigs.ts",
       "check_id": "Design.MissingTestFile",
       "rule_signature": "f80c5cf11069126e967dfc35a3de51f6fc2cc5053188482add669303e1f445c6"
-    },
-    {
-      "file": "lib/seoConfigs.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "64ad1692529801a3141fefa78ef43a13224f9d8550611bb1ca3e44ad99657f58"
     },
     {
       "file": "lib/setupLink.test.ts",
@@ -1323,11 +1193,6 @@
     },
     {
       "file": "lib/userPrefs.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "ecb001cca885dc04928ec70cbfd668c2ab8d0088f50584dec7204bde0060996f"
-    },
-    {
-      "file": "lib/userPrefs.ts",
       "check_id": "Design.ReadonlyArrayParam",
       "rule_signature": "86de3ce83eea9c0639df4c9466e35e032aaa6df8d35cf381ad4ad82061f7fa96"
     },
@@ -1345,11 +1210,6 @@
       "file": "lib/utils.ts",
       "check_id": "Design.MissingTestFile",
       "rule_signature": "ff2082aa78aea80a27cb4fb91f0350153702c16dce790a77f0bb0bfbf6899977"
-    },
-    {
-      "file": "lib/utils.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "767fe8ad72797dc035f54d96509eb0a8d21f83d18d7c14cc646b97036f8d5d80"
     },
     {
       "file": "lib/utils.ts",
@@ -1374,12 +1234,7 @@
     {
       "file": "lib/workoutGenerator.ts",
       "check_id": "Design.MissingTestFile",
-      "rule_signature": "0ecfa20120f13f3b2cca15f31066ce36a93b59e20715f2c58b43abee706543f4"
-    },
-    {
-      "file": "lib/workoutGenerator.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "0ecfa20120f13f3b2cca15f31066ce36a93b59e20715f2c58b43abee706543f4"
+      "rule_signature": "626f2a9462f0638e1476d487de82f94a3d813fde3f02f64cf1c803fc8f8ef0c4"
     },
     {
       "file": "lib/workoutGenerator.ts",
@@ -1480,26 +1335,6 @@
       "file": "lib/workoutHistory.ts",
       "check_id": "Design.ReadonlyArrayParam",
       "rule_signature": "d45442a502f555834e63ac60cab2730c847f563b72d586df5543da3ae4e17ae9"
-    },
-    {
-      "file": "lib/workoutTypeColors.ts",
-      "check_id": "Design.MissingTestFile",
-      "rule_signature": "58765322b32f81cdee872dccd20f963e5bdbc98dc332ff6351914afbe517b235"
-    },
-    {
-      "file": "lib/workoutTypeColors.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "18646fe426662a764ec8475334e08e4b9e8b55d824edafb3720506e481480163"
-    },
-    {
-      "file": "lib/workoutTypeColors.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "58765322b32f81cdee872dccd20f963e5bdbc98dc332ff6351914afbe517b235"
-    },
-    {
-      "file": "lib/workoutTypeColors.ts",
-      "check_id": "Design.OrphanExport",
-      "rule_signature": "a384057b4be4ef0d037914d87568449c78902fee7264cb65cdcd96395b106297"
     },
     {
       "file": "mdx-components.tsx",

@@ -20,7 +20,7 @@ type FilterFields = Pick<
  * intensity tier, injury flags, banned names). Shared by `generateWorkout` and
  * `replaceMovement` so the eligibility rules stay in one place.
  */
-export function filterExercisesForConfig(
+function filterExercisesForConfig(
   config: FilterFields,
   exercises: Exercise[] = EXERCISES
 ): Exercise[] {
