@@ -68,10 +68,6 @@ export function loadPrefs(): UserPrefs {
   return read()
 }
 
-export function savePrefs(next: UserPrefs) {
-  write(next)
-}
-
 export function toggleFavorite(name: string): UserPrefs {
   const prefs = read()
   const has = prefs.favorites.includes(name)

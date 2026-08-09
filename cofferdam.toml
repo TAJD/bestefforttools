@@ -17,11 +17,21 @@ plugins = [
   "./tools/cofferdam-checks/api-error-helper",
 ]
 
-# Project norms — Prettier already wraps at ~120 visually, but JSX/TS
-# generic signatures and Tailwind className strings push past that often
-# enough that 140 is a more useful "actually too long" threshold here.
-[checks."Readability.MaxLineLength"]
-limit = 140
+# Line width is Prettier's job here, and the check cannot add to it.
+# Prettier runs at printWidth 100 on every commit, so any line still over
+# the limit is one it could not break: of the 200 findings this produced,
+# 130 were a single long string literal, 65 a Tailwind className, four a
+# comment and one actual code. Raising the limit does not help — the tail
+# runs to 612 columns and 49 findings survive a limit of 300, because a
+# Tailwind class list has no legal break point.
+#
+# Re-enable when cofferdam CD-318 lands: it teaches the check to ignore a
+# line whose over-length comes from one unbreakable token, which would
+# leave the four comments and drop the rest.
+[[overrides]]
+paths = ["**"]
+[overrides.checks."Readability.MaxLineLength"]
+disabled = true
 
 # Page components and route handlers in Next.js App Router are
 # conventionally large (declarative metadata + JSX trees + handlers).
@@ -58,3 +68,15 @@ severity = "info"
 
 # [checks."Consistency.QuoteStyle"]
 # severity = "low"
+
+# Off, not pinned. The prose here is overwhelmingly American — pinning
+# `british` turned 12 findings into 322 — but the check counts any string
+# literal containing a space as prose, so a Tailwind class list qualifies and
+# it will happily tell you to rewrite `items-center` as `items-centre`. That
+# bit poker-puzzle hard enough to be worth filing (cofferdam CD-319). The 12
+# British spellings it did find were real and are fixed; re-enable and pin
+# `american` once CD-319 lands.
+[[overrides]]
+paths = ["**"]
+[overrides.checks."Consistency.SpellingDialect"]
+disabled = true

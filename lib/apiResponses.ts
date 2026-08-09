@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { WorkoutValidationError } from './hyroxWorkoutGenerator'
 
-export const ERROR_CODES = {
+const ERROR_CODES = {
   VALIDATION: 'VALIDATION_ERROR',
   PARSE: 'PARSE_ERROR',
   INTERNAL: 'INTERNAL_ERROR',

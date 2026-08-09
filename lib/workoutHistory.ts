@@ -259,7 +259,7 @@ export function importHistoryFromJson(json: string, mode: ImportMode = 'merge'):
     merged.push(entry)
     imported++
   }
-  // Trim using the same favourite-preserving rules as saveHistoryEntry.
+  // Trim using the same favorite-preserving rules as saveHistoryEntry.
   const sorted = merged.sort((a, b) => b.createdAt - a.createdAt)
   const favourites = sorted.filter((e) => e.favourite)
   const others = sorted.filter((e) => !e.favourite)

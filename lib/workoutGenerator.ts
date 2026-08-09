@@ -20,7 +20,7 @@ type FilterFields = Pick<
  * intensity tier, injury flags, banned names). Shared by `generateWorkout` and
  * `replaceMovement` so the eligibility rules stay in one place.
  */
-export function filterExercisesForConfig(
+function filterExercisesForConfig(
   config: FilterFields,
   exercises: Exercise[] = EXERCISES
 ): Exercise[] {
@@ -190,7 +190,7 @@ function resolveLocks(config: WorkoutGenConfig): {
 /**
  * Iterative optimizer: tries round counts from 3 to maxRounds and adjusts
  * per-rep counts to best match `targetTime`. Locked rows (by index) are
- * never modified. Returns the (rounds, movements) pair that minimises
+ * never modified. Returns the (rounds, movements) pair that minimizes
  * |totalTime - targetTime|.
  */
 function fitToTimeBudget(

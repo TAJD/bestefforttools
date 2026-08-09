@@ -49,7 +49,7 @@ export default {
           fg: 'rgb(var(--brand-fg) / <alpha-value>)',
         },
 
-        // Shadcn compatibility aliases — use semantic tokens, not raw colours.
+        // Shadcn compatibility aliases — use semantic tokens, not raw colors.
         background: 'rgb(var(--bg) / <alpha-value>)',
         foreground: 'rgb(var(--fg) / <alpha-value>)',
         primary: {

@@ -39,7 +39,7 @@ export interface AnchorRow {
  * Open-division anchor rows sourced from aggregated HYROX results data.
  * Splits are stored in seconds. Rows are sorted ascending by goalSeconds.
  * The shape templates need not sum exactly to the nominal goal — the
- * calculator normalises to the user's exact target.
+ * calculator normalizes to the user's exact target.
  */
 export const ANCHOR_ROWS: AnchorRow[] = [
   {
@@ -62,7 +62,7 @@ export const ANCHOR_ROWS: AnchorRow[] = [
   },
   {
     goalSeconds: 5400, // 1:30:00
-    // smoothed: source listed 4:00 (240s) for first run, anomalous vs neighbours
+    // smoothed: source listed 4:00 (240s) for first run, anomalous vs neighbors
     runs: [285, 320, 340, 340, 345, 345, 350, 360],
     stations: [300, 190, 290, 300, 300, 150, 280, 360],
     rox: 540,
@@ -90,7 +90,7 @@ export interface DivisionMultipliers {
 
 /**
  * Returns the per-segment multipliers for a division.
- * Applied before normalisation to goal time, so runs multiplier of 1.0
+ * Applied before normalization to goal time, so runs multiplier of 1.0
  * means the renorm step absorbs any station-driven time shift.
  */
 export function divisionMultipliers(division: Division): DivisionMultipliers {

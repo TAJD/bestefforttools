@@ -127,7 +127,7 @@ export function calculatePacing(input: {
   const biasedRuns = divRuns.map((v) => v * (1 + bias))
   const biasedStations = divStations.map((v) => v * (1 - bias * k))
 
-  // Step 5: Normalise so grand total === goalSeconds (pre-rounding)
+  // Step 5: Normalize so grand total === goalSeconds (pre-rounding)
   const rawTotal =
     biasedRuns.reduce((a, b) => a + b, 0) + biasedStations.reduce((a, b) => a + b, 0) + rox
   const scale = goalSeconds / rawTotal
