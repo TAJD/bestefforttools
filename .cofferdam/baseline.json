@@ -388,6 +388,11 @@
     },
     {
       "file": "app/deckofcards/page.tsx",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "ea737277618b2502cab55841e34d6a77f65dea511fdb096d89ca210429867ae5"
+    },
+    {
+      "file": "app/deckofcards/page.tsx",
       "check_id": "Readability.MaxLineLength",
       "rule_signature": "0938cd1f47e8d73e3ae16bf5c9cbdb1d55f98b8676996772b50ad7c34f3ce8d1"
     },
@@ -1968,8 +1973,18 @@
     },
     {
       "file": "lib/hyroxPacingCalculator.test.ts",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "78f8eb4e6a627a8ed56a438f4687556425c326ce75bfabdcb710d1416048413a"
+    },
+    {
+      "file": "lib/hyroxPacingCalculator.test.ts",
       "check_id": "Readability.MaxFunctionLength",
       "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
+    },
+    {
+      "file": "lib/hyroxPacingCalculator.ts",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "0878d4f1e0c38ec6911e66eec42eff0136222c126ce9f084c9cd76eed61f3359"
     },
     {
       "file": "lib/hyroxPacingCalculator.ts",
@@ -1980,6 +1995,21 @@
       "file": "lib/hyroxPacingCalculator.ts",
       "check_id": "Design.ReadonlyArrayParam",
       "rule_signature": "b40501ad29c1d0a77c6b19017859c1a186a6e301aa545ee2b88311221b92ed4f"
+    },
+    {
+      "file": "lib/hyroxPacingData.ts",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "5d8d630f9fa4d57f48cf65abed977a3d80afaaa72e0347f485d5ba4eba2b53b8"
+    },
+    {
+      "file": "lib/hyroxPacingData.ts",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "78f8eb4e6a627a8ed56a438f4687556425c326ce75bfabdcb710d1416048413a"
+    },
+    {
+      "file": "lib/hyroxPacingData.ts",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "baf6d5a9e35e905c676e6bb70c0ce46382e93586a6a80eaecafa5952314995bb"
     },
     {
       "file": "lib/hyroxPacingData.ts",
@@ -2433,6 +2463,11 @@
     },
     {
       "file": "lib/workoutGenerator.ts",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "394d0ba7bb5245ec897b7713f128527dccf9de1fdb133a2758d4777d9ff77284"
+    },
+    {
+      "file": "lib/workoutGenerator.ts",
       "check_id": "Design.MissingTestFile",
       "rule_signature": "0ecfa20120f13f3b2cca15f31066ce36a93b59e20715f2c58b43abee706543f4"
     },
@@ -2503,6 +2538,11 @@
     },
     {
       "file": "lib/workoutHistory.ts",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "775cf3abc9be6786654245ad5389334705a826507743882cd3f472acd308dbba"
+    },
+    {
+      "file": "lib/workoutHistory.ts",
       "check_id": "Design.MissingTestFile",
       "rule_signature": "a9e3a02eb0d53333f5755b8cb80e0da0729432cfd90fd69589692cf17ce076ca"
     },
@@ -2540,6 +2580,11 @@
       "file": "lib/workoutHistory.ts",
       "check_id": "Design.ReadonlyArrayParam",
       "rule_signature": "d45442a502f555834e63ac60cab2730c847f563b72d586df5543da3ae4e17ae9"
+    },
+    {
+      "file": "lib/workoutTypeColors.ts",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "d6838c357444c5ad16992daa4e21303cb3bca71e3b17a3dbdc4c91613d2fe0c6"
     },
     {
       "file": "lib/workoutTypeColors.ts",
@@ -2620,6 +2665,11 @@
       "file": "scripts/analyze-seo.ts",
       "check_id": "Refactor.CyclomaticComplexity",
       "rule_signature": "e9efe18acfc7ffa6e192a26fc227749d45363ce029579cc8f89874b57e3996db"
+    },
+    {
+      "file": "tailwind.config.ts",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "9a1ee26aaed43b39ef4f239cbb1f160d37ff4946005d3dc275a8040477d36563"
     },
     {
       "file": "tests/21-15-9-ui.test.tsx",
@@ -2710,6 +2760,16 @@
       "file": "tests/workout-timing.test.ts",
       "check_id": "Readability.MaxFunctionLength",
       "rule_signature": "b1f7303dc5ce75f2b496883b68d900f81d5a8eebca4b980142bade02f0ee77c5"
+    },
+    {
+      "file": "tests/workoutHistory.test.ts",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "775cf3abc9be6786654245ad5389334705a826507743882cd3f472acd308dbba"
+    },
+    {
+      "file": "tests/workoutHistory.test.ts",
+      "check_id": "Consistency.SpellingDialect",
+      "rule_signature": "775cf3abc9be6786654245ad5389334705a826507743882cd3f472acd308dbba"
     },
     {
       "file": "tests/workoutHistory.test.ts",
