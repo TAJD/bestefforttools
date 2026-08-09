@@ -69,7 +69,14 @@ severity = "info"
 # [checks."Consistency.QuoteStyle"]
 # severity = "low"
 
-# The prose is overwhelmingly American: pinning british turned 12 findings
-# into 322. Pin it so the inference cannot silently flip as prose is added.
-[checks."Consistency.SpellingDialect"]
-dialect = "american"
+# Off, not pinned. The prose here is overwhelmingly American — pinning
+# `british` turned 12 findings into 322 — but the check counts any string
+# literal containing a space as prose, so a Tailwind class list qualifies and
+# it will happily tell you to rewrite `items-center` as `items-centre`. That
+# bit poker-puzzle hard enough to be worth filing (cofferdam CD-319). The 12
+# British spellings it did find were real and are fixed; re-enable and pin
+# `american` once CD-319 lands.
+[[overrides]]
+paths = ["**"]
+[overrides.checks."Consistency.SpellingDialect"]
+disabled = true
