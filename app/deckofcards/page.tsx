@@ -49,7 +49,7 @@ const deckFaqs = [
   {
     question: 'Can I do a deck of cards workout without equipment?',
     answer:
-      "Yes. Set all four suits to bodyweight exercises — push-ups, squats, lunges, and burpees are a classic combination — and the workout requires nothing but floor space. Iron Volume's generator lets you customise suit assignments before you start, so building an equipment-free version is just a matter of picking the right movements.",
+      "Yes. Set all four suits to bodyweight exercises — push-ups, squats, lunges, and burpees are a classic combination — and the workout requires nothing but floor space. Iron Volume's generator lets you customize suit assignments before you start, so building an equipment-free version is just a matter of picking the right movements.",
   },
   {
     question: "How does Iron Volume's deck of cards generator work?",

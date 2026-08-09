@@ -67,7 +67,7 @@ describe('workoutHistory', () => {
     expect(history[0].id).toBe(entry.id)
   })
 
-  it('toggles favourite and keeps it across writes', () => {
+  it('toggles favorite and keeps it across writes', () => {
     const entry = saveHistoryEntry({
       type: 'couplet',
       focus: 'total',
@@ -81,7 +81,7 @@ describe('workoutHistory', () => {
   })
 
   it('caps non-favourites but preserves favourites past the cap', () => {
-    // Create one favourite and many non-favourites (>25 cap)
+    // Create one favorite and many non-favorites (>25 cap)
     const favEntry = saveHistoryEntry({
       type: 'couplet',
       focus: 'total',

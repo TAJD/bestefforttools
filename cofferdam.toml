@@ -68,3 +68,8 @@ severity = "info"
 
 # [checks."Consistency.QuoteStyle"]
 # severity = "low"
+
+# The prose is overwhelmingly American: pinning british turned 12 findings
+# into 322. Pin it so the inference cannot silently flip as prose is added.
+[checks."Consistency.SpellingDialect"]
+dialect = "american"

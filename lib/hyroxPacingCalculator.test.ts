@@ -94,7 +94,7 @@ describe('calculatePacing', () => {
     const open = calculatePacing({ goalSeconds, division: 'open' })
     const pro = calculatePacing({ goalSeconds, division: 'pro' })
     expect(pro.segments.reduce((a, s) => a + s.seconds, 0)).toBe(goalSeconds)
-    // Pro Sled Push should be > Open Sled Push (×1.19 before normalisation shifts weight)
+    // Pro Sled Push should be > Open Sled Push (×1.19 before normalization shifts weight)
     const openSledPush = open.segments.find((s) => s.label === 'Sled Push')!
     const proSledPush = pro.segments.find((s) => s.label === 'Sled Push')!
     expect(proSledPush.seconds).toBeGreaterThan(openSledPush.seconds)

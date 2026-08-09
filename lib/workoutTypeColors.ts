@@ -1,7 +1,7 @@
 import type { WorkoutType } from '@/types/workouts'
 
 /**
- * Signature accent hue for each workout type. Used for colour-coded
+ * Signature accent hue for each workout type. Used for color-coded
  * history chips, badges, and dividers across the app.
  *
  * These sit alongside the core brand palette (ink / bone / lime) and are
