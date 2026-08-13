@@ -1,5 +1,4 @@
 #!/usr/bin/env npx tsx
-// cofferdam-ignore-file: Warning.NoConsoleLog: CLI tool — console.* is the intended user-facing output
 /**
  * Submit all site URLs to IndexNow.
  *

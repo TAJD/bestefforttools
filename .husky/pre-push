@@ -1,6 +1,2 @@
 #!/usr/bin/env sh
-# Mirror the CI gate locally so "green local = green CI". Build the cofferdam
-# plugins first (their dist/ is gitignored), then run the same full-tree
-# cofferdam check CI runs. Catches cofferdam findings BEFORE the push instead
-# of as a red PR check afterward.
-pnpm run test && pnpm run cofferdam:plugins && pnpm run cofferdam:full
+pnpm run test

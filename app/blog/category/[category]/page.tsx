@@ -1,4 +1,3 @@
-// cofferdam-ignore-file: Refactor.DuplicateBlock: Next.js page routes for category and tag share required boilerplate (generateStaticParams, generateMetadata, default export); structural similarity is intentional and unavoidable
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { FolderOpen } from 'lucide-react'

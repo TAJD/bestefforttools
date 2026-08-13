@@ -14,7 +14,7 @@ export interface DecodedPacing {
 }
 
 // Config-driven bounded-int fields for params that map 1:1 to DecodedPacing properties.
-// Keeps decode a straight-line loop; cofferdam DuplicateBlock stays quiet.
+// Keeps decode a straight-line loop rather than repeated per-field branches.
 const INT_FIELDS: ReadonlyArray<readonly [string, keyof DecodedPacing, number, number]> = [
   ['pg', 'goalSeconds', 1800, 10800],
   ['pb', 'biasPercent', -20, 20],

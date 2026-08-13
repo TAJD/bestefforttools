@@ -34,8 +34,7 @@ interface CustomizeDrawerBasicsProps {
 }
 
 // Focus / workout type / time — always visible, no click needed. Split out
-// of CustomizeDrawer so that component's line count stays under cofferdam's
-// Readability.MaxFunctionLength threshold.
+// of CustomizeDrawer to keep that component's line count down.
 export const CustomizeDrawerBasics: React.FC<CustomizeDrawerBasicsProps> = ({
   focus,
   type,

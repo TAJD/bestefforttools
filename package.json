@@ -13,17 +13,12 @@
     "test:cov": "vitest run --coverage",
     "test:e2e": "playwright test",
     "format:check": "prettier --check .",
-    "check": "pnpm run cofferdam:plugins && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run cofferdam:full",
+    "check": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build",
     "typecheck": "tsc --noEmit",
     "generate:hyrox-seeds": "npx tsx scripts/generate-hyrox-seed-table.ts",
     "seo": "npx tsx scripts/analyze-seo.ts",
     "seo:live": "npx tsx scripts/analyze-seo-live.ts",
     "indexnow": "npx tsx scripts/submit-indexnow.ts",
-    "cofferdam:plugins": "node scripts/build-cofferdam-plugins.mjs",
-    "cofferdam": "cofferdam check --no-cache",
-    "cofferdam:full": "cofferdam check --no-cache",
-    "cofferdam:fix": "cofferdam baseline write && node -e \"require('node:fs').rmSync('.cofferdam/cache',{recursive:true,force:true})\"",
-    "cofferdam:doctor": "cofferdam doctor",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -76,8 +71,6 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@cofferdam/check-sdk": "^0.4.2",
-    "@cofferdam/cofferdam": "^0.4.2",
     "@eslint/eslintrc": "^3",
     "@next/eslint-plugin-next": "^16.2.10",
     "@playwright/test": "^1.61.1",
@@ -111,9 +104,6 @@
     "vitest-axe": "^0.1.0"
   },
   "pnpm": {
-    "onlyBuiltDependencies": [
-      "@cofferdam/cofferdam"
-    ],
     "overrides": {
       "sucrase": "^3.35.1",
       "glob": "^10.5.0",

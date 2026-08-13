@@ -1,4 +1,3 @@
-// cofferdam-ignore-file: Warning.NoConsoleLog: build-time CLI script — console.log is the intended output
 /**
  * Pre-computes GA results for SEED_TABLE_SEEDS x SEED_TABLE_CONFIG (see
  * lib/hyroxSeedTable.ts) and writes them to lib/hyroxSeedTable.generated.ts.

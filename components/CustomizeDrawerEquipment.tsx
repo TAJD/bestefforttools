@@ -14,8 +14,7 @@ interface CustomizeDrawerEquipmentProps {
 }
 
 // Preset buttons plus the individual-equipment fine-tune list. Split out of
-// CustomizeDrawer so that component's line count stays under cofferdam's
-// Readability.MaxFunctionLength threshold.
+// CustomizeDrawer to keep that component's line count down.
 export const CustomizeDrawerEquipment: React.FC<CustomizeDrawerEquipmentProps> = ({
   selectedEquipment,
   onApplyPreset,
