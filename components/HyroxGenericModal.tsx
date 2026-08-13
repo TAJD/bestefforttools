@@ -14,7 +14,6 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
-// cofferdam-ignore: Refactor.DuplicateBlock: shared UI-kit imports, identical across sibling Hyrox modals by convention
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FeedbackWidget } from '@/components/FeedbackWidget'

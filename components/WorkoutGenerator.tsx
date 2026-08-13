@@ -106,8 +106,7 @@ interface BuildWorkoutConfigOpts {
 }
 
 // Pure builder for the /api/workouts request payload. Extracted from
-// generateNewWorkout to keep that callback under cofferdam's
-// Refactor.CognitiveComplexity threshold and to keep the
+// generateNewWorkout to keep that callback's complexity down and to keep the
 // "what shape does the API receive?" answer in one inspectable place.
 function buildWorkoutConfig(opts: BuildWorkoutConfigOpts) {
   const {

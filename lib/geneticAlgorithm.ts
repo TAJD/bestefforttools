@@ -29,7 +29,6 @@ const DEFAULT_GA_CONFIG: GAConfig = {
   fitnessThreshold: 10,
   timeDeviationWeight: 1.0,
   balanceScoreWeight: 0.5,
-  // cofferdam-ignore: Refactor.HyroxRng: default RNG factory — this is the canonical injection point
   rng: () => Math.random(),
 }
 

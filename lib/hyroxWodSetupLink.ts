@@ -26,8 +26,8 @@ const CODE_TO_FORMAT: Record<string, HyroxWodFormat> = Object.fromEntries(
 )
 
 // Per-format list of timing fields to emit. Keeps encodeWodSetup itself a
-// straight-line dispatch and lets cofferdam's complexity check focus on
-// each tiny emitter rather than the wrapper.
+// straight-line dispatch, with complexity pushed into each tiny emitter
+// rather than the wrapper.
 const FIELD_EMITTERS: Record<HyroxWodFormat, (p: URLSearchParams, s: HyroxWodSetup) => void> = {
   amrap: (p, s) => {
     if (s.durationMinutes != null) p.set('wm', String(s.durationMinutes))
@@ -70,7 +70,7 @@ export interface DecodedWodSetup {
 }
 
 // Bounded-int decode rules driven by config rather than per-key branches —
-// keeps decodeWodSetup itself under cofferdam's cyclomatic-complexity budget.
+// keeps decodeWodSetup itself simple rather than a long per-key branch chain.
 const INT_FIELDS: ReadonlyArray<readonly [string, keyof DecodedWodSetup, number, number]> = [
   ['wm', 'durationMinutes', 1, 60],
   ['wi', 'intervalSeconds', 30, 300],

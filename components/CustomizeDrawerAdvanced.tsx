@@ -29,8 +29,7 @@ interface CustomizeDrawerAdvancedProps {
 
 // The advanced settings a returning user reaches for less often — EMOM
 // interval/total, personalization, and the settings-only share link.
-// Split out of CustomizeDrawer so that component's cyclomatic complexity
-// stays under cofferdam's threshold.
+// Split out of CustomizeDrawer to keep that component's cyclomatic complexity down.
 export const CustomizeDrawerAdvanced: React.FC<CustomizeDrawerAdvancedProps> = ({
   type,
   emomMode,

@@ -30,8 +30,7 @@ interface CustomizeDrawerPersonalizationProps {
 }
 
 // Intensity tier, injury flags, progressive overload, and bookend toggles.
-// Split out of CustomizeDrawerAdvanced to keep that component's line count
-// under cofferdam's Readability.MaxFunctionLength threshold.
+// Split out of CustomizeDrawerAdvanced to keep that component's line count down.
 export const CustomizeDrawerPersonalization: React.FC<CustomizeDrawerPersonalizationProps> = ({
   userPrefs,
   overloadOn,

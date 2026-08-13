@@ -9,7 +9,7 @@ Guidance for Claude Code in this repository.
 - `pnpm lint` - ESLint (flat config, `eslint.config.mjs`)
 - `pnpm format` / `pnpm format:check` - Prettier write / check
 - `pnpm test` / `pnpm test:cov` - Vitest (optionally with coverage)
-- `pnpm check` - lint + format:check + test + build + cofferdam
+- `pnpm check` - lint + format:check + test + build
 - `pnpm seo [slug]` / `pnpm seo:live [url]` - SEO audit of local MDX posts / live pages (via sitemap). Checks live in `lib/seoAnalyzer.ts`; page keyword configs in `lib/seoConfigs.ts`; JSON-LD generators in `lib/structuredData.ts`; tag generation in `lib/seo.ts`.
 
 ## Vercel & IndexNow
@@ -37,19 +37,17 @@ Non-obvious wiring (everything else is discoverable from the tree):
 - Before writing, search for a nearby file solving the same problem (another modal, route handler, permalink encoder) and extend it instead of copying.
 - Modal scaffolding (Dialog shell, exercise-checkbox grid, loading skeleton) lives in dedicated wrappers — don't recreate inline.
 - API route error handling has a fixed shape: `WorkoutValidationError` → 400 `VALIDATION_ERROR`, `SyntaxError` → 400 `PARSE_ERROR`, fallback `console.error` + 500 `INTERNAL_ERROR` — use the shared helper.
-- Much of this is enforced by cofferdam (`Refactor.DuplicateBlock`, layer/import rules from `cofferdam.invariants.toml`, custom plugins in `tools/cofferdam-checks/` — see `hyrox-rng` for plugin conventions).
 
 ## Gotchas
 
 - **ESLint 9 flat config**: lint is `eslint .` (`next lint` was removed in Next 16).
 - **Turbopack dev** is default; webpack-only plugins won't apply.
-- **MDX = `@next/mdx`, not `next-mdx-remote`.** `next-mdx-remote/rsc` v6 deadlocks (`ReadableStream is already closed`) under Next 16 + React 19 dev. Don't reintroduce it (a cofferdam invariant guards this). remark/rehype plugins must be STRING refs in `next.config.ts` (`['remark-gfm']`) — Turbopack requires JSON-serializable loader options.
+- **MDX = `@next/mdx`, not `next-mdx-remote`.** `next-mdx-remote/rsc` v6 deadlocks (`ReadableStream is already closed`) under Next 16 + React 19 dev. Don't reintroduce it. remark/rehype plugins must be STRING refs in `next.config.ts` (`['remark-gfm']`) — Turbopack requires JSON-serializable loader options.
 - **Husky pre-commit shebang**: `.husky/pre-commit` needs `#!/usr/bin/env sh` first line or git fails with `Exec format error` on Windows.
 - **pnpm.overrides don't reach peer-dep auto-installs** — if a vuln is only reached via `peer` edges (`pnpm why <pkg>`), add the package as a direct devDependency instead (how `esbuild` stays pinned).
 - **Vercel runs `pnpm install --frozen-lockfile`** — verify locally before pushing any deps change; an overrides entry disagreeing with a direct dep's range counts as a mismatch.
 - **Windows worktree cleanup**: `git worktree remove` and `Remove-Item -Recurse` fail on long `node_modules` paths — use `cmd //c "rd /s /q <path>"` after `git worktree prune`.
-- **Hyrox engine uses injectable RNG**: `fisherYatesShuffle`, `solveWithGeneticAlgorithm`, and both `generateHyrox*Workout` take `rng: () => number = Math.random`. Thread it through new helpers — bare `Math.random()` there breaks deterministic tests (cofferdam `Refactor.HyroxRng` flags it).
-- **Cofferdam**: one gate everywhere — CI (`.github/workflows/pr-check.yml`) and pre-push both run `pnpm check`-equivalent (test + `cofferdam:plugins` + `cofferdam:full`), so green-local = green-CI. Always full-tree (PR-mode `--since` causes partial-graph false positives) and `--no-cache` (disk cache has a poisoning bug that reports baselined findings as new). Plugins must be built via `cofferdam:plugins` or they emit `Warning.PluginLoadFailed`. To accept new findings: `pnpm cofferdam:fix` (baseline write + cache clear) and commit `.cofferdam/baseline.json`. Editing a file with baselined findings can resurface them via hash drift — same fix.
+- **Hyrox engine uses injectable RNG**: `fisherYatesShuffle`, `solveWithGeneticAlgorithm`, and both `generateHyrox*Workout` take `rng: () => number = Math.random`. Thread it through new helpers — bare `Math.random()` there breaks deterministic tests.
 
 ## Projektor Issue Tracker
 

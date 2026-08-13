@@ -23,8 +23,7 @@ interface CustomizeDrawerEmomFieldsProps {
 
 // EMOM mode/interval/total selects — only rendered when the user has
 // already opted into EMOM as the workout type. Split out of
-// CustomizeDrawerAdvanced to keep that component's line count under
-// cofferdam's Readability.MaxFunctionLength threshold.
+// CustomizeDrawerAdvanced to keep that component's line count down.
 export const CustomizeDrawerEmomFields: React.FC<CustomizeDrawerEmomFieldsProps> = ({
   emomMode,
   emomInterval,

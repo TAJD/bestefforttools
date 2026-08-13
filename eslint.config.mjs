@@ -15,7 +15,6 @@ export default [
       'public/timer.js',
       '.claude/worktrees/**',
       '.worktrees/**',
-      'tools/cofferdam-checks/*/dist/**',
     ],
   },
   ...tseslint.configs.recommended,

@@ -137,12 +137,6 @@ importers:
         specifier: ^3.25.76
         version: 3.25.76
     devDependencies:
-      '@cofferdam/check-sdk':
-        specifier: ^0.4.2
-        version: 0.4.2
-      '@cofferdam/cofferdam':
-        specifier: ^0.4.2
-        version: 0.4.2
       '@eslint/eslintrc':
         specifier: ^3
         version: 3.3.5
@@ -356,17 +350,6 @@ packages:
   '@bcoe/v8-coverage@1.0.2':
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
-
-  '@cofferdam/check-sdk@0.4.2':
-    resolution: {integrity: sha512-9M0nHJh3NvkyPx++2anlqGIOhXZGQUXr+Pacqv7g/khDfxCYImpFR6hQOYR4YWH96b3hMQflwSYzQT5eCvzaBw==}
-    engines: {node: '>=16'}
-
-  '@cofferdam/cofferdam@0.4.2':
-    resolution: {integrity: sha512-OGgeprWiyT1FSNsxHioAa7fhSgZweImEsl+fquGYtuiBDJN2VC2yTw31I31bfR8jz/zBPg82Lha1KmdLMWVJtg==}
-    engines: {node: '>=16', npm: '>=7'}
-    cpu: [x64, arm64]
-    os: [linux, darwin, win32]
-    hasBin: true
 
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
@@ -4601,10 +4584,6 @@ snapshots:
       '@babel/helper-validator-identifier': 7.29.7
 
   '@bcoe/v8-coverage@1.0.2': {}
-
-  '@cofferdam/check-sdk@0.4.2': {}
-
-  '@cofferdam/cofferdam@0.4.2': {}
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:

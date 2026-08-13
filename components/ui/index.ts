@@ -1,6 +1,4 @@
-// cofferdam-ignore-file: Warning.UnusedImport: shadcn barrel — primitives are intentionally re-exported regardless of current consumers
 // Common UI Library - Barrel Export
-// (Design.OrphanExport is suppressed via cofferdam.invariants.toml [public_api].exports = ["components/ui/**"])
 // Re-exports all UI components from a single entry point for cleaner imports
 
 // Badge
