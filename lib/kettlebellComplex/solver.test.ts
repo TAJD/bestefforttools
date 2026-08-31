@@ -375,3 +375,60 @@ describe('the legal space', () => {
     expect(unreachable).toEqual([])
   })
 })
+
+describe('grip index', () => {
+  it('sums repEquivalent times gripCost, converting hold seconds to rep-equivalents at 5s/rep', () => {
+    const c = generateComplex({ ...base, length: 3, rng: rngFromSeed('scratch6') })
+    const hold = c.steps.find((s) => s.movement.isHold)
+    expect(hold).toBeDefined()
+    const ids = c.steps.map((s) => s.movement.id)
+    expect(ids).toEqual(['dead-snatch', 'front-squat', 'farmer-carry'])
+    expect(c.metrics.gripIndex).toBe(23)
+  })
+})
+
+describe('hold duration', () => {
+  it('prescribes hold seconds as reps times 5 when that exceeds the 10-second floor', () => {
+    const c = generateComplex({ ...base, length: 3, rng: rngFromSeed('scratch6') })
+    const holdIndex = c.steps.findIndex((s) => s.movement.isHold)
+    expect(holdIndex).toBeGreaterThanOrEqual(0)
+    const reps = base.baseReps - holdIndex
+    expect(reps * 5).toBeGreaterThan(10)
+    expect(c.steps[holdIndex].amount).toBe(reps * 5)
+  })
+
+  it('floors hold seconds at 10 when reps times 5 would fall below it', () => {
+    const c = generateComplex({ ...base, length: 5, rng: rngFromSeed('scratch0') })
+    const holdIndex = c.steps.findIndex((s) => s.movement.isHold)
+    expect(holdIndex).toBeGreaterThanOrEqual(0)
+    const reps = Math.max(1, base.baseReps - holdIndex)
+    expect(reps * 5).toBeLessThan(10)
+    expect(c.steps[holdIndex].amount).toBe(10)
+  })
+})
+
+describe('high-skill warning', () => {
+  it('warns about technique degrading when a technicalDemand 3 movement is present', () => {
+    const withHighSkill = generateAcross({ length: 5 }).find((c) =>
+      c.steps.some((step) => step.movement.technicalDemand === 3)
+    )
+    expect(withHighSkill).toBeDefined()
+    expect(withHighSkill!.warnings.join(' ')).toMatch(/technique degrades before strength does/i)
+  })
+
+  it('does not warn about technique when no movement reaches technicalDemand 3', () => {
+    const withoutHighSkill = generateAcross({ length: 5 }).find(
+      (c) => !c.steps.some((step) => step.movement.technicalDemand === 3)
+    )
+    expect(withoutHighSkill).toBeDefined()
+    expect(withoutHighSkill!.warnings.join(' ')).not.toMatch(
+      /technique degrades before strength does/i
+    )
+  })
+
+  it('always includes the weakest-link warning', () => {
+    generateAcross().forEach((c) => {
+      expect(c.warnings.join(' ')).toMatch(/capped by the weakest link/i)
+    })
+  })
+})
