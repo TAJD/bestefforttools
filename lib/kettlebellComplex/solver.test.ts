@@ -1,0 +1,308 @@
+import { describe, it, expect } from 'vitest'
+import { generateComplex, isLegalSequence, ComplexConstraintError } from './solver'
+import { COMPLEX_MOVEMENTS } from './movements'
+import { rngFromSeed } from '@/lib/seededRng'
+import type { ComplexGenConfig, ComplexMovement } from '@/types/kettlebellComplex'
+
+const byId = (id: string): ComplexMovement => {
+  const movement = COMPLEX_MOVEMENTS.find((m) => m.id === id)
+  if (!movement) throw new Error(`no such movement: ${id}`)
+  return movement
+}
+
+const base: ComplexGenConfig = {
+  bells: 'single',
+  length: 4,
+  baseReps: 5,
+  repScheme: 'descending',
+}
+
+const seeds = Array.from({ length: 200 }, (_, i) => `seed${i}`)
+
+const generateAcross = (config: Partial<ComplexGenConfig> = {}) =>
+  seeds.map((seed) => generateComplex({ ...base, ...config, rng: rngFromSeed(seed) }))
+
+describe('generateComplex', () => {
+  it('is deterministic for a given seed', () => {
+    const a = generateComplex({ ...base, rng: rngFromSeed('abc123') })
+    const b = generateComplex({ ...base, rng: rngFromSeed('abc123') })
+    expect(a).toEqual(b)
+  })
+
+  it('produces different complexes for different seeds', () => {
+    const names = new Set(generateAcross().map((c) => c.steps.map((s) => s.movement.id).join('>')))
+    expect(names.size).toBeGreaterThan(5)
+  })
+
+  describe.each([3, 4, 5])('at length %i', (length) => {
+    const complexes = generateAcross({ length })
+
+    it('returns the requested number of movements', () => {
+      complexes.forEach((c) => expect(c.steps).toHaveLength(length))
+    })
+
+    it('starts from the ground', () => {
+      complexes.forEach((c) => expect(c.steps[0].movement.from).toBe('ground'))
+    })
+
+    it('chains each movement from where the last one finished', () => {
+      complexes.forEach((c) => {
+        c.steps.slice(1).forEach((step, i) => {
+          expect(step.movement.from).toBe(c.steps[i].movement.to)
+        })
+      })
+    })
+
+    it('never repeats a movement', () => {
+      complexes.forEach((c) => {
+        const ids = c.steps.map((s) => s.movement.id)
+        expect(new Set(ids).size).toBe(ids.length)
+      })
+    })
+
+    it('never puts the bell back on the ground mid-complex', () => {
+      complexes.forEach((c) => {
+        c.trail.slice(1, -1).forEach((position) => expect(position).not.toBe('ground'))
+      })
+    })
+
+    it('returns the bell to the ground at the end', () => {
+      complexes.forEach((c) => {
+        expect(c.trail[0]).toBe('ground')
+        expect(c.trail[c.trail.length - 1]).toBe('ground')
+      })
+    })
+
+    it('visits at least two distinct positions', () => {
+      complexes.forEach((c) => {
+        const visited = new Set(c.trail.filter((p) => p !== 'ground'))
+        expect(visited.size).toBeGreaterThanOrEqual(2)
+      })
+    })
+
+    it('confines ballistics to the first half', () => {
+      const half = Math.ceil(length / 2)
+      complexes.forEach((c) => {
+        c.steps.forEach((step, i) => {
+          if (step.movement.drive === 'ballistic') expect(i).toBeLessThan(half)
+        })
+      })
+    })
+
+    it('never stacks more than two consecutive ballistics', () => {
+      complexes.forEach((c) => {
+        let run = 0
+        c.steps.forEach((step) => {
+          run = step.movement.drive === 'ballistic' ? run + 1 : 0
+          expect(run).toBeLessThanOrEqual(2)
+        })
+      })
+    })
+
+    it('never stacks more than two consecutive high-grip movements', () => {
+      complexes.forEach((c) => {
+        let run = 0
+        c.steps.forEach((step) => {
+          run = step.movement.gripCost === 3 ? run + 1 : 0
+          expect(run).toBeLessThanOrEqual(2)
+        })
+      })
+    })
+
+    it('includes at most one hold', () => {
+      complexes.forEach((c) => {
+        expect(c.steps.filter((s) => s.movement.isHold).length).toBeLessThanOrEqual(1)
+      })
+    })
+  })
+
+  describe('drive-pattern counting', () => {
+    it('rejects swing > clean > snatch: three names, one hip drive three times', () => {
+      const sequence = [byId('deadlift'), byId('swing'), byId('clean'), byId('snatch')]
+      expect(sequence.filter((m) => m.drive === 'ballistic')).toHaveLength(3)
+      expect(isLegalSequence(sequence)).toBe(false)
+    })
+
+    it('accepts a complex that spreads the load across drive patterns', () => {
+      const sequence = [
+        byId('dead-clean'),
+        byId('front-squat'),
+        byId('strict-press'),
+        byId('overhead-lunge'),
+      ]
+      expect(new Set(sequence.map((m) => m.drive)).size).toBe(3)
+      expect(isLegalSequence(sequence)).toBe(true)
+    })
+
+    it('reports distinct drive patterns rather than movement count', () => {
+      const complex = generateComplex({
+        ...base,
+        length: 4,
+        rng: rngFromSeed('drive1'),
+      })
+      const distinct = new Set(complex.steps.map((s) => s.movement.drive))
+      expect(complex.metrics.drivePatterns).toEqual([...distinct])
+    })
+  })
+
+  describe('doubles', () => {
+    const doubles = generateAcross({ bells: 'double', length: 5 })
+
+    it('excludes single-only movements', () => {
+      doubles.forEach((c) => {
+        c.steps.forEach((step) => expect(step.movement.doublesCompatible).toBe(true))
+      })
+      expect(doubles.some((c) => c.steps.some((s) => s.movement.id === 'windmill'))).toBe(false)
+    })
+
+    it('applies the doubles name override', () => {
+      const withLunge = doubles.find((c) => c.steps.some((s) => s.movement.id === 'suitcase-lunge'))
+      expect(withLunge).toBeDefined()
+      const step = withLunge!.steps.find((s) => s.movement.id === 'suitcase-lunge')!
+      expect(step.displayName).toBe('Farmer lunge')
+    })
+
+    it('keeps the single-bell name when there is no override', () => {
+      const single = generateComplex({ ...base, rng: rngFromSeed('name1') })
+      single.steps.forEach((step) => expect(step.displayName).toBe(step.movement.name))
+    })
+  })
+
+  describe('rep schemes', () => {
+    it('descends from the base reps', () => {
+      const c = generateComplex({ ...base, repScheme: 'descending', baseReps: 5, length: 4 })
+      const reps = c.steps.filter((s) => s.unit === 'reps').map((s) => s.amount)
+      expect(reps).toEqual([...reps].sort((a, b) => b - a))
+      expect(reps[0]).toBe(5)
+    })
+
+    it('ascends from the base reps', () => {
+      const c = generateComplex({ ...base, repScheme: 'ascending', baseReps: 3, length: 4 })
+      const reps = c.steps.filter((s) => s.unit === 'reps').map((s) => s.amount)
+      expect(reps).toEqual([...reps].sort((a, b) => a - b))
+      expect(reps[0]).toBe(3)
+    })
+
+    it('keeps every movement at the base reps when flat', () => {
+      const c = generateComplex({ ...base, repScheme: 'flat', baseReps: 6, length: 5 })
+      c.steps.filter((s) => s.unit === 'reps').forEach((step) => expect(step.amount).toBe(6))
+    })
+
+    it('never prescribes fewer than one rep', () => {
+      generateAcross({ repScheme: 'descending', baseReps: 2, length: 5 }).forEach((c) => {
+        c.steps.forEach((step) => expect(step.amount).toBeGreaterThanOrEqual(1))
+      })
+    })
+
+    it('prescribes holds in seconds', () => {
+      const withHold = generateAcross().find((c) => c.steps.some((s) => s.movement.isHold))
+      expect(withHold).toBeDefined()
+      const hold = withHold!.steps.find((s) => s.movement.isHold)!
+      expect(hold.unit).toBe('seconds')
+      expect(hold.amount).toBeGreaterThanOrEqual(10)
+    })
+  })
+
+  describe('exclusions', () => {
+    it('honours the overhead exclusion', () => {
+      generateAcross({ exclude: ['overhead'] }).forEach((c) => {
+        c.trail.forEach((position) => expect(position).not.toBe('overhead'))
+      })
+    })
+
+    it('honours the ballistic-loop exclusion, keeping the cleans that lift the bell', () => {
+      generateAcross({ exclude: ['ballistic-loop'], length: 5 }).forEach((c) => {
+        c.steps.forEach((step) => {
+          expect(['swing', 'high-pull']).not.toContain(step.movement.id)
+        })
+      })
+    })
+
+    it('refuses rather than pretends when all ballistics are excluded', () => {
+      expect(() => generateComplex({ ...base, exclude: ['ballistic'] })).toThrow(
+        ComplexConstraintError
+      )
+    })
+
+    it('honours the high-grip exclusion', () => {
+      generateAcross({ exclude: ['high-grip'] }).forEach((c) => {
+        c.steps.forEach((step) => expect(step.movement.gripCost).toBeLessThan(3))
+      })
+    })
+
+    it('honours the lunge exclusion', () => {
+      generateAcross({ exclude: ['lunge'] }).forEach((c) => {
+        c.steps.forEach((step) => expect(step.movement.action).not.toBe('lunge'))
+      })
+    })
+
+    it('honours banned movement ids', () => {
+      generateAcross({ bannedIds: ['swing', 'clean'] }).forEach((c) => {
+        c.steps.forEach((step) => expect(['swing', 'clean']).not.toContain(step.movement.id))
+      })
+    })
+  })
+
+  describe('failure behaviour', () => {
+    it('says so plainly when no legal path exists', () => {
+      expect(() =>
+        generateComplex({ ...base, length: 5, exclude: ['overhead', 'ballistic'] })
+      ).toThrow(ComplexConstraintError)
+    })
+
+    it('does not silently relax a rule to produce output', () => {
+      let thrown: unknown
+      try {
+        generateComplex({ ...base, exclude: ['overhead', 'ballistic', 'high-grip', 'lunge'] })
+      } catch (error) {
+        thrown = error
+      }
+      expect(thrown).toBeInstanceOf(ComplexConstraintError)
+      expect((thrown as Error).message).toMatch(/no complex/i)
+    })
+
+    it('rejects a length outside 3-5', () => {
+      expect(() => generateComplex({ ...base, length: 2 })).toThrow(ComplexConstraintError)
+      expect(() => generateComplex({ ...base, length: 6 })).toThrow(ComplexConstraintError)
+    })
+
+    it('rejects a base rep count below one', () => {
+      expect(() => generateComplex({ ...base, baseReps: 0 })).toThrow(ComplexConstraintError)
+    })
+  })
+
+  describe('metrics and warnings', () => {
+    it('sums relative load from reps and per-rep cost', () => {
+      const c = generateComplex({ ...base, rng: rngFromSeed('load1') })
+      const expected = c.steps.reduce(
+        (total, step) => total + step.amount * step.movement.relativeCostPerRep,
+        0
+      )
+      expect(c.metrics.relativeLoad).toBeCloseTo(Math.round(expected * 10) / 10, 5)
+    })
+
+    it('reports the highest position the bell reaches', () => {
+      generateAcross().forEach((c) => {
+        expect(c.trail).toContain(c.metrics.peak)
+      })
+    })
+
+    it('warns when two or more ballistics land, naming the shared hip drive', () => {
+      const withBallistics = generateAcross({ length: 5 }).find(
+        (c) => c.metrics.ballisticCount >= 2
+      )
+      expect(withBallistics).toBeDefined()
+      expect(withBallistics!.warnings.join(' ')).toMatch(/hip drive/i)
+    })
+
+    it('does not warn about a single ballistic', () => {
+      const single = generateAcross().find((c) => c.metrics.ballisticCount === 1)
+      expect(single).toBeDefined()
+      expect(single!.warnings.join(' ')).not.toMatch(/hip drive/i)
+    })
+
+    it('names every complex', () => {
+      generateAcross().forEach((c) => expect(c.name.length).toBeGreaterThan(0))
+    })
+  })
+})
