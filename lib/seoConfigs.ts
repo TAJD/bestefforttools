@@ -90,6 +90,22 @@ export const seoConfigs = {
     canonicalUrlRelative: '/core-activation',
   }),
 
+  kettlebellComplex: getSEOTags({
+    title: 'Kettlebell Complex Generator | Free Complex Builder | Iron Volume',
+    description:
+      'Generate kettlebell complexes where the bell never touches down. Every movement starts where the last one finished, ballistics stay in the first half, and the load is capped by the weakest link.',
+    keywords: [
+      'kettlebell complex generator',
+      'kettlebell complex',
+      'kettlebell flow generator',
+      'kettlebell chain workout',
+      'single kettlebell complex',
+      'double kettlebell complex',
+      'Iron Volume kettlebell',
+    ],
+    canonicalUrlRelative: '/kettlebell-complex-generator',
+  }),
+
   hyroxPacing: getSEOTags({
     title: 'HYROX Pacing Calculator | Free Race-Day Split Targets | Iron Volume',
     description:

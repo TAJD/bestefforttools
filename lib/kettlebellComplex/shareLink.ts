@@ -1,0 +1,63 @@
+import type { BellCount, MovementTag, RepScheme } from '@/types/kettlebellComplex'
+import { isValidSeed } from '@/lib/seededRng'
+import { readBoundedInt } from '@/lib/searchParamReader'
+
+export interface ComplexSetup {
+  bells: BellCount
+  length: number
+  repScheme: RepScheme
+  baseReps: number
+  exclude: MovementTag[]
+  seed: string
+}
+
+const BELLS: Record<string, BellCount> = { s: 'single', d: 'double' }
+const SCHEMES: Record<string, RepScheme> = {
+  desc: 'descending',
+  flat: 'flat',
+  asc: 'ascending',
+}
+const TAGS: MovementTag[] = ['overhead', 'ballistic', 'ballistic-loop', 'high-grip', 'lunge']
+
+const codeFor = <T extends string>(map: Record<string, T>, value: T): string =>
+  Object.keys(map).find((key) => map[key] === value) ?? ''
+
+export function encodeComplexSetup(setup: ComplexSetup): string {
+  const params = new URLSearchParams()
+  params.set('b', codeFor(BELLS, setup.bells))
+  params.set('n', String(setup.length))
+  params.set('r', codeFor(SCHEMES, setup.repScheme))
+  params.set('reps', String(setup.baseReps))
+  if (setup.exclude.length > 0) params.set('x', setup.exclude.join(','))
+  params.set('seed', setup.seed)
+  return params.toString()
+}
+
+export function decodeComplexSetup(params: URLSearchParams): Partial<ComplexSetup> {
+  const setup: Partial<ComplexSetup> = {}
+
+  const bells = BELLS[params.get('b') ?? '']
+  if (bells) setup.bells = bells
+
+  const length = readBoundedInt(params, 'n', 3, 5)
+  if (length !== undefined) setup.length = length
+
+  const repScheme = SCHEMES[params.get('r') ?? '']
+  if (repScheme) setup.repScheme = repScheme
+
+  const baseReps = readBoundedInt(params, 'reps', 1, 20)
+  if (baseReps !== undefined) setup.baseReps = baseReps
+
+  const raw = params.get('x')
+  if (raw) {
+    const exclude = raw
+      .split(',')
+      .filter((tag): tag is MovementTag => TAGS.includes(tag as MovementTag))
+    if (exclude.length > 0) setup.exclude = [...new Set(exclude)]
+  }
+
+  const seed = params.get('seed')
+  if (isValidSeed(seed)) setup.seed = seed
+
+  return setup
+}
