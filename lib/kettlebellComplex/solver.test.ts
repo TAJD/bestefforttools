@@ -303,6 +303,11 @@ describe('generateComplex', () => {
       expect(() => generateComplex({ ...base, length: 6 })).toThrow(ComplexConstraintError)
     })
 
+    it('blames the length, not the exclusions, when the length is not a whole number', () => {
+      expect(() => generateComplex({ ...base, length: NaN })).toThrow(/movements/i)
+      expect(() => generateComplex({ ...base, length: 3.5 })).toThrow(ComplexConstraintError)
+    })
+
     it('rejects a base rep count below one', () => {
       expect(() => generateComplex({ ...base, baseReps: 0 })).toThrow(ComplexConstraintError)
     })

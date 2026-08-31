@@ -217,7 +217,11 @@ function warningsFor(steps: PrescribedMovement[], metrics: ComplexMetrics): stri
 }
 
 export function generateComplex(config: ComplexGenConfig): GeneratedComplex {
-  if (config.length < MIN_LENGTH || config.length > MAX_LENGTH) {
+  if (
+    !Number.isInteger(config.length) ||
+    config.length < MIN_LENGTH ||
+    config.length > MAX_LENGTH
+  ) {
     throw new ComplexConstraintError(
       `A complex is ${MIN_LENGTH}-${MAX_LENGTH} movements; ${config.length} was requested.`
     )
