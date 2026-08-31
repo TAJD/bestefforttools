@@ -15,16 +15,6 @@ export const metadata = getSEOTags({
     url: config.appUrl + '/deckofcards',
   },
   canonicalUrlRelative: '/deckofcards',
-  keywords: [
-    'deck of cards workout generator',
-    'deck of cards workout',
-    'playing card workout generator',
-    'card workout generator',
-    'free random wod builder',
-    'Iron Volume deck of cards',
-    'card based workout',
-    'deck workout generator',
-  ],
 })
 
 const structuredData = softwareApplicationStructuredData({
