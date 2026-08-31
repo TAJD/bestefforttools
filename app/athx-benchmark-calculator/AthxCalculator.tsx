@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { strengthTotal, enduranceDistance, metconTime } from '@/lib/athx/scoring'
 import type { StrengthBreakdown, MetconResult } from '@/lib/athx/scoring'
@@ -69,11 +69,18 @@ export function AthxCalculator() {
     return DEFAULT_INPUTS
   })
   const [showMetcon, setShowMetcon] = useState(false)
+  const dirtyRef = useRef(false)
+
+  const updateInputs = useCallback((updater: (prev: AthleteInputs) => AthleteInputs) => {
+    dirtyRef.current = true
+    setInputs(updater)
+  }, [])
 
   const scores = useMemo(() => computeScores(inputs), [inputs])
 
   // Debounce URL writes — don't thrash the URL on every keystroke
   useEffect(() => {
+    if (!dirtyRef.current) return
     const id = setTimeout(() => {
       const qs = encodeAthxState(inputs)
       router.replace(`?${qs}`, { scroll: false })
@@ -95,21 +102,21 @@ export function AthxCalculator() {
       <DivisionToggle
         division={inputs.division}
         gender={inputs.gender}
-        onDivisionChange={(d) => setInputs((prev) => ({ ...prev, division: d }))}
-        onGenderChange={(g) => setInputs((prev) => ({ ...prev, gender: g }))}
+        onDivisionChange={(d) => updateInputs((prev) => ({ ...prev, division: d }))}
+        onGenderChange={(g) => updateInputs((prev) => ({ ...prev, gender: g }))}
       />
 
       {/* Input sections */}
       <div className="space-y-8 divide-y divide-ink/10 dark:divide-bone/10">
         <StrengthInputs
           lifts={inputs.lifts}
-          onChange={(lifts) => setInputs((prev) => ({ ...prev, lifts }))}
+          onChange={(lifts) => updateInputs((prev) => ({ ...prev, lifts }))}
         />
 
         <div className="pt-6">
           <EnduranceInputs
             endurance={inputs.endurance}
-            onChange={(endurance) => setInputs((prev) => ({ ...prev, endurance }))}
+            onChange={(endurance) => updateInputs((prev) => ({ ...prev, endurance }))}
           />
         </div>
 
@@ -128,7 +135,7 @@ export function AthxCalculator() {
             <div id="metcon-section" className="mt-4">
               <MetconInputs
                 metcon={inputs.metcon}
-                onChange={(metcon) => setInputs((prev) => ({ ...prev, metcon }))}
+                onChange={(metcon) => updateInputs((prev) => ({ ...prev, metcon }))}
               />
             </div>
           )}
