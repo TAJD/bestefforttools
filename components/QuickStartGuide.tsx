@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useSyncExternalStore } from 'react'
 import { ChevronDown, Play, Target, Timer, Dumbbell, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import { AnimateHeight } from '@/components/animations'
@@ -45,6 +45,17 @@ const gridColsClass: Record<number, string> = {
   3: 'sm:grid-cols-3',
 }
 
+const storedExpansionListeners = new Set<() => void>()
+
+const subscribeToStoredExpansion = (listener: () => void) => {
+  storedExpansionListeners.add(listener)
+  window.addEventListener('storage', listener)
+  return () => {
+    storedExpansionListeners.delete(listener)
+    window.removeEventListener('storage', listener)
+  }
+}
+
 export interface QuickStartGuideProps {
   eyebrow?: string
   title?: string
@@ -69,15 +80,22 @@ export const QuickStartGuide: React.FC<QuickStartGuideProps> = ({
   headingLevel = 'h3',
   storageKey,
 }) => {
-  const [isExpanded, setIsExpanded] = useState(() => {
-    if (!storageKey || typeof window === 'undefined') return false
-    return window.localStorage.getItem(storageKey) === '1'
-  })
+  const [localExpanded, setLocalExpanded] = useState(false)
+  const storedExpanded = useSyncExternalStore(
+    subscribeToStoredExpansion,
+    () => Boolean(storageKey) && window.localStorage.getItem(storageKey!) === '1',
+    () => false
+  )
+  const isExpanded = storageKey ? storedExpanded : localExpanded
 
   const toggleExpanded = () => {
     const next = !isExpanded
-    setIsExpanded(next)
-    if (storageKey) window.localStorage.setItem(storageKey, next ? '1' : '0')
+    if (storageKey) {
+      window.localStorage.setItem(storageKey, next ? '1' : '0')
+      storedExpansionListeners.forEach((listener) => listener())
+    } else {
+      setLocalExpanded(next)
+    }
   }
 
   const columns = steps.length === 4 ? 2 : Math.min(steps.length, 3)
