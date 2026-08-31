@@ -173,7 +173,7 @@ function repEquivalent(step: PrescribedMovement): number {
 
 function measure(steps: PrescribedMovement[]): ComplexMetrics {
   const relativeLoad = steps.reduce(
-    (total, step) => total + step.amount * step.movement.relativeCostPerRep,
+    (total, step) => total + step.amount * step.movement.relativeCostPerUnit,
     0
   )
   const gripIndex = steps.reduce(

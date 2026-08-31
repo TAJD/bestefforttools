@@ -32,7 +32,7 @@ export interface ComplexMovement {
   /** 1-3; 3 counts as high-grip for the consecutive-grip constraint. */
   gripCost: 1 | 2 | 3
   technicalDemand: 0 | 1 | 2 | 3
-  relativeCostPerRep: number
+  relativeCostPerUnit: number
   /** Holds are prescribed in seconds rather than reps. Max one per complex. */
   isHold?: boolean
   doublesCompatible: boolean

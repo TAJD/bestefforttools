@@ -317,7 +317,7 @@ describe('generateComplex', () => {
     it('sums relative load from reps and per-rep cost', () => {
       const c = generateComplex({ ...base, rng: rngFromSeed('load1') })
       const expected = c.steps.reduce(
-        (total, step) => total + step.amount * step.movement.relativeCostPerRep,
+        (total, step) => total + step.amount * step.movement.relativeCostPerUnit,
         0
       )
       expect(c.metrics.relativeLoad).toBeCloseTo(Math.round(expected * 10) / 10, 5)
