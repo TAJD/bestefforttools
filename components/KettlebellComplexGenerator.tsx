@@ -25,6 +25,7 @@ interface KettlebellComplexGeneratorProps {
 interface Outcome {
   complex: GeneratedComplex | null
   error: string | null
+  setup: Omit<ComplexSetup, 'seed'>
 }
 
 const BELL_OPTIONS: { value: BellCount; label: string }[] = [
@@ -52,7 +53,7 @@ const EXCLUSION_OPTIONS: { value: MovementTag; label: string; hint: string }[] =
 ]
 
 const CHIP =
-  'inline-flex min-h-[44px] items-center justify-center border-2 border-ink px-3 font-mono text-[11px] font-bold uppercase tracking-widest text-fg transition-colors hover:bg-ink hover:text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime dark:border-bone dark:hover:bg-lime dark:hover:text-ink'
+  'inline-flex min-h-[44px] items-center justify-center border-2 border-ink px-3 font-mono text-[11px] font-bold uppercase tracking-widest text-fg transition-colors hover:bg-ink hover:text-bone has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-lime dark:border-bone dark:hover:bg-lime dark:hover:text-ink'
 const CHIP_SELECTED = 'bg-ink text-bone dark:bg-lime dark:text-ink'
 const LEGEND = 'mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted'
 const GRIP_LABEL: Record<number, string> = { 1: 'Low grip', 2: 'Moderate grip', 3: 'High grip' }
@@ -62,11 +63,18 @@ function attempt(config: Omit<ComplexSetup, 'seed'>, seed: string): Outcome {
     return {
       complex: generateComplex({ ...config, rng: rngFromSeed(seed) }),
       error: null,
+      setup: config,
     }
   } catch (thrown) {
     if (!(thrown instanceof ComplexConstraintError)) throw thrown
-    return { complex: null, error: thrown.message }
+    return { complex: null, error: thrown.message, setup: config }
   }
+}
+
+function parseBaseReps(raw: string): number | null {
+  if (!/^\d+$/.test(raw.trim())) return null
+  const value = Number(raw)
+  return value >= 1 && value <= 20 ? value : null
 }
 
 export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProps> = ({
@@ -77,7 +85,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
   const [bells, setBells] = useState<BellCount>(initialSetup?.bells ?? 'single')
   const [length, setLength] = useState<number>(initialSetup?.length ?? 4)
   const [repScheme, setRepScheme] = useState<RepScheme>(initialSetup?.repScheme ?? 'descending')
-  const [baseReps, setBaseReps] = useState<number>(initialSetup?.baseReps ?? 5)
+  const [baseRepsInput, setBaseRepsInput] = useState<string>(String(initialSetup?.baseReps ?? 5))
   const [exclude, setExclude] = useState<MovementTag[]>(initialSetup?.exclude ?? [])
   const [seed, setSeed] = useState<string>(initialSeed)
   const [outcome, setOutcome] = useState<Outcome>(() =>
@@ -92,23 +100,27 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
       initialSeed
     )
   )
-  const { complex, error } = outcome
+  const { complex, error, setup } = outcome
+  const parsedBaseReps = parseBaseReps(baseRepsInput)
+  const repsInvalid = parsedBaseReps === null
 
   const run = useCallback(
     (nextSeed: string) => {
-      setOutcome(attempt({ bells, length, repScheme, baseReps, exclude }, nextSeed))
+      const reps = parseBaseReps(baseRepsInput)
+      if (reps === null) return
+      setOutcome(attempt({ bells, length, repScheme, baseReps: reps, exclude }, nextSeed))
       setSeed(nextSeed)
     },
-    [bells, length, repScheme, baseReps, exclude]
+    [bells, length, repScheme, baseRepsInput, exclude]
   )
 
   const buildShareSpec = useCallback((): ShareSpec | null => {
     if (!complex || !seed) return null
-    const query = encodeComplexSetup({ bells, length, repScheme, baseReps, exclude, seed })
+    const query = encodeComplexSetup({ ...setup, seed })
     return {
       card: {
         badge: 'COMPLEX',
-        eyebrow: `${bells === 'double' ? 'Two bells' : 'One bell'} · bell never touches down`,
+        eyebrow: `${setup.bells === 'double' ? 'Two bells' : 'One bell'} · bell never touches down`,
         headline: complex.name,
         rows: complex.steps.map((step) => ({
           primary: step.unit === 'seconds' ? `${step.amount}s` : `${step.amount} reps`,
@@ -123,7 +135,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
       buildLink: () => `${window.location.origin}/kettlebell-complex-generator?${query}`,
       fileStem: `ironvolume-complex-${seed}`,
     }
-  }, [complex, seed, bells, length, repScheme, baseReps, exclude])
+  }, [complex, seed, setup])
 
   const share = useWorkoutShare(buildShareSpec)
 
@@ -221,10 +233,21 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
               type="number"
               min={1}
               max={20}
-              value={baseReps}
-              onChange={(event) => setBaseReps(Number(event.target.value))}
+              value={baseRepsInput}
+              onChange={(event) => setBaseRepsInput(event.target.value)}
+              aria-invalid={repsInvalid}
+              aria-describedby={repsInvalid ? `${groupId}-reps-error` : undefined}
               className="h-[44px] w-24 border-2 border-ink bg-bone px-3 font-mono text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime dark:border-bone dark:bg-ink dark:text-bone"
             />
+            {repsInvalid && (
+              <p
+                id={`${groupId}-reps-error`}
+                role="alert"
+                className="mt-1 font-mono text-[10px] font-bold uppercase tracking-widest text-danger-text"
+              >
+                Reps must be between 1 and 20
+              </p>
+            )}
           </div>
         </div>
 
@@ -253,7 +276,12 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
           </div>
         </fieldset>
 
-        <Button type="button" onClick={() => run(makeSeed())} className="mt-5 min-h-[44px] w-full">
+        <Button
+          type="button"
+          onClick={() => run(makeSeed())}
+          disabled={repsInvalid}
+          className="mt-5 min-h-[44px] w-full"
+        >
           Generate complex
         </Button>
       </section>
@@ -294,8 +322,8 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
             {complex.name}
           </h2>
           <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-            {complex.steps.length} movements · {bells === 'double' ? 'two bells' : 'one bell'} ·
-            seed {seed}
+            {complex.steps.length} movements · {setup.bells === 'double' ? 'two bells' : 'one bell'}{' '}
+            · seed {seed}
           </p>
 
           <KettlebellPositionTrail trail={complex.trail} className="mt-5" />

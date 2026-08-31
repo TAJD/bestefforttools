@@ -138,7 +138,11 @@ export default async function KettlebellComplexPage({
           </p>
         </div>
 
-        <KettlebellComplexGenerator initialSeed={initialSeed} initialSetup={initialSetup} />
+        <KettlebellComplexGenerator
+          key={params.toString()}
+          initialSeed={initialSeed}
+          initialSetup={initialSetup}
+        />
 
         <section
           aria-labelledby="complex-positions-heading"
