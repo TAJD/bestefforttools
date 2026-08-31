@@ -122,10 +122,13 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
         badge: 'COMPLEX',
         eyebrow: `${setup.bells === 'double' ? 'Two bells' : 'One bell'} · bell never touches down`,
         headline: complex.name,
-        rows: complex.steps.map((step) => ({
-          primary: step.unit === 'seconds' ? `${step.amount}s` : `${step.amount} reps`,
-          secondary: step.displayName,
-        })),
+        rows: complex.steps.flatMap((step) => [
+          ...(step.descendTo ? [{ primary: '↓', secondary: `Lower to ${step.descendTo}` }] : []),
+          {
+            primary: step.unit === 'seconds' ? `${step.amount}s` : `${step.amount} reps`,
+            secondary: step.displayName,
+          },
+        ]),
         footnote: 'Weakest link caps the bell weight',
         footerUrl: 'ironvolume.com/kettlebell-complex-generator',
         footerPill: `Seed ${seed}`,
@@ -339,16 +342,23 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
             className="mt-2 divide-y divide-ink/20 dark:divide-bone/20"
           >
             {complex.steps.map((step, index) => (
-              <li key={step.movement.id} className="flex flex-wrap items-baseline gap-x-3 py-3">
-                <span className="font-mono text-sm font-bold text-fg-muted">{index + 1}</span>
-                <span className="font-mono text-sm font-bold text-fg">
-                  {step.unit === 'seconds' ? `${step.amount}s` : `${step.amount} reps`}
-                </span>
-                <span className="text-base text-fg">{step.displayName}</span>
-                <span className="basis-full font-mono text-[10px] uppercase tracking-widest text-fg-muted sm:basis-auto">
-                  {step.movement.from} → {step.movement.to} · {step.movement.drive} ·{' '}
-                  {GRIP_LABEL[step.movement.gripCost]}
-                </span>
+              <li key={step.movement.id} className="py-3">
+                {step.descendTo && (
+                  <p className="mb-2 font-mono text-[10px] uppercase tracking-widest text-fg-muted">
+                    ↓ Lower to {step.descendTo}
+                  </p>
+                )}
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <span className="font-mono text-sm font-bold text-fg-muted">{index + 1}</span>
+                  <span className="font-mono text-sm font-bold text-fg">
+                    {step.unit === 'seconds' ? `${step.amount}s` : `${step.amount} reps`}
+                  </span>
+                  <span className="text-base text-fg">{step.displayName}</span>
+                  <span className="basis-full font-mono text-[10px] uppercase tracking-widest text-fg-muted sm:basis-auto">
+                    {step.movement.from} → {step.movement.to} · {step.movement.drive} ·{' '}
+                    {GRIP_LABEL[step.movement.gripCost]}
+                  </span>
+                </div>
               </li>
             ))}
           </ol>

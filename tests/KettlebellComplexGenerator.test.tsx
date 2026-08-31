@@ -40,6 +40,35 @@ describe('KettlebellComplexGenerator', () => {
     expect(screen.getByRole('heading', { level: 2, name: /^The / }).textContent).toBe(first)
   })
 
+  it('names every lowering rather than leaving an undocumented bell drop', () => {
+    const setup = {
+      bells: 'single' as const,
+      length: 4 as const,
+      baseReps: 5,
+      repScheme: 'descending' as const,
+    }
+    const seed = ['abc123', 'seed1', 'seed2', 'seed3', 'seed4'].find((candidate) =>
+      generateComplex({ ...setup, rng: rngFromSeed(candidate) }).steps.some(
+        (step) => step.descendTo !== null
+      )
+    )
+    expect(seed).toBeDefined()
+
+    const complex = generateComplex({ ...setup, rng: rngFromSeed(seed!) })
+    renderGenerator({ initialSeed: seed, initialSetup: setup })
+
+    const sequence = screen.getByRole('list', { name: /the sequence/i })
+    complex.steps.forEach((step) => {
+      if (step.descendTo) {
+        expect(
+          within(sequence).getAllByText(new RegExp(`lower to ${step.descendTo}`, 'i')).length
+        ).toBeGreaterThan(0)
+      }
+    })
+    const lowerings = complex.steps.filter((step) => step.descendTo !== null).length
+    expect(within(sequence).getAllByText(/^↓ lower to /i)).toHaveLength(lowerings)
+  })
+
   it('describes the bell path for screen readers', () => {
     renderGenerator()
     const trail = screen.getByRole('img')
