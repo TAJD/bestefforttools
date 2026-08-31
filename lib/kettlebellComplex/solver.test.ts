@@ -10,6 +10,8 @@ const byId = (id: string): ComplexMovement => {
   return movement
 }
 
+const HEIGHT: Record<string, number> = { ground: 0, hang: 1, rack: 2, overhead: 3 }
+
 const base: ComplexGenConfig = {
   bells: 'single',
   length: 4,
@@ -45,11 +47,33 @@ describe('generateComplex', () => {
       complexes.forEach((c) => expect(c.steps[0].movement.from).toBe('ground'))
     })
 
-    it('chains each movement from where the last one finished', () => {
+    it('never asks the athlete to raise the bell without a movement that does it', () => {
       complexes.forEach((c) => {
         c.steps.slice(1).forEach((step, i) => {
-          expect(step.movement.from).toBe(c.steps[i].movement.to)
+          const finished = c.steps[i].movement.to
+          expect(HEIGHT[step.movement.from]).toBeLessThanOrEqual(HEIGHT[finished])
         })
+      })
+    })
+
+    it('names the lowering whenever a movement starts below where the last one finished', () => {
+      complexes.forEach((c) => {
+        c.steps.forEach((step, i) => {
+          const finished = i === 0 ? 'ground' : c.steps[i - 1].movement.to
+          expect(step.descendTo).toBe(step.movement.from === finished ? null : step.movement.from)
+        })
+      })
+    })
+
+    it('walks the trail through every lowering rather than jumping over it', () => {
+      complexes.forEach((c) => {
+        const walked: string[] = ['ground']
+        c.steps.forEach((step) => {
+          if (step.descendTo) walked.push(step.descendTo)
+          walked.push(step.movement.to)
+        })
+        walked.push('ground')
+        expect(c.trail).toEqual(walked)
       })
     })
 
@@ -121,6 +145,19 @@ describe('generateComplex', () => {
       const sequence = [byId('deadlift'), byId('swing'), byId('clean'), byId('snatch')]
       expect(sequence.filter((m) => m.drive === 'ballistic')).toHaveLength(3)
       expect(isLegalSequence(sequence)).toBe(false)
+    })
+
+    it('rejects a third consecutive ballistic even where the first half allows it', () => {
+      const sequence = [
+        byId('dead-clean'),
+        byId('swing'),
+        byId('high-pull'),
+        byId('sldl'),
+        byId('bent-row'),
+      ]
+      expect(sequence.slice(0, 3).every((m) => m.drive === 'ballistic')).toBe(true)
+      expect(isLegalSequence(sequence)).toBe(false)
+      expect(isLegalSequence([sequence[0], sequence[1], byId('sldl'), byId('bent-row')])).toBe(true)
     })
 
     it('accepts a complex that spreads the load across drive patterns', () => {
@@ -283,7 +320,8 @@ describe('generateComplex', () => {
 
     it('reports the highest position the bell reaches', () => {
       generateAcross().forEach((c) => {
-        expect(c.trail).toContain(c.metrics.peak)
+        const highest = Math.max(...c.trail.map((position) => HEIGHT[position]))
+        expect(HEIGHT[c.metrics.peak]).toBe(highest)
       })
     })
 
@@ -304,5 +342,31 @@ describe('generateComplex', () => {
     it('names every complex', () => {
       generateAcross().forEach((c) => expect(c.name.length).toBeGreaterThan(0))
     })
+  })
+})
+
+describe('the legal space', () => {
+  const legalSequencesOfLength = (length: number): ComplexMovement[][] => {
+    const found: ComplexMovement[][] = []
+    const walk = (path: ComplexMovement[]) => {
+      if (path.length === length) {
+        if (isLegalSequence(path)) found.push([...path])
+        return
+      }
+      for (const candidate of COMPLEX_MOVEMENTS) {
+        if (path.includes(candidate)) continue
+        path.push(candidate)
+        walk(path)
+        path.pop()
+      }
+    }
+    walk([])
+    return found
+  }
+
+  it('can reach every movement in the vocabulary at the shortest length', () => {
+    const reachable = new Set(legalSequencesOfLength(3).flatMap((s) => s.map((m) => m.id)))
+    const unreachable = COMPLEX_MOVEMENTS.filter((m) => !reachable.has(m.id)).map((m) => m.id)
+    expect(unreachable).toEqual([])
   })
 })

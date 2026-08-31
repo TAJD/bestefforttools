@@ -58,6 +58,12 @@ export interface ComplexGenConfig {
 export interface PrescribedMovement {
   movement: ComplexMovement
   displayName: string
+  /**
+   * Position the bell is lowered to before this movement starts, or null when
+   * it already finished there. The spec auto-inserts down-transitions; naming
+   * them is what stops the sequence reading as a machine-made bell drop.
+   */
+  descendTo: BellPosition | null
   amount: number
   unit: 'reps' | 'seconds'
 }

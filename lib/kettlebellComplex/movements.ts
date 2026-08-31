@@ -4,8 +4,8 @@ import type { ComplexMovement, MovementTag } from '@/types/kettlebellComplex'
  * The movement vocabulary from the grammar spec, as graph edges.
  *
  * Transitions change position; loops preserve it. Down-transitions
- * (overhead->rack, rack->hang, hang->ground) are implicit and never appear
- * here — only the lowering at the end of a complex is rendered.
+ * (overhead->rack, rack->hang) are auto-inserted by the solver rather than
+ * listed here, so only upward travel needs a named movement.
  */
 export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
   {

@@ -50,7 +50,12 @@ function distinctPositions(sequence: ComplexMovement[]): number {
 
 function canAppend(prefix: ComplexMovement[], candidate: ComplexMovement, length: number): boolean {
   const position = prefix.length === 0 ? 'ground' : prefix[prefix.length - 1].to
-  if (candidate.from !== position) return false
+  if (prefix.length === 0) {
+    if (candidate.from !== 'ground') return false
+  } else {
+    if (candidate.from === 'ground') return false
+    if (POSITION_HEIGHT[candidate.from] > POSITION_HEIGHT[position]) return false
+  }
   if (prefix.some((movement) => movement.id === candidate.id)) return false
 
   if (isBallistic(candidate)) {
@@ -138,15 +143,28 @@ function prescribe(sequence: ComplexMovement[], config: ComplexGenConfig): Presc
   return sequence.map((movement, index) => {
     const reps = repsAt(index, config)
     const name = displayName(movement, config.bells)
+    const previous = index === 0 ? 'ground' : sequence[index - 1].to
+    const descendTo = movement.from === previous ? null : movement.from
     return movement.isHold
       ? {
           movement,
           displayName: name,
+          descendTo,
           amount: Math.max(MIN_HOLD_SECONDS, reps * HOLD_SECONDS_PER_REP),
           unit: 'seconds' as const,
         }
-      : { movement, displayName: name, amount: reps, unit: 'reps' as const }
+      : { movement, displayName: name, descendTo, amount: reps, unit: 'reps' as const }
   })
+}
+
+function buildTrail(sequence: ComplexMovement[]): BellPosition[] {
+  const trail: BellPosition[] = ['ground']
+  for (const movement of sequence) {
+    if (movement.from !== trail[trail.length - 1]) trail.push(movement.from)
+    trail.push(movement.to)
+  }
+  trail.push('ground')
+  return trail
 }
 
 function repEquivalent(step: PrescribedMovement): number {
@@ -222,7 +240,7 @@ export function generateComplex(config: ComplexGenConfig): GeneratedComplex {
   return {
     name: nameComplex(metrics.peak, rng),
     steps,
-    trail: ['ground', ...sequence.map((movement) => movement.to), 'ground'],
+    trail: buildTrail(sequence),
     metrics,
     warnings: warningsFor(steps, metrics),
   }
