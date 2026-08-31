@@ -3,6 +3,7 @@ export interface Config {
   appDescription: string
   appUrl: string
   domainName: string
+  siteName: string
   seo: {
     title: string
     description: string
@@ -12,6 +13,7 @@ export interface Config {
 
 const config: Config = {
   appTitle: 'Free Workout Generator | WOD, Hyrox & CrossFit Training Plans',
+  siteName: 'Iron Volume',
   appDescription:
     'Generate custom workouts in seconds. Free WOD generator with 100+ exercises for CrossFit, Hyrox, functional fitness. Perfect for gym, home, or competition prep.',
   appUrl: 'https://www.ironvolume.com',
