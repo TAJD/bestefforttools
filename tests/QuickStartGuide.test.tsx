@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { QuickStartGuide } from '@/components/QuickStartGuide'
 
 // Mock Next.js router
@@ -120,5 +121,36 @@ describe('QuickStartGuide', () => {
 
   it('should render without crashing', () => {
     expect(() => render(<QuickStartGuide />)).not.toThrow()
+  })
+
+  describe('storageKey persistence', () => {
+    it('renders collapsed markup even when the stored value is expanded', () => {
+      vi.mocked(window.localStorage.getItem).mockReturnValue('1')
+
+      const markup = renderToStaticMarkup(<QuickStartGuide storageKey="qs-test" />)
+
+      expect(markup).toContain('aria-expanded="false"')
+      expect(markup).not.toContain('aria-expanded="true"')
+    })
+
+    it('applies the stored expanded value after mount', async () => {
+      vi.mocked(window.localStorage.getItem).mockReturnValue('1')
+
+      render(<QuickStartGuide storageKey="qs-test" />)
+
+      await waitFor(() => {
+        expect(screen.getAllByRole('button')[0]).toHaveAttribute('aria-expanded', 'true')
+      })
+    })
+
+    it('persists the toggled value', async () => {
+      const user = userEvent.setup()
+      vi.mocked(window.localStorage.getItem).mockReturnValue(null)
+      render(<QuickStartGuide storageKey="qs-test" />)
+
+      await user.click(screen.getAllByRole('button')[0])
+
+      expect(window.localStorage.setItem).toHaveBeenCalledWith('qs-test', '1')
+    })
   })
 })

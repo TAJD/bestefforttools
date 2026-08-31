@@ -201,7 +201,12 @@ export const howToStructuredData = (params: {
   })),
 })
 
-export const faqStructuredData = (faqs: Array<{ question: string; answer: string }>) => ({
+export interface Faq {
+  question: string
+  answer: string
+}
+
+export const faqStructuredData = (faqs: Faq[]) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faqs.map((faq) => ({

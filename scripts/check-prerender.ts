@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { PACING_FAQS } from '../app/hyrox-pacing-calculator/faqs'
 import { ATHX_FAQS } from '../app/athx-benchmark-calculator/faqs'
 import { HYROX_GENERATOR_FAQS } from '../app/hyrox-workout-generator/faqs'
-import type { Faq } from '../app/hyrox-pacing-calculator/faqs'
+import type { Faq } from '../lib/structuredData'
 
 interface RouteCheck {
   route: string
@@ -68,12 +68,17 @@ for (const { route, faqs, dynamic } of ROUTES) {
     failures.push(`${route}: expected exactly one <h1> in prerendered HTML, found ${h1Count}`)
   }
 
-  const flat = decodeEntities(html)
+  const flat = decodeEntities(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ''))
   for (const faq of faqs ?? []) {
-    if (!flat.includes(decodeEntities(faq.question))) {
-      failures.push(
-        `${route}: FAQ question is in the JSON-LD but not the prerendered HTML — "${faq.question}"`
-      )
+    for (const [field, text] of [
+      ['question', faq.question],
+      ['answer', faq.answer],
+    ] as const) {
+      if (!flat.includes(decodeEntities(text))) {
+        failures.push(
+          `${route}: FAQ ${field} is in the JSON-LD but not the visible prerendered HTML — "${text.slice(0, 60)}"`
+        )
+      }
     }
   }
 }

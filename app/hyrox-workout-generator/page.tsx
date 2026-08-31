@@ -19,6 +19,8 @@ export default function WorkoutPage() {
     <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
       <PageTitle title="HYROX Workout Generator" />
 
+      <HyroxQuickStart />
+
       <Suspense fallback={<CardsSkeleton />}>
         <HyroxGeneratorCards />
       </Suspense>
@@ -55,8 +57,6 @@ export default function WorkoutPage() {
           in peak week, Iron Volume&apos;s HYROX WOD generator has a session ready.
         </p>
       </div>
-
-      <HyroxQuickStart />
 
       <section aria-labelledby="hyrox-faq-heading" className="space-y-3">
         <h2 id="hyrox-faq-heading" className="text-xl font-semibold text-fg dark:text-bone">

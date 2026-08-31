@@ -1,7 +1,4 @@
-export interface Faq {
-  question: string
-  answer: string
-}
+import type { Faq } from '@/lib/structuredData'
 
 export const PACING_FAQS: Faq[] = [
   {
