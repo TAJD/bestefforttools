@@ -1,0 +1,81 @@
+{
+  "dateKey": "2026-09-01",
+  "seed": "csv2d2",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [6, 2, 4],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "csv2d2"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 20,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Push",
+            "amount": 30,
+            "unit": "distance"
+          },
+          {
+            "name": "Sandbag Lunges",
+            "amount": 20,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 15,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Push",
+            "amount": 25,
+            "unit": "distance"
+          },
+          {
+            "name": "Sandbag Lunges",
+            "amount": 15,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 10,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Push",
+            "amount": 15,
+            "unit": "distance"
+          },
+          {
+            "name": "Sandbag Lunges",
+            "amount": 10,
+            "unit": "distance"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-09-01T21:09:28.568Z",
+  "generatorVersion": "1"
+}
