@@ -48,6 +48,7 @@ function prescriptionsOf(workout: HyroxWodWorkout): HyroxWodPrescription[] {
 function totalAmountsByStation(workout: HyroxWodWorkout): StationTotal[] {
   const totals = new Map<string, StationTotal>()
   for (const p of prescriptionsOf(workout)) {
+    if (!HYROX_EXERCISES.some((ex) => ex.name === p.name)) continue
     const existing = totals.get(p.name)
     if (existing) {
       existing.amount += p.amount
@@ -91,8 +92,12 @@ function estimateMinutes(workout: HyroxWodWorkout, splitTargets: StationSplitTar
       return workout.durationMinutes
     case 'emom':
       return workout.totalMinutes
-    case 'intervals':
-      return Math.ceil(((workout.workSeconds + workout.restSeconds) * workout.totalRounds) / 60)
+    case 'intervals': {
+      const totalSeconds =
+        workout.workSeconds * workout.totalRounds +
+        workout.restSeconds * Math.max(0, workout.totalRounds - 1)
+      return Math.ceil(totalSeconds / 60)
+    }
     case '21-15-9': {
       const splitSeconds = splitTargets.reduce((sum, t) => sum + t.targetSeconds, 0)
       const transitionCount = Math.max(0, splitTargets.length * workout.rounds.length - 1)

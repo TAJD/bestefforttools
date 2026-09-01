@@ -19,9 +19,11 @@ const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/
 /** All snapshot dates on disk, sorted descending (most recent first). */
 export function listDailyWodDates(): string[] {
   if (!existsSync(ARCHIVE_DIR)) return []
+  const today = todayDateKey()
   return readdirSync(ARCHIVE_DIR)
     .filter((f) => f.endsWith('.json') && DATE_KEY_RE.test(f.slice(0, -5)))
     .map((f) => f.slice(0, -5))
+    .filter((dateKey) => dateKey <= today)
     .sort((a, b) => (a < b ? 1 : a > b ? -1 : 0))
 }
 

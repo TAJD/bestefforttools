@@ -10,11 +10,16 @@ on:
         required: false
         type: string
 
+concurrency:
+  group: daily-wod-snapshot
+
 jobs:
   snapshot:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      SNAPSHOT_DATE: ${{ inputs.date }}
 
     steps:
       - uses: actions/checkout@v7
@@ -36,9 +41,9 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Snapshot daily WOD
-        run: pnpm snapshot:daily-wod ${{ inputs.date }}
+        run: pnpm snapshot:daily-wod "$SNAPSHOT_DATE"
 
-      - name: Commit snapshot
+      - name: Commit and push snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -47,9 +52,10 @@ jobs:
             echo "No new snapshot — skipping commit"
             exit 0
           fi
-          DATE="${{ inputs.date }}"
+          DATE="$SNAPSHOT_DATE"
           if [ -z "$DATE" ]; then
             DATE=$(date -u +%Y-%m-%d)
           fi
           git commit -m "chore(daily-wod): snapshot $DATE"
+          git pull --rebase origin main
           git push origin HEAD:main
