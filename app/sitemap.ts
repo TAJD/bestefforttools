@@ -120,6 +120,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   })
 
-  // Excluded (noindex): /history, /goals, /profile, /settings/reset, /feedback (disallowed in robots.txt)
   return [...staticRoutes, blogIndexPage, ...blogPages, ...categoryPages, ...tagPages]
 }
