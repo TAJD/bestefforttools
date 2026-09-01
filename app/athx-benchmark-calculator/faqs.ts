@@ -2,9 +2,9 @@ import type { Faq } from '@/lib/structuredData'
 
 export const ATHX_FAQS: Faq[] = [
   {
-    question: 'What is ATHX?',
+    question: 'What is the ATHX benchmark calculator?',
     answer:
-      'ATHX is a 2.5-hour hybrid fitness competition with three scored zones: Strength (20 min, three lifts), Endurance (30-min window, 22-min cap, alternating run and row), and MetCon X (30-min window, 25-min cap). Athletes are ranked by rank-sum across all three zones — lowest total placing wins.',
+      'The ATHX benchmark calculator turns your strength numbers, run/row paces, and MetCon X rates into estimated ATHX zone scores — the same three metrics athletes are ranked on at a real ATHX event: strength total (kg), endurance distance (m), and MetCon X time (seconds).',
   },
   {
     question: 'Why is the scoring interpretation labeled unverified?',
@@ -25,5 +25,10 @@ export const ATHX_FAQS: Faq[] = [
     question: 'What are the MetCon X stations?',
     answer:
       'Based on public sources: ski erg, 30 alternating DB ground-to-overhead, 30m sandbag carry, 30 box jump-overs, DB walking lunge, burpee broad jump, and a closing ski erg. The closing ski erg and the exact lunge / burpee distances for the individual division are not independently verified. Check athxgames.com/workouts/2026 before competing.',
+  },
+  {
+    question: 'What does the MetCon X time represent?',
+    answer:
+      'MetCon X is scored by time to complete seven stations. The calculator sums your per-station times — either entered directly as splits or derived from rates you enter — and adds brief transition estimates between stations. If the total exceeds 25 minutes, it reports 1,500s (the cap). Known splits give a more accurate estimate than rate-based entry.',
   },
 ]
