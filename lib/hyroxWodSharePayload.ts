@@ -58,8 +58,13 @@ const FORMAT_SHAPE: Record<HyroxWodFormat, (w: HyroxWodWorkout) => FormatShape> 
     return {
       eyebrow: '21-15-9 · For time',
       headline: (n) => `21-15-9 · ${n} movements`,
-      rows: w.rounds[0].prescriptions.map(rowFrom),
-      footnote: `${w.rounds.map((r) => r.reps).join('-')} · scale per round`,
+      rows: w.rounds[0].prescriptions.map((p, i) => ({
+        primary: `${w.rounds.map((r) => r.prescriptions[i].amount).join(' / ')}${
+          p.unit === 'distance' ? 'm' : ' reps'
+        }`,
+        secondary: p.name,
+      })),
+      footnote: 'Three rounds, descending',
     }
   },
   intervals: (w) => {

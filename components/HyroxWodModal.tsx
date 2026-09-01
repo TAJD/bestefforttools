@@ -126,6 +126,12 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   const { seed, setSeed, pendingSeed, setPendingSeed } = useHyroxSeedState(initialSeed)
 
   const limits = STATION_LIMITS[format]
+  const atMax = selectedIds.length >= limits.max
+
+  const handleFormatChange = (next: HyroxWodFormat) => {
+    setFormat(next)
+    setSelectedIds((prev) => prev.slice(0, STATION_LIMITS[next].max))
+  }
 
   const handleToggle = (id: number, checked: boolean) => {
     if (checked) {
@@ -236,7 +242,10 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
             <label htmlFor="wod-format-select" className="block text-sm font-medium text-fg">
               Format
             </label>
-            <Select value={format} onValueChange={(val) => setFormat(val as HyroxWodFormat)}>
+            <Select
+              value={format}
+              onValueChange={(val) => handleFormatChange(val as HyroxWodFormat)}
+            >
               <SelectTrigger
                 id="wod-format-select"
                 className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2"
@@ -351,24 +360,34 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
             Stations ({limits.min}–{limits.max})
           </legend>
           <div className="grid grid-cols-1 gap-3 rounded-none bg-surface-2 p-4 dark:bg-ink-2 sm:grid-cols-2">
-            {HYROX_EXERCISES.map((ex) => (
-              <div key={ex.id} className="flex items-center space-x-3 py-1">
-                <Checkbox
-                  id={`wod-ex-${ex.id}`}
-                  checked={selectedIds.includes(ex.id)}
-                  onCheckedChange={(checked) => handleToggle(ex.id, checked === true)}
-                  className="h-5 w-5"
-                />
-                <label
-                  htmlFor={`wod-ex-${ex.id}`}
-                  className="flex min-h-[44px] flex-1 cursor-pointer items-center text-sm font-medium text-fg"
-                >
-                  {ex.name}
-                </label>
-              </div>
-            ))}
+            {HYROX_EXERCISES.map((ex) => {
+              const checked = selectedIds.includes(ex.id)
+              const disabled = atMax && !checked
+              return (
+                <div key={ex.id} className="flex items-center space-x-3 py-1">
+                  <Checkbox
+                    id={`wod-ex-${ex.id}`}
+                    checked={checked}
+                    disabled={disabled}
+                    onCheckedChange={(state) => handleToggle(ex.id, state === true)}
+                    className="h-5 w-5"
+                  />
+                  <label
+                    htmlFor={`wod-ex-${ex.id}`}
+                    className={`flex min-h-[44px] flex-1 items-center text-sm font-medium ${
+                      disabled ? 'cursor-not-allowed text-fg-muted' : 'cursor-pointer text-fg'
+                    }`}
+                  >
+                    {ex.name}
+                  </label>
+                </div>
+              )
+            })}
           </div>
-          <p className="text-xs text-fg-muted">Selected: {selectedIds.length}</p>
+          <p className="text-xs text-fg-muted" aria-live="polite">
+            {selectedIds.length} of {limits.max} selected
+            {atMax ? ' · maximum for this format' : ''}
+          </p>
         </fieldset>
 
         <FormErrorAlert error={error} />
@@ -457,7 +476,7 @@ const WodOutput: React.FC<{ workout: HyroxWodWorkout }> = ({ workout }) => {
         {workout.rounds.map((round, i) => (
           <div key={i}>
             <p className="text-sm font-medium">
-              Round {i + 1} ({round.reps} scaler):
+              Round {i + 1} · {round.reps}
             </p>
             <ul className="list-disc pl-5">
               {round.prescriptions.map((p, j) => (

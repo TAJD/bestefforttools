@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { DailyHyroxWod } from '@/components/DailyHyroxWod'
 import { FaqSection } from '@/components/FaqSection'
 import { Skeleton } from '@/components/ui/skeleton'
 import { HyroxQuickStart } from './HyroxQuickStart'
@@ -27,6 +28,8 @@ export default function WorkoutPage() {
       <PageTitle title="HYROX Workout Generator" />
 
       <HyroxQuickStart />
+
+      <DailyHyroxWod />
 
       <Suspense fallback={<CardsSkeleton />}>
         <HyroxGeneratorCards />

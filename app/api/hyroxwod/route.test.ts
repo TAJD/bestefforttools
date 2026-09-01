@@ -65,6 +65,26 @@ describe('POST /api/hyroxwod', () => {
     expect(data.code).toBe('VALIDATION_ERROR')
   })
 
+  it('resolves stations server-side by id and ignores client-supplied numbers', async () => {
+    const tampered = HYROX_EXERCISES.slice(0, 2).map((ex) => ({ ...ex, standardMeasure: 9999 }))
+    const res = await POST(makeRequest({ format: 'amrap', exercises: tampered, seed: 'abc123' }))
+    expect(res.status).toBe(200)
+    const data = await res.json()
+    const honest = await (
+      await POST(
+        makeRequest({ format: 'amrap', exercises: HYROX_EXERCISES.slice(0, 2), seed: 'abc123' })
+      )
+    ).json()
+    expect(data).toEqual(honest)
+  })
+
+  it('rejects unknown station ids', async () => {
+    const res = await POST(makeRequest({ format: 'amrap', exercises: [{ id: 1 }, { id: 99 }] }))
+    expect(res.status).toBe(400)
+    const data = await res.json()
+    expect(data.code).toBe('VALIDATION_ERROR')
+  })
+
   it('rejects malformed JSON', async () => {
     const req = new Request('http://localhost:3000/api/hyroxwod', {
       method: 'POST',

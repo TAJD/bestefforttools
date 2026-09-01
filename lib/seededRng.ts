@@ -70,3 +70,12 @@ export function rngFromSeed(seed: string): () => number {
   // hashSeed actually returns a stateful hasher — call once to get the state.
   return mulberry32(hasher())
 }
+
+export function deriveSeed(input: string): string {
+  const rng = rngFromSeed(input)
+  let out = ''
+  for (let i = 0; i < SEED_LENGTH; i++) {
+    out += SEED_ALPHABET[Math.floor(rng() * SEED_ALPHABET.length)]
+  }
+  return out
+}
