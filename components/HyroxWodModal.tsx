@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { FormErrorAlert } from '@/components/FormErrorAlert'
+import { BoundedNumberInput } from '@/components/hyrox/BoundedNumberInput'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
 import {
   useAutogenerateFromSeed,
@@ -53,6 +54,13 @@ const STATION_LIMITS: Record<HyroxWodFormat, { min: number; max: number }> = {
 }
 
 const DEFAULT_PICK = HYROX_EXERCISES.slice(0, 2).map((ex) => ex.id)
+
+const VISIBLE_NUMBER_FIELDS: Record<HyroxWodFormat, string[]> = {
+  amrap: ['durationMinutes'],
+  emom: ['durationMinutes', 'intervalSeconds'],
+  '21-15-9': [],
+  intervals: ['workSeconds', 'restSeconds', 'totalRounds'],
+}
 
 interface WodInitial {
   format: HyroxWodFormat
@@ -120,6 +128,10 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   const [workout, setWorkout] = useState<HyroxWodWorkout | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [fieldValidity, setFieldValidity] = useState<Record<string, boolean>>({})
+  const setFieldValid = useCallback((key: string, valid: boolean) => {
+    setFieldValidity((prev) => (prev[key] === valid ? prev : { ...prev, [key]: valid }))
+  }, [])
   // Seed of the currently-displayed workout — drives the share link's `ws` key
   // so a recipient regenerates exactly the same workout. Set from the API
   // response after each generate; hydrated from initialSeed on first mount.
@@ -127,6 +139,9 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
 
   const limits = STATION_LIMITS[format]
   const atMax = selectedIds.length >= limits.max
+  const hasInvalidVisibleField = VISIBLE_NUMBER_FIELDS[format].some(
+    (key) => fieldValidity[key] === false
+  )
 
   const handleFormatChange = (next: HyroxWodFormat) => {
     setFormat(next)
@@ -145,6 +160,10 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
     e?.preventDefault()
     setError(null)
 
+    if (hasInvalidVisibleField) {
+      setError('Fix the highlighted fields before generating')
+      return
+    }
     if (selectedIds.length < limits.min) {
       setError(`Pick at least ${limits.min} stations`)
       return
@@ -266,91 +285,61 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
           </div>
 
           {(format === 'amrap' || format === 'emom') && (
-            <div>
-              <label htmlFor="wod-duration-minutes" className="block text-sm font-medium text-fg">
-                Total minutes
-              </label>
-              <input
-                id="wod-duration-minutes"
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={60}
-                value={durationMinutes}
-                onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
-              />
-            </div>
+            <BoundedNumberInput
+              id="wod-duration-minutes"
+              label="Total minutes"
+              min={1}
+              max={60}
+              value={durationMinutes}
+              onChange={setDurationMinutes}
+              onValidChange={(valid) => setFieldValid('durationMinutes', valid)}
+            />
           )}
 
           {format === 'emom' && (
-            <div>
-              <label htmlFor="wod-interval-seconds" className="block text-sm font-medium text-fg">
-                Interval (sec)
-              </label>
-              <input
-                id="wod-interval-seconds"
-                type="number"
-                inputMode="numeric"
-                min={30}
-                max={300}
-                step={15}
-                value={intervalSeconds}
-                onChange={(e) => setIntervalSeconds(Number(e.target.value))}
-                className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
-              />
-            </div>
+            <BoundedNumberInput
+              id="wod-interval-seconds"
+              label="Interval (sec)"
+              min={30}
+              max={300}
+              step={15}
+              value={intervalSeconds}
+              onChange={setIntervalSeconds}
+              onValidChange={(valid) => setFieldValid('intervalSeconds', valid)}
+            />
           )}
 
           {format === 'intervals' && (
             <>
-              <div>
-                <label htmlFor="wod-work-seconds" className="block text-sm font-medium text-fg">
-                  Work (sec)
-                </label>
-                <input
-                  id="wod-work-seconds"
-                  type="number"
-                  inputMode="numeric"
-                  min={15}
-                  max={300}
-                  step={5}
-                  value={workSeconds}
-                  onChange={(e) => setWorkSeconds(Number(e.target.value))}
-                  className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
-                />
-              </div>
-              <div>
-                <label htmlFor="wod-rest-seconds" className="block text-sm font-medium text-fg">
-                  Rest (sec)
-                </label>
-                <input
-                  id="wod-rest-seconds"
-                  type="number"
-                  inputMode="numeric"
-                  min={0}
-                  max={300}
-                  step={5}
-                  value={restSeconds}
-                  onChange={(e) => setRestSeconds(Number(e.target.value))}
-                  className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
-                />
-              </div>
-              <div>
-                <label htmlFor="wod-total-rounds" className="block text-sm font-medium text-fg">
-                  Rounds
-                </label>
-                <input
-                  id="wod-total-rounds"
-                  type="number"
-                  inputMode="numeric"
-                  min={1}
-                  max={30}
-                  value={totalRounds}
-                  onChange={(e) => setTotalRounds(Number(e.target.value))}
-                  className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"
-                />
-              </div>
+              <BoundedNumberInput
+                id="wod-work-seconds"
+                label="Work (sec)"
+                min={15}
+                max={300}
+                step={5}
+                value={workSeconds}
+                onChange={setWorkSeconds}
+                onValidChange={(valid) => setFieldValid('workSeconds', valid)}
+              />
+              <BoundedNumberInput
+                id="wod-rest-seconds"
+                label="Rest (sec)"
+                min={0}
+                max={300}
+                step={5}
+                value={restSeconds}
+                onChange={setRestSeconds}
+                onValidChange={(valid) => setFieldValid('restSeconds', valid)}
+              />
+              <BoundedNumberInput
+                id="wod-total-rounds"
+                label="Rounds"
+                min={1}
+                max={30}
+                value={totalRounds}
+                onChange={setTotalRounds}
+                onValidChange={(valid) => setFieldValid('totalRounds', valid)}
+              />
             </>
           )}
         </div>
@@ -396,7 +385,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
           <Button
             type="submit"
             variant="solid"
-            disabled={isLoading}
+            disabled={isLoading || hasInvalidVisibleField}
             className="h-12 flex-1 px-4 py-2"
           >
             {isLoading ? 'Generating...' : 'Generate WOD'}
