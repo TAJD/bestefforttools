@@ -3,13 +3,17 @@ import WorkoutGenerator from '@/components/WorkoutGenerator'
 import { WorkoutTutorial } from '@/components/WorkoutTutorial'
 import { TutorialLauncher } from '@/components/TutorialLauncher'
 import { PageTitle } from '@/components/ui/page-title'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { FaqSection } from '@/components/FaqSection'
 import { seoConfigs } from '@/lib/seoConfigs'
 import {
   howToStructuredData,
   softwareApplicationStructuredData,
+  breadcrumbStructuredData,
   faqStructuredData,
 } from '@/lib/structuredData'
 import config from '@/config'
+import { WOD_FAQS } from './faqs'
 
 export const metadata = seoConfigs.workouts
 
@@ -50,35 +54,12 @@ const howToData = howToStructuredData({
   ],
 })
 
-const wodFaqs = [
-  {
-    question: 'What is a WOD generator?',
-    answer:
-      "A WOD generator (workout of the day generator) creates a randomized but structured training session from a predefined exercise library. Iron Volume's free WOD generator selects movements based on your focus, equipment, and chosen format, then assigns rep counts or time domains calibrated to your target duration.",
-  },
-  {
-    question: 'Can I use this as a CrossFit warm-up generator?',
-    answer:
-      'Yes. Set the time cap to 5–10 minutes, select Upper or Lower focus, and choose the Bodyweight preset. The generator produces a joint-priming movement sequence at low enough volume to activate the right muscle groups without accumulating fatigue before your main session. Re-roll until you get the movement mix you want.',
-  },
-  {
-    question: 'What workout formats are supported?',
-    answer:
-      'The generator supports couplet (two movements, AMRAP style), triplet (three movements), 21-15-9 ladders, EMOM (every minute on the minute), and total-reps challenges. Each format produces a different training stimulus — couplets favour engine work, 21-15-9 suits strength-to-conditioning transitions, and EMOMs are best for pacing practice.',
-  },
-  {
-    question: 'Does the generator support endurance WODs?',
-    answer:
-      'Yes. Endurance WODs in Iron Volume combine running or rowing intervals with weighted functional movements to produce longer-duration conditioning sessions. Set a longer time cap and select movements that mix monostructural cardio with loaded exercises to get a session that trains aerobic capacity alongside strength.',
-  },
-  {
-    question: 'Can I save or share my workout?',
-    answer:
-      'Yes. Generated workouts can be shared as text or as an image via the share menu. Your workout history is saved locally in your browser, and the home screen shows your last session alongside a streak counter. Share a link to send the exact workout — including the random seed — to a training partner so they can replicate the session.',
-  },
-]
+const faqData = faqStructuredData(WOD_FAQS)
 
-const faqData = faqStructuredData(wodFaqs)
+const breadcrumbData = breadcrumbStructuredData([
+  { name: 'Home', url: config.appUrl },
+  { name: 'Workout Generator', url: `${config.appUrl}/workout-generator` },
+])
 
 export default function WorkoutPage() {
   return (
@@ -93,9 +74,15 @@ export default function WorkoutPage() {
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
+        <Breadcrumbs items={[{ label: 'Workout Generator', href: '/workout-generator' }]} />
+
         <PageTitle title="Free WOD Generator" />
 
         <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
@@ -127,23 +114,7 @@ export default function WorkoutPage() {
         <TutorialLauncher />
         <WorkoutGenerator />
 
-        <section aria-labelledby="wod-faq-heading" className="space-y-3">
-          <h2 id="wod-faq-heading" className="text-xl font-semibold text-fg dark:text-bone">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-2">
-            {wodFaqs.map((faq, i) => (
-              <details key={i} className="rounded-none border border-ink dark:border-bone">
-                <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
-                  {faq.question}
-                </summary>
-                <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
-                  {faq.answer}
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqSection faqs={WOD_FAQS} headingId="wod-faq-heading" />
       </div>
     </>
   )

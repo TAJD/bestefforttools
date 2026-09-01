@@ -89,6 +89,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     title: post.title,
     description: post.description,
     date: post.date,
+    updated: post.updated,
     author: post.author,
     tags: post.tags,
     category: post.category,

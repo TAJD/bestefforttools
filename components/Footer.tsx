@@ -19,6 +19,9 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
       links: [
         { label: 'Workout Generator', href: '/workout-generator' },
         { label: 'HYROX Training', href: '/hyrox-workout-generator' },
+        { label: 'HYROX Pacing Calculator', href: '/hyrox-pacing-calculator' },
+        { label: 'ATHX Benchmark Calculator', href: '/athx-benchmark-calculator' },
+        { label: 'Kettlebell Complex Generator', href: '/kettlebell-complex-generator' },
         { label: 'Deck of Cards', href: '/deckofcards' },
         { label: 'Core Activation', href: '/core-activation' },
       ],

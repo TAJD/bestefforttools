@@ -26,6 +26,7 @@ export interface BlogPost {
   title: string
   description: string
   date: string
+  updated?: string
   author: string
   category: string
   tags: string[]
@@ -41,6 +42,7 @@ export interface BlogPostMetadata {
   title: string
   description: string
   date: string
+  updated?: string
   author: string
   category: string
   tags: string[]
@@ -85,6 +87,7 @@ export function getAllPostsMetadata(): BlogPostMetadata[] {
       title,
       description,
       date,
+      updated,
       author,
       category,
       tags,
@@ -102,6 +105,7 @@ export function getAllPostsMetadata(): BlogPostMetadata[] {
       tags,
       image,
       readingTime,
+      ...(updated ? { updated } : {}),
       ...(faqs ? { faqs } : {}),
       ...(howTo ? { howTo } : {}),
     })
@@ -133,6 +137,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
       title: data.title ?? '',
       description: data.description ?? '',
       date: data.date || new Date().toISOString(),
+      ...(data.updated ? { updated: data.updated } : {}),
       author: data.author ?? 'Iron Volume',
       category: data.category ?? 'Fitness',
       tags: data.tags ?? [],

@@ -1,5 +1,9 @@
 import { Suspense } from 'react'
+import Link from 'next/link'
 import { PageTitle } from '@/components/ui/page-title'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { FaqSection } from '@/components/FaqSection'
+import { Skeleton } from '@/components/ui/skeleton'
 import { AthxQuickStart } from './AthxQuickStart'
 import { AthxCalculator } from './AthxCalculator'
 import { ATHX_FAQS } from './faqs'
@@ -7,10 +11,10 @@ import { ATHX_FAQS } from './faqs'
 function CalculatorSkeleton() {
   return (
     <div aria-hidden="true" className="space-y-4">
-      <div className="h-12 w-56 animate-pulse bg-surface-2 dark:bg-ink-2" />
-      <div className="h-32 w-full animate-pulse bg-surface-2 dark:bg-ink-2" />
-      <div className="h-32 w-full animate-pulse bg-surface-2 dark:bg-ink-2" />
-      <div className="h-11 w-64 animate-pulse bg-surface-2 dark:bg-ink-2" />
+      <Skeleton className="h-12 w-56 rounded-none bg-surface-2 dark:bg-ink-2" />
+      <Skeleton className="h-32 w-full rounded-none bg-surface-2 dark:bg-ink-2" />
+      <Skeleton className="h-32 w-full rounded-none bg-surface-2 dark:bg-ink-2" />
+      <Skeleton className="h-11 w-64 rounded-none bg-surface-2 dark:bg-ink-2" />
     </div>
   )
 }
@@ -18,6 +22,10 @@ function CalculatorSkeleton() {
 export default function AthxBenchmarkCalculatorPage() {
   return (
     <div className="mx-auto max-w-[95%] space-y-8 py-8 sm:max-w-3xl">
+      <Breadcrumbs
+        items={[{ label: 'ATHX Benchmark Calculator', href: '/athx-benchmark-calculator' }]}
+      />
+
       <PageTitle title="ATHX Benchmark Calculator" />
 
       <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
@@ -44,6 +52,13 @@ export default function AthxBenchmarkCalculatorPage() {
           How we calculate this
         </h2>
         <div className="space-y-2 text-sm text-fg">
+          <p>
+            New to the format? See{' '}
+            <Link href="/blog/what-is-athx" className="underline hover:text-fg dark:text-bone">
+              What is ATHX?
+            </Link>{' '}
+            for a full rundown of the three zones before diving into the ledger below.
+          </p>
           <p>
             <strong>Strength total</strong> — Confirmed: score = sum of heaviest bar per lift (press
             1RM + squat 3RM load + deadlift 5RM load). <em>Not</em> tonnage. Source: official 2026
@@ -75,23 +90,31 @@ export default function AthxBenchmarkCalculatorPage() {
         </div>
       </section>
 
-      <section aria-labelledby="faq-heading" className="space-y-3">
-        <h2 id="faq-heading" className="text-xl font-semibold text-fg dark:text-bone">
-          Frequently Asked Questions
+      <FaqSection faqs={ATHX_FAQS} headingId="faq-heading" />
+
+      <nav aria-labelledby="athx-related-heading" className="space-y-2">
+        <h2 id="athx-related-heading" className="text-sm font-medium text-fg dark:text-bone">
+          Related tools
         </h2>
-        <div className="space-y-2">
-          {ATHX_FAQS.map((faq) => (
-            <details key={faq.question} className="rounded-none border border-ink dark:border-bone">
-              <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
-                {faq.question}
-              </summary>
-              <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
-                {faq.answer}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <li>
+            <Link
+              href="/hyrox-pacing-calculator"
+              className="underline hover:text-fg dark:text-bone"
+            >
+              HYROX Pacing Calculator
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/hyrox-workout-generator"
+              className="underline hover:text-fg dark:text-bone"
+            >
+              HYROX Workout Generator
+            </Link>
+          </li>
+        </ul>
+      </nav>
     </div>
   )
 }
