@@ -2,7 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { strengthTotal, enduranceDistance, metconTime } from '@/lib/athx/scoring'
+import {
+  strengthTotal,
+  enduranceDistance,
+  metconTime,
+  metconTimeFromSplits,
+} from '@/lib/athx/scoring'
 import type { StrengthBreakdown, MetconResult } from '@/lib/athx/scoring'
 import {
   encodeAthxState,
@@ -36,19 +41,7 @@ function computeScores(inputs: AthleteInputs): ComputedScores {
 
   let metcon: MetconResult | null = null
   if (inputs.metcon.mode === 'splits') {
-    const s = inputs.metcon.splits
-    const stationTimes = [
-      s.ski1Sec,
-      s.gtohSec,
-      s.sandbagSec,
-      s.boxSec,
-      s.lungeSec,
-      s.burpeeSec,
-      s.ski2Sec,
-    ]
-    const total = stationTimes.reduce((a, b) => a + b, 0) + 6 * 6
-    metcon =
-      total > 1500 ? { seconds: 1500, capped: true } : { seconds: Math.round(total), capped: false }
+    metcon = metconTimeFromSplits(inputs.metcon.splits)
   } else {
     const r = inputs.metcon.rates
     if (r.skiCalPerMin > 0 && r.gtohRepsPerMin > 0 && r.boxRepsPerMin > 0) {
