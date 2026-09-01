@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowRight, Pause, Play } from 'lucide-react'
 
 import { ContinueLastSession } from '@/components/ContinueLastSession'
+import { DailyHyroxWod } from '@/components/DailyHyroxWod'
 import { HomeCard } from '@/components/HomeCard'
 import { QuickStartGuide } from '@/components/QuickStartGuide'
 import { HowItWorks } from '@/components/HowItWorks'
@@ -73,54 +74,8 @@ export function HomePageContent() {
             </div>
           </FadeInUp>
 
-          {/* Poster block — decorative, brutalist */}
           <FadeInUp delay={0.15}>
-            <div className="relative h-full min-h-[320px] border-2 border-ink bg-ink p-8 text-bone dark:border-bone">
-              <div className="absolute inset-0 opacity-20">
-                <div
-                  aria-hidden="true"
-                  className="h-full w-full"
-                  style={{
-                    backgroundImage:
-                      'repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 14px)',
-                  }}
-                />
-              </div>
-              <div className="relative flex h-full flex-col justify-between">
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-bone/60">
-                  <span>No. 001</span>
-                  <span>v4.0</span>
-                </div>
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-lime">
-                    Today / Randomised
-                  </div>
-                  <div className="mt-2 font-display text-5xl leading-none sm:text-6xl">
-                    5 Rounds
-                    <br />
-                    For Time
-                  </div>
-                  <ul className="mt-6 space-y-2 font-mono text-sm">
-                    <li className="flex justify-between">
-                      <span>15 Thrusters</span>
-                      <span className="text-lime">↗</span>
-                    </li>
-                    <li className="flex justify-between">
-                      <span>12 Burpees</span>
-                      <span className="text-lime">↗</span>
-                    </li>
-                    <li className="flex justify-between">
-                      <span>200m Row</span>
-                      <span className="text-lime">↗</span>
-                    </li>
-                  </ul>
-                </div>
-                <div className="flex items-end justify-between border-t-2 border-bone/20 pt-4 font-mono text-[10px] uppercase tracking-widest">
-                  <span className="text-bone/60">Est.</span>
-                  <span className="text-lime">12:00</span>
-                </div>
-              </div>
-            </div>
+            <DailyHyroxWod className="h-full" />
           </FadeInUp>
         </div>
       </section>

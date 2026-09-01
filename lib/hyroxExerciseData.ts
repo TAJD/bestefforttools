@@ -68,7 +68,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     id: 7,
     name: 'Wall Balls',
     raceOrder: 8,
-    timePerStandardMeasure: 4,
+    timePerStandardMeasure: 30,
     unit: 'rep',
     standardMeasure: 10,
     competitionDistance: 100,
