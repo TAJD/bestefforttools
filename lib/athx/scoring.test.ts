@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { inverseEpley, strengthTotal, enduranceDistance, metconTime } from './scoring'
+import {
+  inverseEpley,
+  strengthTotal,
+  enduranceDistance,
+  metconTime,
+  metconTimeFromSplits,
+} from './scoring'
+import { METCON_TRANSITION_SEC } from './format-2026'
 
 describe('inverseEpley', () => {
   it('returns 1RM unchanged for 1 rep', () => {
@@ -163,5 +170,66 @@ describe('metconTime', () => {
     const indiv = metconTime(standardRates, 'individual', 'M')
     const pro = metconTime(standardRates, 'pro', 'M')
     expect(indiv.seconds).toBe(pro.seconds)
+  })
+})
+
+describe('metconTimeFromSplits', () => {
+  const standardSplits = {
+    ski1Sec: 200,
+    gtohSec: 150,
+    sandbagSec: 60,
+    boxSec: 60,
+    lungeSec: 90,
+    burpeeSec: 90,
+    ski2Sec: 200,
+  }
+
+  it('adds the same station-transition allowance as the rates path', () => {
+    const workTime = Object.values(standardSplits).reduce((a, b) => a + b, 0)
+    const result = metconTimeFromSplits(standardSplits)
+    expect(result.seconds).toBe(workTime + 6 * METCON_TRANSITION_SEC)
+  })
+
+  it('caps at exactly 1500s when splits sum over time', () => {
+    const slowSplits = {
+      ski1Sec: 400,
+      gtohSec: 400,
+      sandbagSec: 400,
+      boxSec: 400,
+      lungeSec: 400,
+      burpeeSec: 400,
+      ski2Sec: 400,
+    }
+    const result = metconTimeFromSplits(slowSplits)
+    expect(result.capped).toBe(true)
+    expect(result.seconds).toBe(1500)
+  })
+
+  it('agrees with metconTime when the two describe the same effort', () => {
+    const fromRates = metconTime(
+      {
+        skiCalPerMin: 16,
+        gtohRepsPerMin: 12,
+        sandbagSec: 60,
+        boxRepsPerMin: 20,
+        lungeSec: 90,
+        burpeeSec: 90,
+      },
+      'individual',
+      'M'
+    )
+    const skiTime = (45 / 16) * 60
+    const gtohTime = (30 / 12) * 60
+    const boxTime = (30 / 20) * 60
+    const fromSplits = metconTimeFromSplits({
+      ski1Sec: skiTime,
+      gtohSec: gtohTime,
+      sandbagSec: 60,
+      boxSec: boxTime,
+      lungeSec: 90,
+      burpeeSec: 90,
+      ski2Sec: skiTime,
+    })
+    expect(fromSplits.seconds).toBe(fromRates.seconds)
   })
 })
