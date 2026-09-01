@@ -1,5 +1,8 @@
 import { Suspense } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { FaqSection } from '@/components/FaqSection'
+import { Skeleton } from '@/components/ui/skeleton'
 import { HyroxQuickStart } from './HyroxQuickStart'
 import { HyroxGeneratorCards } from './HyroxGeneratorCards'
 import { HYROX_GENERATOR_FAQS } from './faqs'
@@ -7,9 +10,9 @@ import { HYROX_GENERATOR_FAQS } from './faqs'
 function CardsSkeleton() {
   return (
     <div aria-hidden="true" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <div className="h-72 animate-pulse bg-surface-2 dark:bg-ink-2" />
-      <div className="h-72 animate-pulse bg-surface-2 dark:bg-ink-2" />
-      <div className="h-72 animate-pulse bg-surface-2 dark:bg-ink-2" />
+      <Skeleton className="h-72 rounded-none bg-surface-2 dark:bg-ink-2" />
+      <Skeleton className="h-72 rounded-none bg-surface-2 dark:bg-ink-2" />
+      <Skeleton className="h-72 rounded-none bg-surface-2 dark:bg-ink-2" />
     </div>
   )
 }
@@ -17,6 +20,10 @@ function CardsSkeleton() {
 export default function WorkoutPage() {
   return (
     <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
+      <Breadcrumbs
+        items={[{ label: 'HYROX Workout Generator', href: '/hyrox-workout-generator' }]}
+      />
+
       <PageTitle title="HYROX Workout Generator" />
 
       <HyroxQuickStart />
@@ -58,23 +65,7 @@ export default function WorkoutPage() {
         </p>
       </div>
 
-      <section aria-labelledby="hyrox-faq-heading" className="space-y-3">
-        <h2 id="hyrox-faq-heading" className="text-xl font-semibold text-fg dark:text-bone">
-          Frequently Asked Questions
-        </h2>
-        <div className="space-y-2">
-          {HYROX_GENERATOR_FAQS.map((faq) => (
-            <details key={faq.question} className="rounded-none border border-ink dark:border-bone">
-              <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
-                {faq.question}
-              </summary>
-              <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
-                {faq.answer}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FaqSection faqs={HYROX_GENERATOR_FAQS} headingId="hyrox-faq-heading" />
     </div>
   )
 }

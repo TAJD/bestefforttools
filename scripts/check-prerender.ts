@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { PACING_FAQS } from '../app/hyrox-pacing-calculator/faqs'
 import { ATHX_FAQS } from '../app/athx-benchmark-calculator/faqs'
 import { HYROX_GENERATOR_FAQS } from '../app/hyrox-workout-generator/faqs'
+import { CORE_FAQS } from '../app/core-activation/faqs'
+import { WOD_FAQS } from '../app/workout-generator/faqs'
 import type { Faq } from '../lib/structuredData'
 
 interface RouteCheck {
@@ -15,12 +17,13 @@ interface RouteCheck {
 const MIN_BYTES = 20_000
 
 const ROUTES: RouteCheck[] = [
-  { route: 'workout-generator' },
+  { route: 'workout-generator', faqs: WOD_FAQS },
   { route: 'hyrox-workout-generator', faqs: HYROX_GENERATOR_FAQS },
   { route: 'hyrox-pacing-calculator', faqs: PACING_FAQS },
   { route: 'athx-benchmark-calculator', faqs: ATHX_FAQS },
   { route: 'deckofcards', dynamic: true },
-  { route: 'core-activation' },
+  { route: 'kettlebell-complex-generator', dynamic: true },
+  { route: 'core-activation', faqs: CORE_FAQS },
 ]
 
 const decodeEntities = (s: string) =>

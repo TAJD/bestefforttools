@@ -45,16 +45,27 @@ const gridColsClass: Record<number, string> = {
   3: 'sm:grid-cols-3',
 }
 
-const storedExpansionListeners = new Set<() => void>()
+const storedExpansionListeners = new Map<string, Set<() => void>>()
 
-const subscribeToStoredExpansion = (listener: () => void) => {
-  storedExpansionListeners.add(listener)
+const notifyStoredExpansion = (key: string) => {
+  storedExpansionListeners.get(key)?.forEach((listener) => listener())
+}
+
+const subscribeToStoredExpansion = (key: string) => (listener: () => void) => {
+  let listeners = storedExpansionListeners.get(key)
+  if (!listeners) {
+    listeners = new Set()
+    storedExpansionListeners.set(key, listeners)
+  }
+  listeners.add(listener)
   window.addEventListener('storage', listener)
   return () => {
-    storedExpansionListeners.delete(listener)
+    listeners!.delete(listener)
     window.removeEventListener('storage', listener)
   }
 }
+
+const noopSubscribe = () => () => {}
 
 export interface QuickStartGuideProps {
   eyebrow?: string
@@ -82,7 +93,7 @@ export const QuickStartGuide: React.FC<QuickStartGuideProps> = ({
 }) => {
   const [localExpanded, setLocalExpanded] = useState(false)
   const storedExpanded = useSyncExternalStore(
-    subscribeToStoredExpansion,
+    storageKey ? subscribeToStoredExpansion(storageKey) : noopSubscribe,
     () => Boolean(storageKey) && window.localStorage.getItem(storageKey!) === '1',
     () => false
   )
@@ -92,7 +103,7 @@ export const QuickStartGuide: React.FC<QuickStartGuideProps> = ({
     const next = !isExpanded
     if (storageKey) {
       window.localStorage.setItem(storageKey, next ? '1' : '0')
-      storedExpansionListeners.forEach((listener) => listener())
+      notifyStoredExpansion(storageKey)
     } else {
       setLocalExpanded(next)
     }

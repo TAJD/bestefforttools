@@ -19,7 +19,6 @@ const appData = softwareApplicationStructuredData({
 
 const breadcrumbData = breadcrumbStructuredData([
   { name: 'Home', url: config.appUrl },
-  { name: 'HYROX Workout Generator', url: `${config.appUrl}/hyrox-workout-generator` },
   { name: 'HYROX Pacing Calculator', url: `${config.appUrl}/hyrox-pacing-calculator` },
 ])
 

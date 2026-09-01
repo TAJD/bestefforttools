@@ -30,13 +30,6 @@ export const seoConfigs = {
     canonicalUrlRelative: '/deckofcards',
   }),
 
-  timer: getSEOTags({
-    title: 'Workout Timer | Free Fitness Timer for Training',
-    description:
-      'Free workout timer for all your fitness routines. Perfect for HIIT, circuit training, rest periods, and timed workouts. Simple and effective training timer.',
-    canonicalUrlRelative: '/timer',
-  }),
-
   coreActivation: getSEOTags({
     title: 'Daily Core Activation Generator | Core Warmup Exercises | Iron Volume',
     description:

@@ -1,5 +1,6 @@
 import { seoConfigs } from '@/lib/seoConfigs'
 import {
+  breadcrumbStructuredData,
   howToStructuredData,
   softwareApplicationStructuredData,
   faqStructuredData,
@@ -46,6 +47,11 @@ const howToData = howToStructuredData({
   ],
 })
 
+const breadcrumbData = breadcrumbStructuredData([
+  { name: 'Home', url: config.appUrl },
+  { name: 'HYROX Workout Generator', url: `${config.appUrl}/hyrox-workout-generator` },
+])
+
 const faqData = faqStructuredData(HYROX_GENERATOR_FAQS)
 
 export default function HyroxWorkoutsLayout({ children }: { children: React.ReactNode }) {
@@ -58,6 +64,10 @@ export default function HyroxWorkoutsLayout({ children }: { children: React.Reac
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
       <script
         type="application/ld+json"

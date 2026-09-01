@@ -1,15 +1,19 @@
 import { Suspense } from 'react'
+import Link from 'next/link'
 import { PageTitle } from '@/components/ui/page-title'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { FaqSection } from '@/components/FaqSection'
+import { Skeleton } from '@/components/ui/skeleton'
 import { PacingCalculator } from './PacingCalculator'
 import { PACING_FAQS } from './faqs'
 
 function CalculatorSkeleton() {
   return (
     <div aria-hidden="true" className="space-y-4">
-      <div className="h-12 w-40 animate-pulse bg-surface-2 dark:bg-ink-2" />
-      <div className="h-12 w-48 animate-pulse bg-surface-2 dark:bg-ink-2" />
-      <div className="h-8 w-64 animate-pulse bg-surface-2 dark:bg-ink-2" />
-      <div className="h-11 w-40 animate-pulse bg-surface-2 dark:bg-ink-2" />
+      <Skeleton className="h-12 w-40 rounded-none bg-surface-2 dark:bg-ink-2" />
+      <Skeleton className="h-12 w-48 rounded-none bg-surface-2 dark:bg-ink-2" />
+      <Skeleton className="h-8 w-64 rounded-none bg-surface-2 dark:bg-ink-2" />
+      <Skeleton className="h-11 w-40 rounded-none bg-surface-2 dark:bg-ink-2" />
     </div>
   )
 }
@@ -17,6 +21,10 @@ function CalculatorSkeleton() {
 export default function HyroxPacingCalculatorPage() {
   return (
     <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
+      <Breadcrumbs
+        items={[{ label: 'HYROX Pacing Calculator', href: '/hyrox-pacing-calculator' }]}
+      />
+
       <PageTitle title="HYROX Race-Day Pacing Calculator" />
 
       <p className="text-sm text-fg-muted">
@@ -47,7 +55,18 @@ export default function HyroxPacingCalculatorPage() {
           Share your pacing plan via the share link — it encodes your goal time, division, and bias
           setting so training partners and coaches see the same numbers. Use it to build race-week
           confidence, brief your support crew, or compare planned splits against your actual race
-          download.
+          download. See{' '}
+          <Link
+            href="/blog/how-to-pace-a-hyrox-race"
+            className="underline hover:text-fg dark:text-bone"
+          >
+            How to Pace a HYROX Race
+          </Link>{' '}
+          for the strategy behind the numbers, or the{' '}
+          <Link href="/hyrox-workout-generator" className="underline hover:text-fg dark:text-bone">
+            HYROX Workout Generator
+          </Link>{' '}
+          to build transition-specific sessions around your goal splits.
         </p>
       </div>
 
@@ -55,23 +74,31 @@ export default function HyroxPacingCalculatorPage() {
         Pacing benchmarks based on aggregated HYROX results data — treat as targets, not guarantees.
       </p>
 
-      <section aria-labelledby="pacing-faq-heading" className="space-y-3">
-        <h2 id="pacing-faq-heading" className="text-xl font-semibold text-fg dark:text-bone">
-          Frequently Asked Questions
+      <FaqSection faqs={PACING_FAQS} headingId="pacing-faq-heading" />
+
+      <nav aria-labelledby="pacing-related-heading" className="space-y-2">
+        <h2 id="pacing-related-heading" className="text-sm font-medium text-fg dark:text-bone">
+          Related tools
         </h2>
-        <div className="space-y-2">
-          {PACING_FAQS.map((faq) => (
-            <details key={faq.question} className="rounded-none border border-ink dark:border-bone">
-              <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
-                {faq.question}
-              </summary>
-              <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
-                {faq.answer}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <li>
+            <Link
+              href="/hyrox-workout-generator"
+              className="underline hover:text-fg dark:text-bone"
+            >
+              HYROX Workout Generator
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/athx-benchmark-calculator"
+              className="underline hover:text-fg dark:text-bone"
+            >
+              ATHX Benchmark Calculator
+            </Link>
+          </li>
+        </ul>
+      </nav>
     </div>
   )
 }

@@ -248,6 +248,7 @@ export const blogPostingStructuredData = (post: {
   title: string
   description: string
   date: string
+  updated?: string
   author: string
   tags: string[]
   category: string
@@ -259,7 +260,7 @@ export const blogPostingStructuredData = (post: {
   description: post.description,
   image: post.image.startsWith('http') ? post.image : `${config.appUrl}${post.image}`,
   datePublished: post.date,
-  dateModified: post.date,
+  dateModified: post.updated ?? post.date,
   author: {
     '@type': 'Organization',
     name: post.author,

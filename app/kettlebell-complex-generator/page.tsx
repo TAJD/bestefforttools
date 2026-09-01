@@ -1,5 +1,6 @@
 import React from 'react'
 import { PageTitle } from '@/components/ui/page-title'
+import { FaqSection } from '@/components/FaqSection'
 import config from '@/config'
 import { decodeComplexSetup } from '@/lib/kettlebellComplex/shareLink'
 import { makeSeed } from '@/lib/seededRng'
@@ -173,23 +174,7 @@ export default async function KettlebellComplexPage({
           </div>
         </section>
 
-        <section aria-labelledby="complex-faq-heading" className="space-y-3">
-          <h2 id="complex-faq-heading" className="text-xl font-semibold text-fg dark:text-bone">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-2">
-            {complexFaqs.map((faq) => (
-              <details key={faq.question} className="border border-ink dark:border-bone">
-                <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
-                  {faq.question}
-                </summary>
-                <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
-                  {faq.answer}
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqSection faqs={complexFaqs} headingId="complex-faq-heading" />
       </div>
     </>
   )
