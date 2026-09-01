@@ -46,6 +46,12 @@ const nextConfig: NextConfig = {
         destination: '/hyrox-workout-generator',
         permanent: true,
       },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'ironvolume.com' }],
+        destination: 'https://www.ironvolume.com/:path*',
+        permanent: true,
+      },
     ]
   },
 
