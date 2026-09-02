@@ -1,0 +1,33 @@
+{
+  "dateKey": "2026-09-02",
+  "seed": "m2mq6x",
+  "setup": {
+    "format": "emom",
+    "exerciseIds": [7, 8],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "m2mq6x"
+  },
+  "workout": {
+    "format": "emom",
+    "totalMinutes": 12,
+    "intervalSeconds": 60,
+    "rotation": [
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 35,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T07:42:43.285Z",
+  "generatorVersion": "3"
+}
