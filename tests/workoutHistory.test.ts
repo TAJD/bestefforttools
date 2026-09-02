@@ -5,6 +5,7 @@ import {
   getDailyWorkoutCounts,
   getExerciseFrequency,
   getLongestStreak,
+  hasLoggedHyroxWod,
   historyToCsv,
   loadHistory,
   removeEntry,
@@ -281,6 +282,26 @@ describe('workoutHistory', () => {
 
     it('returns header-only for empty history', () => {
       expect(historyToCsv([])).toBe('date,type,focus,target,movements,estimatedMinutes,seed')
+    })
+  })
+
+  describe('hasLoggedHyroxWod', () => {
+    it('is false when no hyrox-wod entry exists for the date', () => {
+      saveHistoryEntry({ type: 'couplet', focus: 'total', targetTime: 10, workout: sampleWorkout })
+      expect(hasLoggedHyroxWod('2026-09-02')).toBe(false)
+    })
+
+    it('is true once a hyrox-wod entry is saved for that date', () => {
+      saveHistoryEntry({
+        type: 'hyrox-wod',
+        focus: 'total',
+        targetTime: 12,
+        workout: { movements: [], rounds: 1, estimatedTime: 720 },
+        source: 'hyrox-wod',
+        hyroxDateKey: '2026-09-02',
+      })
+      expect(hasLoggedHyroxWod('2026-09-02')).toBe(true)
+      expect(hasLoggedHyroxWod('2026-09-01')).toBe(false)
     })
   })
 })

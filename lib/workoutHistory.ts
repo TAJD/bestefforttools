@@ -6,7 +6,7 @@ export interface HistoryEntry {
   id: string
   createdAt: number
   favourite: boolean
-  type: WorkoutType
+  type: WorkoutType | 'hyrox-wod'
   focus: WorkoutFocus
   targetTime: number
   workout: GeneratedWorkout
@@ -14,6 +14,10 @@ export interface HistoryEntry {
   rpePerMovement?: (number | undefined)[]
   /** Workout-level RPE — auto-derived from rpePerMovement weighted by per-movement work time. */
   workoutRpe?: number
+  /** Set when this entry was logged from the daily HYROX WOD rather than the generator. */
+  source?: 'hyrox-wod'
+  /** Present when source === 'hyrox-wod': the dateKey, doubling as the permalink to /hyrox-wod/<dateKey>. */
+  hyroxDateKey?: string
 }
 
 const KEY = 'ironvolume.workoutHistory.v1'
@@ -119,6 +123,11 @@ export function getExerciseFrequency(
   return entries
     .slice(0, lookback)
     .filter((entry) => entry.workout.movements.some((m) => m.exercise.name === exerciseName)).length
+}
+
+/** Whether the daily HYROX WOD for `dateKey` has already been logged. */
+export function hasLoggedHyroxWod(dateKey: string, entries: HistoryEntry[] = read()): boolean {
+  return entries.some((e) => e.source === 'hyrox-wod' && e.hyroxDateKey === dateKey)
 }
 
 function dayKey(ts: number): string {

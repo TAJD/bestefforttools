@@ -1,14 +1,16 @@
 'use client'
 
-import { useMemo, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import {
   getDailyHyroxWod,
   todayDateKey,
   type DailyHyroxWod as DailyHyroxWodData,
 } from '@/lib/dailyHyroxWod'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
+import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
+import { hasLoggedHyroxWod, saveHistoryEntry } from '@/lib/workoutHistory'
 
 const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -48,6 +50,33 @@ export function DailyHyroxWod({ className = '', daily: dailyProp }: DailyHyroxWo
         : null,
     [daily]
   )
+
+  const [logged, setLogged] = useState(false)
+  const [announcement, setAnnouncement] = useState('')
+
+  useEffect(() => {
+    /* eslint-disable-next-line react-hooks/set-state-in-effect */
+    setLogged(daily ? hasLoggedHyroxWod(daily.dateKey) : false)
+  }, [daily])
+
+  function handleMarkDone() {
+    if (!daily) return
+    const estimatedMinutes = enrichDailyWod(
+      daily.workout,
+      daily.setup,
+      daily.dateKey
+    ).estimatedMinutes
+    saveHistoryEntry({
+      type: 'hyrox-wod',
+      focus: 'total',
+      targetTime: estimatedMinutes,
+      workout: { movements: [], rounds: 1, estimatedTime: estimatedMinutes * 60 },
+      source: 'hyrox-wod',
+      hyroxDateKey: daily.dateKey,
+    })
+    setLogged(true)
+    setAnnouncement('Marked as done for today')
+  }
 
   return (
     <section
@@ -104,19 +133,40 @@ export function DailyHyroxWod({ className = '', daily: dailyProp }: DailyHyroxWo
           </div>
         )}
 
-        <div className="flex items-end justify-between gap-4 border-t-2 border-bone/20 pt-4 font-mono text-[10px] uppercase tracking-widest">
+        <div role="status" aria-live="polite" className="sr-only">
+          {announcement}
+        </div>
+
+        <div className="flex flex-wrap items-end justify-between gap-4 border-t-2 border-bone/20 pt-4 font-mono text-[10px] uppercase tracking-widest">
           <span className="text-bone/60">
             {daily ? `Seed ${daily.seed}` : 'Same WOD for everyone today'}
           </span>
-          {daily && (
-            <Link
-              href={`/hyrox-wod/${daily.dateKey}`}
-              className="inline-flex min-h-[44px] items-center gap-2 text-lime no-underline hover:underline"
-            >
-              Open &amp; share
-              <ArrowRight className="h-3 w-3" aria-hidden="true" />
-            </Link>
-          )}
+          <div className="flex items-center gap-4">
+            {daily &&
+              (logged ? (
+                <span className="inline-flex min-h-[44px] items-center gap-2 text-lime">
+                  <Check className="h-3 w-3" aria-hidden="true" />
+                  Done today
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleMarkDone}
+                  className="inline-flex min-h-[44px] items-center gap-2 text-lime no-underline hover:underline"
+                >
+                  Mark as done
+                </button>
+              ))}
+            {daily && (
+              <Link
+                href={`/hyrox-wod/${daily.dateKey}`}
+                className="inline-flex min-h-[44px] items-center gap-2 text-lime no-underline hover:underline"
+              >
+                Open &amp; share
+                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </section>
