@@ -1,16 +1,8 @@
 import { getAllPostsMetadata } from '@/lib/blog'
+import { escapeXml } from '@/lib/xmlEscape'
 import config from '@/config'
 
 export const revalidate = 3600
-
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;')
-}
 
 export async function GET() {
   const posts = getAllPostsMetadata()

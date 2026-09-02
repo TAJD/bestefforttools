@@ -1,5 +1,11 @@
 import { getSEOTags } from './seo'
 
+/** RSS alternate-link entries for pages under /hyrox-wod, added alongside the site feed. */
+export const hyroxWodFeedAlternates = [
+  { url: '/feed.xml', title: 'Iron Volume Blog' },
+  { url: '/hyrox-wod/feed.xml', title: 'HYROX Workout of the Day' },
+]
+
 // Page-specific SEO configurations with targeted keywords
 export const seoConfigs = {
   home: getSEOTags({

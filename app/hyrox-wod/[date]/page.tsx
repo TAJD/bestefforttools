@@ -15,6 +15,7 @@ import { FORMAT_LABELS } from '@/lib/dailyWodEnrichmentContent'
 import { buildDatedWodIntro } from '@/lib/dailyWodArchivePageCopy'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
 import { formatDuration } from '@/lib/hyroxPacingCalculator'
+import { hyroxWodFeedAlternates } from '@/lib/seoConfigs'
 import {
   articleStructuredData,
   breadcrumbStructuredData,
@@ -93,7 +94,10 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: `${config.appUrl}/hyrox-wod/${date}` },
+    alternates: {
+      canonical: `${config.appUrl}/hyrox-wod/${date}`,
+      types: { 'application/rss+xml': hyroxWodFeedAlternates },
+    },
   }
 }
 

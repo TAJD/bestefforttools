@@ -3,7 +3,7 @@ import { PageTitle } from '@/components/ui/page-title'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { DailyHyroxWod } from '@/components/DailyHyroxWod'
 import { FaqSection } from '@/components/FaqSection'
-import { seoConfigs } from '@/lib/seoConfigs'
+import { seoConfigs, hyroxWodFeedAlternates } from '@/lib/seoConfigs'
 import {
   softwareApplicationStructuredData,
   breadcrumbStructuredData,
@@ -15,7 +15,16 @@ import config from '@/config'
 import { HYROX_WOD_FAQS } from './faqs'
 
 export const revalidate = 3600
-export const metadata = seoConfigs.hyroxWod
+export const metadata = {
+  ...seoConfigs.hyroxWod,
+  alternates: {
+    ...seoConfigs.hyroxWod.alternates,
+    types: {
+      ...seoConfigs.hyroxWod.alternates?.types,
+      'application/rss+xml': hyroxWodFeedAlternates,
+    },
+  },
+}
 
 const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
