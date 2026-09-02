@@ -19,17 +19,17 @@
         "prescriptions": [
           {
             "name": "Burpee Broad Jumps",
-            "amount": 20,
+            "amount": 40,
             "unit": "distance"
           },
           {
             "name": "Sled Push",
-            "amount": 30,
+            "amount": 75,
             "unit": "distance"
           },
           {
             "name": "Sandbag Lunges",
-            "amount": 20,
+            "amount": 50,
             "unit": "distance"
           }
         ]
@@ -39,17 +39,17 @@
         "prescriptions": [
           {
             "name": "Burpee Broad Jumps",
-            "amount": 15,
+            "amount": 30,
             "unit": "distance"
           },
           {
             "name": "Sled Push",
-            "amount": 25,
+            "amount": 62.5,
             "unit": "distance"
           },
           {
             "name": "Sandbag Lunges",
-            "amount": 15,
+            "amount": 37.5,
             "unit": "distance"
           }
         ]
@@ -59,23 +59,23 @@
         "prescriptions": [
           {
             "name": "Burpee Broad Jumps",
-            "amount": 10,
+            "amount": 20,
             "unit": "distance"
           },
           {
             "name": "Sled Push",
-            "amount": 15,
+            "amount": 37.5,
             "unit": "distance"
           },
           {
             "name": "Sandbag Lunges",
-            "amount": 10,
+            "amount": 25,
             "unit": "distance"
           }
         ]
       }
     ]
   },
-  "generatedAt": "2026-09-01T21:20:49.539Z",
-  "generatorVersion": "1"
+  "generatedAt": "2026-09-01T21:29:54.652Z",
+  "generatorVersion": "2"
 }
