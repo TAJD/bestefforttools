@@ -3,9 +3,12 @@
 import { useMemo, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { getDailyHyroxWod, todayDateKey } from '@/lib/dailyHyroxWod'
+import {
+  getDailyHyroxWod,
+  todayDateKey,
+  type DailyHyroxWod as DailyHyroxWodData,
+} from '@/lib/dailyHyroxWod'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
-import { encodeWodSetup } from '@/lib/hyroxWodSetupLink'
 
 const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -16,10 +19,17 @@ const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
 const subscribeNoop = () => () => {}
 const getServerDateKey = () => null
 
-export function DailyHyroxWod({ className = '' }: { className?: string }) {
+interface DailyHyroxWodProps {
+  className?: string
+  /** Server-computed WOD to render immediately, skipping the client-side compute. */
+  daily?: DailyHyroxWodData | null
+}
+
+export function DailyHyroxWod({ className = '', daily: dailyProp }: DailyHyroxWodProps) {
   const dateKey = useSyncExternalStore<string | null>(subscribeNoop, todayDateKey, getServerDateKey)
 
-  const daily = useMemo(() => (dateKey ? getDailyHyroxWod(dateKey) : null), [dateKey])
+  const clientDaily = useMemo(() => (dateKey ? getDailyHyroxWod(dateKey) : null), [dateKey])
+  const daily = dailyProp ?? clientDaily
   const card = useMemo(
     () =>
       daily
@@ -99,7 +109,7 @@ export function DailyHyroxWod({ className = '' }: { className?: string }) {
           </span>
           {daily && (
             <Link
-              href={`/hyrox-workout-generator?${encodeWodSetup(daily.setup)}`}
+              href="/hyrox-wod"
               className="inline-flex min-h-[44px] items-center gap-2 text-lime no-underline hover:underline"
             >
               Open &amp; share

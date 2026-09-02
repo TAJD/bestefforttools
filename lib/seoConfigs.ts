@@ -23,6 +23,13 @@ export const seoConfigs = {
     canonicalUrlRelative: '/hyrox-workout-generator',
   }),
 
+  hyroxWod: getSEOTags({
+    title: 'HYROX Workout of the Day | Free Daily WOD | Iron Volume',
+    description:
+      "A new HYROX WOD every day, the same for everyone. See today's format and stations, browse the last week, and learn how to use daily WODs in training.",
+    canonicalUrlRelative: '/hyrox-wod',
+  }),
+
   deckofcards: getSEOTags({
     title: 'Deck of Cards Workout Generator | Random Fitness Challenges',
     description:

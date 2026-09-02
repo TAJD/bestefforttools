@@ -25,6 +25,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${config.appUrl}/hyrox-wod`,
+      lastModified: STATIC_CONTENT_DATE,
+      changeFrequency: 'daily' as const,
+      priority: 0.8,
+    },
+    {
       url: `${config.appUrl}/hyrox-pacing-calculator`,
       lastModified: STATIC_CONTENT_DATE,
       changeFrequency: 'weekly' as const,
