@@ -1,9 +1,10 @@
 #!/usr/bin/env npx tsx
 /**
- * Submit all site URLs to IndexNow.
+ * Submit site URLs to IndexNow.
  *
  * Usage:
- *   pnpm indexnow
+ *   pnpm indexnow                              # submit every static + blog URL
+ *   pnpm indexnow <url> [url...]                # submit only the given URLs
  *
  * Run this after every production deploy so search engines are notified.
  * The key file at https://www.ironvolume.com/<key>.txt must be live before
@@ -14,6 +15,8 @@ import { getAllPostsMetadata } from '../lib/blog'
 import { submitUrls } from '../lib/indexnow'
 
 const BASE = 'https://www.ironvolume.com'
+
+const explicitUrls = process.argv.slice(2)
 
 const staticPaths = [
   '/',
@@ -29,7 +32,8 @@ const staticPaths = [
 
 const blogPaths = getAllPostsMetadata().map((post) => `/blog/${post.slug}`)
 
-const urls = [...staticPaths, ...blogPaths].map((p) => `${BASE}${p}`)
+const urls =
+  explicitUrls.length > 0 ? explicitUrls : [...staticPaths, ...blogPaths].map((p) => `${BASE}${p}`)
 
 console.log(`Submitting ${urls.length} URLs to IndexNow…`)
 urls.forEach((u) => console.log(` • ${u}`))

@@ -1,0 +1,34 @@
+{
+  "dateKey": "2026-08-23",
+  "seed": "xb1t3i",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [4, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "xb1t3i"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 15,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:52:16.800Z",
+  "generatorVersion": "3"
+}

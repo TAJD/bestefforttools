@@ -1,5 +1,11 @@
 import { getSEOTags } from './seo'
 
+/** RSS alternate-link entries for pages under /hyrox-wod, added alongside the site feed. */
+export const hyroxWodFeedAlternates = [
+  { url: '/feed.xml', title: 'Iron Volume Blog' },
+  { url: '/hyrox-wod/feed.xml', title: 'HYROX Workout of the Day' },
+]
+
 // Page-specific SEO configurations with targeted keywords
 export const seoConfigs = {
   home: getSEOTags({
@@ -21,6 +27,13 @@ export const seoConfigs = {
     description:
       "Build free HYROX WODs for race prep, transition drills, and station conditioning. Iron Volume's HYROX workout generator supports transition, generic, and WOD modes — scaled to any race-distance percentage.",
     canonicalUrlRelative: '/hyrox-workout-generator',
+  }),
+
+  hyroxWod: getSEOTags({
+    title: 'HYROX Workout of the Day | Free Daily WOD | Iron Volume',
+    description:
+      "A new HYROX WOD every day, the same for everyone. See today's format and stations, browse the last week, and learn how to use daily WODs in training.",
+    canonicalUrlRelative: '/hyrox-wod',
   }),
 
   deckofcards: getSEOTags({

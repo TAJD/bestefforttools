@@ -1,0 +1,34 @@
+{
+  "dateKey": "2026-08-30",
+  "seed": "f8wrfw",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [8, 6],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "f8wrfw"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Sandbag Lunges",
+        "amount": 20,
+        "unit": "distance"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 35,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:53:02.787Z",
+  "generatorVersion": "3"
+}

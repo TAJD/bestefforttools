@@ -98,7 +98,9 @@ describe('HyroxTransitionModal', () => {
     const generateButton = screen.getByRole('button', { name: /generate transition workout/i })
     await user.click(generateButton)
 
-    expect(screen.getByText('Generating...')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText('Generating...')).toBeInTheDocument()
+    })
   })
 
   it('should allow race distance percentage adjustment', async () => {

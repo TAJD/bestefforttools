@@ -89,7 +89,11 @@ export function ContinueLastSession() {
         </div>
         <div className="flex items-stretch border-t-2 border-ink dark:border-bone sm:border-l-2 sm:border-t-0">
           <Link
-            href="/workout-generator"
+            href={
+              entry.source === 'hyrox-wod'
+                ? `/hyrox-wod/${entry.hyroxDateKey}`
+                : '/workout-generator'
+            }
             className="inline-flex w-full items-center justify-center gap-2 px-5 py-4 font-mono text-xs font-bold uppercase tracking-widest text-fg no-underline transition-colors hover:bg-ink hover:text-bone dark:hover:bg-lime dark:hover:text-ink"
           >
             Resume

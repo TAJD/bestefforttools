@@ -44,6 +44,11 @@ export default function manifest(): MetadataRoute.Manifest {
         description: 'Generate a HYROX-style training session',
       },
       {
+        name: 'HYROX WOD of the Day',
+        url: '/hyrox-wod',
+        description: "Today's shared HYROX WOD",
+      },
+      {
         name: 'Core Activation',
         url: '/core-activation',
         description: 'Daily core routine',

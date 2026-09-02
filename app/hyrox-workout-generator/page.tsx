@@ -4,9 +4,13 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { DailyHyroxWod } from '@/components/DailyHyroxWod'
 import { FaqSection } from '@/components/FaqSection'
 import { Skeleton } from '@/components/ui/skeleton'
+import { getDailyWodByDate } from '@/lib/dailyWodArchive'
+import { todayDateKey } from '@/lib/dailyHyroxWod'
 import { HyroxQuickStart } from './HyroxQuickStart'
 import { HyroxGeneratorCards } from './HyroxGeneratorCards'
 import { HYROX_GENERATOR_FAQS } from './faqs'
+
+export const revalidate = 3600
 
 function CardsSkeleton() {
   return (
@@ -19,6 +23,8 @@ function CardsSkeleton() {
 }
 
 export default function WorkoutPage() {
+  const daily = getDailyWodByDate(todayDateKey())
+
   return (
     <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
       <Breadcrumbs
@@ -29,7 +35,7 @@ export default function WorkoutPage() {
 
       <HyroxQuickStart />
 
-      <DailyHyroxWod />
+      <DailyHyroxWod daily={daily} />
 
       <Suspense fallback={<CardsSkeleton />}>
         <HyroxGeneratorCards />

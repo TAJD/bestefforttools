@@ -1,0 +1,37 @@
+{
+  "dateKey": "2026-08-22",
+  "seed": "vorwpc",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [6, 3, 2],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "vorwpc"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Sled Push",
+        "amount": 50,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Pull",
+        "amount": 50,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 37.5,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:52:10.606Z",
+  "generatorVersion": "3"
+}

@@ -17,6 +17,7 @@
     "check:prerender": "npx tsx scripts/check-prerender.ts",
     "typecheck": "tsc --noEmit",
     "generate:hyrox-seeds": "npx tsx scripts/generate-hyrox-seed-table.ts",
+    "snapshot:daily-wod": "npx tsx scripts/snapshot-daily-wod.ts",
     "seo": "npx tsx scripts/analyze-seo.ts",
     "seo:live": "npx tsx scripts/analyze-seo-live.ts",
     "indexnow": "npx tsx scripts/submit-indexnow.ts",

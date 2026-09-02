@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import config from '@/config'
 import { getAllPostsMetadata, getAllCategories, getAllTags } from '@/lib/blog'
+import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
 
 const STATIC_CONTENT_DATE = new Date('2026-09-01')
 
@@ -22,6 +23,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${config.appUrl}/hyrox-workout-generator`,
       lastModified: STATIC_CONTENT_DATE,
       changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${config.appUrl}/hyrox-wod`,
+      lastModified: STATIC_CONTENT_DATE,
+      changeFrequency: 'daily' as const,
       priority: 0.8,
     },
     {
@@ -61,6 +68,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
   ]
+
+  const datedWodPages = listDailyWodDates()
+    .map((dateKey) => getDailyWodByDate(dateKey))
+    .filter((snapshot): snapshot is NonNullable<typeof snapshot> => snapshot !== null)
+    .map((snapshot) => ({
+      url: `${config.appUrl}/hyrox-wod/${snapshot.dateKey}`,
+      lastModified: new Date(snapshot.generatedAt),
+      changeFrequency: 'yearly' as const,
+      priority: 0.5,
+    }))
 
   const blogPosts = getAllPostsMetadata()
   const blogPages = blogPosts.map((post) => ({
@@ -120,5 +137,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   })
 
-  return [...staticRoutes, blogIndexPage, ...blogPages, ...categoryPages, ...tagPages]
+  return [
+    ...staticRoutes,
+    ...datedWodPages,
+    blogIndexPage,
+    ...blogPages,
+    ...categoryPages,
+    ...tagPages,
+  ]
 }

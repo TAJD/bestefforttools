@@ -19,6 +19,12 @@ export const navigationItems: NavigationItem[] = [
       'Generate workouts to train for your next Hyrox competition. These workouts are focused on improving one of the Hyrox events and transitioning before and after.',
   },
   {
+    href: '/hyrox-wod',
+    label: 'HYROX Workout of the Day',
+    description:
+      'A free daily HYROX WOD — the same session for everyone, refreshed every day. Browse the last week and read how to use daily WODs in training.',
+  },
+  {
     href: '/hyrox-pacing-calculator',
     label: 'Hyrox Pacing Calculator',
     description:

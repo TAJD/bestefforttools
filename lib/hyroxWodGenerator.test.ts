@@ -151,7 +151,7 @@ describe('generateHyroxWod', () => {
     const skiErg = HYROX_EXERCISES.find((e) => e.name === 'SkiErg')!
     const sledPush = HYROX_EXERCISES.find((e) => e.name === 'Sled Push')!
 
-    it('snaps round volumes to half-measure increments and never below one measure', () => {
+    it('snaps round volumes to half-round-base increments and never below the round base', () => {
       for (let run = 0; run < 25; run++) {
         const wod = generateHyroxWod(
           { format: 'amrap', exercises: [skiErg, sledPush, wallBalls] },
@@ -159,9 +159,39 @@ describe('generateHyroxWod', () => {
         ) as HyroxWodAmrap
         wod.prescriptions.forEach((p) => {
           const ex = HYROX_EXERCISES.find((e) => e.name === p.name)!
-          expect(p.amount % (ex.standardMeasure / 2)).toBe(0)
-          expect(p.amount).toBeGreaterThanOrEqual(ex.standardMeasure)
+          const base = ex.wodRoundBase ?? ex.standardMeasure
+          if (ex.unit === 'rep') {
+            expect(Number.isInteger(p.amount)).toBe(true)
+          } else {
+            expect(p.amount % (base / 2)).toBe(0)
+          }
+          expect(p.amount).toBeGreaterThanOrEqual(base)
         })
+      }
+    })
+
+    it('never prescribes fractional reps for rep-unit stations across many seeds', () => {
+      for (let run = 0; run < 200; run++) {
+        const wod = generateHyroxWod(
+          { format: 'amrap', exercises: [wallBalls, skiErg] },
+          seededRng()
+        ) as HyroxWodAmrap
+        const wb = wod.prescriptions.find((p) => p.name === 'Wall Balls')!
+        expect(Number.isInteger(wb.amount)).toBe(true)
+      }
+    })
+
+    it('every AMRAP prescription meets or exceeds its round base for every station', () => {
+      const rng = seededRng()
+      const groups = [HYROX_EXERCISES.slice(0, 4), HYROX_EXERCISES.slice(4, 8)]
+      for (const group of groups) {
+        for (let run = 0; run < 15; run++) {
+          const wod = generateHyroxWod({ format: 'amrap', exercises: group }, rng) as HyroxWodAmrap
+          wod.prescriptions.forEach((p) => {
+            const src = HYROX_EXERCISES.find((e) => e.name === p.name)!
+            expect(p.amount).toBeGreaterThanOrEqual(src.wodRoundBase ?? src.standardMeasure)
+          })
+        }
       }
     })
 

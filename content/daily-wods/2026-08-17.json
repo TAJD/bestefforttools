@@ -1,0 +1,42 @@
+{
+  "dateKey": "2026-08-17",
+  "seed": "nytg23",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [3, 1, 7, 2],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "nytg23"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      },
+      {
+        "name": "SkiErg",
+        "amount": 300,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Pull",
+        "amount": 50,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 37.5,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:51:41.336Z",
+  "generatorVersion": "3"
+}

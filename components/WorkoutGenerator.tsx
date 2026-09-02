@@ -422,7 +422,9 @@ const WorkoutGenerator: React.FC = () => {
   }, [focus, type, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal])
 
   const loadFromHistory = (entry: HistoryEntry) => {
-    setPrefs((p) => ({ ...p, type: entry.type, focus: entry.focus, targetTime: entry.targetTime }))
+    const type = entry.type
+    if (type === 'hyrox-wod') return
+    setPrefs((p) => ({ ...p, type, focus: entry.focus, targetTime: entry.targetTime }))
     setWorkout(entry.workout)
     setShowHistory(false)
   }
@@ -599,7 +601,7 @@ const WorkoutGenerator: React.FC = () => {
       {/* History panel */}
       {showHistory && (
         <HistoryPanel
-          history={history}
+          history={history.filter((entry) => entry.source !== 'hyrox-wod')}
           onToggleFavourite={handleToggleFavourite}
           onLoadFromHistory={loadFromHistory}
           onRemove={handleRemove}

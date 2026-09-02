@@ -1,0 +1,37 @@
+{
+  "dateKey": "2026-08-21",
+  "seed": "9dxuqf",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [6, 4, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "9dxuqf"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Sandbag Lunges",
+        "amount": 37.5,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 20,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 300,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:52:04.964Z",
+  "generatorVersion": "3"
+}
