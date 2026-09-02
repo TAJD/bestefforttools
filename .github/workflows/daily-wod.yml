@@ -43,6 +43,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Validate date input
+        if: env.SNAPSHOT_DATE != ''
+        run: |
+          if ! [[ "$SNAPSHOT_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::SNAPSHOT_DATE '$SNAPSHOT_DATE' is not YYYY-MM-DD"
+            exit 1
+          fi
+
       - name: Snapshot daily WOD
         run: pnpm snapshot:daily-wod "$SNAPSHOT_DATE"
 
@@ -91,21 +99,21 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Wait for the dated page to deploy, then submit to IndexNow
+      - name: Wait for the new deploy to go live, then submit to IndexNow
         run: |
           URL="https://ironvolume.com/hyrox-wod/$DATE"
-          STATUS=0
+          FOUND=0
           for i in $(seq 1 30); do
-            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL")
-            if [ "$STATUS" = "200" ]; then
-              echo "$URL is live after $((i * 30))s"
+            if curl -s "https://ironvolume.com/sitemap.xml" | grep -qF "$URL"; then
+              echo "$URL is live in the sitemap after $((i * 30))s"
+              FOUND=1
               break
             fi
-            echo "Attempt $i: $URL returned HTTP $STATUS, retrying in 30s..."
+            echo "Attempt $i: $URL not yet in sitemap.xml, retrying in 30s..."
             sleep 30
           done
-          if [ "$STATUS" != "200" ]; then
-            echo "Timed out after 15 minutes waiting for $URL — skipping IndexNow submission"
+          if [ "$FOUND" != "1" ]; then
+            echo "Timed out after 15 minutes waiting for $URL in sitemap.xml — skipping IndexNow submission"
             exit 0
           fi
           pnpm indexnow "$URL" "https://ironvolume.com/hyrox-wod"

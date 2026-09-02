@@ -1,4 +1,4 @@
-import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
+import { getLatestDailyWods } from '@/lib/dailyWodArchive'
 import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
 import { shareSpecToText } from '@/lib/sharePayload'
@@ -17,14 +17,12 @@ const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
 })
 
 export async function GET() {
-  const dates = listDailyWodDates().slice(0, FEED_LIMIT)
-  const snapshots = dates
-    .map((dateKey) => getDailyWodByDate(dateKey))
-    .filter((snapshot): snapshot is NonNullable<typeof snapshot> => snapshot !== null)
+  const snapshots = getLatestDailyWods(FEED_LIMIT)
 
-  const lastBuildDate = snapshots[0]
-    ? new Date(snapshots[0].generatedAt).toUTCString()
-    : new Date().toUTCString()
+  const lastBuildDate =
+    snapshots.length > 0
+      ? new Date(Math.max(...snapshots.map((s) => Date.parse(s.generatedAt)))).toUTCString()
+      : new Date().toUTCString()
 
   const items = snapshots
     .map((snapshot) => {
@@ -43,7 +41,7 @@ export async function GET() {
       })
       const url = `${config.appUrl}/hyrox-wod/${snapshot.dateKey}`
       const description = `${shareSpecToText(spec)}\n\nEstimated time: ${enrichment.estimatedMinutes} min`
-      const pubDate = new Date(snapshot.generatedAt).toUTCString()
+      const pubDate = new Date(`${snapshot.dateKey}T00:05:00Z`).toUTCString()
       return `    <item>
       <title>${escapeXml(`HYROX WOD for ${label}`)}</title>
       <link>${url}</link>

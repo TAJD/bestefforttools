@@ -127,7 +127,8 @@ export default async function DatedHyroxWodPage({ params }: { params: Promise<{ 
     headline: `HYROX WOD for ${label}`,
     description: intro,
     url: pageUrl,
-    datePublished: snapshot.generatedAt,
+    datePublished: `${date}T00:05:00Z`,
+    dateModified: snapshot.generatedAt,
   })
   const faqData = faqStructuredData(enrichment.faqs)
   const breadcrumbData = breadcrumbStructuredData([
