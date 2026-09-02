@@ -101,10 +101,10 @@ jobs:
 
       - name: Wait for the new deploy to go live, then submit to IndexNow
         run: |
-          URL="https://ironvolume.com/hyrox-wod/$DATE"
+          URL="https://www.ironvolume.com/hyrox-wod/$DATE"
           FOUND=0
           for i in $(seq 1 30); do
-            if curl -s "https://ironvolume.com/sitemap.xml" | grep -qF "$URL"; then
+            if curl -s "https://www.ironvolume.com/sitemap.xml" | grep -qF "$URL"; then
               echo "$URL is live in the sitemap after $((i * 30))s"
               FOUND=1
               break
@@ -116,4 +116,4 @@ jobs:
             echo "Timed out after 15 minutes waiting for $URL in sitemap.xml — skipping IndexNow submission"
             exit 0
           fi
-          pnpm indexnow "$URL" "https://ironvolume.com/hyrox-wod"
+          pnpm indexnow "$URL" "https://www.ironvolume.com/hyrox-wod"
