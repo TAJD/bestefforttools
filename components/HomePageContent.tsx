@@ -14,8 +14,14 @@ import { KeyFeatures } from '@/components/KeyFeatures'
 import { HomepageFAQ } from '@/components/HomepageFAQ'
 import { navigationItems } from '@/config/navigation'
 import { FadeInUp, FadeInView, StaggerContainerView, StaggerItem } from '@/components/animations'
+import type { DailyWodSnapshot } from '@/lib/dailyWodArchive'
 
-export function HomePageContent() {
+interface HomePageContentProps {
+  /** Server-computed WOD to render immediately, skipping the client-side compute. */
+  daily?: DailyWodSnapshot | null
+}
+
+export function HomePageContent({ daily }: HomePageContentProps) {
   const [isMarqueePaused, setIsMarqueePaused] = useState(false)
 
   return (
@@ -75,7 +81,7 @@ export function HomePageContent() {
           </FadeInUp>
 
           <FadeInUp delay={0.15}>
-            <DailyHyroxWod className="h-full" />
+            <DailyHyroxWod className="h-full" daily={daily} />
           </FadeInUp>
         </div>
       </section>
