@@ -1,0 +1,38 @@
+{
+  "dateKey": "2026-08-09",
+  "seed": "5q7qtu",
+  "setup": {
+    "format": "emom",
+    "exerciseIds": [6, 8, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "5q7qtu"
+  },
+  "workout": {
+    "format": "emom",
+    "totalMinutes": 12,
+    "intervalSeconds": 60,
+    "rotation": [
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 20,
+        "unit": "distance"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 35,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:50:49.596Z",
+  "generatorVersion": "3"
+}

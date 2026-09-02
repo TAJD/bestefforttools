@@ -1,0 +1,32 @@
+{
+  "dateKey": "2026-08-03",
+  "seed": "azc36w",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [6, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "azc36w"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Sandbag Lunges",
+        "amount": 25,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 400,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:50:08.814Z",
+  "generatorVersion": "3"
+}

@@ -1,0 +1,34 @@
+{
+  "dateKey": "2026-08-05",
+  "seed": "yt4xqx",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [8, 2],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "yt4xqx"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Sled Push",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 35,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:50:27.001Z",
+  "generatorVersion": "3"
+}

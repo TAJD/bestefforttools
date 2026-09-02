@@ -1,0 +1,33 @@
+{
+  "dateKey": "2026-08-18",
+  "seed": "d4hc5o",
+  "setup": {
+    "format": "emom",
+    "exerciseIds": [6, 1],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "d4hc5o"
+  },
+  "workout": {
+    "format": "emom",
+    "totalMinutes": 12,
+    "intervalSeconds": 60,
+    "rotation": [
+      {
+        "name": "Sandbag Lunges",
+        "amount": 20,
+        "unit": "distance"
+      },
+      {
+        "name": "SkiErg",
+        "amount": 150,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:51:47.339Z",
+  "generatorVersion": "3"
+}
