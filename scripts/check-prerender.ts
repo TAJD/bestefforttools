@@ -19,9 +19,17 @@ interface RouteCheck {
 
 const MIN_BYTES = 20_000
 
+const DATED_ROUTE_DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
 const datedWodFaqRoutes: RouteCheck[] = listDailyWodDates().map((dateKey) => {
   const snapshot = getDailyWodByDate(dateKey)
-  const faqs = snapshot ? enrichDailyWod(snapshot.workout, snapshot.setup).faqs : []
+  const label = DATED_ROUTE_DATE_FORMAT.format(new Date(`${dateKey}T00:00:00Z`))
+  const faqs = snapshot ? enrichDailyWod(snapshot.workout, snapshot.setup, label).faqs : []
   return { route: `hyrox-wod/${dateKey}`, faqs }
 })
 

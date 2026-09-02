@@ -56,7 +56,7 @@ function loadPage(date: string) {
   if (!DATE_RE.test(date)) return null
   const snapshot = getDailyWodByDate(date)
   if (!snapshot) return null
-  const enrichment = enrichDailyWod(snapshot.workout, snapshot.setup)
+  const enrichment = enrichDailyWod(snapshot.workout, snapshot.setup, dateLabel(date))
   return { snapshot, enrichment }
 }
 
@@ -159,10 +159,11 @@ export default async function DatedHyroxWodPage({ params }: { params: Promise<{ 
           eyebrow={FORMAT_LABELS[snapshot.setup.format]}
         />
 
-        <div className="flex items-center justify-between text-sm text-fg">
+        <nav aria-label="WOD archive" className="flex items-center justify-between text-sm text-fg">
           {prevDate ? (
             <Link
               href={`/hyrox-wod/${prevDate}`}
+              aria-label={`Previous WOD: ${dateLabel(prevDate)}`}
               className="flex min-h-[44px] items-center gap-1 hover:underline"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -174,6 +175,7 @@ export default async function DatedHyroxWodPage({ params }: { params: Promise<{ 
           {nextDate ? (
             <Link
               href={`/hyrox-wod/${nextDate}`}
+              aria-label={`Next WOD: ${dateLabel(nextDate)}`}
               className="flex min-h-[44px] items-center gap-1 hover:underline"
             >
               {dateLabel(nextDate)}
@@ -182,7 +184,7 @@ export default async function DatedHyroxWodPage({ params }: { params: Promise<{ 
           ) : (
             <span />
           )}
-        </div>
+        </nav>
 
         <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
           <p className="text-sm leading-relaxed text-fg">{intro}</p>

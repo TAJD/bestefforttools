@@ -110,24 +110,25 @@ function estimateMinutes(workout: HyroxWodWorkout, splitTargets: StationSplitTar
 function buildFaqs(
   workout: HyroxWodWorkout,
   splitTargets: StationSplitTarget[],
-  formatCue: string
+  formatCue: string,
+  dateLabel: string
 ): { question: string; answer: string }[] {
   const formatLabel = FORMAT_LABELS[workout.format]
   const hardest = [...splitTargets].sort((a, b) => b.targetSeconds - a.targetSeconds)[0]
 
   return [
     {
-      question: `What format is today's HYROX WOD?`,
+      question: `What format is the HYROX WOD for ${dateLabel}?`,
       answer: `It's a ${formatLabel} workout. ${formatCue}`,
     },
     {
-      question: `Which station will be the hardest today?`,
+      question: `Which station is hardest in this session?`,
       answer: hardest
-        ? `${hardest.station} carries the biggest target time today at roughly ${formatDuration(hardest.targetSeconds)}. ${STATION_SCALING_NOTES[hardest.station] ?? ''}`.trim()
-        : `Pacing depends on which stations you draw today — check the split targets above.`,
+        ? `${hardest.station} carries the biggest target time in this session at roughly ${formatDuration(hardest.targetSeconds)}. ${STATION_SCALING_NOTES[hardest.station] ?? ''}`.trim()
+        : `Pacing depends on which stations were drawn for ${dateLabel} — check the split targets above.`,
     },
     {
-      question: `Can I scale today's WOD?`,
+      question: `Can I scale this session?`,
       answer: `Yes — every station below has a scaling note for common equipment or ability substitutions. Keep the prescribed amount or time and adjust load/height instead.`,
     },
   ]
@@ -135,7 +136,8 @@ function buildFaqs(
 
 export function enrichDailyWod(
   workout: HyroxWodWorkout,
-  _setup: HyroxWodSetup
+  _setup: HyroxWodSetup,
+  dateLabel: string
 ): DailyWodEnrichment {
   const splitTargets = buildSplitTargets(workout)
   const estimatedMinutes = estimateMinutes(workout, splitTargets)
@@ -144,7 +146,7 @@ export function enrichDailyWod(
     note: STATION_SCALING_NOTES[station] ?? 'Scale load or range of motion to keep moving.',
   }))
   const formatCue = FORMAT_CUES[workout.format]
-  const faqs = buildFaqs(workout, splitTargets, formatCue)
+  const faqs = buildFaqs(workout, splitTargets, formatCue, dateLabel)
 
   return { splitTargets, estimatedMinutes, scalingNotes, formatCue, faqs }
 }

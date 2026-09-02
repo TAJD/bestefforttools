@@ -6,15 +6,15 @@ exports[`enrichDailyWod > matches a snapshot for a fixed daily WOD date 1`] = `
   "faqs": [
     {
       "answer": "It's a 21-15-9 workout. Go out controlled on 21 — most of this workout is won or lost holding your round-two pace, not your round-one speed.",
-      "question": "What format is today's HYROX WOD?",
+      "question": "What format is the HYROX WOD for 1 September 2026?",
     },
     {
-      "answer": "Sled Push carries the biggest target time today at roughly 11:05. No sled? Load a loaded carry (heavy front-rack or zercher) for the same distance instead.",
-      "question": "Which station will be the hardest today?",
+      "answer": "Sled Push carries the biggest target time in this session at roughly 11:05. No sled? Load a loaded carry (heavy front-rack or zercher) for the same distance instead.",
+      "question": "Which station is hardest in this session?",
     },
     {
       "answer": "Yes — every station below has a scaling note for common equipment or ability substitutions. Keep the prescribed amount or time and adjust load/height instead.",
-      "question": "Can I scale today's WOD?",
+      "question": "Can I scale this session?",
     },
   ],
   "formatCue": "Go out controlled on 21 — most of this workout is won or lost holding your round-two pace, not your round-one speed.",

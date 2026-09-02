@@ -17,7 +17,7 @@ function wordCount(text: string): number {
 function nonBoilerplateWordCount(format: HyroxWodFormat): number {
   const setup = { format, exerciseIds: EXERCISES.map((ex) => ex.id) }
   const workout = generateHyroxWod({ ...setup, exercises: EXERCISES }, rngFromSeed('word-count'))
-  const enrichment = enrichDailyWod(workout, setup)
+  const enrichment = enrichDailyWod(workout, setup, '1 September 2026')
 
   const intro = buildDatedWodIntro({
     dateLabel: '1 September 2026',

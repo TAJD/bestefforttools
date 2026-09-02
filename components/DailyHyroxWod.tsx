@@ -29,7 +29,8 @@ export function DailyHyroxWod({ className = '', daily: dailyProp }: DailyHyroxWo
   const dateKey = useSyncExternalStore<string | null>(subscribeNoop, todayDateKey, getServerDateKey)
 
   const clientDaily = useMemo(() => (dateKey ? getDailyHyroxWod(dateKey) : null), [dateKey])
-  const daily = dailyProp ?? clientDaily
+  const daily =
+    dailyProp && (dateKey === null || dailyProp.dateKey === dateKey) ? dailyProp : clientDaily
   const card = useMemo(
     () =>
       daily
@@ -109,7 +110,7 @@ export function DailyHyroxWod({ className = '', daily: dailyProp }: DailyHyroxWo
           </span>
           {daily && (
             <Link
-              href="/hyrox-wod"
+              href={`/hyrox-wod/${daily.dateKey}`}
               className="inline-flex min-h-[44px] items-center gap-2 text-lime no-underline hover:underline"
             >
               Open &amp; share
