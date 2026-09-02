@@ -51,4 +51,18 @@ describe('HyroxWodModal — bounded number inputs', () => {
     await user.tab()
     expect(generateButton).toBeEnabled()
   })
+
+  it('commits an edited value on Enter before submitting, not the stale prior value', async () => {
+    const user = userEvent.setup()
+    render(<HyroxWodModal isOpen onClose={() => {}} initialFormat="amrap" />)
+
+    const minutesInput = screen.getByLabelText('Total minutes') as HTMLInputElement
+    await user.clear(minutesInput)
+    await user.type(minutesInput, '45{Enter}')
+
+    const fetchMock = global.fetch as unknown as ReturnType<typeof vi.fn>
+    expect(fetchMock).toHaveBeenCalled()
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body.durationMinutes).toBe(45)
+  })
 })

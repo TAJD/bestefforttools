@@ -2,14 +2,14 @@
 
 exports[`enrichDailyWod > matches a snapshot for a fixed daily WOD date 1`] = `
 {
-  "estimatedMinutes": 12,
+  "estimatedMinutes": 24,
   "faqs": [
     {
       "answer": "It's a 21-15-9 workout. Go out controlled on 21 — most of this workout is won or lost holding your round-two pace, not your round-one speed.",
       "question": "What format is today's HYROX WOD?",
     },
     {
-      "answer": "Sled Push carries the biggest target time today at roughly 04:26. No sled? Load a loaded carry (heavy front-rack or zercher) for the same distance instead.",
+      "answer": "Sled Push carries the biggest target time today at roughly 11:05. No sled? Load a loaded carry (heavy front-rack or zercher) for the same distance instead.",
       "question": "Which station will be the hardest today?",
     },
     {
@@ -34,24 +34,24 @@ exports[`enrichDailyWod > matches a snapshot for a fixed daily WOD date 1`] = `
   ],
   "splitTargets": [
     {
-      "amount": 45,
+      "amount": 90,
       "basis": "Scaled from the Open-division 1:30:00 pace guide (05:00 for the full 80m station).",
       "station": "Burpee Broad Jumps",
-      "targetSeconds": 169,
+      "targetSeconds": 338,
       "unit": "distance",
     },
     {
-      "amount": 70,
+      "amount": 175,
       "basis": "Scaled from the Open-division 1:30:00 pace guide (03:10 for the full 50m station).",
       "station": "Sled Push",
-      "targetSeconds": 266,
+      "targetSeconds": 665,
       "unit": "distance",
     },
     {
-      "amount": 45,
+      "amount": 112.5,
       "basis": "Scaled from the Open-division 1:30:00 pace guide (04:40 for the full 100m station).",
       "station": "Sandbag Lunges",
-      "targetSeconds": 126,
+      "targetSeconds": 315,
       "unit": "distance",
     },
   ],

@@ -45,6 +45,7 @@ export function BoundedNumberInput({
         value={field.text}
         onChange={(e) => field.onTextChange(e.target.value)}
         onBlur={field.onBlur}
+        onKeyDown={field.onKeyDown}
         aria-invalid={!field.isValid}
         aria-describedby={field.errorMessage ? `${id}-error` : undefined}
         className="h-12 w-full rounded-none border border-ink bg-bone px-3 text-fg dark:border-bone dark:bg-ink-2"

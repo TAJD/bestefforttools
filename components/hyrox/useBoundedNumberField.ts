@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 
 interface UseBoundedNumberFieldOptions {
   value: number
@@ -13,6 +13,7 @@ interface BoundedNumberField {
   errorMessage: string | null
   onTextChange: (next: string) => void
   onBlur: () => void
+  onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void
 }
 
 export function useBoundedNumberField({
@@ -26,7 +27,7 @@ export function useBoundedNumberField({
   const parsed = text.trim() === '' ? NaN : Number(text)
   const isValid = Number.isFinite(parsed) && parsed >= min && parsed <= max
 
-  const onBlur = () => {
+  const commit = () => {
     if (isValid) {
       onChange(parsed)
       setText(String(parsed))
@@ -37,11 +38,16 @@ export function useBoundedNumberField({
     setText(String(clamped))
   }
 
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') commit()
+  }
+
   return {
     text,
     isValid,
     errorMessage: isValid ? null : `Enter a value between ${min} and ${max}`,
     onTextChange: setText,
-    onBlur,
+    onBlur: commit,
+    onKeyDown,
   }
 }
