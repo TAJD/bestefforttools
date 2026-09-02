@@ -58,6 +58,13 @@ describe('dailyWodArchive', () => {
     expect(getDailyWodByDate(pastMissingDate)).toBeNull()
   })
 
+  it('rejects a dateKey shaped for path traversal instead of touching the filesystem outside the archive dir', async () => {
+    const { getDailyWodByDate } = await import('./dailyWodArchive')
+    expect(getDailyWodByDate('../../../../etc/passwd')).toBeNull()
+    expect(getDailyWodByDate('2020-01-01/../../secrets')).toBeNull()
+    expect(getDailyWodByDate('2026-13-40')).toBeNull()
+  })
+
   it('lists snapshot dates sorted descending', async () => {
     const { listDailyWodDates } = await import('./dailyWodArchive')
     expect(listDailyWodDates()).toContain(pastSnapshotDate)

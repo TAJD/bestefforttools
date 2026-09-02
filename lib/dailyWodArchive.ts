@@ -38,6 +38,7 @@ function readSnapshot(dateKey: string): DailyWodSnapshot {
  * any other missing past date returns null.
  */
 export function getDailyWodByDate(dateKey: string): DailyWodSnapshot | null {
+  if (!DATE_KEY_RE.test(dateKey)) return null
   const snapshotPath = path.join(ARCHIVE_DIR, `${dateKey}.json`)
   if (existsSync(snapshotPath)) {
     return readSnapshot(dateKey)

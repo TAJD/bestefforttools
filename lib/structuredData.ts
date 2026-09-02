@@ -116,6 +116,40 @@ export const softwareApplicationStructuredData = (params: {
   },
 })
 
+export const articleStructuredData = (article: {
+  headline: string
+  description: string
+  url: string
+  datePublished: string
+  dateModified?: string
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.headline,
+  description: article.description,
+  url: article.url,
+  datePublished: article.datePublished,
+  dateModified: article.dateModified ?? article.datePublished,
+  author: {
+    '@type': 'Organization',
+    name: 'Iron Volume',
+    url: config.appUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Iron Volume',
+    url: config.appUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${config.appUrl}/logo.png`,
+    },
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': article.url,
+  },
+})
+
 export const breadcrumbStructuredData = (items: Array<{ name: string; url: string }>) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
