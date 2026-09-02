@@ -6,13 +6,6 @@ import { HYROX_WOD_DEFAULTS } from '@/lib/hyroxWodGenerator'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import type { HyroxWodFormat, HyroxWodWorkout } from '@/types/hyrox'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
@@ -92,6 +85,30 @@ function resolveWodInitial(props: {
   }
 }
 
+function summarizeSetup(
+  format: HyroxWodFormat,
+  timing: {
+    durationMinutes: number
+    intervalSeconds: number
+    workSeconds: number
+    restSeconds: number
+    totalRounds: number
+  },
+  stationCount: number
+): string {
+  const label = FORMAT_OPTIONS.find((o) => o.value === format)?.label ?? format
+  const detail =
+    format === 'amrap'
+      ? `${timing.durationMinutes} min`
+      : format === 'emom'
+        ? `${timing.durationMinutes} min · every ${timing.intervalSeconds}s`
+        : format === 'intervals'
+          ? `${timing.totalRounds} × ${timing.workSeconds}/${timing.restSeconds}s`
+          : null
+  const stations = `${stationCount} station${stationCount === 1 ? '' : 's'}`
+  return [label, detail, stations].filter(Boolean).join(' · ')
+}
+
 export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   isOpen,
   onClose,
@@ -105,8 +122,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   initialSeed,
   triggerRef,
 }) => {
-  // Initial values from URL/permalink hydrate state once; subsequent prop changes
-  // are ignored on purpose (re-opening the modal doesn't reset user edits).
+  // Initial values hydrate state once; re-opening the modal doesn't reset user edits.
   const [initial] = useState<WodInitial>(() =>
     resolveWodInitial({
       initialFormat,
@@ -128,13 +144,11 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
   const [workout, setWorkout] = useState<HyroxWodWorkout | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [isSetupCollapsed, setIsSetupCollapsed] = useState(false)
   const [fieldValidity, setFieldValidity] = useState<Record<string, boolean>>({})
   const setFieldValid = useCallback((key: string, valid: boolean) => {
     setFieldValidity((prev) => (prev[key] === valid ? prev : { ...prev, [key]: valid }))
   }, [])
-  // Seed of the currently-displayed workout — drives the share link's `ws` key
-  // so a recipient regenerates exactly the same workout. Set from the API
-  // response after each generate; hydrated from initialSeed on first mount.
   const { seed, setSeed, pendingSeed, setPendingSeed } = useHyroxSeedState(initialSeed)
 
   const limits = STATION_LIMITS[format]
@@ -201,11 +215,20 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
       setWorkout(data)
       if (data.seed) setSeed(data.seed)
       setPendingSeed(null)
+      setIsSetupCollapsed(true)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to generate WOD')
     } finally {
       setIsLoading(false)
     }
+  }
+
+  const handleRegenerate = () => {
+    void handleSubmit()
+  }
+
+  const handleEditSetup = () => {
+    setIsSetupCollapsed(false)
   }
 
   const buildShareSpec = useCallback(
@@ -238,14 +261,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
 
   const share = useWorkoutShare(buildShareSpec)
 
-  // Auto-fire when arriving from a seed share link so the recipient sees
-  // the exact workout immediately.
   useAutogenerateFromSeed(isOpen, initialSeed, () => void handleSubmit())
-
-  const handleReset = () => {
-    setWorkout(null)
-    setError(null)
-  }
 
   return (
     <HyroxModalShell
@@ -255,153 +271,168 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
       description="Pick a training format and 2–4 HYROX stations to generate a workout of the day."
       triggerRef={triggerRef}
     >
-      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {isSetupCollapsed && workout ? (
+        <div className="flex items-center justify-between gap-3 rounded-none bg-surface-2 p-3 dark:bg-ink-2">
+          <p className="text-sm font-medium text-fg">
+            {summarizeSetup(
+              format,
+              { durationMinutes, intervalSeconds, workSeconds, restSeconds, totalRounds },
+              selectedIds.length
+            )}
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleEditSetup}
+            className="h-9 shrink-0 px-3 py-1 text-sm"
+          >
+            Edit setup
+          </Button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
           <div>
-            <label htmlFor="wod-format-select" className="block text-sm font-medium text-fg">
+            <span id="wod-format-label" className="block text-sm font-medium text-fg">
               Format
-            </label>
-            <Select
-              value={format}
-              onValueChange={(val) => handleFormatChange(val as HyroxWodFormat)}
+            </span>
+            <div
+              role="radiogroup"
+              aria-labelledby="wod-format-label"
+              className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4"
             >
-              <SelectTrigger
-                id="wod-format-select"
-                className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2"
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="rounded-none border border-ink bg-bone">
-                {FORMAT_OPTIONS.map((opt) => (
-                  <SelectItem key={opt.value} value={opt.value} className="text-fg">
+              {FORMAT_OPTIONS.map((opt) => {
+                const active = format === opt.value
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => handleFormatChange(opt.value)}
+                    className={`h-12 rounded-none border-2 border-ink px-2 text-sm font-semibold transition-colors dark:border-bone ${
+                      active
+                        ? 'bg-ink text-bone dark:bg-bone dark:text-ink'
+                        : 'bg-bone text-fg hover:bg-surface-2 dark:bg-ink-2'
+                    }`}
+                  >
                     {opt.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+                  </button>
+                )
+              })}
+            </div>
             <p className="mt-1 text-xs text-fg-muted">
               {FORMAT_OPTIONS.find((o) => o.value === format)?.help}
             </p>
           </div>
 
-          {(format === 'amrap' || format === 'emom') && (
-            <BoundedNumberInput
-              id="wod-duration-minutes"
-              label="Total minutes"
-              min={1}
-              max={60}
-              value={durationMinutes}
-              onChange={setDurationMinutes}
-              onValidChange={(valid) => setFieldValid('durationMinutes', valid)}
-            />
-          )}
-
-          {format === 'emom' && (
-            <BoundedNumberInput
-              id="wod-interval-seconds"
-              label="Interval (sec)"
-              min={30}
-              max={300}
-              step={15}
-              value={intervalSeconds}
-              onChange={setIntervalSeconds}
-              onValidChange={(valid) => setFieldValid('intervalSeconds', valid)}
-            />
-          )}
-
-          {format === 'intervals' && (
-            <>
+          <div className="grid min-h-[92px] grid-cols-1 items-start gap-4 sm:grid-cols-3">
+            {(format === 'amrap' || format === 'emom') && (
               <BoundedNumberInput
-                id="wod-work-seconds"
-                label="Work (sec)"
-                min={15}
-                max={300}
-                step={5}
-                value={workSeconds}
-                onChange={setWorkSeconds}
-                onValidChange={(valid) => setFieldValid('workSeconds', valid)}
-              />
-              <BoundedNumberInput
-                id="wod-rest-seconds"
-                label="Rest (sec)"
-                min={0}
-                max={300}
-                step={5}
-                value={restSeconds}
-                onChange={setRestSeconds}
-                onValidChange={(valid) => setFieldValid('restSeconds', valid)}
-              />
-              <BoundedNumberInput
-                id="wod-total-rounds"
-                label="Rounds"
+                id="wod-duration-minutes"
+                label="Total minutes"
                 min={1}
-                max={30}
-                value={totalRounds}
-                onChange={setTotalRounds}
-                onValidChange={(valid) => setFieldValid('totalRounds', valid)}
+                max={60}
+                value={durationMinutes}
+                onChange={setDurationMinutes}
+                onValidChange={(valid) => setFieldValid('durationMinutes', valid)}
               />
-            </>
-          )}
-        </div>
+            )}
 
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-medium text-fg">
-            Stations ({limits.min}–{limits.max})
-          </legend>
-          <div className="grid grid-cols-1 gap-3 rounded-none bg-surface-2 p-4 dark:bg-ink-2 sm:grid-cols-2">
-            {HYROX_EXERCISES.map((ex) => {
-              const checked = selectedIds.includes(ex.id)
-              const disabled = atMax && !checked
-              return (
-                <div key={ex.id} className="flex items-center space-x-3 py-1">
-                  <Checkbox
-                    id={`wod-ex-${ex.id}`}
-                    checked={checked}
-                    disabled={disabled}
-                    onCheckedChange={(state) => handleToggle(ex.id, state === true)}
-                    className="h-5 w-5"
-                  />
-                  <label
-                    htmlFor={`wod-ex-${ex.id}`}
-                    className={`flex min-h-[44px] flex-1 items-center text-sm font-medium ${
-                      disabled ? 'cursor-not-allowed text-fg-muted' : 'cursor-pointer text-fg'
-                    }`}
-                  >
-                    {ex.name}
-                  </label>
-                </div>
-              )
-            })}
+            {format === 'emom' && (
+              <BoundedNumberInput
+                id="wod-interval-seconds"
+                label="Interval (sec)"
+                min={30}
+                max={300}
+                step={15}
+                value={intervalSeconds}
+                onChange={setIntervalSeconds}
+                onValidChange={(valid) => setFieldValid('intervalSeconds', valid)}
+              />
+            )}
+
+            {format === 'intervals' && (
+              <>
+                <BoundedNumberInput
+                  id="wod-work-seconds"
+                  label="Work (sec)"
+                  min={15}
+                  max={300}
+                  step={5}
+                  value={workSeconds}
+                  onChange={setWorkSeconds}
+                  onValidChange={(valid) => setFieldValid('workSeconds', valid)}
+                />
+                <BoundedNumberInput
+                  id="wod-rest-seconds"
+                  label="Rest (sec)"
+                  min={0}
+                  max={300}
+                  step={5}
+                  value={restSeconds}
+                  onChange={setRestSeconds}
+                  onValidChange={(valid) => setFieldValid('restSeconds', valid)}
+                />
+                <BoundedNumberInput
+                  id="wod-total-rounds"
+                  label="Rounds"
+                  min={1}
+                  max={30}
+                  value={totalRounds}
+                  onChange={setTotalRounds}
+                  onValidChange={(valid) => setFieldValid('totalRounds', valid)}
+                />
+              </>
+            )}
           </div>
-          <p className="text-xs text-fg-muted" aria-live="polite">
-            {selectedIds.length} of {limits.max} selected
-            {atMax ? ' · maximum for this format' : ''}
-          </p>
-        </fieldset>
 
-        <FormErrorAlert error={error} />
+          <fieldset className="space-y-3">
+            <legend className="text-sm font-medium text-fg">
+              Stations ({limits.min}–{limits.max})
+            </legend>
+            <div className="grid grid-cols-1 gap-3 rounded-none bg-surface-2 p-4 dark:bg-ink-2 sm:grid-cols-2">
+              {HYROX_EXERCISES.map((ex) => {
+                const checked = selectedIds.includes(ex.id)
+                const disabled = atMax && !checked
+                return (
+                  <div key={ex.id} className="flex items-center space-x-3 py-1">
+                    <Checkbox
+                      id={`wod-ex-${ex.id}`}
+                      checked={checked}
+                      disabled={disabled}
+                      onCheckedChange={(state) => handleToggle(ex.id, state === true)}
+                      className="h-5 w-5"
+                    />
+                    <label
+                      htmlFor={`wod-ex-${ex.id}`}
+                      className={`flex min-h-[44px] flex-1 items-center text-sm font-medium ${
+                        disabled ? 'cursor-not-allowed text-fg-muted' : 'cursor-pointer text-fg'
+                      }`}
+                    >
+                      {ex.name}
+                    </label>
+                  </div>
+                )
+              })}
+            </div>
+            <p className="text-xs text-fg-muted" aria-live="polite">
+              {selectedIds.length} of {limits.max} selected
+              {atMax ? ' · maximum for this format' : ''}
+            </p>
+          </fieldset>
 
-        <div className="flex flex-col gap-3 sm:flex-row">
+          <FormErrorAlert error={error} />
+
           <Button
             type="submit"
             variant="solid"
             disabled={isLoading || hasInvalidVisibleField}
-            className="h-12 flex-1 px-4 py-2"
+            className="h-12 w-full px-4 py-2"
           >
             {isLoading ? 'Generating...' : 'Generate WOD'}
           </Button>
-          {workout && (
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleReset}
-              className="h-12 px-4 py-2 sm:w-auto"
-            >
-              Reset
-            </Button>
-          )}
-        </div>
-      </form>
+        </form>
+      )}
 
       {isLoading && !workout && <HyroxLoadingSkeleton />}
 
@@ -412,11 +443,30 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
           aria-atomic="true"
           className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2"
         >
-          <WodOutput workout={workout} />
-          <div className="border-t-2 border-ink pt-4 dark:border-bone">
-            <WorkoutShareMenu controller={share} variant="solid" />
-          </div>
-          <FeedbackWidget key={seed} />
+          {isLoading ? (
+            <HyroxLoadingSkeleton srLabel="Regenerating workout" />
+          ) : (
+            <>
+              <WodOutput workout={workout} />
+              <div className="border-t-2 border-ink pt-4 dark:border-bone">
+                <WorkoutShareMenu controller={share} variant="solid" />
+              </div>
+              <FeedbackWidget key={seed} />
+            </>
+          )}
+          {isSetupCollapsed && (
+            <div className="border-t-2 border-ink pt-4 dark:border-bone">
+              <Button
+                type="button"
+                variant="solid"
+                onClick={handleRegenerate}
+                disabled={isLoading}
+                className="h-12 px-4 py-2"
+              >
+                {isLoading ? 'Regenerating...' : 'Regenerate'}
+              </Button>
+            </div>
+          )}
         </div>
       )}
     </HyroxModalShell>
@@ -479,7 +529,6 @@ const WodOutput: React.FC<{ workout: HyroxWodWorkout }> = ({ workout }) => {
       </div>
     )
   }
-  // intervals
   return (
     <div className="space-y-2">
       <p className="font-semibold">

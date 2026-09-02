@@ -59,9 +59,10 @@ function ensureExercises(exercises: HyroxExercise[], min: number, max: number): 
 
 function prescribeForRound(exercise: HyroxExercise, multiplier: number): HyroxWodPrescription {
   const base = roundBaseOf(exercise)
+  const amount = snapToHalfMeasure(base, base * multiplier)
   return {
     name: exercise.name,
-    amount: snapToHalfMeasure(base, base * multiplier),
+    amount: exercise.unit === 'rep' ? Math.round(amount) : amount,
     unit: exercise.unit,
   }
 }
@@ -203,7 +204,7 @@ export function generateHyroxWod(
 }
 
 /** Bump whenever prescription rules change — snapshots record the version that produced them. */
-export const HYROX_WOD_GENERATOR_VERSION = '2'
+export const HYROX_WOD_GENERATOR_VERSION = '3'
 
 export const HYROX_WOD_DEFAULTS = {
   durationMinutes: DEFAULT_DURATION_MINUTES,

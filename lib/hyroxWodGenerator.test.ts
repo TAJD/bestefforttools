@@ -160,9 +160,24 @@ describe('generateHyroxWod', () => {
         wod.prescriptions.forEach((p) => {
           const ex = HYROX_EXERCISES.find((e) => e.name === p.name)!
           const base = ex.wodRoundBase ?? ex.standardMeasure
-          expect(p.amount % (base / 2)).toBe(0)
+          if (ex.unit === 'rep') {
+            expect(Number.isInteger(p.amount)).toBe(true)
+          } else {
+            expect(p.amount % (base / 2)).toBe(0)
+          }
           expect(p.amount).toBeGreaterThanOrEqual(base)
         })
+      }
+    })
+
+    it('never prescribes fractional reps for rep-unit stations across many seeds', () => {
+      for (let run = 0; run < 200; run++) {
+        const wod = generateHyroxWod(
+          { format: 'amrap', exercises: [wallBalls, skiErg] },
+          seededRng()
+        ) as HyroxWodAmrap
+        const wb = wod.prescriptions.find((p) => p.name === 'Wall Balls')!
+        expect(Number.isInteger(wb.amount)).toBe(true)
       }
     })
 
