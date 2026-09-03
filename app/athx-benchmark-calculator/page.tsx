@@ -28,7 +28,18 @@ export default function AthxBenchmarkCalculatorPage() {
 
       <PageTitle title="ATHX Benchmark Calculator" />
 
-      <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+      <AthxQuickStart />
+
+      <div data-testid="tool">
+        <Suspense fallback={<CalculatorSkeleton />}>
+          <AthxCalculator />
+        </Suspense>
+      </div>
+
+      <div
+        data-testid="seo-copy"
+        className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50"
+      >
         <p className="text-sm leading-relaxed text-fg">
           Enter your strength, endurance, and MetCon X numbers to see your estimated ATHX zone
           scores. Scores update as you type — no submit button. Share the result link to compare
@@ -40,12 +51,6 @@ export default function AthxBenchmarkCalculatorPage() {
           the full transparency ledger.
         </p>
       </div>
-
-      <AthxQuickStart />
-
-      <Suspense fallback={<CalculatorSkeleton />}>
-        <AthxCalculator />
-      </Suspense>
 
       <section aria-labelledby="how-we-calculate-heading" className="space-y-3">
         <h2 id="how-we-calculate-heading" className="text-xl font-semibold text-fg dark:text-bone">
