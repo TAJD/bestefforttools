@@ -1,10 +1,19 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { DailyHyroxWod } from './DailyHyroxWod'
 import { getDailyHyroxWod } from '@/lib/dailyHyroxWod'
 import { clearHistory, loadHistory } from '@/lib/workoutHistory'
 
 const DATE_KEY = '2026-09-02'
+
+describe('DailyHyroxWod stays a server component', () => {
+  it('has no "use client" directive, so the hyrox engine never reaches the client bundle', () => {
+    const source = readFileSync(path.join(__dirname, 'DailyHyroxWod.tsx'), 'utf-8')
+    expect(source).not.toContain("'use client'")
+  })
+})
 
 describe('DailyHyroxWod', () => {
   let store: Record<string, string>
