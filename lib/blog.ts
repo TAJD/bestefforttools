@@ -1,8 +1,5 @@
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
-import readingTime from 'reading-time'
 import { slugify } from '@/lib/slugify'
+import { BLOG_POSTS } from '@/lib/blogContent.generated'
 
 export interface BlogFaq {
   question: string
@@ -53,28 +50,11 @@ export interface BlogPostMetadata {
   howTo?: BlogHowTo
 }
 
-const contentDirectory = path.join(process.cwd(), 'content/blog')
-
 /**
  * Get all blog posts with full content
  */
 export function getAllPosts(): BlogPost[] {
-  // Check if directory exists
-  if (!fs.existsSync(contentDirectory)) {
-    return []
-  }
-
-  const fileNames = fs.readdirSync(contentDirectory)
-  const allPosts = fileNames
-    .filter((fileName) => fileName.endsWith('.mdx') || fileName.endsWith('.md'))
-    .map((fileName) => {
-      const slug = fileName.replace(/\.(mdx|md)$/, '')
-      return getPostBySlug(slug)
-    })
-    .filter((post): post is BlogPost => post !== null)
-
-  // Sort by date descending
-  return allPosts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  return [...BLOG_POSTS].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
 
 /**
@@ -117,46 +97,7 @@ export function getAllPostsMetadata(): BlogPostMetadata[] {
  * Get a single blog post by slug
  */
 export function getPostBySlug(slug: string): BlogPost | null {
-  try {
-    const fullPath = path.join(contentDirectory, `${slug}.mdx`)
-    const fallbackPath = path.join(contentDirectory, `${slug}.md`)
-
-    let fileContents: string
-    if (fs.existsSync(fullPath)) {
-      fileContents = fs.readFileSync(fullPath, 'utf8')
-    } else if (fs.existsSync(fallbackPath)) {
-      fileContents = fs.readFileSync(fallbackPath, 'utf8')
-    } else {
-      return null
-    }
-
-    const { data, content } = matter(fileContents)
-    const stats = readingTime(content)
-
-    return {
-      slug,
-      title: data.title ?? '',
-      description: data.description ?? '',
-      date: data.date || new Date().toISOString(),
-      ...(data.updated ? { updated: data.updated } : {}),
-      author: data.author ?? 'Iron Volume',
-      category: data.category ?? 'Fitness',
-      tags: data.tags ?? [],
-      // Defaults to the per-post dynamic OG card from app/blog/[slug]/opengraph-image.tsx,
-      // so BlogPosting JSON-LD, OpenGraph, and Twitter cards always have a branded image
-      // without requiring authored hero art per post.
-      image: data.image || `/blog/${slug}/opengraph-image`,
-      readingTime: stats.text,
-      ...(Array.isArray(data.faqs) && data.faqs.length > 0 ? { faqs: data.faqs } : {}),
-      ...(data.howTo && Array.isArray(data.howTo.steps) && data.howTo.steps.length > 0
-        ? { howTo: data.howTo }
-        : {}),
-      content,
-    }
-  } catch (error) {
-    console.error(`Error reading post ${slug}:`, error)
-    return null
-  }
+  return BLOG_POSTS.find((post) => post.slug === slug) ?? null
 }
 
 /**
