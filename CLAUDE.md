@@ -47,8 +47,9 @@ Non-obvious wiring (everything else is discoverable from the tree):
 - **Husky pre-commit shebang**: `.husky/pre-commit` needs `#!/usr/bin/env sh` first line or git fails with `Exec format error` on Windows.
 - **pnpm.overrides don't reach peer-dep auto-installs** — if a vuln is only reached via `peer` edges (`pnpm why <pkg>`), add the package as a direct devDependency instead (how `esbuild` stays pinned).
 - **Vercel runs `pnpm install --frozen-lockfile`** — verify locally before pushing any deps change; an overrides entry disagreeing with a direct dep's range counts as a mismatch.
-- **Windows worktree cleanup**: `git worktree remove` and `Remove-Item -Recurse` fail on long `node_modules` paths — use `cmd //c "rd /s /q <path>"` after `git worktree prune`.
+- **Windows worktree cleanup**: `git worktree remove` and `Remove-Item -Recurse` fail on long `node_modules` paths, and can also fail with `Directory not empty` right after removal (AV/indexer still has a file locked) — use `pnpm worktree:remove <path>` (`scripts/remove-worktree.ts`), which retries and falls back to a forced delete + `git worktree prune`.
 - **Hyrox engine uses injectable RNG**: `fisherYatesShuffle`, `solveWithGeneticAlgorithm`, and both `generateHyrox*Workout` take `rng: () => number = Math.random`. Thread it through new helpers — bare `Math.random()` there breaks deterministic tests.
+- **stop-writing-comments hook**: an `Edit` gets rejected ("Net comment count must decrease") if any comment line falls inside the edited hunk, even one whose text is unchanged — e.g. appending a new `it()` after the last test in a `describe` block re-includes the preceding `// comment` as context and trips it. Anchor `old_string`/`new_string` on the nearest non-comment line instead. A genuinely new WHY comment is rejected too — tell the user what you wanted to annotate so they can add it and mark it HUMAN-APPROVED to exempt it.
 
 ## Projektor Issue Tracker
 

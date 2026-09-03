@@ -23,6 +23,7 @@
     "seo": "npx tsx scripts/analyze-seo.ts",
     "seo:live": "npx tsx scripts/analyze-seo-live.ts",
     "indexnow": "npx tsx scripts/submit-indexnow.ts",
+    "worktree:remove": "npx tsx scripts/remove-worktree.ts",
     "prepare": "husky"
   },
   "lint-staged": {
