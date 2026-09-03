@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { DailyHyroxWod } from './DailyHyroxWod'
 import { getDailyHyroxWod } from '@/lib/dailyHyroxWod'
@@ -35,6 +35,11 @@ describe('DailyHyroxWod', () => {
   beforeEach(() => {
     store = {}
     clearHistory()
+    vi.setSystemTime(new Date(`${DATE_KEY}T12:00:00Z`))
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
   })
 
   it("marks today's WOD as done and persists it to history", async () => {
