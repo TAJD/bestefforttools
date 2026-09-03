@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { Skeleton } from '@/components/ui/skeleton'
 import config from '@/config'
@@ -7,6 +8,7 @@ import { seoConfigs } from '@/lib/seoConfigs'
 import {
   howToStructuredData,
   softwareApplicationStructuredData,
+  breadcrumbStructuredData,
   faqStructuredData,
 } from '@/lib/structuredData'
 import { KettlebellPageClient } from './KettlebellPageClient'
@@ -83,6 +85,11 @@ const complexFaqs = [
   },
 ]
 
+const breadcrumbData = breadcrumbStructuredData([
+  { name: 'Home', url: config.appUrl },
+  { name: 'Kettlebell Complex Generator', url: `${config.appUrl}/kettlebell-complex-generator` },
+])
+
 const faqData = faqStructuredData(complexFaqs)
 
 export default function KettlebellComplexPage() {
@@ -98,9 +105,17 @@ export default function KettlebellComplexPage() {
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
+        <Breadcrumbs
+          items={[{ label: 'Kettlebell Complex Generator', href: '/kettlebell-complex-generator' }]}
+        />
+
         <PageTitle title="Kettlebell Complex Generator" eyebrow="Kettlebell" />
 
         <div className="border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
