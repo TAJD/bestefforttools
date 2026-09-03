@@ -5,6 +5,7 @@ const assetsDir = path.resolve('.open-next/assets')
 mkdirSync(assetsDir, { recursive: true })
 
 const rules = [
+  '/*\n  X-DNS-Prefetch-Control: on\n  X-Frame-Options: SAMEORIGIN\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n',
   '/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n',
   '/favicon.ico\n  Cache-Control: public, max-age=86400\n',
   '/favicon.svg\n  Cache-Control: public, max-age=86400\n',
