@@ -86,7 +86,18 @@ export default function Page() {
 
         <PageTitle title="Deck of Cards Workout Generator" />
 
-        <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+        <DeckQuickStart />
+
+        <div data-testid="tool">
+          <Suspense fallback={<Skeleton className="h-96 rounded-none" />}>
+            <DeckPageClient />
+          </Suspense>
+        </div>
+
+        <div
+          data-testid="seo-copy"
+          className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50"
+        >
           <p className="text-sm leading-relaxed text-fg">
             Iron Volume&apos;s deck of cards workout generator turns a standard 52-card deck into
             your training programme. Assign an exercise to each suit — squat, push-up, burpee,
@@ -107,12 +118,6 @@ export default function Page() {
             before the session starts.
           </p>
         </div>
-
-        <DeckQuickStart />
-
-        <Suspense fallback={<Skeleton className="h-96 rounded-none" />}>
-          <DeckPageClient />
-        </Suspense>
 
         <FaqSection faqs={deckFaqs} headingId="deck-faq-heading" />
       </div>
