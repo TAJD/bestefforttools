@@ -3,6 +3,11 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-09-03",
   "compatibility_flags": ["nodejs_compat"],
+  // esbuild's keepNames helper rewrites function bodies to call `__name(fn, "fn")`.
+  // next-themes serialises its anti-FOUC detector with `fn.toString()` and inlines the
+  // result as a raw <script>, so the helper call escapes into the browser where `__name`
+  // is undefined. Identifiers are never minified here, so keepNames buys us nothing.
+  "keep_names": false,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
