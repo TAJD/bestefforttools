@@ -11,6 +11,7 @@ export const HomeCard = ({ href, label, description }: NavigationItem) => {
   return (
     <Link
       href={href}
+      prefetch={false}
       className="group relative block border-ink bg-bone p-8 no-underline transition-colors hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink dark:hover:bg-lime dark:hover:text-ink sm:border-b-2 sm:border-r-2 sm:last:border-r-2 sm:[&:nth-child(2n)]:border-r-0 sm:[&:nth-last-child(-n+2)]:border-b-0"
     >
       <div className="flex items-start justify-between gap-4">
