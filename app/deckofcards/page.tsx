@@ -1,17 +1,17 @@
-import React, { Suspense } from 'react'
+import React from 'react'
 import { PageTitle } from '@/components/ui/page-title'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
-import { Skeleton } from '@/components/ui/skeleton'
 import config from '@/config'
+import { decodeDeckSetup } from '@/lib/deckShareLink'
 import { getSEOTags } from '@/lib/seo'
+import DeckOfCardsWorkoutGenerator from '@/components/DeckOfCardsWorkoutGenerator'
 import {
   softwareApplicationStructuredData,
   breadcrumbStructuredData,
   faqStructuredData,
 } from '@/lib/structuredData'
 import DeckQuickStart from './DeckQuickStart'
-import { DeckPageClient } from './DeckPageClient'
 
 export const metadata = getSEOTags({
   title: 'Deck of Cards Workout Generator | Free Random WOD Builder | Iron Volume',
@@ -66,7 +66,17 @@ const deckFaqs = [
 
 const faqData = faqStructuredData(deckFaqs)
 
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const sp = await searchParams
+  const params = new URLSearchParams()
+  for (const [k, v] of Object.entries(sp)) {
+    if (typeof v === 'string') params.set(k, v)
+  }
+  const decoded = decodeDeckSetup(params)
   return (
     <>
       <script
@@ -110,9 +120,7 @@ export default function Page() {
 
         <DeckQuickStart />
 
-        <Suspense fallback={<Skeleton className="h-96 rounded-none" />}>
-          <DeckPageClient />
-        </Suspense>
+        <DeckOfCardsWorkoutGenerator initialExercises={decoded.exercises} />
 
         <FaqSection faqs={deckFaqs} headingId="deck-faq-heading" />
       </div>

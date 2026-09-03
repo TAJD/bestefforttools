@@ -2,6 +2,7 @@ import './globals.css'
 import { Bebas_Neue, Inter, JetBrains_Mono } from 'next/font/google'
 import { Footer } from '@/components/Footer'
 import Header from '@/components/Header'
+import { Toaster } from '@/components/ui/toaster'
 import { ThemeProvider } from '@/components/theme-provider'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import config from '@/config'
@@ -79,6 +80,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <Toaster />
           <SpeedInsights />
         </ThemeProvider>
         <Analytics />
