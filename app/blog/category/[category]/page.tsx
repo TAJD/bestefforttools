@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { FolderOpen } from 'lucide-react'
 import { getPostsByCategory, getAllCategories, resolveTaxonomyLabel } from '@/lib/blog'
+import { slugify } from '@/lib/slugify'
 import { BlogTaxonomyPage } from '@/components/BlogTaxonomyPage'
 
 interface CategoryPageProps {
@@ -9,7 +10,8 @@ interface CategoryPageProps {
 }
 
 export async function generateStaticParams() {
-  return getAllCategories().map((category) => ({ category: category.toLowerCase() }))
+  const slugs = new Set(getAllCategories().map(slugify))
+  return Array.from(slugs).map((category) => ({ category }))
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
