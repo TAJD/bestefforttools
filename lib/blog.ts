@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import readingTime from 'reading-time'
+import { slugify } from '@/lib/slugify'
 
 export interface BlogFaq {
   question: string
@@ -177,7 +178,7 @@ export function getAllTags(): string[] {
 }
 
 /**
- * Case-insensitively resolve a URL slug to the canonical label in an arbitrary
+ * Resolve a slugified URL param to the canonical label in an arbitrary
  * taxonomy (categories, tags, etc.). Returns undefined when no match is found.
  *
  * Both the category and tag listing pages share the same lookup pattern:
@@ -185,7 +186,7 @@ export function getAllTags(): string[] {
  */
 export function resolveTaxonomyLabel(slug: string, getAll: () => string[]): string | undefined {
   const decoded = decodeURIComponent(slug)
-  return getAll().find((label) => label.toLowerCase() === decoded.toLowerCase())
+  return getAll().find((label) => slugify(label) === slugify(decoded))
 }
 
 /**

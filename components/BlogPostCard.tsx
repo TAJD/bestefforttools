@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Calendar, Clock, Tag } from 'lucide-react'
 import type { BlogPostMetadata } from '@/lib/blog'
+import { slugify } from '@/lib/slugify'
 
 interface BlogPostCardProps {
   post: BlogPostMetadata
@@ -31,7 +32,7 @@ export function BlogPostCard({ post, linkCategory, activeTag }: BlogPostCardProp
         <div className="mb-3">
           {linkCategory ? (
             <Link
-              href={`/blog/category/${post.category.toLowerCase()}`}
+              href={`/blog/category/${slugify(post.category)}`}
               className="inline-block rounded-none bg-lime px-3 py-1 text-xs font-semibold text-ink transition-colors hover:bg-lime dark:bg-lime-dim dark:text-lime dark:hover:bg-lime-dim-2"
             >
               {post.category}
@@ -75,7 +76,7 @@ export function BlogPostCard({ post, linkCategory, activeTag }: BlogPostCardProp
             {post.tags.slice(0, 3).map((postTag) => (
               <Link
                 key={postTag}
-                href={`/blog/tag/${postTag.toLowerCase()}`}
+                href={`/blog/tag/${slugify(postTag)}`}
                 className={`flex min-h-[24px] items-center gap-1 px-1 py-1 text-xs transition-colors hover:text-brand ${
                   postTag === activeTag
                     ? 'font-semibold text-brand'
