@@ -63,3 +63,9 @@ Issue tracking uses **projektor** (MCP-native). Project **Iron Volume**, key **I
 ## Session Completion
 
 Before ending a work session: file projektor issues for follow-up work, run quality gates if code changed, update issue statuses, then `git pull --rebase && git push` and confirm `git status` shows up to date with origin. Work is not complete until the push succeeds — never leave work stranded locally or tell the user to push.
+
+## Merge Authorization
+
+- **Tech debt and straightforward bug fixes**: once quality gates are green (`pnpm check`), Claude may merge the PR into `main` autonomously — no need to wait for explicit per-PR sign-off.
+- **Everything else** (features, refactors, anything with design/architecture judgment calls, or any PR/ticket that carries its own explicit "do not merge" instruction): still requires explicit user confirmation before merging, regardless of how complete or well-reviewed the diff looks.
+- This applies to the top-level agent only — a dispatched subagent/fork must never merge on its own initiative, even one told to do read-only work, unless the parent conversation has already gotten explicit merge authorization and is delegating the merge itself.
