@@ -31,6 +31,17 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Production is currently deployed on Vercel: pushing to `main` deploys automatically via the Git integration.
+
+## Cloudflare Workers (migration in progress)
+
+This app is being migrated to Cloudflare Workers via [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare) (epic IV-234) — same Next.js codebase, no rewrite. Until cutover, this only targets a staging Worker; production stays on Vercel.
+
+- `pnpm run build:cf` — builds and bundles the app for Workers.
+- `pnpm run preview` — runs the built Worker locally (`opennextjs-cloudflare preview`, wraps `wrangler dev`).
+- `pnpm run deploy:staging` — builds and deploys to the `ironvolume-staging` Worker.
+- `pnpm run cf-typegen` — regenerates Cloudflare `Env` types from `wrangler.jsonc`.
+- Rollback a bad staging deploy with `wrangler rollback --env staging`.
+- `pnpm run deploy` deploys the production-named `ironvolume` Worker — do not run this without explicit sign-off; it is not yet the live site.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

@@ -23,6 +23,8 @@
     "build:cf": "pnpm run generate:hyrox-seeds && pnpm run generate:blog-content && pnpm run generate:daily-wod-archive && opennextjs-cloudflare build",
     "preview": "opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
+    "deploy:staging": "opennextjs-cloudflare build && wrangler deploy --env staging",
+    "cf-typegen": "wrangler types",
     "snapshot:daily-wod": "npx tsx scripts/snapshot-daily-wod.ts",
     "seo": "npx tsx scripts/analyze-seo.ts",
     "seo:live": "npx tsx scripts/analyze-seo-live.ts",

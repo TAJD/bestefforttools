@@ -1,13 +1,18 @@
 {
-  "name": "ironvolume-staging",
+  "name": "ironvolume",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-09-03",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
   },
   "observability": {
-    "enabled": true
-  }
+    "enabled": true,
+  },
+  "env": {
+    "staging": {
+      "name": "ironvolume-staging",
+    },
+  },
 }
