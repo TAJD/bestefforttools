@@ -14,7 +14,6 @@ const withMDX = nextMDX({
 })
 
 const nextConfig: NextConfig = {
-  // Performance optimizations
   compress: true,
 
   // Image optimization

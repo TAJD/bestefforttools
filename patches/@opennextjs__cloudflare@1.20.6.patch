@@ -1,0 +1,23 @@
+diff --git a/dist/cli/build/bundle-server.js b/dist/cli/build/bundle-server.js
+index f59e677181f1d0007993e36e05901f1f012689f9..f5eeefa5ac750c2a3299fafb3259eba6c9787158 100644
+--- a/dist/cli/build/bundle-server.js
++++ b/dist/cli/build/bundle-server.js
+@@ -102,6 +102,7 @@ export async function bundleServer(buildOpts, projectOpts) {
+         ],
+         external: ["./middleware/handler.mjs"],
+         alias: {
++            sharp: path.join(buildOpts.outputDir, "cloudflare-templates/shims/sharp.js"),
+             // When @vercel/og is not used, alias the edge entry to a throwing shim so the
+             // dynamic `import("next/dist/compiled/@vercel/og/index.edge.js")` call site
+             // emitted by Next.js does not drag the library (~800 KiB) and its
+diff --git a/dist/cli/templates/shims/sharp.js b/dist/cli/templates/shims/sharp.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..df9120f39a0aec6f054f0bfd29f66e8824ad43cc
+--- /dev/null
++++ b/dist/cli/templates/shims/sharp.js
+@@ -0,0 +1,5 @@
++export default new Proxy(function () {}, {
++    apply() {
++        throw new Error('Missing optional dependency "sharp"');
++    },
++});
