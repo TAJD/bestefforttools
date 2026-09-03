@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import config from '@/config'
 import { getAllPostsMetadata, getAllCategories, getAllTags } from '@/lib/blog'
+import { slugify } from '@/lib/slugify'
 import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
 
 const STATIC_CONTENT_DATE = new Date('2026-09-01')
@@ -113,7 +114,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           )
         : mostRecentPostDate
     return {
-      url: `${config.appUrl}/blog/category/${encodeURIComponent(category.toLowerCase())}`,
+      url: `${config.appUrl}/blog/category/${slugify(category)}`,
       lastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.5,
@@ -130,7 +131,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           )
         : mostRecentPostDate
     return {
-      url: `${config.appUrl}/blog/tag/${encodeURIComponent(tag.toLowerCase())}`,
+      url: `${config.appUrl}/blog/tag/${slugify(tag)}`,
       lastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.4,

@@ -87,7 +87,14 @@ export default function CoreActivationPage() {
 
         <PageTitle title="Daily Core Activation Generator" />
 
-        <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+        <div data-testid="tool">
+          <CoreActivation />
+        </div>
+
+        <div
+          data-testid="seo-copy"
+          className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50"
+        >
           <p className="text-sm leading-relaxed text-fg">
             Iron Volume&apos;s daily core activation generator gives you three targeted exercises
             each session, drawn from distinct movement modalities — rotation, flexion, extension,
@@ -112,8 +119,6 @@ export default function CoreActivationPage() {
             how your body feels that morning.
           </p>
         </div>
-
-        <CoreActivation />
 
         <div className="rounded-none bg-surface-2 p-6 dark:bg-ink-2">
           <h2 className="mb-3 text-lg font-semibold text-fg">About Core Modalities</h2>

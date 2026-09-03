@@ -37,9 +37,11 @@ export default function WorkoutPage() {
 
       <DailyHyroxWod daily={daily} />
 
-      <Suspense fallback={<CardsSkeleton />}>
-        <HyroxGeneratorCards />
-      </Suspense>
+      <div data-testid="tool">
+        <Suspense fallback={<CardsSkeleton />}>
+          <HyroxGeneratorCards />
+        </Suspense>
+      </div>
 
       <div className="text-center text-sm text-fg-muted">
         <p>
@@ -48,7 +50,10 @@ export default function WorkoutPage() {
         </p>
       </div>
 
-      <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+      <div
+        data-testid="seo-copy"
+        className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50"
+      >
         <p className="text-sm leading-relaxed text-fg">
           Iron Volume&apos;s HYROX workout generator builds race-specific training sessions for
           every stage of your prep. Whether you&apos;re drilling the exact transition sequence of a

@@ -32,11 +32,16 @@ export default function HyroxPacingCalculatorPage() {
         stations. Splits sum exactly to your goal time.
       </p>
 
-      <Suspense fallback={<CalculatorSkeleton />}>
-        <PacingCalculator />
-      </Suspense>
+      <div data-testid="tool">
+        <Suspense fallback={<CalculatorSkeleton />}>
+          <PacingCalculator />
+        </Suspense>
+      </div>
 
-      <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+      <div
+        data-testid="seo-copy"
+        className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50"
+      >
         <p className="text-sm leading-relaxed text-fg">
           Iron Volume&apos;s HYROX pacing calculator turns a goal finish time into a full 16-segment
           race plan — eight runs and eight stations — with per-segment splits that sum exactly to

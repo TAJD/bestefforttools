@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Tag } from 'lucide-react'
 import { getPostsByTag, getAllTags, resolveTaxonomyLabel } from '@/lib/blog'
+import { slugify } from '@/lib/slugify'
 import { BlogTaxonomyPage } from '@/components/BlogTaxonomyPage'
 
 interface TagPageProps {
@@ -9,7 +10,8 @@ interface TagPageProps {
 }
 
 export async function generateStaticParams() {
-  return getAllTags().map((tag) => ({ tag: tag.toLowerCase() }))
+  const slugs = new Set(getAllTags().map(slugify))
+  return Array.from(slugs).map((tag) => ({ tag }))
 }
 
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
