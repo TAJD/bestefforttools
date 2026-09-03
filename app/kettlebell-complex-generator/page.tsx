@@ -118,7 +118,16 @@ export default function KettlebellComplexPage() {
 
         <PageTitle title="Kettlebell Complex Generator" eyebrow="Kettlebell" />
 
-        <div className="border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+        <div data-testid="tool">
+          <Suspense fallback={<Skeleton className="h-96 rounded-none" />}>
+            <KettlebellPageClient />
+          </Suspense>
+        </div>
+
+        <div
+          data-testid="seo-copy"
+          className="border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50"
+        >
           <p className="text-sm leading-relaxed text-fg">
             A complex is a walk through the bell&apos;s positions. The bell never touches down, so
             each movement has to begin where the last one finished — a clean ends in the rack, so
@@ -140,10 +149,6 @@ export default function KettlebellComplexPage() {
             chain simply stops, rather than breaking down under you.
           </p>
         </div>
-
-        <Suspense fallback={<Skeleton className="h-96 rounded-none" />}>
-          <KettlebellPageClient />
-        </Suspense>
 
         <section
           aria-labelledby="complex-positions-heading"
