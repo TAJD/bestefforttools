@@ -85,7 +85,16 @@ export default function WorkoutPage() {
 
         <PageTitle title="Free WOD Generator" />
 
-        <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+        <WorkoutTutorial />
+        <TutorialLauncher />
+        <div data-testid="tool">
+          <WorkoutGenerator />
+        </div>
+
+        <div
+          data-testid="seo-copy"
+          className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50"
+        >
           <p className="text-sm leading-relaxed text-fg">
             Iron Volume&apos;s free WOD generator builds balanced, randomized workouts from a
             library of 100+ functional fitness exercises in under a minute. No programming
@@ -109,10 +118,6 @@ export default function WorkoutPage() {
             generator produces a fresh, well-balanced session every time.
           </p>
         </div>
-
-        <WorkoutTutorial />
-        <TutorialLauncher />
-        <WorkoutGenerator />
 
         <FaqSection faqs={WOD_FAQS} headingId="wod-faq-heading" />
       </div>
