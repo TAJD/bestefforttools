@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
+import { expectToolBeforeSeoCopy } from './domOrder'
 
 vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(''),
@@ -8,6 +9,11 @@ vi.mock('next/navigation', () => ({
 import KettlebellComplexPage from '@/app/kettlebell-complex-generator/page'
 
 describe('KettlebellComplexPage', () => {
+  it('renders the tool before the SEO copy block (IV-150)', () => {
+    render(<KettlebellComplexPage />)
+    expectToolBeforeSeoCopy()
+  })
+
   it('renders Breadcrumbs matching every other tool page', () => {
     render(<KettlebellComplexPage />)
     const nav = screen.getByRole('navigation', { name: /breadcrumb/i })
