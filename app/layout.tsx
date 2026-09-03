@@ -3,10 +3,8 @@ import { Bebas_Neue, Inter, JetBrains_Mono } from 'next/font/google'
 import { Footer } from '@/components/Footer'
 import Header from '@/components/Header'
 import { ThemeProvider } from '@/components/theme-provider'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import config from '@/config'
 import { getSEOTags } from '@/lib/seo'
-import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import { GoatCounterTracker } from '@/components/GoatCounterTracker'
 
@@ -79,9 +77,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <SpeedInsights />
         </ThemeProvider>
-        <Analytics />
         <GoatCounterTracker />
         <Script
           data-goatcounter="https://ironvolume.goatcounter.com/count"

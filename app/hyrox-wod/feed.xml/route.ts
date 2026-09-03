@@ -5,7 +5,7 @@ import { shareSpecToText } from '@/lib/sharePayload'
 import { escapeXml } from '@/lib/xmlEscape'
 import config from '@/config'
 
-export const revalidate = 3600
+export const dynamic = 'force-static'
 
 const FEED_LIMIT = 30
 

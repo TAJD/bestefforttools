@@ -1,40 +1,26 @@
-import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
-import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getDailyHyroxWod, todayDateKey } from './dailyHyroxWod'
-
-const ARCHIVE_DIR = path.join(process.cwd(), 'content', 'daily-wods')
 
 describe('dailyWodArchive', () => {
   const today = todayDateKey()
   const pastSnapshotDate = '2020-01-01'
   const pastMissingDate = '2020-01-02'
-  const todaySnapshotPath = path.join(ARCHIVE_DIR, `${today}.json`)
-  const todaySnapshotBackupPath = `${todaySnapshotPath}.bak`
 
   beforeEach(() => {
-    mkdirSync(ARCHIVE_DIR, { recursive: true })
-    if (existsSync(todaySnapshotPath)) {
-      renameSync(todaySnapshotPath, todaySnapshotBackupPath)
-    }
+    vi.resetModules()
     const snapshot = {
       ...getDailyHyroxWod(pastSnapshotDate),
       generatedAt: '2020-01-01T00:05:00.000Z',
       generatorVersion: '1',
     }
-    writeFileSync(
-      path.join(ARCHIVE_DIR, `${pastSnapshotDate}.json`),
-      JSON.stringify(snapshot, null, 2)
-    )
-    vi.resetModules()
+    vi.doMock('./dailyWodArchive.generated', () => ({
+      DAILY_WOD_SNAPSHOTS: { [pastSnapshotDate]: snapshot },
+    }))
   })
 
   afterEach(() => {
-    rmSync(path.join(ARCHIVE_DIR, `${pastSnapshotDate}.json`), { force: true })
-    if (existsSync(todaySnapshotBackupPath)) {
-      renameSync(todaySnapshotBackupPath, todaySnapshotPath)
-    }
+    vi.doUnmock('./dailyWodArchive.generated')
   })
 
   it('returns the committed snapshot when one exists (snapshot-hit)', async () => {
@@ -58,7 +44,7 @@ describe('dailyWodArchive', () => {
     expect(getDailyWodByDate(pastMissingDate)).toBeNull()
   })
 
-  it('rejects a dateKey shaped for path traversal instead of touching the filesystem outside the archive dir', async () => {
+  it('rejects a malformed dateKey', async () => {
     const { getDailyWodByDate } = await import('./dailyWodArchive')
     expect(getDailyWodByDate('../../../../etc/passwd')).toBeNull()
     expect(getDailyWodByDate('2020-01-01/../../secrets')).toBeNull()

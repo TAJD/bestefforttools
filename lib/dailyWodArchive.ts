@@ -1,35 +1,25 @@
 /**
- * Server-only reader for committed daily WOD snapshots in content/daily-wods/.
- * Falls back to computing today's WOD on the fly so rollover never waits on
- * the snapshot cron (GitHub schedules can lag up to ~1h).
+ * Reader for committed daily WOD snapshots (content/daily-wods/, bundled at
+ * build time via scripts/generate-daily-wod-archive.ts). Falls back to
+ * computing today's WOD on the fly so rollover never waits on the snapshot
+ * cron (GitHub schedules can lag up to ~1h).
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import path from 'node:path'
-
 import { getDailyHyroxWod, todayDateKey, type DailyHyroxWod } from './dailyHyroxWod'
+import { DAILY_WOD_SNAPSHOTS } from './dailyWodArchive.generated'
 
 export interface DailyWodSnapshot extends DailyHyroxWod {
   generatedAt: string
   generatorVersion: string
 }
 
-const ARCHIVE_DIR = path.join(process.cwd(), 'content', 'daily-wods')
 const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/
 
 /** All snapshot dates on disk, sorted descending (most recent first). */
 export function listDailyWodDates(): string[] {
-  if (!existsSync(ARCHIVE_DIR)) return []
   const today = todayDateKey()
-  return readdirSync(ARCHIVE_DIR)
-    .filter((f) => f.endsWith('.json') && DATE_KEY_RE.test(f.slice(0, -5)))
-    .map((f) => f.slice(0, -5))
+  return Object.keys(DAILY_WOD_SNAPSHOTS)
     .filter((dateKey) => dateKey <= today)
     .sort((a, b) => (a < b ? 1 : a > b ? -1 : 0))
-}
-
-function readSnapshot(dateKey: string): DailyWodSnapshot {
-  const raw = readFileSync(path.join(ARCHIVE_DIR, `${dateKey}.json`), 'utf-8')
-  return JSON.parse(raw) as DailyWodSnapshot
 }
 
 /**
@@ -39,9 +29,9 @@ function readSnapshot(dateKey: string): DailyWodSnapshot {
  */
 export function getDailyWodByDate(dateKey: string): DailyWodSnapshot | null {
   if (!DATE_KEY_RE.test(dateKey)) return null
-  const snapshotPath = path.join(ARCHIVE_DIR, `${dateKey}.json`)
-  if (existsSync(snapshotPath)) {
-    return readSnapshot(dateKey)
+  const snapshot = DAILY_WOD_SNAPSHOTS[dateKey]
+  if (snapshot) {
+    return snapshot
   }
   if (dateKey === todayDateKey()) {
     const { dateKey: dk, seed, setup, workout } = getDailyHyroxWod(dateKey)

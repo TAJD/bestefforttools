@@ -2,7 +2,7 @@ import { getAllPostsMetadata } from '@/lib/blog'
 import { escapeXml } from '@/lib/xmlEscape'
 import config from '@/config'
 
-export const revalidate = 3600
+export const dynamic = 'force-static'
 
 export async function GET() {
   const posts = getAllPostsMetadata()

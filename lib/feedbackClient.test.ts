@@ -88,7 +88,7 @@ describe('submitFeedback', () => {
   })
 
   it('includes appVersion when the commit SHA env var is present', async () => {
-    vi.stubEnv('NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA', 'abcdef1234567890')
+    vi.stubEnv('NEXT_PUBLIC_COMMIT_SHA', 'abcdef1234567890')
     const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 201 }))
     vi.stubGlobal('fetch', fetchMock)
 
