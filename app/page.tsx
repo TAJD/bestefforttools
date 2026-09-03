@@ -1,6 +1,5 @@
 import { JsonLdSchema } from '@/components/JsonLdSchema'
 import { HomePageContent } from '@/components/HomePageContent'
-import { DailyHyroxWod } from '@/components/DailyHyroxWod'
 import { seoConfigs } from '@/lib/seoConfigs'
 import { getDailyWodByDate } from '@/lib/dailyWodArchive'
 import { todayDateKey } from '@/lib/dailyHyroxWod'
@@ -13,7 +12,7 @@ export default function Home() {
 
   return (
     <>
-      <HomePageContent dailyWodSlot={<DailyHyroxWod className="h-full" daily={daily} />} />
+      <HomePageContent daily={daily} />
       <JsonLdSchema />
     </>
   )

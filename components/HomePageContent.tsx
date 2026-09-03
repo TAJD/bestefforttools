@@ -1,10 +1,11 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Pause, Play } from 'lucide-react'
 
 import { ContinueLastSession } from '@/components/ContinueLastSession'
+import { DailyHyroxWod } from '@/components/DailyHyroxWod'
 import { HomeCard } from '@/components/HomeCard'
 import { QuickStartGuide } from '@/components/QuickStartGuide'
 import { HowItWorks } from '@/components/HowItWorks'
@@ -13,13 +14,14 @@ import { KeyFeatures } from '@/components/KeyFeatures'
 import { HomepageFAQ } from '@/components/HomepageFAQ'
 import { navigationItems } from '@/config/navigation'
 import { FadeInUp, FadeInView, StaggerContainerView, StaggerItem } from '@/components/animations'
+import type { DailyWodSnapshot } from '@/lib/dailyWodArchive'
 
 interface HomePageContentProps {
-  /** Server-rendered DailyHyroxWod, passed in so the hyrox engine stays out of this client bundle. */
-  dailyWodSlot: ReactNode
+  /** Server-computed WOD to render immediately, skipping the client-side compute. */
+  daily?: DailyWodSnapshot | null
 }
 
-export function HomePageContent({ dailyWodSlot }: HomePageContentProps) {
+export function HomePageContent({ daily }: HomePageContentProps) {
   const [isMarqueePaused, setIsMarqueePaused] = useState(false)
 
   return (
@@ -78,7 +80,9 @@ export function HomePageContent({ dailyWodSlot }: HomePageContentProps) {
             </div>
           </FadeInUp>
 
-          <FadeInUp delay={0.15}>{dailyWodSlot}</FadeInUp>
+          <FadeInUp delay={0.15}>
+            <DailyHyroxWod className="h-full" daily={daily} />
+          </FadeInUp>
         </div>
       </section>
 

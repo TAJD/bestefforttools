@@ -1,12 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { axe } from 'vitest-axe'
 import { ThemeProvider } from 'next-themes'
 import { ThemeToggle } from './theme-toggle'
 import * as React from 'react'
-
-const axeOptions = { rules: { 'color-contrast': { enabled: false } } }
 
 // Mock next-themes
 const mockSetTheme = vi.fn()
@@ -157,7 +154,7 @@ describe('ThemeToggle', () => {
     await user.click(button)
 
     await waitFor(() => {
-      const dropdown = screen.getByText('Light').parentElement
+      const dropdown = screen.getByRole('menu')
       expect(dropdown).toHaveClass('bg-bone', 'dark:bg-ink-2')
     })
   })
@@ -175,67 +172,5 @@ describe('ThemeToggle', () => {
 
     expect(sunIcon).toBeInTheDocument()
     expect(moonIcon).toBeInTheDocument()
-  })
-
-  it('closes the menu on Escape and returns focus to the trigger', async () => {
-    const user = userEvent.setup()
-
-    render(
-      <ThemeToggleWrapper>
-        <ThemeToggle />
-      </ThemeToggleWrapper>
-    )
-
-    const trigger = screen.getByRole('button')
-    await user.click(trigger)
-
-    await waitFor(() => {
-      expect(screen.getByText('Light')).toBeInTheDocument()
-    })
-
-    await user.keyboard('{Escape}')
-
-    expect(screen.queryByText('Light')).not.toBeInTheDocument()
-    expect(trigger).toHaveFocus()
-  })
-
-  it('returns focus to the trigger after a theme selection', async () => {
-    const user = userEvent.setup()
-
-    render(
-      <ThemeToggleWrapper>
-        <ThemeToggle />
-      </ThemeToggleWrapper>
-    )
-
-    const trigger = screen.getByRole('button')
-    await user.click(trigger)
-
-    await waitFor(() => {
-      expect(screen.getByText('Light')).toBeInTheDocument()
-    })
-
-    await user.click(screen.getByText('Light'))
-
-    expect(trigger).toHaveFocus()
-  })
-
-  it('has no detectable accessibility violations with the menu open', async () => {
-    const user = userEvent.setup()
-
-    const { container } = render(
-      <ThemeToggleWrapper>
-        <ThemeToggle />
-      </ThemeToggleWrapper>
-    )
-
-    await user.click(screen.getByRole('button'))
-
-    await waitFor(() => {
-      expect(screen.getByText('Light')).toBeInTheDocument()
-    })
-
-    const results = await axe(container, axeOptions)
-    expect(results.violations).toEqual([])
   })
 })

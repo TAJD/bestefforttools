@@ -202,15 +202,6 @@
   }
 }
 
-@keyframes slide-in-up {
-  from {
-    transform: translateY(var(--fade-y, 20px));
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
 @keyframes fade-in {
   from {
     opacity: 0;
