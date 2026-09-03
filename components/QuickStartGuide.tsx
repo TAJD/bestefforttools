@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useSyncExternalStore } from 'react'
 import { ChevronDown, Play, Target, Timer, Dumbbell, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import { AnimateHeight } from '@/components/animations'
@@ -45,6 +45,28 @@ const gridColsClass: Record<number, string> = {
   3: 'sm:grid-cols-3',
 }
 
+const storedExpansionListeners = new Map<string, Set<() => void>>()
+
+const notifyStoredExpansion = (key: string) => {
+  storedExpansionListeners.get(key)?.forEach((listener) => listener())
+}
+
+const subscribeToStoredExpansion = (key: string) => (listener: () => void) => {
+  let listeners = storedExpansionListeners.get(key)
+  if (!listeners) {
+    listeners = new Set()
+    storedExpansionListeners.set(key, listeners)
+  }
+  listeners.add(listener)
+  window.addEventListener('storage', listener)
+  return () => {
+    listeners!.delete(listener)
+    window.removeEventListener('storage', listener)
+  }
+}
+
+const noopSubscribe = () => () => {}
+
 export interface QuickStartGuideProps {
   eyebrow?: string
   title?: string
@@ -69,15 +91,22 @@ export const QuickStartGuide: React.FC<QuickStartGuideProps> = ({
   headingLevel = 'h3',
   storageKey,
 }) => {
-  const [isExpanded, setIsExpanded] = useState(() => {
-    if (!storageKey || typeof window === 'undefined') return false
-    return window.localStorage.getItem(storageKey) === '1'
-  })
+  const [localExpanded, setLocalExpanded] = useState(false)
+  const storedExpanded = useSyncExternalStore(
+    storageKey ? subscribeToStoredExpansion(storageKey) : noopSubscribe,
+    () => Boolean(storageKey) && window.localStorage.getItem(storageKey!) === '1',
+    () => false
+  )
+  const isExpanded = storageKey ? storedExpanded : localExpanded
 
   const toggleExpanded = () => {
     const next = !isExpanded
-    setIsExpanded(next)
-    if (storageKey) window.localStorage.setItem(storageKey, next ? '1' : '0')
+    if (storageKey) {
+      window.localStorage.setItem(storageKey, next ? '1' : '0')
+      notifyStoredExpansion(storageKey)
+    } else {
+      setLocalExpanded(next)
+    }
   }
 
   const columns = steps.length === 4 ? 2 : Math.min(steps.length, 3)

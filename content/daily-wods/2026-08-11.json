@@ -1,0 +1,66 @@
+{
+  "dateKey": "2026-08-11",
+  "seed": "4zugl0",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [6, 3],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "4zugl0"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "Sled Pull",
+            "amount": 75,
+            "unit": "distance"
+          },
+          {
+            "name": "Sandbag Lunges",
+            "amount": 75,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "Sled Pull",
+            "amount": 62.5,
+            "unit": "distance"
+          },
+          {
+            "name": "Sandbag Lunges",
+            "amount": 62.5,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "Sled Pull",
+            "amount": 37.5,
+            "unit": "distance"
+          },
+          {
+            "name": "Sandbag Lunges",
+            "amount": 37.5,
+            "unit": "distance"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:51:00.250Z",
+  "generatorVersion": "3"
+}

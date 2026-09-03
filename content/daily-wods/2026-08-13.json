@@ -1,0 +1,44 @@
+{
+  "dateKey": "2026-08-13",
+  "seed": "a8aaxk",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [4, 6, 2, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "a8aaxk"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Sandbag Lunges",
+        "amount": 20,
+        "unit": "distance"
+      },
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 15,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:51:11.686Z",
+  "generatorVersion": "3"
+}

@@ -19,6 +19,10 @@ function useInView(rootMargin: string): [React.RefObject<HTMLDivElement | null>,
   useEffect(() => {
     const el = ref.current
     if (!el || inView) return
+    if (el.getBoundingClientRect().top < window.innerHeight) {
+      setInView(true)
+      return
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -50,7 +54,7 @@ export function FadeInUp({
   return (
     <div
       className={className}
-      style={{ animation: `fade-in-up ${duration}s ease-out ${delay}s both` } as CSSProperties}
+      style={{ animation: `slide-in-up ${duration}s ease-out ${delay}s both` } as CSSProperties}
     >
       {children}
     </div>
@@ -72,6 +76,12 @@ export function FadeInView({
   y?: number
 }) {
   const [ref, inView] = useInView('-50px')
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true)
+  }, [])
+  const hidden = mounted && !inView
   return (
     <div
       ref={ref}
@@ -79,7 +89,7 @@ export function FadeInView({
       style={
         {
           '--fade-y': `${y}px`,
-          opacity: inView ? undefined : 0,
+          opacity: hidden ? 0 : undefined,
           animation: inView ? `fade-in-up ${duration}s ease-out ${delay}s both` : undefined,
         } as CSSProperties
       }
@@ -175,9 +185,14 @@ export function StaggerContainerView({
   className?: string
 }) {
   const [ref, inView] = useInView('-50px')
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true)
+  }, [])
   const counter = { value: 0 }
   const ctx: StaggerCtx = {
-    active: inView,
+    active: mounted ? inView : true,
     staggerDelay,
     nextIndex: () => counter.value++,
   }
@@ -205,7 +220,7 @@ export function StaggerItem({
       className={className}
       style={{
         opacity: active ? undefined : 0,
-        animation: active ? `fade-in-up 0.4s ease-out ${index * staggerDelay}s both` : undefined,
+        animation: active ? `slide-in-up 0.4s ease-out ${index * staggerDelay}s both` : undefined,
       }}
     >
       {children}

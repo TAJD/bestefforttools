@@ -146,6 +146,79 @@ describe('generateHyroxWod', () => {
     })
   })
 
+  describe('prescription volumes', () => {
+    const wallBalls = HYROX_EXERCISES.find((e) => e.name === 'Wall Balls')!
+    const skiErg = HYROX_EXERCISES.find((e) => e.name === 'SkiErg')!
+    const sledPush = HYROX_EXERCISES.find((e) => e.name === 'Sled Push')!
+
+    it('snaps round volumes to half-round-base increments and never below the round base', () => {
+      for (let run = 0; run < 25; run++) {
+        const wod = generateHyroxWod(
+          { format: 'amrap', exercises: [skiErg, sledPush, wallBalls] },
+          seededRng()
+        ) as HyroxWodAmrap
+        wod.prescriptions.forEach((p) => {
+          const ex = HYROX_EXERCISES.find((e) => e.name === p.name)!
+          const base = ex.wodRoundBase ?? ex.standardMeasure
+          if (ex.unit === 'rep') {
+            expect(Number.isInteger(p.amount)).toBe(true)
+          } else {
+            expect(p.amount % (base / 2)).toBe(0)
+          }
+          expect(p.amount).toBeGreaterThanOrEqual(base)
+        })
+      }
+    })
+
+    it('never prescribes fractional reps for rep-unit stations across many seeds', () => {
+      for (let run = 0; run < 200; run++) {
+        const wod = generateHyroxWod(
+          { format: 'amrap', exercises: [wallBalls, skiErg] },
+          seededRng()
+        ) as HyroxWodAmrap
+        const wb = wod.prescriptions.find((p) => p.name === 'Wall Balls')!
+        expect(Number.isInteger(wb.amount)).toBe(true)
+      }
+    })
+
+    it('every AMRAP prescription meets or exceeds its round base for every station', () => {
+      const rng = seededRng()
+      const groups = [HYROX_EXERCISES.slice(0, 4), HYROX_EXERCISES.slice(4, 8)]
+      for (const group of groups) {
+        for (let run = 0; run < 15; run++) {
+          const wod = generateHyroxWod({ format: 'amrap', exercises: group }, rng) as HyroxWodAmrap
+          wod.prescriptions.forEach((p) => {
+            const src = HYROX_EXERCISES.find((e) => e.name === p.name)!
+            expect(p.amount).toBeGreaterThanOrEqual(src.wodRoundBase ?? src.standardMeasure)
+          })
+        }
+      }
+    })
+
+    it('keeps 21-15-9 rep stations literal and snaps distance stations', () => {
+      const wod = generateHyroxWod(
+        { format: '21-15-9', exercises: [wallBalls, skiErg] },
+        seededRng()
+      ) as HyroxWod215
+      wod.rounds.forEach((round) => {
+        const wb = round.prescriptions.find((p) => p.name === 'Wall Balls')!
+        const ski = round.prescriptions.find((p) => p.name === 'SkiErg')!
+        expect(wb.amount).toBe(round.reps)
+        expect(ski.amount % 50).toBe(0)
+      })
+    })
+
+    it('prescribes a realistic wall-ball count for a 60s EMOM', () => {
+      const wod = generateHyroxWod(
+        { format: 'emom', exercises: [wallBalls, skiErg], intervalSeconds: 60 },
+        seededRng()
+      ) as HyroxWodEmom
+      const wb = wod.rotation.find((p) => p.name === 'Wall Balls')!
+      expect(wb.amount).toBeGreaterThanOrEqual(10)
+      expect(wb.amount).toBeLessThanOrEqual(20)
+    })
+  })
+
   it('rejects unknown format at runtime', () => {
     expect(() =>
       generateHyroxWod({ format: 'bogus' as unknown as 'amrap', exercises: sample(2) })

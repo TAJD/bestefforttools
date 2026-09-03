@@ -1,4 +1,11 @@
-import type { Division, Gender, StrengthLifts, EnduranceInputs, MetconRates } from './types'
+import type {
+  Division,
+  Gender,
+  StrengthLifts,
+  EnduranceInputs,
+  MetconRates,
+  MetconSplits,
+} from './types'
 import {
   ENDURANCE_DURATION_SEC,
   ENDURANCE_SWITCH_METRES,
@@ -97,6 +104,24 @@ export function metconTime(rates: MetconRates, _division: Division, gender: Gend
     skiTime, // closing ski — labeled estimate for individual (see format-2026.ts)
   ]
 
+  return metconResultFromStationTimes(stationTimes)
+}
+
+export function metconTimeFromSplits(splits: MetconSplits): MetconResult {
+  const stationTimes = [
+    splits.ski1Sec,
+    splits.gtohSec,
+    splits.sandbagSec,
+    splits.boxSec,
+    splits.lungeSec,
+    splits.burpeeSec,
+    splits.ski2Sec,
+  ]
+
+  return metconResultFromStationTimes(stationTimes)
+}
+
+function metconResultFromStationTimes(stationTimes: number[]): MetconResult {
   const workTime = stationTimes.reduce((a, b) => a + b, 0)
   const transitions = (METCON_STATION_COUNT - 1) * METCON_TRANSITION_SEC
   const total = workTime + transitions

@@ -9,6 +9,7 @@ export interface HyroxExercise {
   unit: Unit
   standardMeasure: number
   competitionDistance: number
+  wodRoundBase?: number
   upperLimit: number // number of standardMeasures in a single session
 }
 

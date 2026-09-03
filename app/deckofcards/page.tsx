@@ -1,11 +1,17 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { FaqSection } from '@/components/FaqSection'
+import { Skeleton } from '@/components/ui/skeleton'
 import config from '@/config'
-import { decodeDeckSetup } from '@/lib/deckShareLink'
 import { getSEOTags } from '@/lib/seo'
-import DeckOfCardsWorkoutGenerator from '@/components/DeckOfCardsWorkoutGenerator'
-import { softwareApplicationStructuredData, faqStructuredData } from '@/lib/structuredData'
+import {
+  softwareApplicationStructuredData,
+  breadcrumbStructuredData,
+  faqStructuredData,
+} from '@/lib/structuredData'
 import DeckQuickStart from './DeckQuickStart'
+import { DeckPageClient } from './DeckPageClient'
 
 export const metadata = getSEOTags({
   title: 'Deck of Cards Workout Generator | Free Random WOD Builder | Iron Volume',
@@ -15,16 +21,6 @@ export const metadata = getSEOTags({
     url: config.appUrl + '/deckofcards',
   },
   canonicalUrlRelative: '/deckofcards',
-  keywords: [
-    'deck of cards workout generator',
-    'deck of cards workout',
-    'playing card workout generator',
-    'card workout generator',
-    'free random wod builder',
-    'Iron Volume deck of cards',
-    'card based workout',
-    'deck workout generator',
-  ],
 })
 
 const structuredData = softwareApplicationStructuredData({
@@ -34,6 +30,11 @@ const structuredData = softwareApplicationStructuredData({
   url: `${config.appUrl}/deckofcards`,
   category: 'Fitness Games',
 })
+
+const breadcrumbData = breadcrumbStructuredData([
+  { name: 'Home', url: config.appUrl },
+  { name: 'Deck of Cards Workout Generator', url: `${config.appUrl}/deckofcards` },
+])
 
 const deckFaqs = [
   {
@@ -65,17 +66,7 @@ const deckFaqs = [
 
 const faqData = faqStructuredData(deckFaqs)
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>
-}) {
-  const sp = await searchParams
-  const params = new URLSearchParams()
-  for (const [k, v] of Object.entries(sp)) {
-    if (typeof v === 'string') params.set(k, v)
-  }
-  const decoded = decodeDeckSetup(params)
+export default function Page() {
   return (
     <>
       <script
@@ -84,12 +75,29 @@ export default async function Page({
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
+        <Breadcrumbs items={[{ label: 'Deck of Cards Workout Generator', href: '/deckofcards' }]} />
+
         <PageTitle title="Deck of Cards Workout Generator" />
 
-        <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+        <DeckQuickStart />
+
+        <div data-testid="tool">
+          <Suspense fallback={<Skeleton className="h-96 rounded-none" />}>
+            <DeckPageClient />
+          </Suspense>
+        </div>
+
+        <div
+          data-testid="seo-copy"
+          className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50"
+        >
           <p className="text-sm leading-relaxed text-fg">
             Iron Volume&apos;s deck of cards workout generator turns a standard 52-card deck into
             your training programme. Assign an exercise to each suit — squat, push-up, burpee,
@@ -111,27 +119,7 @@ export default async function Page({
           </p>
         </div>
 
-        <DeckQuickStart />
-
-        <DeckOfCardsWorkoutGenerator initialExercises={decoded.exercises} />
-
-        <section aria-labelledby="deck-faq-heading" className="space-y-3">
-          <h2 id="deck-faq-heading" className="text-xl font-semibold text-fg dark:text-bone">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-2">
-            {deckFaqs.map((faq, i) => (
-              <details key={i} className="rounded-none border border-ink dark:border-bone">
-                <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
-                  {faq.question}
-                </summary>
-                <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
-                  {faq.answer}
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqSection faqs={deckFaqs} headingId="deck-faq-heading" />
       </div>
     </>
   )

@@ -1,0 +1,59 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`enrichDailyWod > matches a snapshot for a fixed daily WOD date 1`] = `
+{
+  "estimatedMinutes": 24,
+  "faqs": [
+    {
+      "answer": "It's a 21-15-9 workout. Go out controlled on 21 — most of this workout is won or lost holding your round-two pace, not your round-one speed.",
+      "question": "What format is the HYROX WOD for 1 September 2026?",
+    },
+    {
+      "answer": "Sled Push carries the biggest target time in this session at roughly 11:05. No sled? Load a loaded carry (heavy front-rack or zercher) for the same distance instead.",
+      "question": "Which station is hardest in this session?",
+    },
+    {
+      "answer": "Yes — every station below has a scaling note for common equipment or ability substitutions. Keep the prescribed amount or time and adjust load/height instead.",
+      "question": "Can I scale this session?",
+    },
+  ],
+  "formatCue": "Go out controlled on 21 — most of this workout is won or lost holding your round-two pace, not your round-one speed.",
+  "scalingNotes": [
+    {
+      "note": "Shorten the jump and add a full burpee if space is tight — keep the rep count.",
+      "station": "Burpee Broad Jumps",
+    },
+    {
+      "note": "No sled? Load a loaded carry (heavy front-rack or zercher) for the same distance instead.",
+      "station": "Sled Push",
+    },
+    {
+      "note": "No sandbag? A loaded backpack or a pair of dumbbells held at the shoulders works.",
+      "station": "Sandbag Lunges",
+    },
+  ],
+  "splitTargets": [
+    {
+      "amount": 90,
+      "basis": "Scaled from the Open-division 1:30:00 pace guide (05:00 for the full 80m station).",
+      "station": "Burpee Broad Jumps",
+      "targetSeconds": 338,
+      "unit": "distance",
+    },
+    {
+      "amount": 175,
+      "basis": "Scaled from the Open-division 1:30:00 pace guide (03:10 for the full 50m station).",
+      "station": "Sled Push",
+      "targetSeconds": 665,
+      "unit": "distance",
+    },
+    {
+      "amount": 112.5,
+      "basis": "Scaled from the Open-division 1:30:00 pace guide (04:40 for the full 100m station).",
+      "station": "Sandbag Lunges",
+      "targetSeconds": 315,
+      "unit": "distance",
+    },
+  ],
+}
+`;

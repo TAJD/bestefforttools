@@ -1,13 +1,17 @@
 import React from 'react'
 import CoreActivation from '@/components/CoreActivation'
 import { PageTitle } from '@/components/ui/page-title'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { FaqSection } from '@/components/FaqSection'
 import { seoConfigs } from '@/lib/seoConfigs'
 import {
   howToStructuredData,
   softwareApplicationStructuredData,
+  breadcrumbStructuredData,
   faqStructuredData,
 } from '@/lib/structuredData'
 import config from '@/config'
+import { CORE_FAQS } from './faqs'
 
 export const metadata = seoConfigs.coreActivation
 
@@ -52,35 +56,12 @@ const howToData = howToStructuredData({
   ],
 })
 
-const coreFaqs = [
-  {
-    question: 'What is a core activation exercise?',
-    answer:
-      "Core activation exercises prime the stabilising muscles of the trunk — not for maximum strength output, but to establish the bracing patterns you'll rely on during a main training session. The goal is to switch on the core before loading it, reducing the risk of compensatory movement and improving force transfer through the trunk.",
-  },
-  {
-    question: 'How long should a core activation routine take?',
-    answer:
-      "A good core activation session takes 5–8 minutes — enough time to work through three movements with controlled reps but not so long that you accumulate fatigue before training. Iron Volume's daily set is designed for exactly this window: three exercises from distinct modalities that can be completed back to back as a pre-session warm-up.",
-  },
-  {
-    question: 'Why does the tool show different exercises every day?',
-    answer:
-      'The tool rotates exercises daily by drawing from several movement modality categories — rotation, anti-rotation, flexion, anti-extension, lateral flexion, thoracic mobility, and bridge work — and picking one exercise from each. This prevents habituation: if you do the same three movements every day, your nervous system adapts and the activation effect diminishes. Rotating the selection keeps the stimulus fresh.',
-  },
-  {
-    question: 'Can I choose yoga poses instead of gym exercises?',
-    answer:
-      'Yes. The tool includes yoga-based alternatives for each movement modality. Toggle the yoga option to get poses like bird-dog, boat pose, or supine twist instead of loaded exercises — useful on rest days, when gym access is limited, or when you prefer a movement-quality focus.',
-  },
-  {
-    question: 'Is daily core activation safe to do every day?',
-    answer:
-      'Yes — core activation at this volume (3 exercises, bodyweight or lightly loaded, moderate reps) is low-intensity enough to be safe seven days a week. It is not core training, which requires more volume and intensity and should include rest days. Core activation is a primer, not a finisher, and the fatigue cost is minimal.',
-  },
-]
+const faqData = faqStructuredData(CORE_FAQS)
 
-const faqData = faqStructuredData(coreFaqs)
+const breadcrumbData = breadcrumbStructuredData([
+  { name: 'Home', url: config.appUrl },
+  { name: 'Core Activation', url: `${config.appUrl}/core-activation` },
+])
 
 export default function CoreActivationPage() {
   return (
@@ -95,12 +76,25 @@ export default function CoreActivationPage() {
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
+        <Breadcrumbs items={[{ label: 'Core Activation', href: '/core-activation' }]} />
+
         <PageTitle title="Daily Core Activation Generator" />
 
-        <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+        <div data-testid="tool">
+          <CoreActivation />
+        </div>
+
+        <div
+          data-testid="seo-copy"
+          className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50"
+        >
           <p className="text-sm leading-relaxed text-fg">
             Iron Volume&apos;s daily core activation generator gives you three targeted exercises
             each session, drawn from distinct movement modalities — rotation, flexion, extension,
@@ -126,8 +120,6 @@ export default function CoreActivationPage() {
           </p>
         </div>
 
-        <CoreActivation />
-
         <div className="rounded-none bg-surface-2 p-6 dark:bg-ink-2">
           <h2 className="mb-3 text-lg font-semibold text-fg">About Core Modalities</h2>
           <div className="space-y-2 text-sm text-fg">
@@ -152,23 +144,7 @@ export default function CoreActivationPage() {
           </div>
         </div>
 
-        <section aria-labelledby="core-faq-heading" className="space-y-3">
-          <h2 id="core-faq-heading" className="text-xl font-semibold text-fg dark:text-bone">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-2">
-            {coreFaqs.map((faq, i) => (
-              <details key={i} className="rounded-none border border-ink dark:border-bone">
-                <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
-                  {faq.question}
-                </summary>
-                <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
-                  {faq.answer}
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqSection faqs={CORE_FAQS} headingId="core-faq-heading" />
       </div>
     </>
   )

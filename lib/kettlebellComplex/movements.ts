@@ -17,7 +17,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'transition',
     gripCost: 2,
     technicalDemand: 0,
-    relativeCostPerRep: 1,
+    relativeCostPerUnit: 1,
     doublesCompatible: true,
   },
   {
@@ -29,7 +29,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'transition',
     gripCost: 2,
     technicalDemand: 2,
-    relativeCostPerRep: 1.4,
+    relativeCostPerUnit: 1.4,
     doublesCompatible: true,
   },
   {
@@ -41,7 +41,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'transition',
     gripCost: 2,
     technicalDemand: 3,
-    relativeCostPerRep: 1.8,
+    relativeCostPerUnit: 1.8,
     doublesCompatible: true,
   },
   {
@@ -53,7 +53,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'transition',
     gripCost: 2,
     technicalDemand: 2,
-    relativeCostPerRep: 1.3,
+    relativeCostPerUnit: 1.3,
     doublesCompatible: true,
   },
   {
@@ -65,7 +65,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'transition',
     gripCost: 3,
     technicalDemand: 3,
-    relativeCostPerRep: 1.7,
+    relativeCostPerUnit: 1.7,
     doublesCompatible: true,
   },
   {
@@ -77,7 +77,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'transition',
     gripCost: 1,
     technicalDemand: 1,
-    relativeCostPerRep: 1.5,
+    relativeCostPerUnit: 1.5,
     doublesCompatible: true,
   },
   {
@@ -89,7 +89,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'transition',
     gripCost: 1,
     technicalDemand: 2,
-    relativeCostPerRep: 1.3,
+    relativeCostPerUnit: 1.3,
     doublesCompatible: true,
   },
   {
@@ -101,7 +101,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'transition',
     gripCost: 1,
     technicalDemand: 3,
-    relativeCostPerRep: 1.2,
+    relativeCostPerUnit: 1.2,
     doublesCompatible: true,
   },
 
@@ -114,7 +114,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'hinge',
     gripCost: 2,
     technicalDemand: 1,
-    relativeCostPerRep: 0.9,
+    relativeCostPerUnit: 0.9,
     doublesCompatible: true,
   },
   {
@@ -126,7 +126,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'hinge',
     gripCost: 3,
     technicalDemand: 2,
-    relativeCostPerRep: 1.1,
+    relativeCostPerUnit: 1.1,
     doublesCompatible: true,
   },
   {
@@ -138,7 +138,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'hinge',
     gripCost: 2,
     technicalDemand: 1,
-    relativeCostPerRep: 1.1,
+    relativeCostPerUnit: 1.1,
     doublesCompatible: true,
   },
   {
@@ -150,7 +150,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'pull',
     gripCost: 3,
     technicalDemand: 1,
-    relativeCostPerRep: 1.2,
+    relativeCostPerUnit: 1.2,
     doublesCompatible: true,
   },
   {
@@ -162,7 +162,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'lunge',
     gripCost: 3,
     technicalDemand: 1,
-    relativeCostPerRep: 1.3,
+    relativeCostPerUnit: 1.3,
     doublesCompatible: true,
     doublesName: 'Farmer lunge',
   },
@@ -175,7 +175,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'carry',
     gripCost: 3,
     technicalDemand: 0,
-    relativeCostPerRep: 0.2,
+    relativeCostPerUnit: 0.2,
     isHold: true,
     doublesCompatible: true,
   },
@@ -189,7 +189,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'squat',
     gripCost: 1,
     technicalDemand: 1,
-    relativeCostPerRep: 1.5,
+    relativeCostPerUnit: 1.5,
     doublesCompatible: true,
   },
   {
@@ -201,7 +201,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'lunge',
     gripCost: 1,
     technicalDemand: 1,
-    relativeCostPerRep: 1.4,
+    relativeCostPerUnit: 1.4,
     doublesCompatible: true,
   },
   {
@@ -213,7 +213,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'hinge',
     gripCost: 1,
     technicalDemand: 1,
-    relativeCostPerRep: 1.1,
+    relativeCostPerUnit: 1.1,
     doublesCompatible: true,
   },
   {
@@ -225,7 +225,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'carry',
     gripCost: 1,
     technicalDemand: 0,
-    relativeCostPerRep: 0.15,
+    relativeCostPerUnit: 0.15,
     isHold: true,
     doublesCompatible: true,
   },
@@ -239,7 +239,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'squat',
     gripCost: 2,
     technicalDemand: 3,
-    relativeCostPerRep: 1.9,
+    relativeCostPerUnit: 1.9,
     doublesCompatible: true,
   },
   {
@@ -251,7 +251,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'lunge',
     gripCost: 2,
     technicalDemand: 3,
-    relativeCostPerRep: 1.8,
+    relativeCostPerUnit: 1.8,
     doublesCompatible: true,
   },
   {
@@ -263,7 +263,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'hinge',
     gripCost: 2,
     technicalDemand: 3,
-    relativeCostPerRep: 1.6,
+    relativeCostPerUnit: 1.6,
     doublesCompatible: false,
   },
   {
@@ -275,7 +275,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     action: 'carry',
     gripCost: 1,
     technicalDemand: 2,
-    relativeCostPerRep: 0.25,
+    relativeCostPerUnit: 0.25,
     isHold: true,
     doublesCompatible: true,
   },

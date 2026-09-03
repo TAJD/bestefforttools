@@ -27,6 +27,7 @@ Non-obvious wiring (everything else is discoverable from the tree):
 - **Workout engines**: `lib/workoutGenerator.ts` (standard), `lib/hyroxWorkoutGenerator.ts` + `lib/geneticAlgorithm.ts` (HYROX optimization). API routes `/api/workouts`, `/api/hyroxworkouts`, `/api/hyroxgeneric` each have `.test.ts` coverage.
 - **Blog**: MDX in `content/blog/*.mdx` — frontmatter parsed by gray-matter in `lib/blog.ts`; bodies compiled at build time by `@next/mdx` and rendered at `app/blog/[slug]/page.tsx` via `await import(\`@/content/blog/${slug}.mdx\`)`. Global MDX components live in `mdx-components.tsx`at repo root. Optional frontmatter`faqs: [{question, answer}]` becomes FAQPage JSON-LD.
 - **Feeds**: `app/feed.xml` (RSS) + `app/atom.xml` (Atom); autodiscovery `<link>` tags emitted via `metadata.alternates.types` in `lib/seo.ts` on every page.
+- **Daily WOD archive**: `content/daily-wods/YYYY-MM-DD.json` are git-committed snapshots written by `.github/workflows/daily-wod.yml` (`pnpm snapshot:daily-wod`); `lib/dailyWodArchive.ts` reads them and falls back to computing today's WOD on the fly when the cron hasn't landed yet.
 - **History**: `lib/workoutHistory.ts` (`loadHistory`, `saveHistoryEntry`, `getCurrentStreak`, `getExerciseFrequency`) feeds the home `ContinueLastSession` tile and the "Repeat n/4" badge in `WorkoutGenerator.tsx`.
 - **Feedback**: a post-generation feedback widget (`components/FeedbackWidget.tsx`, `lib/feedbackClient.ts`) is mounted on `WorkoutDisplay`, `DeckOfCardsWorkoutGenerator`, and the three Hyrox modals; it POSTs thumbs-up/down + optional comments directly to a projektor feedback source (`NEXT_PUBLIC_FEEDBACK_ENDPOINT`/`NEXT_PUBLIC_FEEDBACK_TOKEN`, both public by design) and no-ops when those env vars are absent. `/feedback` keeps its `mailto:feedback@ironvolume.com` link and also renders the widget in `mode="comment-only"` (no rating, body-only) as a lower-friction alternative.
 - **UI kit**: shadcn/ui in `components/ui/` with barrel export (`import { Button } from '@/components/ui'`); `cn()` from `@/lib/utils`; variants via class-variance-authority.
@@ -46,8 +47,9 @@ Non-obvious wiring (everything else is discoverable from the tree):
 - **Husky pre-commit shebang**: `.husky/pre-commit` needs `#!/usr/bin/env sh` first line or git fails with `Exec format error` on Windows.
 - **pnpm.overrides don't reach peer-dep auto-installs** — if a vuln is only reached via `peer` edges (`pnpm why <pkg>`), add the package as a direct devDependency instead (how `esbuild` stays pinned).
 - **Vercel runs `pnpm install --frozen-lockfile`** — verify locally before pushing any deps change; an overrides entry disagreeing with a direct dep's range counts as a mismatch.
-- **Windows worktree cleanup**: `git worktree remove` and `Remove-Item -Recurse` fail on long `node_modules` paths — use `cmd //c "rd /s /q <path>"` after `git worktree prune`.
+- **Windows worktree cleanup**: `git worktree remove` and `Remove-Item -Recurse` fail on long `node_modules` paths, and can also fail with `Directory not empty` right after removal (AV/indexer still has a file locked) — use `pnpm worktree:remove <path>` (`scripts/remove-worktree.ts`), which retries and falls back to a forced delete + `git worktree prune`.
 - **Hyrox engine uses injectable RNG**: `fisherYatesShuffle`, `solveWithGeneticAlgorithm`, and both `generateHyrox*Workout` take `rng: () => number = Math.random`. Thread it through new helpers — bare `Math.random()` there breaks deterministic tests.
+- **stop-writing-comments hook**: an `Edit` gets rejected ("Net comment count must decrease") if any comment line falls inside the edited hunk, even one whose text is unchanged — e.g. appending a new `it()` after the last test in a `describe` block re-includes the preceding `// comment` as context and trips it. Anchor `old_string`/`new_string` on the nearest non-comment line instead. A genuinely new WHY comment is rejected too — tell the user what you wanted to annotate so they can add it and mark it HUMAN-APPROVED to exempt it.
 
 ## Projektor Issue Tracker
 
@@ -62,3 +64,9 @@ Issue tracking uses **projektor** (MCP-native). Project **Iron Volume**, key **I
 ## Session Completion
 
 Before ending a work session: file projektor issues for follow-up work, run quality gates if code changed, update issue statuses, then `git pull --rebase && git push` and confirm `git status` shows up to date with origin. Work is not complete until the push succeeds — never leave work stranded locally or tell the user to push.
+
+## Merge Authorization
+
+- **Tech debt and straightforward bug fixes**: once quality gates are green (`pnpm check`), Claude may merge the PR into `main` autonomously — no need to wait for explicit per-PR sign-off.
+- **Everything else** (features, refactors, anything with design/architecture judgment calls, or any PR/ticket that carries its own explicit "do not merge" instruction): still requires explicit user confirmation before merging, regardless of how complete or well-reviewed the diff looks.
+- This applies to the top-level agent only — a dispatched subagent/fork must never merge on its own initiative, even one told to do read-only work, unless the parent conversation has already gotten explicit merge authorization and is delegating the merge itself.

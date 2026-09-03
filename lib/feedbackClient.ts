@@ -24,7 +24,7 @@ export async function submitFeedback(input: SubmitFeedbackInput): Promise<boolea
   const token = process.env.NEXT_PUBLIC_FEEDBACK_TOKEN
   if (!endpoint || !token) return false
 
-  const appVersion = process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA?.slice(0, 7)
+  const appVersion = process.env.NEXT_PUBLIC_COMMIT_SHA?.slice(0, 7)
 
   const payload = {
     ...(input.rating !== undefined ? { rating: input.rating, ratingScale: 'thumbs' as const } : {}),

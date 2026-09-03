@@ -1,0 +1,38 @@
+{
+  "dateKey": "2026-08-31",
+  "seed": "zphaon",
+  "setup": {
+    "format": "emom",
+    "exerciseIds": [2, 6, 4],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "zphaon"
+  },
+  "workout": {
+    "format": "emom",
+    "totalMinutes": 12,
+    "intervalSeconds": 60,
+    "rotation": [
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 20,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:53:08.889Z",
+  "generatorVersion": "3"
+}

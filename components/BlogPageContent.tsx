@@ -9,6 +9,7 @@ import {
   StaggerItem,
   PageTransition,
 } from '@/components/animations'
+import { slugify } from '@/lib/slugify'
 
 interface PostMetadata {
   slug: string
@@ -57,7 +58,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
               {categories.map((category) => (
                 <Link
                   key={category}
-                  href={`/blog/category/${category.toLowerCase()}`}
+                  href={`/blog/category/${slugify(category)}`}
                   className="border-2 border-ink bg-transparent px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-ink no-underline transition-colors hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
                 >
                   {category}
@@ -144,7 +145,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                       {post.tags.slice(0, 3).map((tag) => (
                         <Link
                           key={tag}
-                          href={`/blog/tag/${tag.toLowerCase()}`}
+                          href={`/blog/tag/${slugify(tag)}`}
                           className={
                             'flex min-h-[24px] items-center gap-1 px-2 py-2 font-mono text-[10px]' +
                             ' uppercase tracking-widest text-inherit no-underline' +

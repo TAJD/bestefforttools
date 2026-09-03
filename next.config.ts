@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
 
   // Image optimization
   images: {
+    unoptimized: true,
     formats: ['image/webp', 'image/avif'],
     remotePatterns: [
       {
@@ -44,6 +45,12 @@ const nextConfig: NextConfig = {
       {
         source: '/hyroxworkouts',
         destination: '/hyrox-workout-generator',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'ironvolume.com' }],
+        destination: 'https://www.ironvolume.com/:path*',
         permanent: true,
       },
     ]

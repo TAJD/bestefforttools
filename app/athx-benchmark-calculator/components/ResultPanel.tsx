@@ -104,7 +104,15 @@ export function ResultPanel({ strength, enduranceMetres, metcon, division, gende
         </div>
         <div className="border-t border-warning bg-warning px-4 py-2 text-xs text-warning-text">
           ⚠ Station 7 (closing ski erg) and lunge / burpee reps are estimates — verify against{' '}
-          <em>athxgames.com/workouts/2026</em> before competing.
+          <a
+            href="https://athxgames.com/workouts/2026"
+            rel="nofollow noopener noreferrer"
+            target="_blank"
+            className="underline"
+          >
+            athxgames.com/workouts/2026
+          </a>{' '}
+          before competing.
         </div>
       </div>
 

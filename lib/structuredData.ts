@@ -116,6 +116,40 @@ export const softwareApplicationStructuredData = (params: {
   },
 })
 
+export const articleStructuredData = (article: {
+  headline: string
+  description: string
+  url: string
+  datePublished: string
+  dateModified?: string
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.headline,
+  description: article.description,
+  url: article.url,
+  datePublished: article.datePublished,
+  dateModified: article.dateModified ?? article.datePublished,
+  author: {
+    '@type': 'Organization',
+    name: 'Iron Volume',
+    url: config.appUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Iron Volume',
+    url: config.appUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${config.appUrl}/logo.png`,
+    },
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': article.url,
+  },
+})
+
 export const breadcrumbStructuredData = (items: Array<{ name: string; url: string }>) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -201,7 +235,12 @@ export const howToStructuredData = (params: {
   })),
 })
 
-export const faqStructuredData = (faqs: Array<{ question: string; answer: string }>) => ({
+export interface Faq {
+  question: string
+  answer: string
+}
+
+export const faqStructuredData = (faqs: Faq[]) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faqs.map((faq) => ({
@@ -243,6 +282,7 @@ export const blogPostingStructuredData = (post: {
   title: string
   description: string
   date: string
+  updated?: string
   author: string
   tags: string[]
   category: string
@@ -254,7 +294,7 @@ export const blogPostingStructuredData = (post: {
   description: post.description,
   image: post.image.startsWith('http') ? post.image : `${config.appUrl}${post.image}`,
   datePublished: post.date,
-  dateModified: post.date,
+  dateModified: post.updated ?? post.date,
   author: {
     '@type': 'Organization',
     name: post.author,

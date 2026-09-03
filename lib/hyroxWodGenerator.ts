@@ -32,10 +32,19 @@ const DEFAULT_INTERVAL_ROUNDS = 8
 // list, so regenerating felt static. Jitter the per-station multiplier from a
 // small discrete set to keep round volume varied without drifting too far from
 // the standard measure.
-const VOLUME_JITTER_STEPS = [0.7, 1.0, 1.3] as const
+const VOLUME_JITTER_STEPS = [1, 1.5, 2] as const
 
 function pickJitter(rng: () => number): number {
   return VOLUME_JITTER_STEPS[Math.floor(rng() * VOLUME_JITTER_STEPS.length)]
+}
+
+function snapToHalfMeasure(base: number, amount: number): number {
+  const step = base / 2
+  return Math.max(step, Math.round(amount / step) * step)
+}
+
+function roundBaseOf(exercise: HyroxExercise): number {
+  return exercise.wodRoundBase ?? exercise.standardMeasure
 }
 
 function ensureExercises(exercises: HyroxExercise[], min: number, max: number): HyroxExercise[] {
@@ -49,19 +58,21 @@ function ensureExercises(exercises: HyroxExercise[], min: number, max: number): 
 }
 
 function prescribeForRound(exercise: HyroxExercise, multiplier: number): HyroxWodPrescription {
+  const base = roundBaseOf(exercise)
+  const amount = snapToHalfMeasure(base, base * multiplier)
   return {
     name: exercise.name,
-    amount: Math.max(1, Math.round(exercise.standardMeasure * multiplier)),
+    amount: exercise.unit === 'rep' ? Math.round(amount) : amount,
     unit: exercise.unit,
   }
 }
 
 function prescribeForSeconds(exercise: HyroxExercise, seconds: number): HyroxWodPrescription {
-  const measures = Math.max(1, Math.round(seconds / exercise.timePerStandardMeasure))
-  const capped = Math.min(measures, exercise.upperLimit)
+  const raw = (seconds / exercise.timePerStandardMeasure) * exercise.standardMeasure
+  const cap = exercise.upperLimit * exercise.standardMeasure
   return {
     name: exercise.name,
-    amount: capped * exercise.standardMeasure,
+    amount: Math.min(snapToHalfMeasure(exercise.standardMeasure, raw), cap),
     unit: exercise.unit,
   }
 }
@@ -115,7 +126,10 @@ function generate21_15_9(exercises: HyroxExercise[], rng: () => number): HyroxWo
     reps,
     prescriptions: ordered.map((ex, i) => ({
       name: ex.name,
-      amount: Math.max(1, Math.round((reps * ex.standardMeasure * stationJitter[i]) / 10)),
+      amount:
+        ex.unit === 'rep'
+          ? reps
+          : snapToHalfMeasure(roundBaseOf(ex), (reps * roundBaseOf(ex) * stationJitter[i]) / 10),
       unit: ex.unit,
     })),
   }))
@@ -188,6 +202,9 @@ export function generateHyroxWod(
     }
   }
 }
+
+/** Bump whenever prescription rules change — snapshots record the version that produced them. */
+export const HYROX_WOD_GENERATOR_VERSION = '3'
 
 export const HYROX_WOD_DEFAULTS = {
   durationMinutes: DEFAULT_DURATION_MINUTES,

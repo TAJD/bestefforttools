@@ -13,6 +13,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     standardMeasure: 100,
     competitionDistance: 1000,
     upperLimit: 10,
+    wodRoundBase: 200,
   },
   {
     id: 2,
@@ -23,6 +24,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     standardMeasure: 10,
     competitionDistance: 50,
     upperLimit: 8,
+    wodRoundBase: 25,
   },
   {
     id: 3,
@@ -33,6 +35,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     standardMeasure: 10,
     competitionDistance: 50,
     upperLimit: 8,
+    wodRoundBase: 25,
   },
   {
     id: 4,
@@ -43,6 +46,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     standardMeasure: 10,
     competitionDistance: 80,
     upperLimit: 8,
+    wodRoundBase: 20,
   },
   {
     id: 5,
@@ -53,6 +57,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     standardMeasure: 100,
     competitionDistance: 1000,
     upperLimit: 10,
+    wodRoundBase: 200,
   },
   {
     id: 6,
@@ -63,16 +68,18 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     standardMeasure: 10,
     competitionDistance: 100,
     upperLimit: 10,
+    wodRoundBase: 25,
   },
   {
     id: 7,
     name: 'Wall Balls',
     raceOrder: 8,
-    timePerStandardMeasure: 4,
+    timePerStandardMeasure: 30,
     unit: 'rep',
     standardMeasure: 10,
     competitionDistance: 100,
     upperLimit: 15,
+    wodRoundBase: 15,
   },
   {
     id: 8,
@@ -83,6 +90,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     standardMeasure: 10,
     competitionDistance: 200,
     upperLimit: 8,
+    wodRoundBase: 50,
   },
 ]
 

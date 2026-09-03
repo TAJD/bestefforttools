@@ -1,15 +1,17 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { FaqSection } from '@/components/FaqSection'
+import { Skeleton } from '@/components/ui/skeleton'
 import config from '@/config'
-import { decodeComplexSetup } from '@/lib/kettlebellComplex/shareLink'
-import { makeSeed } from '@/lib/seededRng'
 import { seoConfigs } from '@/lib/seoConfigs'
-import KettlebellComplexGenerator from '@/components/KettlebellComplexGenerator'
 import {
   howToStructuredData,
   softwareApplicationStructuredData,
+  breadcrumbStructuredData,
   faqStructuredData,
 } from '@/lib/structuredData'
+import { KettlebellPageClient } from './KettlebellPageClient'
 
 export const metadata = seoConfigs.kettlebellComplex
 
@@ -83,21 +85,14 @@ const complexFaqs = [
   },
 ]
 
+const breadcrumbData = breadcrumbStructuredData([
+  { name: 'Home', url: config.appUrl },
+  { name: 'Kettlebell Complex Generator', url: `${config.appUrl}/kettlebell-complex-generator` },
+])
+
 const faqData = faqStructuredData(complexFaqs)
 
-export default async function KettlebellComplexPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>
-}) {
-  const sp = await searchParams
-  const params = new URLSearchParams()
-  for (const [key, value] of Object.entries(sp)) {
-    if (typeof value === 'string') params.set(key, value)
-  }
-  const initialSetup = decodeComplexSetup(params)
-  const initialSeed = initialSetup.seed ?? makeSeed()
-
+export default function KettlebellComplexPage() {
   return (
     <>
       <script
@@ -110,12 +105,29 @@ export default async function KettlebellComplexPage({
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
       <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
+        <Breadcrumbs
+          items={[{ label: 'Kettlebell Complex Generator', href: '/kettlebell-complex-generator' }]}
+        />
+
         <PageTitle title="Kettlebell Complex Generator" eyebrow="Kettlebell" />
 
-        <div className="border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+        <div data-testid="tool">
+          <Suspense fallback={<Skeleton className="h-96 rounded-none" />}>
+            <KettlebellPageClient />
+          </Suspense>
+        </div>
+
+        <div
+          data-testid="seo-copy"
+          className="border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50"
+        >
           <p className="text-sm leading-relaxed text-fg">
             A complex is a walk through the bell&apos;s positions. The bell never touches down, so
             each movement has to begin where the last one finished — a clean ends in the rack, so
@@ -137,12 +149,6 @@ export default async function KettlebellComplexPage({
             chain simply stops, rather than breaking down under you.
           </p>
         </div>
-
-        <KettlebellComplexGenerator
-          key={params.toString()}
-          initialSeed={initialSeed}
-          initialSetup={initialSetup}
-        />
 
         <section
           aria-labelledby="complex-positions-heading"
@@ -173,23 +179,7 @@ export default async function KettlebellComplexPage({
           </div>
         </section>
 
-        <section aria-labelledby="complex-faq-heading" className="space-y-3">
-          <h2 id="complex-faq-heading" className="text-xl font-semibold text-fg dark:text-bone">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-2">
-            {complexFaqs.map((faq) => (
-              <details key={faq.question} className="border border-ink dark:border-bone">
-                <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg dark:text-bone">
-                  {faq.question}
-                </summary>
-                <div className="border-t border-ink/20 px-4 py-3 text-sm text-fg dark:border-bone/20 dark:text-fg-muted">
-                  {faq.answer}
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqSection faqs={complexFaqs} headingId="complex-faq-heading" />
       </div>
     </>
   )

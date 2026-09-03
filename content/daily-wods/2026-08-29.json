@@ -1,0 +1,37 @@
+{
+  "dateKey": "2026-08-29",
+  "seed": "m08mxx",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [4, 1, 3],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "m08mxx"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "SkiErg",
+        "amount": 200,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 40,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Pull",
+        "amount": 25,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-02T06:52:57.401Z",
+  "generatorVersion": "3"
+}

@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
+import { slugify } from '@/lib/slugify'
 import {
   blogPostingStructuredData,
   breadcrumbStructuredData,
@@ -89,6 +90,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     title: post.title,
     description: post.description,
     date: post.date,
+    updated: post.updated,
     author: post.author,
     tags: post.tags,
     category: post.category,
@@ -146,7 +148,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Category Badge */}
           <div className="mb-4">
             <Link
-              href={`/blog/category/${post.category.toLowerCase()}`}
+              href={`/blog/category/${slugify(post.category)}`}
               className="inline-block border-2 border-ink bg-lime px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-ink no-underline transition-colors hover:bg-ink hover:text-bone dark:border-bone"
             >
               {post.category}
@@ -206,7 +208,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {post.tags.map((tag) => (
                 <Link
                   key={tag}
-                  href={`/blog/tag/${tag.toLowerCase()}`}
+                  href={`/blog/tag/${slugify(tag)}`}
                   className="flex items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-xs uppercase tracking-widest text-fg no-underline transition-colors hover:bg-ink hover:text-bone dark:border-bone dark:hover:bg-lime dark:hover:text-ink"
                 >
                   <Tag className="h-3 w-3" aria-hidden="true" />
