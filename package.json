@@ -25,6 +25,7 @@
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
     "deploy:staging": "opennextjs-cloudflare build && wrangler deploy --env staging",
     "cf-typegen": "wrangler types",
+    "smoke:cf": "node scripts/cf-smoke-test.mjs",
     "snapshot:daily-wod": "npx tsx scripts/snapshot-daily-wod.ts",
     "seo": "npx tsx scripts/analyze-seo.ts",
     "seo:live": "npx tsx scripts/analyze-seo-live.ts",

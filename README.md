@@ -41,6 +41,7 @@ This app is being migrated to Cloudflare Workers via [`@opennextjs/cloudflare`](
 - `pnpm run preview` — runs the built Worker locally (`opennextjs-cloudflare preview`, wraps `wrangler dev`).
 - `pnpm run deploy:staging` — builds and deploys to the `ironvolume-staging` Worker.
 - `pnpm run cf-typegen` — regenerates Cloudflare `Env` types from `wrangler.jsonc`.
+- `pnpm run smoke:cf <url>` — post-deploy smoke test against a deployed Worker, e.g. `pnpm run smoke:cf https://ironvolume-staging.tajdickson.workers.dev`. Checks representative routes return 200, the homepage still carries `rel="manifest"` and no `__name(` leakage, the blog OG image is a non-trivial `image/png`, and `/api/*` returns `Cache-Control: no-store`. Exits non-zero on any failure.
 - Rollback a bad staging deploy with `wrangler rollback --env staging`.
 - `pnpm run deploy` deploys the production-named `ironvolume` Worker — do not run this without explicit sign-off; it is not yet the live site.
 
