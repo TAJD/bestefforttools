@@ -3,6 +3,11 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-09-03",
   "compatibility_flags": ["nodejs_compat"],
+  // Production is reached only via the www custom domain — the *.workers.dev
+  // subdomain would otherwise serve a public, unauthenticated mirror of the
+  // whole site outside the zone (no cache rules, no redirect rule, duplicate
+  // content for search engines). Staging keeps its workers.dev preview below.
+  "workers_dev": false,
   // esbuild's keepNames helper rewrites function bodies to call `__name(fn, "fn")`.
   // next-themes serialises its anti-FOUC detector with `fn.toString()` and inlines the
   // result as a raw <script>, so the helper call escapes into the browser where `__name`
@@ -18,6 +23,7 @@
   "env": {
     "staging": {
       "name": "ironvolume-staging",
+      "workers_dev": true,
     },
   },
 }
