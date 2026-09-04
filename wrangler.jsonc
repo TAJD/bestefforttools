@@ -20,10 +20,24 @@
   "observability": {
     "enabled": true,
   },
+  // Backs OpenNext's incremental cache — keeps runtime ISR (`revalidate = 3600`
+  // routes, the daily HYROX WOD) working instead of freezing content at deploy time.
+  "kv_namespaces": [
+    {
+      "binding": "NEXT_INC_CACHE_KV",
+      "id": "7e1177ae605844a4bd2a7aeabb9b20a9",
+    },
+  ],
   "env": {
     "staging": {
       "name": "ironvolume-staging",
       "workers_dev": true,
+      "kv_namespaces": [
+        {
+          "binding": "NEXT_INC_CACHE_KV",
+          "id": "ea6581c3f8244043ba105855d5df74e4",
+        },
+      ],
     },
   },
 }
