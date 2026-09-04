@@ -14,7 +14,7 @@ import { todayDateKey } from '@/lib/dailyHyroxWod'
 import config from '@/config'
 import { HYROX_WOD_FAQS } from './faqs'
 
-export const dynamic = 'force-static'
+export const revalidate = 3600
 export const metadata = {
   ...seoConfigs.hyroxWod,
   alternates: {
