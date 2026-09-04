@@ -51,6 +51,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${config.appUrl}/kettlebell-complex-generator`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    },
+    {
       url: `${config.appUrl}/about`,
       lastModified: STATIC_CONTENT_DATE,
       changeFrequency: 'monthly' as const,
