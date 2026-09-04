@@ -1,7 +1,9 @@
 import type { MetadataRoute } from 'next'
 import config from '@/config'
 
-export default function manifest(): MetadataRoute.Manifest {
+export const dynamic = 'force-static'
+
+function manifest(): MetadataRoute.Manifest {
   return {
     name: config.appTitle,
     short_name: 'Iron Volume',
@@ -55,4 +57,12 @@ export default function manifest(): MetadataRoute.Manifest {
       },
     ],
   }
+}
+
+export function GET() {
+  return new Response(JSON.stringify(manifest()), {
+    headers: {
+      'Content-Type': 'application/manifest+json; charset=utf-8',
+    },
+  })
 }

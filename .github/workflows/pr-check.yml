@@ -39,3 +39,6 @@ jobs:
 
       - name: Run check command
         run: pnpm run check
+
+      - name: Verify Cloudflare Worker build
+        run: pnpm run build:cf

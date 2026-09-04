@@ -17,6 +17,19 @@ Guidance for Claude Code in this repository.
 - Vercel CLI is installed and authenticated as `tajd`. Use for diagnostics (`vercel ls`, `vercel inspect <url> [--logs]`) — **not** `vercel deploy` without confirmation.
 - **Auto-deploy**: pushing to `main` deploys to production via the Git integration; a manual `vercel --prod` after pushing is redundant.
 - **After each production deploy is live**, run `pnpm indexnow` (submits URLs derived from `lib/blog.ts` + the static list in `scripts/submit-indexnow.ts`). IndexNow verifies ownership by fetching `public/b7e4f2a1c8d39052e6f1a0b3d7c49812.txt` from the live site, so submitting before the deploy is live 403s. `INDEXNOW_KEY` env var optionally overrides the key in `lib/indexnow.ts` and MUST match that file.
+- Vercel remains production until the Cloudflare Workers cutover (IV-240, epic IV-234) — this section will be replaced (not merely supplemented) once `www.ironvolume.com` cuts over.
+
+## Cloudflare Workers (migration in progress — staging only)
+
+Migration tracked under epic IV-234; see wiki `cloudflare-migration-plan`. Uses `@opennextjs/cloudflare` — same Next.js codebase, no framework port.
+
+- `pnpm run build:cf` - builds the Next app then bundles it for Workers via `opennextjs-cloudflare build` (config in `open-next.config.ts`, which also runs `scripts/cf-prepare-og-static.mjs` and `scripts/cf-prepare-cache-headers.mjs` between the two steps — see IV-262).
+- `pnpm run preview` - runs the built Worker locally via `opennextjs-cloudflare preview` (wraps `wrangler dev`).
+- `pnpm run deploy:staging` - builds and deploys to the `ironvolume-staging` Worker (`wrangler.jsonc` → `env.staging`). This is the only deploy target until cutover — never run `pnpm run deploy` (deploys the production-named `ironvolume` Worker) without explicit sign-off.
+- `pnpm run cf-typegen` - regenerates `wrangler`'s `Env` types from `wrangler.jsonc`.
+- Three `pnpm patch`es under `patches/` (`@opennextjs/aws`, `@opennextjs/cloudflare`, `next`) are required for this stack to run on Workers at all — see IV-261 for what each does and why; re-verify them on every `@opennextjs/*`/`next` version bump.
+- CI (`pr-check.yml`) runs `pnpm run build:cf` after `pnpm run check` on every PR so a Worker-bundling regression fails CI even before staging deploy.
+- Rollback for a bad staging deploy: `wrangler rollback --env staging`.
 
 ## Architecture
 

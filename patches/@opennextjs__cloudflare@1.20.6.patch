@@ -1,0 +1,32 @@
+diff --git a/dist/cli/build/bundle-server.js b/dist/cli/build/bundle-server.js
+index f59e677181f1d0007993e36e05901f1f012689f9..0caee0d1a1131300ec9ac61e464bd9e225d2ed4f 100644
+--- a/dist/cli/build/bundle-server.js
++++ b/dist/cli/build/bundle-server.js
+@@ -102,6 +102,7 @@ export async function bundleServer(buildOpts, projectOpts) {
+         ],
+         external: ["./middleware/handler.mjs"],
+         alias: {
++            sharp: path.join(buildOpts.outputDir, "cloudflare-templates/shims/sharp.js"),
+             // When @vercel/og is not used, alias the edge entry to a throwing shim so the
+             // dynamic `import("next/dist/compiled/@vercel/og/index.edge.js")` call site
+             // emitted by Next.js does not drag the library (~800 KiB) and its
+@@ -135,7 +136,7 @@ export async function bundleServer(buildOpts, projectOpts) {
+             __non_webpack_require__: "require",
+             // The 2 following defines are used to reduce the bundle size by removing unnecessary code
+             // Next uses different precompiled renderers (i.e. `app-page.runtime.prod.js`) based on if you use `TURBOPACK` or some experimental React features
+-            ...(useTurbopack ? {} : { "process.env.TURBOPACK": "false" }),
++            "process.env.TURBOPACK": useTurbopack ? "true" : "false",
+             // We make sure that environment variables that Next.js expects are properly defined
+             "process.env.NEXT_RUNTIME": '"nodejs"',
+             "process.env.NODE_ENV": '"production"',
+diff --git a/dist/cli/templates/shims/sharp.js b/dist/cli/templates/shims/sharp.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..df9120f39a0aec6f054f0bfd29f66e8824ad43cc
+--- /dev/null
++++ b/dist/cli/templates/shims/sharp.js
+@@ -0,0 +1,5 @@
++export default new Proxy(function () {}, {
++    apply() {
++        throw new Error('Missing optional dependency "sharp"');
++    },
++});
