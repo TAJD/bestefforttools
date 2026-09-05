@@ -1,5 +1,4 @@
 import { PageTitle } from '@/components/ui/page-title'
-import { Link } from '@/components/Link'
 import { FaqSection } from '@/components/FaqSection'
 import CoreActivation from '@/components/CoreActivation'
 import {
@@ -10,6 +9,7 @@ import {
 } from '@/lib/structuredData'
 import config from '@/config'
 import { CORE_FAQS } from './coreActivationFaqs'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'Core Activation Tool',
@@ -79,9 +79,7 @@ export function CoreActivationPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
       <main>
-        <nav>
-          <Link href="/">Home</Link>
-        </nav>
+        <Breadcrumbs items={[{ label: 'Core Activation', href: '/core-activation' }]} />
         <PageTitle title="Daily Core Activation Generator" />
 
         <div data-testid="tool">

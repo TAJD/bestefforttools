@@ -1,13 +1,11 @@
 import { PageTitle } from '@/components/ui/page-title'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
-import { Link } from '@/components/Link'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 
 export function Feedback() {
   return (
     <main>
-      <nav>
-        <Link href="/">Home</Link>
-      </nav>
+      <Breadcrumbs items={[{ label: 'Feedback', href: '/feedback' }]} />
       <PageTitle title="Feedback" />
       <section>
         <p>
