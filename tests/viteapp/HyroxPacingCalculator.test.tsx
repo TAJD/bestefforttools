@@ -12,8 +12,15 @@ describe('HyroxPacingCalculator', () => {
   it('renders the tool and links home', () => {
     render(<HyroxPacingCalculator />)
 
-    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
+    const homeLinks = screen.getAllByRole('link', { name: 'Home' })
+    expect(homeLinks.some((link) => link.getAttribute('href') === '/')).toBe(true)
     expect(screen.getByTestId('tool')).toBeInTheDocument()
+  })
+
+  it('renders breadcrumbs', () => {
+    render(<HyroxPacingCalculator />)
+
+    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument()
   })
 
   it('calculates splits that sum to the goal time', async () => {

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
 import { Link } from '@/components/Link'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
@@ -136,6 +137,9 @@ export function HyroxPacingCalculator() {
         <nav>
           <Link href="/">Home</Link>
         </nav>
+        <Breadcrumbs
+          items={[{ label: 'HYROX Pacing Calculator', href: '/hyrox-pacing-calculator' }]}
+        />
         <PageTitle title="HYROX Race-Day Pacing Calculator" />
 
         <p>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
 import { Link } from '@/components/Link'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import {
   strengthTotal,
@@ -31,6 +32,7 @@ import {
 } from '@/lib/structuredData'
 import config from '@/config'
 import { ATHX_FAQS } from './athxFaqs'
+import { AthxQuickStart } from './AthxQuickStart'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'ATHX Benchmark Calculator',
@@ -128,7 +130,12 @@ export function AthxBenchmarkCalculator() {
         <nav>
           <Link href="/">Home</Link>
         </nav>
+        <Breadcrumbs
+          items={[{ label: 'ATHX Benchmark Calculator', href: '/athx-benchmark-calculator' }]}
+        />
         <PageTitle title="ATHX Benchmark Calculator" />
+
+        <AthxQuickStart />
 
         <section>
           <p>Enter what you know — strength, endurance, and MetCon (optional) — for live scores.</p>
