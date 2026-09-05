@@ -17,6 +17,7 @@
     "format:check": "prettier --check .",
     "check": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run check:prerender",
     "check:prerender": "npx tsx scripts/check-prerender.ts",
+    "check:route-parity": "npx tsx scripts/check-route-parity.ts",
     "typecheck": "tsc --noEmit",
     "generate:hyrox-seeds": "npx tsx scripts/generate-hyrox-seed-table.ts",
     "generate:blog-content": "npx tsx scripts/generate-blog-content.ts",
