@@ -23,6 +23,7 @@ import { Goals } from './pages/Goals'
 import { History } from './pages/History'
 import { Profile } from './pages/Profile'
 import { SettingsReset } from './pages/SettingsReset'
+import { WorkoutGeneratorPage } from './pages/WorkoutGenerator'
 import { renderHeadTags } from './seoHead'
 
 export interface RouteEntry {
@@ -174,6 +175,11 @@ const routeDefs: RouteDef[] = [
     pattern: '/settings/reset',
     Component: SettingsReset,
     getHead: () => renderHeadTags(getSEOTags({ canonicalUrlRelative: '/settings/reset' })),
+  },
+  {
+    pattern: '/workout-generator',
+    Component: WorkoutGeneratorPage,
+    getHead: () => renderHeadTags(seoConfigs.workouts),
   },
 ]
 

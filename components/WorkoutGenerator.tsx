@@ -26,7 +26,8 @@ import {
   toggleFavourite,
   type HistoryEntry,
 } from '@/lib/workoutHistory'
-import { findSubstitute, replaceMovement } from '@/lib/workoutGenerator'
+import { findSubstitute, generateWorkout, replaceMovement } from '@/lib/workoutGenerator'
+import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
 import { encodeSetup } from '@/lib/setupLink'
 import { hydrateFromUrl } from '@/lib/workoutGeneratorUrlHydration'
 import { useMovementLocks } from '@/lib/useMovementLocks'
@@ -300,17 +301,13 @@ const WorkoutGenerator: React.FC = () => {
       })
 
       try {
-        const response = await fetch('/api/workouts', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(config),
-        })
-
-        if (!response.ok) {
-          throw new Error('Failed to generate workout')
+        const resolvedSeed = isValidSeed(config.seed) ? config.seed : makeSeed()
+        const { seed: _drop, ...genConfig } = config
+        void _drop
+        const data: GeneratedWorkout & { seed?: string } = {
+          ...generateWorkout({ ...genConfig, rng: rngFromSeed(resolvedSeed) }),
+          seed: resolvedSeed,
         }
-
-        const data: GeneratedWorkout & { seed?: string } = await response.json()
         setWorkout(data)
         if (data.seed) setSeed(data.seed)
         setPendingSeed(null) // consumed (or wasn't set) — re-roll will be fresh
