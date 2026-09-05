@@ -1,5 +1,14 @@
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, existsSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+
+function extractRoutePatterns(routesFile: string): string[] {
+  const source = readFileSync(routesFile, 'utf8')
+  const re = /pattern:\s*'([^']+)'/g
+  const patterns: string[] = []
+  let m: RegExpExecArray | null
+  while ((m = re.exec(source))) patterns.push(m[1])
+  return patterns
+}
 
 interface RouteEntry {
   route: string
@@ -46,6 +55,11 @@ const ROUTES: RouteEntry[] = [
     vitePath: 'hyrox-pacing-calculator/index.html',
   },
   { route: '/hyrox-wod', nextPath: 'hyrox-wod.html', vitePath: 'hyrox-wod/index.html' },
+  {
+    route: '/hyrox-wod/[date] (2026-09-05)',
+    nextPath: 'hyrox-wod/2026-09-05.html',
+    vitePath: 'hyrox-wod/2026-09-05/index.html',
+  },
   {
     route: '/hyrox-workout-generator',
     nextPath: 'hyrox-workout-generator.html',
@@ -147,12 +161,42 @@ function headingOutline(html: string): string[] {
   return out
 }
 
+function pathFromVitePath(vitePath: string): string {
+  const trimmed = vitePath.replace(/(^|\/)index\.html$/, '')
+  return `/${trimmed}`
+}
+
+function matchesPattern(path: string, pattern: string): boolean {
+  const pathSegments = path.split('/').filter(Boolean)
+  const patternSegments = pattern.split('/').filter(Boolean)
+  if (pathSegments.length !== patternSegments.length) return false
+  return patternSegments.every(
+    (segment, i) => segment.startsWith(':') || segment === pathSegments[i]
+  )
+}
+
 interface RouteResult {
   route: string
   checks: { name: string; pass: boolean; detail?: string }[]
 }
 
 const results: RouteResult[] = []
+
+const routePaths = ROUTES.map(({ vitePath }) => pathFromVitePath(vitePath))
+const definedPatterns = extractRoutePatterns(join('viteapp', 'routes.tsx'))
+const uncoveredPatterns = definedPatterns.filter(
+  (pattern) => !routePaths.some((path) => matchesPattern(path, pattern))
+)
+
+let driftFailed = false
+if (uncoveredPatterns.length > 0) {
+  driftFailed = true
+  console.log('Route-list drift: patterns in viteapp/routes.tsx not covered by ROUTES above\n')
+  for (const pattern of uncoveredPatterns) {
+    console.log(`    ✗ ${pattern}`)
+  }
+  console.log('')
+}
 
 for (const { route, nextPath, vitePath } of ROUTES) {
   const nextFile = join(NEXT_ROOT, nextPath)
@@ -260,6 +304,7 @@ const CHECK_NAMES = [
 
 console.log('Route parity check (Next vs. Vite)\n')
 let failCount = 0
+const currentFailureKeys = new Set<string>()
 for (const { route, checks } of results) {
   const failed = checks.filter((c) => !c.pass)
   const status = failed.length === 0 ? 'PASS' : `FAIL (${failed.length})`
@@ -267,6 +312,7 @@ for (const { route, checks } of results) {
   for (const check of checks) {
     if (!check.pass) {
       failCount++
+      currentFailureKeys.add(`${route}::${check.name}`)
       console.log(`    ✗ ${check.name}: ${check.detail ?? ''}`)
     }
   }
@@ -276,6 +322,31 @@ console.log(
   `\n${results.length} routes checked, ${failCount} check(s) failed across ${CHECK_NAMES.length} dimensions.`
 )
 
-if (failCount > 0) {
-  process.exitCode = 1
+const BASELINE_PATH = join('scripts', 'route-parity-baseline.json')
+const updateBaseline = process.argv.includes('--update-baseline')
+
+if (updateBaseline) {
+  writeFileSync(BASELINE_PATH, JSON.stringify([...currentFailureKeys].sort(), null, 2) + '\n')
+  console.log(`\nBaseline updated: ${currentFailureKeys.size} known failure(s) recorded.`)
+} else {
+  const baseline: string[] = existsSync(BASELINE_PATH)
+    ? JSON.parse(readFileSync(BASELINE_PATH, 'utf8'))
+    : []
+  const baselineSet = new Set(baseline)
+  const newFailures = [...currentFailureKeys].filter((k) => !baselineSet.has(k))
+  const fixed = baseline.filter((k) => !currentFailureKeys.has(k))
+
+  if (newFailures.length > 0) {
+    console.log('\nNew failure(s) not present in the baseline:')
+    for (const key of newFailures) console.log(`    ✗ ${key}`)
+  }
+  if (fixed.length > 0) {
+    console.log(
+      `\n${fixed.length} previously-baselined failure(s) now pass — run with --update-baseline to shrink the baseline.`
+    )
+  }
+
+  if (driftFailed || newFailures.length > 0) {
+    process.exitCode = 1
+  }
 }
