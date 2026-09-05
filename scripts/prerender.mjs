@@ -34,7 +34,7 @@ async function prerender() {
 
   for (const route of routes) {
     const appHtml = render(route.path)
-    const html = template.replace('%%APP_HEAD%%', '').replace('%%APP_HTML%%', appHtml)
+    const html = template.replace('%%APP_HEAD%%', route.head).replace('%%APP_HTML%%', appHtml)
     const outPath =
       route.path === '/'
         ? path.join(outDir, 'index.html')
