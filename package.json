@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:cov": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "test:e2e:vite": "playwright test --config=playwright.vite.config.ts",
     "format:check": "prettier --check .",
     "check": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run check:prerender",
     "check:prerender": "npx tsx scripts/check-prerender.ts",
