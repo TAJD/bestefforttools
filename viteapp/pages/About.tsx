@@ -1,6 +1,7 @@
 import { PageTitle } from '@/components/ui/page-title'
 import { Link } from '@/components/Link'
 import { organizationStructuredData } from '@/lib/structuredData'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 
 const VALUES = [
   {
@@ -33,9 +34,7 @@ export function About() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationStructuredData) }}
       />
       <main>
-        <nav>
-          <Link href="/">Home</Link>
-        </nav>
+        <Breadcrumbs items={[{ label: 'About', href: '/about' }]} />
         <PageTitle title="About Iron Volume" />
 
         <section>

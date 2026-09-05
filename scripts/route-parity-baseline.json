@@ -1,15 +1,10 @@
 [
-  "/about::breadcrumb-nav",
   "/athx-benchmark-calculator::heading-outline",
   "/blog/category/[category] (hyrox)::canonical",
   "/blog/tag/[tag] (hyrox)::canonical",
-  "/core-activation::breadcrumb-nav",
-  "/deckofcards::breadcrumb-nav",
-  "/feedback::breadcrumb-nav",
   "/hyrox-wod/[date] (2026-09-05)::meta-description",
   "/hyrox-wod::heading-outline",
   "/hyrox-workout-generator::heading-outline",
-  "/kettlebell-complex-generator::breadcrumb-nav",
   "/kettlebell-complex-generator::heading-outline",
   "/settings/reset::canonical"
 ]

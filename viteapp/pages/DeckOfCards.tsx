@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
-import { Link } from '@/components/Link'
 import { FaqSection } from '@/components/FaqSection'
 import DeckOfCardsWorkoutGenerator from '@/components/DeckOfCardsWorkoutGenerator'
 import { decodeDeckSetup } from '@/lib/deckShareLink'
@@ -11,6 +10,7 @@ import {
 } from '@/lib/structuredData'
 import config from '@/config'
 import { DECK_FAQS } from './deckOfCardsFaqs'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'Deck of Cards Workout Generator',
@@ -55,9 +55,7 @@ export function DeckOfCards() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
       <main>
-        <nav>
-          <Link href="/">Home</Link>
-        </nav>
+        <Breadcrumbs items={[{ label: 'Deck of Cards Workout Generator', href: '/deckofcards' }]} />
         <PageTitle title="Deck of Cards Workout Generator" />
 
         <section>

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
-import { Link } from '@/components/Link'
 import { FaqSection } from '@/components/FaqSection'
 import KettlebellComplexGeneratorTool from '@/components/KettlebellComplexGenerator'
 import { decodeComplexSetup } from '@/lib/kettlebellComplex/shareLink'
@@ -14,6 +13,7 @@ import {
 } from '@/lib/structuredData'
 import config from '@/config'
 import { KETTLEBELL_COMPLEX_FAQS } from './kettlebellComplexFaqs'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'Kettlebell Complex Generator',
@@ -93,9 +93,9 @@ export function KettlebellComplexGenerator() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
       <main>
-        <nav>
-          <Link href="/">Home</Link>
-        </nav>
+        <Breadcrumbs
+          items={[{ label: 'Kettlebell Complex Generator', href: '/kettlebell-complex-generator' }]}
+        />
         <PageTitle title="Kettlebell Complex Generator" eyebrow="Kettlebell" />
 
         <div data-testid="tool">
