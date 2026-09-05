@@ -326,8 +326,21 @@ const BASELINE_PATH = join('scripts', 'route-parity-baseline.json')
 const updateBaseline = process.argv.includes('--update-baseline')
 
 if (updateBaseline) {
+  const previousCount: number = existsSync(BASELINE_PATH)
+    ? JSON.parse(readFileSync(BASELINE_PATH, 'utf8')).length
+    : 0
   writeFileSync(BASELINE_PATH, JSON.stringify([...currentFailureKeys].sort(), null, 2) + '\n')
-  console.log(`\nBaseline updated: ${currentFailureKeys.size} known failure(s) recorded.`)
+  if (currentFailureKeys.size > previousCount) {
+    console.log(
+      `\nBASELINE GREW: ${previousCount} -> ${currentFailureKeys.size} known failure(s). Say why in the PR description.`
+    )
+  } else if (currentFailureKeys.size < previousCount) {
+    console.log(
+      `\nBaseline shrank: ${previousCount} -> ${currentFailureKeys.size} known failure(s).`
+    )
+  } else {
+    console.log(`\nBaseline unchanged: ${currentFailureKeys.size} known failure(s).`)
+  }
 } else {
   const baseline: string[] = existsSync(BASELINE_PATH)
     ? JSON.parse(readFileSync(BASELINE_PATH, 'utf8'))
