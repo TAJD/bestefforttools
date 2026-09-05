@@ -9,6 +9,7 @@ import {
 import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
 import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
 import { FORMAT_LABELS } from '@/lib/dailyWodEnrichmentContent'
+import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
 import { hyroxWodFeedAlternates } from '@/lib/seoConfigs'
 import { slugify } from '@/lib/slugify'
 import { getSEOTags } from '@/lib/seo'
@@ -126,7 +127,18 @@ const routeDefs: RouteDef[] = [
       const enrichment = enrichDailyWod(snapshot.workout, snapshot.setup, shortDateLabel)
       const stationNames = enrichment.splitTargets.map((t) => t.station)
       const title = `HYROX WOD ${shortDateLabel}: ${FORMAT_LABELS[snapshot.setup.format]} · ${stationNames.join(', ')}`
-      const description = `${enrichment.formatCue} ${enrichment.scalingNotes[0]?.note ?? ''}`
+      const card = buildHyroxWodShareSpec({
+        workout: snapshot.workout,
+        format: snapshot.setup.format,
+        exerciseIds: snapshot.setup.exerciseIds,
+        durationMinutes: snapshot.setup.durationMinutes!,
+        intervalSeconds: snapshot.setup.intervalSeconds!,
+        workSeconds: snapshot.setup.workSeconds!,
+        restSeconds: snapshot.setup.restSeconds!,
+        totalRounds: snapshot.setup.totalRounds!,
+        seed: snapshot.seed,
+      }).card
+      const description = `${card.eyebrow}. ${enrichment.scalingNotes[0]?.note ?? ''}`
         .trim()
         .slice(0, 160)
       const meta = getSEOTags({
