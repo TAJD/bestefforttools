@@ -1,0 +1,242 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { PageTitle } from '@/components/ui/page-title'
+import { Link } from '@/components/Link'
+import { FaqSection } from '@/components/FaqSection'
+import {
+  strengthTotal,
+  enduranceDistance,
+  metconTime,
+  metconTimeFromSplits,
+} from '@/lib/athx/scoring'
+import type { StrengthBreakdown, MetconResult } from '@/lib/athx/scoring'
+import {
+  encodeAthxState,
+  decodeAthxState,
+  hasAthxStateParams,
+  DEFAULT_INPUTS,
+} from '@/lib/athx/urlState'
+import type { AthleteInputs } from '@/lib/athx/types'
+import { DivisionToggle } from './athx/DivisionToggle'
+import { StrengthInputs } from './athx/StrengthInputs'
+import { EnduranceInputs } from './athx/EnduranceInputs'
+import { MetconInputs } from './athx/MetconInputs'
+import { ResultPanel } from './athx/ResultPanel'
+import { ProfileRadar } from './athx/ProfileRadar'
+import { PlacingPanel } from './athx/PlacingPanel'
+import { ShareBar } from './athx/ShareBar'
+import { softwareApplicationStructuredData, faqStructuredData } from '@/lib/structuredData'
+import config from '@/config'
+import { ATHX_FAQS } from './athxFaqs'
+
+const structuredData = softwareApplicationStructuredData({
+  name: 'ATHX Benchmark Calculator',
+  description:
+    'Calculate your ATHX zone scores: strength total (strict press, back squat, deadlift), endurance distance (run/row), and MetCon X time. Free on Iron Volume.',
+  url: `${config.appUrl}/athx-benchmark-calculator`,
+  category: 'ATHX Training',
+})
+const faqData = faqStructuredData(ATHX_FAQS)
+
+interface ComputedScores {
+  strength: StrengthBreakdown | null
+  enduranceMetres: number | null
+  metcon: MetconResult | null
+}
+
+function computeScores(inputs: AthleteInputs): ComputedScores {
+  const hasStrength =
+    inputs.lifts.press1RM > 0 || inputs.lifts.squat.value > 0 || inputs.lifts.deadlift.value > 0
+  const hasEndurance = inputs.endurance.runPaceSecPerKm > 0 && inputs.endurance.rowPaceSecPer500 > 0
+
+  const strength = hasStrength ? strengthTotal(inputs.lifts) : null
+  const enduranceMetres = hasEndurance ? enduranceDistance(inputs.endurance, inputs.division) : null
+
+  let metcon: MetconResult | null = null
+  if (inputs.metcon.mode === 'splits') {
+    metcon = metconTimeFromSplits(inputs.metcon.splits)
+  } else {
+    const r = inputs.metcon.rates
+    if (r.skiCalPerMin > 0 && r.gtohRepsPerMin > 0 && r.boxRepsPerMin > 0) {
+      metcon = metconTime(r, inputs.division, inputs.gender)
+    }
+  }
+
+  return { strength, enduranceMetres, metcon }
+}
+
+export function AthxBenchmarkCalculator() {
+  const [inputs, setInputs] = useState<AthleteInputs>(DEFAULT_INPUTS)
+  const [showMetcon, setShowMetcon] = useState(false)
+  const dirtyRef = useRef(false)
+  const hydratedRef = useRef(false)
+
+  useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect */
+    const params = new URLSearchParams(window.location.search)
+    if (hasAthxStateParams(params)) {
+      hydratedRef.current = true
+      setInputs(decodeAthxState(params))
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [])
+
+  const updateInputs = useCallback((updater: (prev: AthleteInputs) => AthleteInputs) => {
+    dirtyRef.current = true
+    setInputs(updater)
+  }, [])
+
+  const scores = useMemo(() => computeScores(inputs), [inputs])
+
+  useEffect(() => {
+    if (!dirtyRef.current) return
+    const id = setTimeout(() => {
+      const qs = encodeAthxState(inputs)
+      window.history.replaceState(null, '', `?${qs}`)
+    }, 400)
+    return () => clearTimeout(id)
+  }, [inputs])
+
+  const buildLink = useCallback(() => {
+    const qs = encodeAthxState(inputs)
+    return `${window.location.origin}/athx-benchmark-calculator?${qs}`
+  }, [inputs])
+
+  const hasAnyScore =
+    scores.strength != null || scores.enduranceMetres != null || scores.metcon != null
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+      />
+      <main>
+        <nav>
+          <Link href="/">Home</Link>
+        </nav>
+        <PageTitle title="ATHX Benchmark Calculator" />
+
+        <section>
+          <p>Enter what you know — strength, endurance, and MetCon (optional) — for live scores.</p>
+        </section>
+
+        <div data-testid="tool" className="space-y-8">
+          <DivisionToggle
+            division={inputs.division}
+            gender={inputs.gender}
+            onDivisionChange={(d) => updateInputs((prev) => ({ ...prev, division: d }))}
+            onGenderChange={(g) => updateInputs((prev) => ({ ...prev, gender: g }))}
+          />
+
+          <div className="space-y-8 divide-y divide-ink/10 dark:divide-bone/10">
+            <StrengthInputs
+              lifts={inputs.lifts}
+              onChange={(lifts) => updateInputs((prev) => ({ ...prev, lifts }))}
+            />
+
+            <div className="pt-6">
+              <EnduranceInputs
+                endurance={inputs.endurance}
+                onChange={(endurance) => updateInputs((prev) => ({ ...prev, endurance }))}
+              />
+            </div>
+
+            <div className="pt-6">
+              <button
+                type="button"
+                onClick={() => setShowMetcon((v) => !v)}
+                aria-expanded={showMetcon}
+                aria-controls="metcon-section"
+                className="flex items-center gap-2 text-sm font-medium text-fg hover:underline dark:text-bone"
+              >
+                <span aria-hidden="true">{showMetcon ? '▾' : '▸'}</span>
+                Add MetCon scores (optional — refines your estimate)
+              </button>
+              {showMetcon && (
+                <div id="metcon-section" className="mt-4">
+                  <MetconInputs
+                    metcon={inputs.metcon}
+                    onChange={(metcon) => updateInputs((prev) => ({ ...prev, metcon }))}
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+
+          <ResultPanel
+            strength={scores.strength}
+            enduranceMetres={scores.enduranceMetres}
+            metcon={scores.metcon}
+            division={inputs.division}
+            gender={inputs.gender}
+          />
+
+          <div className="space-y-4">
+            <ProfileRadar />
+            <PlacingPanel />
+          </div>
+
+          {hasAnyScore && (
+            <div className="space-y-1">
+              <ShareBar buildLink={buildLink} />
+            </div>
+          )}
+        </div>
+
+        <section aria-labelledby="how-we-calculate-heading">
+          <h2 id="how-we-calculate-heading">How we calculate this</h2>
+          <p>
+            New to the format? See <Link href="/blog/what-is-athx">What is ATHX?</Link> for a full
+            rundown of the three zones before diving into the ledger below.
+          </p>
+          <p>
+            <strong>Strength total</strong> — Confirmed: score = sum of heaviest bar per lift (press
+            1RM + squat 3RM load + deadlift 5RM load). <em>Not</em> tonnage. Source: official 2026
+            workouts page + FindYourEdge disambiguation.
+          </p>
+          <p>
+            <strong>Epley inverse formula</strong> — Used to estimate your 3RM / 5RM from a 1RM
+            entry: load = 1RM ÷ (1 + n/30). This is an estimate; direct entry is more accurate.
+          </p>
+          <p>
+            <strong>Endurance distance</strong> — Confirmed: individuals start on the run; switch
+            every 750 m (individual) or 1,000 m (pro). A 6-second modality transition is assumed but
+            unpublished.
+          </p>
+          <p>
+            <strong>MetCon X time</strong> — Ski-erg cal targets (M 45 / F 30) confirmed. Station
+            order and the closing ski erg are in the official workouts page but the lunge / burpee
+            reps and the closing ski for the individual division are not independently verified.
+            Rates are labeled estimates; direct split entry is more accurate.
+          </p>
+          <p>
+            <strong>Scoring mode</strong> — Rank-sum (lower points = better) is strongly
+            corroborated by leaderboard arithmetic but has not been stated verbatim on any official
+            page.
+          </p>
+          <p>
+            <strong>Tiebreak</strong> — Officially unpublished. Not displayed.
+          </p>
+        </section>
+
+        <FaqSection faqs={ATHX_FAQS} headingId="athx-faq-heading" />
+
+        <nav aria-labelledby="athx-related-heading">
+          <h2 id="athx-related-heading">Related tools</h2>
+          <ul>
+            <li>
+              <Link href="/hyrox-pacing-calculator">HYROX Pacing Calculator</Link>
+            </li>
+            <li>
+              <Link href="/hyrox-workout-generator">HYROX Workout Generator</Link>
+            </li>
+          </ul>
+        </nav>
+      </main>
+    </>
+  )
+}

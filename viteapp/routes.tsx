@@ -12,6 +12,10 @@ import { getSEOTags } from '@/lib/seo'
 import { seoConfigs } from '@/lib/seoConfigs'
 import config from '@/config'
 import { Home } from './pages/Home'
+import { DeckOfCards } from './pages/DeckOfCards'
+import { KettlebellComplexGenerator } from './pages/KettlebellComplexGenerator'
+import { AthxBenchmarkCalculator } from './pages/AthxBenchmarkCalculator'
+import { HyroxPacingCalculator } from './pages/HyroxPacingCalculator'
 import { BlogPost } from './pages/BlogPost'
 import { BlogTag } from './pages/BlogTag'
 import { DailyWod } from './pages/DailyWod'
@@ -101,6 +105,26 @@ const routeDefs: RouteDef[] = [
       })
       return renderHeadTags(meta)
     },
+  },
+  {
+    pattern: '/deckofcards',
+    Component: DeckOfCards,
+    getHead: () => renderHeadTags(seoConfigs.deckofcards),
+  },
+  {
+    pattern: '/kettlebell-complex-generator',
+    Component: KettlebellComplexGenerator,
+    getHead: () => renderHeadTags(seoConfigs.kettlebellComplex),
+  },
+  {
+    pattern: '/athx-benchmark-calculator',
+    Component: AthxBenchmarkCalculator,
+    getHead: () => renderHeadTags(seoConfigs.athxBenchmark),
+  },
+  {
+    pattern: '/hyrox-pacing-calculator',
+    Component: HyroxPacingCalculator,
+    getHead: () => renderHeadTags(seoConfigs.hyroxPacing),
   },
   {
     pattern: '/about',
