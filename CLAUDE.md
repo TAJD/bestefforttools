@@ -37,7 +37,7 @@ Next.js 16 (App Router, Turbopack) + React 19 + TypeScript; Tailwind + shadcn/ui
 
 Non-obvious wiring (everything else is discoverable from the tree):
 
-- **Workout engines**: `lib/workoutGenerator.ts` (standard), `lib/hyroxWorkoutGenerator.ts` + `lib/geneticAlgorithm.ts` (HYROX optimization). API routes `/api/workouts`, `/api/hyroxworkouts`, `/api/hyroxgeneric` each have `.test.ts` coverage.
+- **Workout engines**: `lib/workoutGenerator.ts` (standard), `lib/hyroxWorkoutGenerator.ts` + `lib/geneticAlgorithm.ts` (HYROX optimization). `/api/workouts` remains (still exercised by `scripts/cf-smoke-test.mjs` against staging) with `.test.ts` coverage; `/api/hyroxworkouts` and `/api/hyroxgeneric` were retired in IV-291 once `HyroxTransitionModal`/`HyroxGenericModal` call the generators directly. `/api/hyroxwod` still exists (out of IV-291's stated scope) even though `HyroxWodModal` also now calls `generateHyroxWod` directly.
 - **Blog**: MDX in `content/blog/*.mdx` — frontmatter parsed by gray-matter in `lib/blog.ts`; bodies compiled at build time by `@next/mdx` and rendered at `app/blog/[slug]/page.tsx` via `await import(\`@/content/blog/${slug}.mdx\`)`. Global MDX components live in `mdx-components.tsx`at repo root. Optional frontmatter`faqs: [{question, answer}]` becomes FAQPage JSON-LD.
 - **Feeds**: `app/feed.xml` (RSS) + `app/atom.xml` (Atom); autodiscovery `<link>` tags emitted via `metadata.alternates.types` in `lib/seo.ts` on every page.
 - **Daily WOD archive**: `content/daily-wods/YYYY-MM-DD.json` are git-committed snapshots written by `.github/workflows/daily-wod.yml` (`pnpm snapshot:daily-wod`); `lib/dailyWodArchive.ts` reads them and falls back to computing today's WOD on the fly when the cron hasn't landed yet.

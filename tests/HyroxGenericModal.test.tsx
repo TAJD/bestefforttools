@@ -2,25 +2,33 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HyroxGenericModal } from '@/components/HyroxGenericModal'
+import { generateHyroxGenericWorkout } from '@/lib/hyroxWorkoutGenerator'
+import { lookupSeedTable } from '@/lib/hyroxSeedTable'
 
-// Mock fetch
-global.fetch = vi.fn()
+vi.mock('@/lib/hyroxWorkoutGenerator', () => ({
+  generateHyroxGenericWorkout: vi.fn(),
+}))
+vi.mock('@/lib/hyroxSeedTable', () => ({
+  lookupSeedTable: vi.fn(),
+}))
+
+const mockWorkout = {
+  exercises: [
+    { name: 'SkiErg', amountPerRound: 100, unit: 'distance' },
+    { name: 'Wall Balls', amountPerRound: 20, unit: 'rep' },
+    { name: 'Rowing', amountPerRound: 250, unit: 'distance' },
+  ],
+  rounds: 4,
+  totalTimeRound: 25,
+  restPeriodSeconds: 0,
+  totalTimeWithRest: 100,
+}
 
 describe('HyroxGenericModal', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    ;(fetch as jest.MockedFunction<typeof fetch>).mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        exercises: [
-          { name: 'SkiErg', amountPerRound: 100, unit: 'distance' },
-          { name: 'Wall Balls', amountPerRound: 20, unit: 'rep' },
-          { name: 'Rowing', amountPerRound: 250, unit: 'distance' },
-        ],
-        rounds: 4,
-        totalTimeRound: 25,
-      }),
-    } as Response)
+    vi.mocked(lookupSeedTable).mockReturnValue(null)
+    vi.mocked(generateHyroxGenericWorkout).mockReturnValue(mockWorkout)
   })
 
   afterEach(() => {
@@ -140,7 +148,7 @@ describe('HyroxGenericModal', () => {
     // Non-blocking, screen-reader-announced inline message (no window.alert)
     const liveMessage = await screen.findByRole('alert')
     expect(liveMessage).toHaveTextContent('Cannot select 3 exercises from 2 available exercises')
-    expect(fetch).not.toHaveBeenCalled()
+    expect(generateHyroxGenericWorkout).not.toHaveBeenCalled()
   })
 
   it('should generate workout successfully', async () => {
@@ -151,15 +159,7 @@ describe('HyroxGenericModal', () => {
     await user.click(generateButton)
 
     await waitFor(() => {
-      expect(fetch).toHaveBeenCalledWith(
-        '/api/hyroxgeneric',
-        expect.objectContaining({
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        })
-      )
+      expect(generateHyroxGenericWorkout).toHaveBeenCalled()
     })
   })
 
@@ -176,20 +176,6 @@ describe('HyroxGenericModal', () => {
       expect(screen.getByText('Wall Balls: 20 reps')).toBeInTheDocument()
       expect(screen.getByText('Rowing: 250 m')).toBeInTheDocument()
     })
-  })
-
-  it('should show loading state during generation', async () => {
-    const user = userEvent.setup()
-    ;(fetch as jest.MockedFunction<typeof fetch>).mockImplementation(
-      () => new Promise((resolve) => setTimeout(resolve, 100))
-    )
-
-    render(<HyroxGenericModal isOpen={true} onClose={() => {}} />)
-
-    const generateButton = screen.getByRole('button', { name: /Generate Workout/i })
-    await user.click(generateButton)
-
-    expect(screen.getByText('Generating...')).toBeInTheDocument()
   })
 
   it('should change exercise count selection', async () => {
@@ -237,7 +223,9 @@ describe('HyroxGenericModal', () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
     const user = userEvent.setup()
 
-    ;(fetch as jest.MockedFunction<typeof fetch>).mockRejectedValue(new Error('API Error'))
+    vi.mocked(generateHyroxGenericWorkout).mockImplementation(() => {
+      throw new Error('API Error')
+    })
 
     render(<HyroxGenericModal isOpen={true} onClose={() => {}} />)
 

@@ -17,6 +17,8 @@ import { KettlebellComplexGenerator } from './pages/KettlebellComplexGenerator'
 import { AthxBenchmarkCalculator } from './pages/AthxBenchmarkCalculator'
 import { HyroxPacingCalculator } from './pages/HyroxPacingCalculator'
 import { CoreActivationPage } from './pages/CoreActivation'
+import { HyroxWorkoutGenerator } from './pages/HyroxWorkoutGenerator'
+import { HyroxWod } from './pages/HyroxWod'
 import { BlogPost } from './pages/BlogPost'
 import { BlogTag } from './pages/BlogTag'
 import { DailyWod } from './pages/DailyWod'
@@ -150,6 +152,16 @@ const routeDefs: RouteDef[] = [
     pattern: '/core-activation',
     Component: CoreActivationPage,
     getHead: () => renderHeadTags(seoConfigs.coreActivation),
+  },
+  {
+    pattern: '/hyrox-workout-generator',
+    Component: HyroxWorkoutGenerator,
+    getHead: () => renderHeadTags(seoConfigs.hyroxworkouts),
+  },
+  {
+    pattern: '/hyrox-wod',
+    Component: HyroxWod,
+    getHead: () => renderHeadTags(seoConfigs.hyroxWod),
   },
   {
     pattern: '/about',
