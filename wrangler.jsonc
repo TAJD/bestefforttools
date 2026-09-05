@@ -20,8 +20,8 @@
   "observability": {
     "enabled": true,
   },
-  // Backs OpenNext's incremental cache — keeps runtime ISR (`revalidate = 3600`
-  // routes, the daily HYROX WOD) working instead of freezing content at deploy time.
+  // Backs OpenNext's incremental cache (full prerender manifest, not just ISR) —
+  // pruned each deploy by scripts/cf-prune-inc-cache.mjs to bound growth.
   "kv_namespaces": [
     {
       "binding": "NEXT_INC_CACHE_KV",
