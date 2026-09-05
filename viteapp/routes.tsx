@@ -19,6 +19,10 @@ import { About } from './pages/About'
 import { Blog } from './pages/Blog'
 import { BlogCategory } from './pages/BlogCategory'
 import { Feedback } from './pages/Feedback'
+import { Goals } from './pages/Goals'
+import { History } from './pages/History'
+import { Profile } from './pages/Profile'
+import { SettingsReset } from './pages/SettingsReset'
 import { renderHeadTags } from './seoHead'
 
 export interface RouteEntry {
@@ -150,6 +154,26 @@ const routeDefs: RouteDef[] = [
       })
       return renderHeadTags(meta)
     },
+  },
+  {
+    pattern: '/goals',
+    Component: Goals,
+    getHead: () => renderHeadTags(getSEOTags({ canonicalUrlRelative: '/goals' })),
+  },
+  {
+    pattern: '/history',
+    Component: History,
+    getHead: () => renderHeadTags(getSEOTags({ canonicalUrlRelative: '/history' })),
+  },
+  {
+    pattern: '/profile',
+    Component: Profile,
+    getHead: () => renderHeadTags(getSEOTags({ canonicalUrlRelative: '/profile' })),
+  },
+  {
+    pattern: '/settings/reset',
+    Component: SettingsReset,
+    getHead: () => renderHeadTags(getSEOTags({ canonicalUrlRelative: '/settings/reset' })),
   },
 ]
 
