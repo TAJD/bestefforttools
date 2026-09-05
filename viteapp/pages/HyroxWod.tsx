@@ -1,10 +1,15 @@
 import { PageTitle } from '@/components/ui/page-title'
 import { Link } from '@/components/Link'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { WodOutput } from '@/components/hyrox/WodOutput'
 import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
 import { todayDateKey } from '@/lib/dailyHyroxWod'
-import { softwareApplicationStructuredData, faqStructuredData } from '@/lib/structuredData'
+import {
+  softwareApplicationStructuredData,
+  breadcrumbStructuredData,
+  faqStructuredData,
+} from '@/lib/structuredData'
 import config from '@/config'
 import { HYROX_WOD_FAQS } from './hyroxWodFaqs'
 
@@ -16,6 +21,10 @@ const structuredData = softwareApplicationStructuredData({
   category: 'HYROX Training',
 })
 const faqData = faqStructuredData(HYROX_WOD_FAQS)
+const breadcrumbData = breadcrumbStructuredData([
+  { name: 'Home', url: config.appUrl },
+  { name: 'HYROX Workout of the Day', url: `${config.appUrl}/hyrox-wod` },
+])
 
 const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -38,12 +47,17 @@ export function HyroxWod() {
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
       <main>
         <nav>
           <Link href="/">Home</Link>
         </nav>
+        <Breadcrumbs items={[{ label: 'HYROX Workout of the Day', href: '/hyrox-wod' }]} />
         <PageTitle title="HYROX Workout of the Day" />
 
         {daily ? (
@@ -86,10 +100,29 @@ export function HyroxWod() {
             compare notes on with a training partner.
           </p>
           <p>
-            Want to build your own instead of taking today&apos;s? Use the{' '}
+            Slot the daily WOD in as a fixed session on a day when you don&apos;t want to make
+            programming decisions — a Wednesday conditioning slot, an accessory day, or a
+            no-thinking session between two heavier lifting days. Because the format rotates through
+            AMRAP, EMOM, 21-15-9, and Intervals across the week, you get variety without having to
+            plan it yourself, and every station stays within the volumes real HYROX programming
+            actually uses.
+          </p>
+          <p>
+            The four formats train different qualities. AMRAP rewards pacing under fatigue — go out
+            too hot and the back half falls apart. EMOM forces you to finish each station with time
+            to spare, building the ability to recover mid-session the way you must between HYROX
+            stations on race day. 21-15-9 is a sprint against descending volume, testing how fast
+            you can move heavy or awkward loads while still fresh. Intervals fix the work/rest ratio
+            so you can focus purely on output within each block. Want to build your own instead of
+            taking today&apos;s? Use the{' '}
             <Link href="/hyrox-workout-generator">HYROX Workout Generator</Link>.
           </p>
         </section>
+
+        <p>
+          <Link href="/hyrox-workout-generator">Build a custom HYROX WOD →</Link>{' '}
+          <Link href="/hyrox-pacing-calculator">HYROX Pacing Calculator →</Link>
+        </p>
 
         <FaqSection faqs={HYROX_WOD_FAQS} headingId="hyrox-wod-faq-heading" />
       </main>
