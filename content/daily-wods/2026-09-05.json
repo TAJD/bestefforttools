@@ -1,0 +1,32 @@
+{
+  "dateKey": "2026-09-05",
+  "seed": "tj7raj",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [3, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "tj7raj"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Wall Balls",
+        "amount": 30,
+        "unit": "rep"
+      },
+      {
+        "name": "Sled Pull",
+        "amount": 37.5,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-05T03:47:11.659Z",
+  "generatorVersion": "3"
+}
