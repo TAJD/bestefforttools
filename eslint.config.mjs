@@ -60,6 +60,12 @@ export default [
     },
   },
   {
+    files: ['viteapp/mdxPosts.ts', 'viteapp/pages/BlogPost.tsx'],
+    rules: {
+      'react-hooks/static-components': 'off',
+    },
+  },
+  {
     files: ['components/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-syntax': [
