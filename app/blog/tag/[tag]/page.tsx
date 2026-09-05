@@ -4,6 +4,7 @@ import { Tag } from 'lucide-react'
 import { getPostsByTag, getAllTags, resolveTaxonomyLabel } from '@/lib/blog'
 import { slugify } from '@/lib/slugify'
 import { BlogTaxonomyPage } from '@/components/BlogTaxonomyPage'
+import { getSEOTags } from '@/lib/seo'
 
 interface TagPageProps {
   params: Promise<{ tag: string }>
@@ -17,10 +18,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
   const { tag } = await params
   const label = resolveTaxonomyLabel(tag, getAllTags) ?? decodeURIComponent(tag)
-  return {
+  return getSEOTags({
     title: `${label} Posts | Iron Volume Blog`,
     description: `All blog posts tagged with ${label}. Expert fitness guides and training tips.`,
-  }
+    canonicalUrlRelative: `/blog/tag/${tag}`,
+  })
 }
 
 export default async function TagPage({ params }: TagPageProps) {
