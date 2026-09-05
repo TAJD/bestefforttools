@@ -1,0 +1,51 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { build } from 'vite'
+
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
+const outDir = path.join(root, 'dist')
+const ssrOutDir = path.join(root, '.vite-ssr')
+
+async function buildClient() {
+  await build({
+    root,
+    build: { outDir: 'dist', ssrManifest: false },
+  })
+}
+
+async function buildServer() {
+  await build({
+    root,
+    build: {
+      outDir: '.vite-ssr',
+      ssr: 'viteapp/entry-server.tsx',
+      target: 'node18',
+    },
+  })
+}
+
+async function prerender() {
+  const template = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8')
+  const { render, getAllRoutes } = await import(
+    pathToFileURL(path.join(ssrOutDir, 'entry-server.js')).href
+  )
+  const routes = getAllRoutes()
+
+  for (const route of routes) {
+    const appHtml = render(route.path)
+    const html = template.replace('%%APP_HEAD%%', '').replace('%%APP_HTML%%', appHtml)
+    const outPath =
+      route.path === '/'
+        ? path.join(outDir, 'index.html')
+        : path.join(outDir, route.path.slice(1), 'index.html')
+    fs.mkdirSync(path.dirname(outPath), { recursive: true })
+    fs.writeFileSync(outPath, html)
+    console.log(`prerendered ${route.path} -> ${path.relative(root, outPath)}`)
+  }
+}
+
+await buildClient()
+await buildServer()
+await prerender()
+fs.rmSync(ssrOutDir, { recursive: true, force: true })
