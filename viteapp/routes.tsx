@@ -16,6 +16,7 @@ import { DeckOfCards } from './pages/DeckOfCards'
 import { KettlebellComplexGenerator } from './pages/KettlebellComplexGenerator'
 import { AthxBenchmarkCalculator } from './pages/AthxBenchmarkCalculator'
 import { HyroxPacingCalculator } from './pages/HyroxPacingCalculator'
+import { CoreActivationPage } from './pages/CoreActivation'
 import { BlogPost } from './pages/BlogPost'
 import { BlogTag } from './pages/BlogTag'
 import { DailyWod } from './pages/DailyWod'
@@ -143,6 +144,11 @@ const routeDefs: RouteDef[] = [
         seoConfigs.hyroxPacing,
         `${config.appUrl}/hyrox-pacing-calculator/opengraph-image.png`
       ),
+  },
+  {
+    pattern: '/core-activation',
+    Component: CoreActivationPage,
+    getHead: () => renderHeadTags(seoConfigs.coreActivation),
   },
   {
     pattern: '/about',
