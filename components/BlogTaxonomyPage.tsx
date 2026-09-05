@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/Link'
 import type { ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import type { BlogPostMetadata } from '@/lib/blog'

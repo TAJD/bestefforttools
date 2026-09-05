@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { ArrowUpRight } from 'lucide-react'
 
 import { NavigationItem } from '@/types/navigation'

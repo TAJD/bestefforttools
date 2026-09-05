@@ -1,7 +1,7 @@
 'use client'
 
-import Image from 'next/image'
-import Link from 'next/link'
+import Image from '@/components/Image'
+import Link from '@/components/Link'
 import { Calendar, Clock, Tag, ArrowUpRight } from 'lucide-react'
 import {
   FadeInUp,
