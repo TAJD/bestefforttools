@@ -5,6 +5,7 @@ import { FaqSection } from '@/components/FaqSection'
 import { WodOutput } from '@/components/hyrox/WodOutput'
 import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
 import { todayDateKey } from '@/lib/dailyHyroxWod'
+import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
 import {
   softwareApplicationStructuredData,
   breadcrumbStructuredData,
@@ -38,6 +39,19 @@ export function HyroxWod() {
   const previousDates = listDailyWodDates()
     .filter((dateKey) => dateKey !== today)
     .slice(0, 7)
+  const badge = daily
+    ? buildHyroxWodShareSpec({
+        workout: daily.workout,
+        format: daily.setup.format,
+        exerciseIds: daily.setup.exerciseIds,
+        durationMinutes: daily.setup.durationMinutes!,
+        intervalSeconds: daily.setup.intervalSeconds!,
+        workSeconds: daily.setup.workSeconds!,
+        restSeconds: daily.setup.restSeconds!,
+        totalRounds: daily.setup.totalRounds!,
+        seed: daily.seed,
+      }).card.badge
+    : null
 
   return (
     <>
@@ -62,9 +76,7 @@ export function HyroxWod() {
 
         {daily ? (
           <section>
-            <h2>
-              {daily.dateKey} — {daily.setup.format.toUpperCase()}
-            </h2>
+            <h2>{badge}</h2>
             <WodOutput workout={daily.workout} />
             <p>
               <Link href={`/hyrox-wod/${daily.dateKey}`}>Open &amp; share</Link>
