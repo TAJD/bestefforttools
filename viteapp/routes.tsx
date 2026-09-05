@@ -6,7 +6,10 @@ import {
   getPostBySlug,
   resolveTaxonomyLabel,
 } from '@/lib/blog'
-import { listDailyWodDates } from '@/lib/dailyWodArchive'
+import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
+import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
+import { FORMAT_LABELS } from '@/lib/dailyWodEnrichmentContent'
+import { hyroxWodFeedAlternates } from '@/lib/seoConfigs'
 import { slugify } from '@/lib/slugify'
 import { getSEOTags } from '@/lib/seo'
 import { seoConfigs } from '@/lib/seoConfigs'
@@ -32,6 +35,12 @@ import { Profile } from './pages/Profile'
 import { SettingsReset } from './pages/SettingsReset'
 import { WorkoutGeneratorPage } from './pages/WorkoutGenerator'
 import { renderHeadTags } from './seoHead'
+
+const SHORT_DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  timeZone: 'UTC',
+})
 
 export interface RouteEntry {
   /** Concrete URL path, e.g. "/blog/my-post". No trailing slash except "/". */
@@ -104,12 +113,34 @@ const routeDefs: RouteDef[] = [
     Component: DailyWod,
     getStaticParams: () => listDailyWodDates().map((date) => ({ date })),
     getHead: (params) => {
+      const snapshot = getDailyWodByDate(params.date)
+      if (!snapshot) {
+        return renderHeadTags(
+          getSEOTags({
+            title: `HYROX WOD of the Day — ${params.date} | Iron Volume`,
+            canonicalUrlRelative: `/hyrox-wod/${params.date}`,
+          })
+        )
+      }
+      const shortDateLabel = SHORT_DATE_FORMAT.format(new Date(`${params.date}T00:00:00Z`))
+      const enrichment = enrichDailyWod(snapshot.workout, snapshot.setup, shortDateLabel)
+      const stationNames = enrichment.splitTargets.map((t) => t.station)
+      const title = `HYROX WOD ${shortDateLabel}: ${FORMAT_LABELS[snapshot.setup.format]} · ${stationNames.join(', ')}`
+      const description = `${enrichment.formatCue} ${enrichment.scalingNotes[0]?.note ?? ''}`
+        .trim()
+        .slice(0, 160)
       const meta = getSEOTags({
-        title: `HYROX WOD of the Day — ${params.date} | Iron Volume`,
-        description: `The shared HYROX workout of the day for ${params.date}.`,
+        title,
+        description,
         canonicalUrlRelative: `/hyrox-wod/${params.date}`,
       })
-      return renderHeadTags(meta)
+      const feedLinks = hyroxWodFeedAlternates
+        .map(
+          (feed) =>
+            `<link rel="alternate" type="application/rss+xml" title="${feed.title}" href="${config.appUrl}${feed.url}" />`
+        )
+        .join('\n    ')
+      return `${renderHeadTags(meta)}\n    ${feedLinks}`
     },
   },
   {
