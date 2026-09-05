@@ -1,5 +1,11 @@
 import type { ComponentType } from 'react'
-import { getAllPostsMetadata, getAllTags, getPostBySlug, resolveTaxonomyLabel } from '@/lib/blog'
+import {
+  getAllPostsMetadata,
+  getAllTags,
+  getAllCategories,
+  getPostBySlug,
+  resolveTaxonomyLabel,
+} from '@/lib/blog'
 import { listDailyWodDates } from '@/lib/dailyWodArchive'
 import { slugify } from '@/lib/slugify'
 import { getSEOTags } from '@/lib/seo'
@@ -9,6 +15,10 @@ import { Home } from './pages/Home'
 import { BlogPost } from './pages/BlogPost'
 import { BlogTag } from './pages/BlogTag'
 import { DailyWod } from './pages/DailyWod'
+import { About } from './pages/About'
+import { Blog } from './pages/Blog'
+import { BlogCategory } from './pages/BlogCategory'
+import { Feedback } from './pages/Feedback'
 import { renderHeadTags } from './seoHead'
 
 export interface RouteEntry {
@@ -84,6 +94,59 @@ const routeDefs: RouteDef[] = [
         title: `HYROX WOD of the Day — ${params.date} | Iron Volume`,
         description: `The shared HYROX workout of the day for ${params.date}.`,
         canonicalUrlRelative: `/hyrox-wod/${params.date}`,
+      })
+      return renderHeadTags(meta)
+    },
+  },
+  {
+    pattern: '/about',
+    Component: About,
+    getHead: () => {
+      const meta = getSEOTags({
+        title: 'About Iron Volume | Free Workout Generator',
+        description:
+          'Learn about Iron Volume - free workout generator for CrossFit, HYROX, and functional fitness athletes.',
+        canonicalUrlRelative: '/about',
+      })
+      return renderHeadTags(meta)
+    },
+  },
+  {
+    pattern: '/blog',
+    Component: Blog,
+    getHead: () => {
+      const meta = getSEOTags({
+        title: 'Fitness Blog - Training Guides & Workout Tips | Iron Volume',
+        description:
+          'Expert fitness guides, HYROX training tips, CrossFit WOD strategies, and workout programming advice for athletes.',
+        canonicalUrlRelative: '/blog',
+      })
+      return renderHeadTags(meta)
+    },
+  },
+  {
+    pattern: '/blog/category/:category',
+    Component: BlogCategory,
+    getStaticParams: () => getAllCategories().map((category) => ({ category: slugify(category) })),
+    getHead: (params) => {
+      const label = resolveTaxonomyLabel(params.category, getAllCategories) ?? params.category
+      const meta = getSEOTags({
+        title: `${label} | Iron Volume Blog`,
+        description: `All ${label} blog posts. Expert fitness guides and training tips.`,
+        canonicalUrlRelative: `/blog/category/${params.category}`,
+      })
+      return renderHeadTags(meta)
+    },
+  },
+  {
+    pattern: '/feedback',
+    Component: Feedback,
+    getHead: () => {
+      const meta = getSEOTags({
+        title: 'Feedback',
+        description: 'Provide feedback on Iron Volume.',
+        canonicalUrlRelative: '/feedback',
+        robots: { index: false, follow: true },
       })
       return renderHeadTags(meta)
     },
