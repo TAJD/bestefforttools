@@ -1,0 +1,5 @@
+{
+  "/athx-benchmark-calculator::heading-outline": "Next's static export prerenders only the Suspense fallback for the useSearchParams()-driven calculator (no 'Your scores' heading); Vite's SSG prerenders the full tool content. Vite is the improvement being migrated toward, not a bug to match down to.",
+  "/hyrox-workout-generator::heading-outline": "Next's static export prerenders only the Suspense fallback for the useSearchParams()-driven generator (no 'Transition Workouts' / 'Generic Workouts' / 'WOD Mode' headings); Vite's SSG prerenders the full tool content. Vite is the improvement being migrated toward, not a bug to match down to.",
+  "/kettlebell-complex-generator::heading-outline": "Next's static export prerenders only the Suspense fallback for the useSearchParams()-driven generator (no 'Build the complex' heading); Vite's SSG prerenders the full tool content. Vite is the improvement being migrated toward, not a bug to match down to."
+}
