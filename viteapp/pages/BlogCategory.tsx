@@ -1,5 +1,6 @@
+import { FolderOpen } from 'lucide-react'
 import { getPostsByCategory, resolveTaxonomyLabel, getAllCategories } from '@/lib/blog'
-import { Link } from '@/components/Link'
+import { BlogTaxonomyPage } from '../components/BlogTaxonomyPage'
 import { breadcrumbStructuredData } from '@/lib/structuredData'
 import config from '@/config'
 
@@ -18,16 +19,15 @@ export function BlogCategory({ params }: { params: Record<string, string> }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
-      <main>
-        <h1>Category: {category}</h1>
-        <ul>
-          {posts.map((post) => (
-            <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-            </li>
-          ))}
-        </ul>
-      </main>
+      <BlogTaxonomyPage
+        icon={
+          <FolderOpen className="h-8 w-8 text-fg-muted dark:text-fg-muted" aria-hidden="true" />
+        }
+        title={category}
+        subtitle={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'} in this category`}
+        emptyText="No posts found in this category."
+        posts={posts}
+      />
     </>
   )
 }

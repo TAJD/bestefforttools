@@ -66,7 +66,7 @@ export default [
     },
   },
   {
-    files: ['components/Image.tsx'],
+    files: ['components/Image.tsx', 'viteapp/**/*.{ts,tsx}'],
     rules: {
       '@next/next/no-img-element': 'off',
     },
