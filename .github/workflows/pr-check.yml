@@ -42,3 +42,6 @@ jobs:
 
       - name: Verify Cloudflare Worker build
         run: pnpm run build:cf
+
+      - name: Verify Vite SSG build
+        run: pnpm run build:vite
