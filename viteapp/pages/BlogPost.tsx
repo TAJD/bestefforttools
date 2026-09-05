@@ -1,8 +1,10 @@
 import { getPostBySlug } from '@/lib/blog'
+import { getMDXPostComponent } from '../mdxPosts'
 
 export function BlogPost({ params }: { params: Record<string, string> }) {
   const post = getPostBySlug(params.slug)
-  if (!post) {
+  const Content = getMDXPostComponent(params.slug)
+  if (!post || !Content) {
     return (
       <main>
         <h1>Not found</h1>
@@ -14,6 +16,7 @@ export function BlogPost({ params }: { params: Record<string, string> }) {
     <main>
       <h1>{post.title}</h1>
       <p>{post.description}</p>
+      <Content />
     </main>
   )
 }
