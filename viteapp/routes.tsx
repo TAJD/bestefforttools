@@ -158,22 +158,54 @@ const routeDefs: RouteDef[] = [
   {
     pattern: '/goals',
     Component: Goals,
-    getHead: () => renderHeadTags(getSEOTags({ canonicalUrlRelative: '/goals' })),
+    getHead: () =>
+      renderHeadTags(
+        getSEOTags({
+          title: 'Goals | Iron Volume',
+          description:
+            'Set weekly session, monthly volume, and streak targets. Progress bars hydrate from local history — no account, no cloud.',
+          canonicalUrlRelative: '/goals',
+          robots: { index: false, follow: true },
+        })
+      ),
   },
   {
     pattern: '/history',
     Component: History,
-    getHead: () => renderHeadTags(getSEOTags({ canonicalUrlRelative: '/history' })),
+    getHead: () =>
+      renderHeadTags(
+        getSEOTags({
+          title: 'Workout History | Iron Volume',
+          description:
+            'See your recent workouts, current and longest streak, and a 30-day activity chart. Built from local history — no account required.',
+          canonicalUrlRelative: '/history',
+          robots: { index: false, follow: true },
+        })
+      ),
   },
   {
     pattern: '/profile',
     Component: Profile,
-    getHead: () => renderHeadTags(getSEOTags({ canonicalUrlRelative: '/profile' })),
+    getHead: () =>
+      renderHeadTags(
+        getSEOTags({
+          title: 'Profile | Iron Volume',
+          description: 'Your local fitness profile — height, weight, age. Never sent to a server.',
+          canonicalUrlRelative: '/profile',
+          robots: { index: false, follow: true },
+        })
+      ),
   },
   {
     pattern: '/settings/reset',
     Component: SettingsReset,
-    getHead: () => renderHeadTags(getSEOTags({ canonicalUrlRelative: '/settings/reset' })),
+    getHead: () =>
+      renderHeadTags(
+        getSEOTags({
+          canonicalUrlRelative: '/settings/reset',
+          robots: { index: false, follow: false },
+        })
+      ),
   },
 ]
 
