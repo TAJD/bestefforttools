@@ -24,7 +24,7 @@
     "generate:blog-content": "npx tsx scripts/generate-blog-content.ts",
     "generate:daily-wod-archive": "npx tsx scripts/generate-daily-wod-archive.ts",
     "build:cf": "pnpm run generate:hyrox-seeds && pnpm run generate:blog-content && pnpm run generate:daily-wod-archive && opennextjs-cloudflare build",
-    "build:vite": "pnpm run generate:hyrox-seeds && pnpm run generate:blog-content && pnpm run generate:daily-wod-archive && node scripts/prerender.mjs && npx tsx scripts/generate-og-images.tsx && npx tsx scripts/generate-seo-files.ts && npx tsx scripts/generate-feeds.ts",
+    "build:vite": "pnpm run generate:hyrox-seeds && pnpm run generate:blog-content && pnpm run generate:daily-wod-archive && node scripts/prerender.mjs && npx tsx scripts/generate-og-images.tsx && npx tsx scripts/generate-seo-files.ts && npx tsx scripts/generate-feeds.ts && node scripts/cf-prepare-vite-preview-headers.mjs",
     "dev:vite": "vite",
     "deploy:vite-preview": "pnpm run build:vite && wrangler deploy --config wrangler.vite.jsonc",
     "preview": "opennextjs-cloudflare preview",
