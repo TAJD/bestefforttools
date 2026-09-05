@@ -15,6 +15,7 @@ export default mergeConfig(
         '.claude/**',
         'dist/**',
         'e2e/**',
+        'e2e-vite/**',
       ],
       coverage: {
         provider: 'v8',
