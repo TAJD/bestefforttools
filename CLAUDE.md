@@ -30,6 +30,7 @@ Migration tracked under epic IV-234; see wiki `cloudflare-migration-plan`. Uses 
 - Three `pnpm patch`es under `patches/` (`@opennextjs/aws`, `@opennextjs/cloudflare`, `next`) are required for this stack to run on Workers at all — see IV-261 for what each does and why; re-verify them on every `@opennextjs/*`/`next` version bump.
 - CI (`pr-check.yml`) runs `pnpm run build:cf` after `pnpm run check` on every PR so a Worker-bundling regression fails CI even before staging deploy.
 - Rollback for a bad staging deploy: `wrangler rollback --env staging`.
+- `pnpm run deploy:vite-preview` - deploys the Vite SSG static build (`dist/`, IV-271) to a separate `ironvolume-vite-preview` Worker via its own config (`wrangler.vite.jsonc`) — additive, doesn't touch `wrangler.jsonc` or the `staging` env above. Only a handful of pages exist in `viteapp/` so far (IV-272–278), so this preview is not yet a full site — full OpenNext/KV/prune-script removal from `staging` (IV-279) is deferred until page-porting is far enough along that switching doesn't regress it.
 
 ## Architecture
 

@@ -1,0 +1,15 @@
+{
+  // Separate config for previewing the Vite SSG static build (dist/) on a
+  // real Cloudflare Worker, additive to wrangler.jsonc's existing OpenNext
+  // Next-on-Workers config — deliberately NOT touching that config or its
+  // "staging" env. See IV-279: full removal of OpenNext/KV/prune-script from
+  // the staging env is deferred until more of the site is ported to viteapp/,
+  // since only Home/BlogPost/BlogTag/DailyWod exist there today.
+  "name": "ironvolume-vite-preview",
+  "compatibility_date": "2026-09-03",
+  "workers_dev": true,
+  "assets": {
+    "directory": "dist",
+    "not_found_handling": "404-page",
+  },
+}
