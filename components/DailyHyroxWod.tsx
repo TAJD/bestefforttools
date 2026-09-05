@@ -1,4 +1,4 @@
-import Link from '@/components/Link'
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { type DailyHyroxWod as DailyHyroxWodData } from '@/lib/dailyHyroxWod'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'

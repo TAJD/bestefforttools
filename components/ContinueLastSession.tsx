@@ -1,6 +1,6 @@
 'use client'
 
-import Link from '@/components/Link'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { ArrowRight, Flame, History } from 'lucide-react'
 
