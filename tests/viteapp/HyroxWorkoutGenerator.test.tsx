@@ -22,13 +22,15 @@ describe('HyroxWorkoutGenerator', () => {
     expect(screen.getByRole('heading', { name: 'WOD Mode' })).toBeInTheDocument()
   })
 
-  it('emits SoftwareApplication and FAQ JSON-LD', () => {
+  it('emits SoftwareApplication, HowTo, BreadcrumbList, and FAQ JSON-LD', () => {
     const { container } = render(<HyroxWorkoutGenerator />)
     const scripts = [...container.querySelectorAll('script[type="application/ld+json"]')].map(
       (el) => JSON.parse(el.innerHTML)['@type']
     )
 
     expect(scripts).toContain('SoftwareApplication')
+    expect(scripts).toContain('HowTo')
+    expect(scripts).toContain('BreadcrumbList')
     expect(scripts).toContain('FAQPage')
   })
 })
