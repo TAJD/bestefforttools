@@ -6,8 +6,16 @@ describe('AthxBenchmarkCalculator', () => {
   it('renders the tool and links home', () => {
     render(<AthxBenchmarkCalculator />)
 
-    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
+    const homeLinks = screen.getAllByRole('link', { name: 'Home' })
+    expect(homeLinks.some((link) => link.getAttribute('href') === '/')).toBe(true)
     expect(screen.getByTestId('tool')).toBeInTheDocument()
+  })
+
+  it('renders breadcrumbs and the quick-start guide', () => {
+    render(<AthxBenchmarkCalculator />)
+
+    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'How This Works' })).toBeInTheDocument()
   })
 
   it('shows the endurance score from default pace inputs', () => {
