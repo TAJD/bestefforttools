@@ -4,6 +4,8 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { Bookmark, Trash2 } from 'lucide-react'
 
 import { HYROX_EXERCISES, TIME_BOXES } from '@/lib/hyroxExerciseData'
+import { generateHyroxTransitionWorkout } from '@/lib/hyroxWorkoutGenerator'
+import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
 import { encodeTransitionSetup } from '@/lib/hyroxTransitionShareLink'
 import {
   loadTemplates,
@@ -124,19 +126,18 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
     }
 
     try {
-      const response = await fetch('/api/hyroxworkouts', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(config),
-      })
-
-      if (!response.ok) {
-        throw new Error('Failed to generate workout')
+      const resolvedSeed = isValidSeed(config.seed) ? config.seed : makeSeed()
+      const data: HyroxWorkout & { seed?: string } = {
+        ...generateHyroxTransitionWorkout({
+          selectedTimeBox: config.selectedTimeBox,
+          selectedHyroxExercise: config.selectedExercise,
+          percentageRaceDistance: config.percentageRaceDistance,
+          running: config.includeRunning,
+          strictTransitions: config.strictTransitions,
+          rng: rngFromSeed(resolvedSeed),
+        }),
+        seed: resolvedSeed,
       }
-
-      const data: HyroxWorkout & { seed?: string } = await response.json()
       setWorkout(data)
       if (data.seed) setSeed(data.seed)
       setPendingSeed(null)

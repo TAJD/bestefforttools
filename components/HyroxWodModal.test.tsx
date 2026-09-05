@@ -2,12 +2,20 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HyroxWodModal } from './HyroxWodModal'
+import { generateHyroxWod } from '@/lib/hyroxWodGenerator'
+
+vi.mock('@/lib/hyroxWodGenerator', async () => {
+  const actual =
+    await vi.importActual<typeof import('@/lib/hyroxWodGenerator')>('@/lib/hyroxWodGenerator')
+  return { ...actual, generateHyroxWod: vi.fn() }
+})
 
 describe('HyroxWodModal — bounded number inputs', () => {
   beforeEach(() => {
-    global.fetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({ format: 'amrap', durationMinutes: 12, prescriptions: [] }),
+    vi.mocked(generateHyroxWod).mockReturnValue({
+      format: 'amrap',
+      durationMinutes: 12,
+      prescriptions: [],
     })
   })
 
@@ -60,9 +68,8 @@ describe('HyroxWodModal — bounded number inputs', () => {
     await user.clear(minutesInput)
     await user.type(minutesInput, '45{Enter}')
 
-    const fetchMock = global.fetch as unknown as ReturnType<typeof vi.fn>
-    expect(fetchMock).toHaveBeenCalled()
-    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
-    expect(body.durationMinutes).toBe(45)
+    expect(generateHyroxWod).toHaveBeenCalled()
+    const config = vi.mocked(generateHyroxWod).mock.calls[0][0]
+    expect(config.durationMinutes).toBe(45)
   })
 })

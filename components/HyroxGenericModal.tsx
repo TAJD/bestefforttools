@@ -2,6 +2,10 @@
 
 import React, { useCallback, useState } from 'react'
 import { HYROX_EXERCISES, TIME_BOXES } from '@/lib/hyroxExerciseData'
+import { generateHyroxGenericWorkout } from '@/lib/hyroxWorkoutGenerator'
+import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
+import { lookupSeedTable } from '@/lib/hyroxSeedTable'
+import { HYROX_SEED_TABLE } from '@/lib/hyroxSeedTable.generated'
 import { encodeGenericSetup } from '@/lib/hyroxGenericShareLink'
 import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
@@ -98,19 +102,31 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
     }
 
     try {
-      const response = await fetch('/api/hyroxgeneric', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(config),
+      const seedTableHit = lookupSeedTable({
+        table: HYROX_SEED_TABLE,
+        selectedTimeBox: config.selectedTimeBox,
+        exerciseCount: config.exerciseCount,
+        availableExercises: config.availableExercises,
+        includeRunning: config.includeRunning,
+        requestedSeed: isValidSeed(config.seed) ? config.seed : undefined,
       })
-
-      if (!response.ok) {
-        throw new Error('Failed to generate workout')
-      }
-
-      const data: HyroxWorkout & { seed?: string } = await response.json()
+      const resolvedSeed = seedTableHit
+        ? seedTableHit.seed
+        : isValidSeed(config.seed)
+          ? config.seed
+          : makeSeed()
+      const data: HyroxWorkout & { seed?: string } = seedTableHit
+        ? { ...seedTableHit.workout, seed: resolvedSeed }
+        : {
+            ...generateHyroxGenericWorkout(
+              config.selectedTimeBox,
+              config.exerciseCount,
+              config.availableExercises,
+              config.includeRunning,
+              rngFromSeed(resolvedSeed)
+            ),
+            seed: resolvedSeed,
+          }
       setWorkout(data)
       if (data.seed) setSeed(data.seed)
       setPendingSeed(null)

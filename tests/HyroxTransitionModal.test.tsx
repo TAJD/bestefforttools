@@ -2,24 +2,27 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HyroxTransitionModal } from '@/components/HyroxTransitionModal'
+import { generateHyroxTransitionWorkout } from '@/lib/hyroxWorkoutGenerator'
 
-// Mock fetch
-global.fetch = vi.fn()
+vi.mock('@/lib/hyroxWorkoutGenerator', () => ({
+  generateHyroxTransitionWorkout: vi.fn(),
+}))
+
+const mockWorkout = {
+  exercises: [
+    { name: 'SkiErg', amountPerRound: 100, unit: 'distance' },
+    { name: 'Sled Push', amountPerRound: 50, unit: 'distance' },
+  ],
+  rounds: 3,
+  totalTimeRound: 20,
+  restPeriodSeconds: 0,
+  totalTimeWithRest: 60,
+}
 
 describe('HyroxTransitionModal', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    ;(fetch as jest.MockedFunction<typeof fetch>).mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        exercises: [
-          { name: 'SkiErg', amountPerRound: 100, unit: 'distance' },
-          { name: 'Sled Push', amountPerRound: 50, unit: 'distance' },
-        ],
-        rounds: 3,
-        totalTimeRound: 20,
-      }),
-    } as Response)
+    vi.mocked(generateHyroxTransitionWorkout).mockReturnValue(mockWorkout)
   })
 
   afterEach(() => {
@@ -60,15 +63,8 @@ describe('HyroxTransitionModal', () => {
     await user.click(generateButton)
 
     await waitFor(() => {
-      expect(fetch).toHaveBeenCalledWith(
-        '/api/hyroxworkouts',
-        expect.objectContaining({
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: expect.stringContaining('strictTransitions'),
-        })
+      expect(generateHyroxTransitionWorkout).toHaveBeenCalledWith(
+        expect.objectContaining({ strictTransitions: expect.any(Boolean) })
       )
     })
   })
@@ -84,22 +80,6 @@ describe('HyroxTransitionModal', () => {
       expect(screen.getByText('3 rounds, do:')).toBeInTheDocument()
       expect(screen.getByText('SkiErg: 100 m')).toBeInTheDocument()
       expect(screen.getByText('Sled Push: 50 m')).toBeInTheDocument()
-    })
-  })
-
-  it('should show loading state during generation', async () => {
-    const user = userEvent.setup()
-    ;(fetch as jest.MockedFunction<typeof fetch>).mockImplementation(
-      () => new Promise((resolve) => setTimeout(resolve, 100))
-    )
-
-    render(<HyroxTransitionModal isOpen={true} onClose={() => {}} />)
-
-    const generateButton = screen.getByRole('button', { name: /generate transition workout/i })
-    await user.click(generateButton)
-
-    await waitFor(() => {
-      expect(screen.getByText('Generating...')).toBeInTheDocument()
     })
   })
 
@@ -141,7 +121,9 @@ describe('HyroxTransitionModal', () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
     const user = userEvent.setup()
 
-    ;(fetch as jest.MockedFunction<typeof fetch>).mockRejectedValue(new Error('API Error'))
+    vi.mocked(generateHyroxTransitionWorkout).mockImplementation(() => {
+      throw new Error('API Error')
+    })
 
     render(<HyroxTransitionModal isOpen={true} onClose={() => {}} />)
 

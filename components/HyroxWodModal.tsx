@@ -2,8 +2,9 @@
 
 import React, { useCallback, useState } from 'react'
 import { HYROX_EXERCISES } from '@/lib/hyroxExerciseData'
-import { HYROX_WOD_DEFAULTS } from '@/lib/hyroxWodGenerator'
+import { generateHyroxWod, HYROX_WOD_DEFAULTS } from '@/lib/hyroxWodGenerator'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
+import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import type { HyroxWodFormat, HyroxWodWorkout } from '@/types/hyrox'
 import { Button } from '@/components/ui/button'
@@ -203,16 +204,11 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
 
     setIsLoading(true)
     try {
-      const res = await fetch('/api/hyroxwod', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(config),
-      })
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}))
-        throw new Error(body.error || 'Failed to generate WOD')
+      const resolvedSeed = isValidSeed(config.seed) ? config.seed : makeSeed()
+      const data: HyroxWodWorkout & { seed?: string } = {
+        ...generateHyroxWod(config, rngFromSeed(resolvedSeed)),
+        seed: resolvedSeed,
       }
-      const data: HyroxWodWorkout & { seed?: string } = await res.json()
       setWorkout(data)
       if (data.seed) setSeed(data.seed)
       setPendingSeed(null)
