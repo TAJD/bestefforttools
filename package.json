@@ -21,7 +21,7 @@
     "generate:blog-content": "npx tsx scripts/generate-blog-content.ts",
     "generate:daily-wod-archive": "npx tsx scripts/generate-daily-wod-archive.ts",
     "build:cf": "pnpm run generate:hyrox-seeds && pnpm run generate:blog-content && pnpm run generate:daily-wod-archive && opennextjs-cloudflare build",
-    "build:vite": "pnpm run generate:hyrox-seeds && pnpm run generate:blog-content && pnpm run generate:daily-wod-archive && node scripts/prerender.mjs && npx tsx scripts/generate-og-images.tsx",
+    "build:vite": "pnpm run generate:hyrox-seeds && pnpm run generate:blog-content && pnpm run generate:daily-wod-archive && node scripts/prerender.mjs && npx tsx scripts/generate-og-images.tsx && npx tsx scripts/generate-seo-files.ts",
     "dev:vite": "vite",
     "preview": "opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy && node scripts/cf-prune-inc-cache.mjs",

@@ -1,17 +1,22 @@
 import type { ComponentType } from 'react'
-import { getAllPostsMetadata, getAllTags } from '@/lib/blog'
+import { getAllPostsMetadata, getAllTags, getPostBySlug, resolveTaxonomyLabel } from '@/lib/blog'
 import { listDailyWodDates } from '@/lib/dailyWodArchive'
 import { slugify } from '@/lib/slugify'
+import { getSEOTags } from '@/lib/seo'
+import { seoConfigs } from '@/lib/seoConfigs'
+import config from '@/config'
 import { Home } from './pages/Home'
 import { BlogPost } from './pages/BlogPost'
 import { BlogTag } from './pages/BlogTag'
 import { DailyWod } from './pages/DailyWod'
+import { renderHeadTags } from './seoHead'
 
 export interface RouteEntry {
   /** Concrete URL path, e.g. "/blog/my-post". No trailing slash except "/". */
   path: string
   Component: ComponentType<{ params: Record<string, string> }>
   params: Record<string, string>
+  head: string
 }
 
 export interface RouteDef {
@@ -20,24 +25,57 @@ export interface RouteDef {
   Component: ComponentType<{ params: Record<string, string> }>
   /** Static fanout — the set of concrete param combinations to prerender. Omit for a single static route. */
   getStaticParams?: () => Record<string, string>[]
+  /** Per-route <head> tags (title, description, canonical, OG, JSON-LD stays in the page body). */
+  getHead: (params: Record<string, string>) => string
 }
 
 const routeDefs: RouteDef[] = [
-  { pattern: '/', Component: Home },
+  {
+    pattern: '/',
+    Component: Home,
+    getHead: () => renderHeadTags(seoConfigs.home, `${config.appUrl}/opengraph-image.png`),
+  },
   {
     pattern: '/blog/:slug',
     Component: BlogPost,
     getStaticParams: () => getAllPostsMetadata().map((post) => ({ slug: post.slug })),
+    getHead: (params) => {
+      const post = getPostBySlug(params.slug)
+      const meta = getSEOTags({
+        title: post ? `${post.title} | Iron Volume Blog` : 'Post Not Found',
+        description: post?.description,
+        canonicalUrlRelative: `/blog/${params.slug}`,
+      })
+      const ogImage = `${config.appUrl}/blog/${params.slug}/opengraph-image.png`
+      return renderHeadTags(meta, ogImage)
+    },
   },
   {
     pattern: '/blog/tag/:tag',
     Component: BlogTag,
     getStaticParams: () => getAllTags().map((tag) => ({ tag: slugify(tag) })),
+    getHead: (params) => {
+      const tag = resolveTaxonomyLabel(params.tag, getAllTags) ?? params.tag
+      const meta = getSEOTags({
+        title: `${tag} | Iron Volume Blog`,
+        description: `Iron Volume blog posts tagged ${tag}.`,
+        canonicalUrlRelative: `/blog/tag/${params.tag}`,
+      })
+      return renderHeadTags(meta)
+    },
   },
   {
     pattern: '/hyrox-wod/:date',
     Component: DailyWod,
     getStaticParams: () => listDailyWodDates().map((date) => ({ date })),
+    getHead: (params) => {
+      const meta = getSEOTags({
+        title: `HYROX WOD of the Day — ${params.date} | Iron Volume`,
+        description: `The shared HYROX workout of the day for ${params.date}.`,
+        canonicalUrlRelative: `/hyrox-wod/${params.date}`,
+      })
+      return renderHeadTags(meta)
+    },
   },
 ]
 
@@ -52,12 +90,13 @@ function fillPattern(pattern: string, params: Record<string, string>): string {
 export function getAllRoutes(): RouteEntry[] {
   return routeDefs.flatMap((def) => {
     if (!def.getStaticParams) {
-      return [{ path: def.pattern, Component: def.Component, params: {} }]
+      return [{ path: def.pattern, Component: def.Component, params: {}, head: def.getHead({}) }]
     }
     return def.getStaticParams().map((params) => ({
       path: fillPattern(def.pattern, params),
       Component: def.Component,
       params,
+      head: def.getHead(params),
     }))
   })
 }
