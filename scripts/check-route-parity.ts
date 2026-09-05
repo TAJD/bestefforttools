@@ -302,24 +302,52 @@ const CHECK_NAMES = [
   'content-volume',
 ]
 
+const INTENTIONAL_PATH = join('scripts', 'route-parity-intentional-differences.json')
+const intentionalDifferences: Record<string, string> = existsSync(INTENTIONAL_PATH)
+  ? JSON.parse(readFileSync(INTENTIONAL_PATH, 'utf8'))
+  : {}
+for (const [key, reason] of Object.entries(intentionalDifferences)) {
+  if (typeof reason !== 'string' || !reason.trim()) {
+    throw new Error(`route-parity-intentional-differences.json: "${key}" has no reason`)
+  }
+}
+
 console.log('Route parity check (Next vs. Vite)\n')
 let failCount = 0
+let intentionalCount = 0
 const currentFailureKeys = new Set<string>()
+const staleIntentional = new Set(Object.keys(intentionalDifferences))
 for (const { route, checks } of results) {
   const failed = checks.filter((c) => !c.pass)
-  const status = failed.length === 0 ? 'PASS' : `FAIL (${failed.length})`
+  const realFailed = failed.filter((c) => !intentionalDifferences[`${route}::${c.name}`])
+  const status = realFailed.length === 0 ? 'PASS' : `FAIL (${realFailed.length})`
   console.log(`${status.padEnd(10)} ${route}`)
   for (const check of checks) {
-    if (!check.pass) {
+    if (check.pass) continue
+    const key = `${route}::${check.name}`
+    const reason = intentionalDifferences[key]
+    if (reason) {
+      intentionalCount++
+      staleIntentional.delete(key)
+      console.log(`    ≈ ${check.name} (intentional difference): ${reason}`)
+    } else {
       failCount++
-      currentFailureKeys.add(`${route}::${check.name}`)
+      currentFailureKeys.add(key)
       console.log(`    ✗ ${check.name}: ${check.detail ?? ''}`)
     }
   }
 }
 
+if (staleIntentional.size > 0) {
+  console.log('\nStale intentional-difference entries (no longer failing — remove them):')
+  for (const key of staleIntentional) console.log(`    - ${key}`)
+}
+
 console.log(
-  `\n${results.length} routes checked, ${failCount} check(s) failed across ${CHECK_NAMES.length} dimensions.`
+  `\n${results.length} routes checked, ${failCount} check(s) failed across ${CHECK_NAMES.length} dimensions` +
+    (intentionalCount > 0
+      ? ` (${intentionalCount} additional documented intentional difference(s)).`
+      : '.')
 )
 
 const BASELINE_PATH = join('scripts', 'route-parity-baseline.json')
@@ -359,7 +387,7 @@ if (updateBaseline) {
     )
   }
 
-  if (driftFailed || newFailures.length > 0) {
+  if (driftFailed || newFailures.length > 0 || staleIntentional.size > 0) {
     process.exitCode = 1
   }
 }
