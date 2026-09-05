@@ -19,6 +19,8 @@
 
 # production
 /build
+/dist
+/.vite-ssr
 
 # misc
 .DS_Store

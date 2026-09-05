@@ -17,6 +17,8 @@ export default [
       'public/timer.js',
       '.claude/worktrees/**',
       '.worktrees/**',
+      'dist/**',
+      '.vite-ssr/**',
     ],
   },
   ...tseslint.configs.recommended,
