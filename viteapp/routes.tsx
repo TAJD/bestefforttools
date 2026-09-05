@@ -41,11 +41,22 @@ const routeDefs: RouteDef[] = [
     getStaticParams: () => getAllPostsMetadata().map((post) => ({ slug: post.slug })),
     getHead: (params) => {
       const post = getPostBySlug(params.slug)
-      const meta = getSEOTags({
+      const base = getSEOTags({
         title: post ? `${post.title} | Iron Volume Blog` : 'Post Not Found',
         description: post?.description,
         canonicalUrlRelative: `/blog/${params.slug}`,
       })
+      if (!post) return renderHeadTags(base)
+      const meta = {
+        ...base,
+        openGraph: {
+          ...base.openGraph,
+          type: 'article' as const,
+          publishedTime: post.date,
+          authors: [post.author],
+          tags: post.tags,
+        },
+      }
       const ogImage = `${config.appUrl}/blog/${params.slug}/opengraph-image.png`
       return renderHeadTags(meta, ogImage)
     },
@@ -101,6 +112,12 @@ export function getAllRoutes(): RouteEntry[] {
   })
 }
 
+function normalizePath(urlPath: string): string {
+  const decoded = decodeURIComponent(urlPath)
+  return decoded.length > 1 && decoded.endsWith('/') ? decoded.slice(0, -1) : decoded
+}
+
 export function matchRoute(urlPath: string): RouteEntry | undefined {
-  return getAllRoutes().find((route) => route.path === urlPath)
+  const normalized = normalizePath(urlPath)
+  return getAllRoutes().find((route) => route.path === normalized)
 }

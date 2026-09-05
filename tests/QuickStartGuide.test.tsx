@@ -4,6 +4,12 @@ import userEvent from '@testing-library/user-event'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { QuickStartGuide } from '@/components/QuickStartGuide'
 
+vi.mock('next/link', () => ({
+  default: ({ children, href }: { children: React.ReactNode; href: string }) => (
+    <a href={href}>{children}</a>
+  ),
+}))
+
 describe('QuickStartGuide', () => {
   beforeEach(() => {
     vi.clearAllMocks()

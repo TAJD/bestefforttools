@@ -1,6 +1,6 @@
 'use client'
 
-import Link from '@/components/Link'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { Menu } from 'lucide-react'

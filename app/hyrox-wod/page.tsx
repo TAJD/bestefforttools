@@ -1,4 +1,4 @@
-import Link from '@/components/Link'
+import Link from 'next/link'
 import { PageTitle } from '@/components/ui/page-title'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { DailyHyroxWod } from '@/components/DailyHyroxWod'

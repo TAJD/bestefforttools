@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-import Link from '@/components/Link'
+import Link from 'next/link'
 import { ArrowRight, Pause, Play } from 'lucide-react'
 
 import { ContinueLastSession } from '@/components/ContinueLastSession'

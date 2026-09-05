@@ -2,7 +2,7 @@
 
 import React, { useState, useSyncExternalStore } from 'react'
 import { ChevronDown, Play, Target, Timer, Dumbbell, type LucideIcon } from 'lucide-react'
-import Link from '@/components/Link'
+import Link from 'next/link'
 import { AnimateHeight } from '@/components/animations'
 
 export interface QuickStartStep {

@@ -1,6 +1,6 @@
 'use client'
 
-import Link from '@/components/Link'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Download, FileJson, Flame, Trash2, Upload } from 'lucide-react'
 

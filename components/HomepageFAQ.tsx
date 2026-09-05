@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { Plus } from 'lucide-react'
-import Link from '@/components/Link'
+import Link from 'next/link'
 import { AnimateHeight } from '@/components/animations'
 
 interface FAQItem {
