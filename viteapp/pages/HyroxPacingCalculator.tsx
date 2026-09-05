@@ -1,0 +1,381 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { PageTitle } from '@/components/ui/page-title'
+import { Link } from '@/components/Link'
+import { FaqSection } from '@/components/FaqSection'
+import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
+import { useWorkoutShare } from '@/lib/useWorkoutShare'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { calculatePacing, formatDuration, type PacingResult } from '@/lib/hyroxPacingCalculator'
+import { buildHyroxPacingShareSpec } from '@/lib/hyroxPacingSharePayload'
+import { decodePacingSetup, hasPacingSetupParams } from '@/lib/hyroxPacingSetupLink'
+import { DIVISIONS, PROVISIONAL_DIVISIONS, type Division } from '@/lib/hyroxPacingData'
+import { WorkoutValidationError } from '@/lib/hyroxWorkoutGenerator'
+import { softwareApplicationStructuredData, faqStructuredData } from '@/lib/structuredData'
+import config from '@/config'
+import { HYROX_PACING_FAQS } from './hyroxPacingFaqs'
+
+const structuredData = softwareApplicationStructuredData({
+  name: 'HYROX Pacing Calculator',
+  description:
+    'Calculate race-day per-segment split targets for HYROX. Enter your goal time and division to get a full 16-segment pacing plan with pace targets.',
+  url: `${config.appUrl}/hyrox-pacing-calculator`,
+  category: 'HYROX Training',
+})
+const faqData = faqStructuredData(HYROX_PACING_FAQS)
+
+const DIVISION_LABELS: Record<Division, string> = {
+  open: 'Open',
+  pro: 'Pro',
+  doubles: 'Doubles',
+  adaptive: 'Adaptive',
+}
+
+export function HyroxPacingCalculator() {
+  const [hours, setHours] = useState<number>(1)
+  const [minutes, setMinutes] = useState<number>(30)
+  const [division, setDivision] = useState<Division>('open')
+  const [biasPercent, setBiasPercent] = useState<number>(0)
+  const [result, setResult] = useState<PacingResult | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  const autofiredRef = useRef(false)
+  const decodedRef = useRef<ReturnType<typeof decodePacingSetup> | null>(null)
+
+  const handleCalculate = useCallback(() => {
+    setError(null)
+    const goalSeconds = hours * 3600 + minutes * 60
+    try {
+      const res = calculatePacing({
+        goalSeconds,
+        division,
+        runStationBias: biasPercent / 100,
+      })
+      setResult(res)
+    } catch (err) {
+      if (err instanceof WorkoutValidationError) {
+        setError(err.message)
+      } else {
+        setError('Unexpected error generating pacing plan.')
+      }
+      setResult(null)
+    }
+  }, [hours, minutes, division, biasPercent])
+
+  useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect */
+    const params = new URLSearchParams(window.location.search)
+    if (!hasPacingSetupParams(params)) return
+    const decoded = decodePacingSetup(params)
+    decodedRef.current = decoded
+    if (decoded.goalSeconds) {
+      setHours(Math.floor(decoded.goalSeconds / 3600))
+      setMinutes(Math.floor((decoded.goalSeconds % 3600) / 60))
+    }
+    if (decoded.division) setDivision(decoded.division)
+    if (decoded.biasPercent != null) setBiasPercent(decoded.biasPercent)
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [])
+
+  useEffect(() => {
+    if (!decodedRef.current || autofiredRef.current) return
+    autofiredRef.current = true
+    handleCalculate()
+  }, [handleCalculate])
+
+  const goalSeconds = hours * 3600 + minutes * 60
+
+  const buildShareSpec = useCallback(() => {
+    if (!result) return null
+    return buildHyroxPacingShareSpec({ result, goalSeconds, biasPercent, division })
+  }, [result, goalSeconds, biasPercent, division])
+
+  const share = useWorkoutShare(buildShareSpec)
+
+  const biasLabel =
+    biasPercent === 0
+      ? 'Balanced'
+      : biasPercent > 0
+        ? `Run-heavy +${biasPercent}%`
+        : `Station-heavy ${biasPercent}%`
+
+  const isProvisionalDivision = PROVISIONAL_DIVISIONS.has(division)
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+      />
+      <main>
+        <nav>
+          <Link href="/">Home</Link>
+        </nav>
+        <PageTitle title="HYROX Race-Day Pacing Calculator" />
+
+        <p>
+          Enter your goal time and division to generate per-segment split targets for all 8 runs and
+          8 stations. Splits sum exactly to your goal time.
+        </p>
+
+        <div data-testid="tool" className="space-y-6">
+          <section aria-label="Pacing calculator inputs" className="space-y-4">
+            <fieldset className="space-y-1">
+              <legend className="text-sm font-medium text-fg">Goal Time</legend>
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1">
+                  <label htmlFor="pace-hours" className="sr-only">
+                    Hours
+                  </label>
+                  <input
+                    id="pace-hours"
+                    type="number"
+                    min={0}
+                    max={3}
+                    value={hours}
+                    onChange={(e) =>
+                      setHours(Math.max(0, Math.min(3, Number(e.target.value) || 0)))
+                    }
+                    className="h-12 w-16 rounded-none border-2 border-ink bg-bone px-2 text-center text-lg text-fg dark:border-bone dark:bg-ink-2 dark:text-bone"
+                    aria-label="Hours"
+                  />
+                  <span className="text-fg" aria-hidden="true">
+                    h
+                  </span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <label htmlFor="pace-minutes" className="sr-only">
+                    Minutes
+                  </label>
+                  <input
+                    id="pace-minutes"
+                    type="number"
+                    min={0}
+                    max={59}
+                    value={minutes}
+                    onChange={(e) =>
+                      setMinutes(Math.max(0, Math.min(59, Number(e.target.value) || 0)))
+                    }
+                    className="h-12 w-20 rounded-none border-2 border-ink bg-bone px-2 text-center text-lg text-fg dark:border-bone dark:bg-ink-2 dark:text-bone"
+                    aria-label="Minutes"
+                  />
+                  <span className="text-fg" aria-hidden="true">
+                    min
+                  </span>
+                </div>
+              </div>
+              <p className="text-xs text-fg-muted">30 min – 3 hours</p>
+            </fieldset>
+
+            <div className="space-y-1">
+              <label htmlFor="pace-division" className="text-sm font-medium text-fg">
+                Division
+              </label>
+              <Select value={division} onValueChange={(v) => setDivision(v as Division)}>
+                <SelectTrigger
+                  id="pace-division"
+                  className="h-12 w-48 rounded-none text-fg dark:border-bone dark:bg-ink-2"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {DIVISIONS.map((d) => (
+                    <SelectItem key={d} value={d}>
+                      {DIVISION_LABELS[d]}
+                      {PROVISIONAL_DIVISIONS.has(d) ? ' (provisional)' : ''}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1">
+              <label htmlFor="pace-bias" className="text-sm font-medium text-fg">
+                Run / Station bias — {biasLabel}
+              </label>
+              <input
+                id="pace-bias"
+                type="range"
+                min={-20}
+                max={20}
+                step={1}
+                value={biasPercent}
+                onChange={(e) => setBiasPercent(Number(e.target.value))}
+                className="h-2 w-64 cursor-pointer accent-ink dark:accent-bone"
+                aria-label="Run station bias"
+                aria-valuetext={biasLabel}
+              />
+              <p className="text-xs text-fg-muted">
+                Negative = more time in stations; positive = more time in runs
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleCalculate}
+              className="inline-flex min-h-[44px] items-center rounded-none border-2 border-ink bg-ink px-6 py-2 text-sm font-medium text-bone hover:bg-ink/90 dark:border-bone dark:bg-bone dark:text-ink dark:hover:bg-bone/90"
+            >
+              Calculate splits
+            </button>
+          </section>
+
+          {isProvisionalDivision && (
+            <div className="border-l-4 border-warning bg-warning px-4 py-3 text-sm text-warning-text">
+              <strong>{DIVISION_LABELS[division]}</strong> splits are provisional estimates pending
+              sourced race data. Use as a rough guide only.
+            </div>
+          )}
+
+          {error && (
+            <p role="alert" className="text-sm text-danger-text">
+              {error}
+            </p>
+          )}
+
+          {result && (
+            <section aria-label="Pacing split targets">
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-sm">
+                  <caption className="sr-only">Pacing split targets by segment</caption>
+                  <thead>
+                    <tr className="border-b-2 border-ink dark:border-bone">
+                      <th
+                        scope="col"
+                        className="py-2 pr-4 text-left font-semibold text-fg dark:text-bone"
+                      >
+                        Segment
+                      </th>
+                      <th
+                        scope="col"
+                        className="py-2 pr-4 text-right font-semibold text-fg dark:text-bone"
+                      >
+                        Split
+                      </th>
+                      <th
+                        scope="col"
+                        className="py-2 pr-4 text-right font-semibold text-fg dark:text-bone"
+                      >
+                        Pace
+                      </th>
+                      <th
+                        scope="col"
+                        className="py-2 text-right font-semibold text-fg dark:text-bone"
+                      >
+                        Race clock
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {result.segments.map((seg, idx) => {
+                      const isRun = seg.kind === 'run'
+                      const isRox = seg.kind === 'rox'
+                      return (
+                        <tr
+                          key={idx}
+                          className={
+                            isRox
+                              ? 'border-t-2 border-ink bg-surface-2 dark:border-bone dark:bg-ink-2'
+                              : isRun
+                                ? 'border-t border-ink/20 bg-bone-2 dark:border-bone/20 dark:bg-ink-2'
+                                : 'border-t border-ink/20 dark:border-bone/20'
+                          }
+                        >
+                          <td className="py-2 pr-4 text-left text-fg dark:text-bone">
+                            {seg.label}
+                          </td>
+                          <td className="py-2 pr-4 text-right font-mono text-fg dark:text-bone">
+                            {formatDuration(seg.seconds)}
+                          </td>
+                          <td className="py-2 pr-4 text-right font-mono text-fg-muted dark:text-fg-muted">
+                            {seg.pacePerKm ? (
+                              <>
+                                {seg.pacePerKm}
+                                <span className="ml-1 text-xs">/km</span>
+                              </>
+                            ) : seg.pacePer500m ? (
+                              <>
+                                {seg.pacePer500m}
+                                <span className="ml-1 text-xs">/500m</span>
+                              </>
+                            ) : (
+                              <span className="text-fg-muted">—</span>
+                            )}
+                          </td>
+                          <td className="py-2 text-right font-mono text-fg dark:text-bone">
+                            {formatDuration(seg.cumulativeSeconds)}
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-4">
+                <WorkoutShareMenu controller={share} variant="solid" />
+              </div>
+
+              <p className="mt-2 text-xs text-fg-muted">
+                Share link encodes your goal, division, and bias — recipients see the same splits.
+              </p>
+            </section>
+          )}
+        </div>
+
+        <section>
+          <p>
+            Iron Volume&apos;s HYROX pacing calculator turns a goal finish time into a full
+            16-segment race plan — eight runs and eight stations — with per-segment splits that sum
+            exactly to your target. Enter your goal time, select your division (Open, Pro, Doubles,
+            or Adaptive), and hit Calculate. You get a table of splits and kilometre paces for every
+            run leg, plus station time targets calibrated to historical results data for your
+            division.
+          </p>
+          <p>
+            The Run / Station bias slider lets you redistribute time between run segments and work
+            stations without changing your total goal. Slide negative to allocate more time inside
+            the stations — useful if your running is strong but you fade on the ski erg or sled
+            push. Slide positive if you need a conservative station budget and plan to make up time
+            on the 1 km runs. Either way, the splits always sum to your goal.
+          </p>
+          <p>
+            Share your pacing plan via the share link — it encodes your goal time, division, and
+            bias setting so training partners and coaches see the same numbers. See{' '}
+            <Link href="/blog/how-to-pace-a-hyrox-race">How to Pace a HYROX Race</Link> for the
+            strategy behind the numbers, or the{' '}
+            <Link href="/hyrox-workout-generator">HYROX Workout Generator</Link> to build
+            transition-specific sessions around your goal splits.
+          </p>
+        </section>
+
+        <p className="text-xs text-fg-muted">
+          Pacing benchmarks based on aggregated HYROX results data — treat as targets, not
+          guarantees.
+        </p>
+
+        <FaqSection faqs={HYROX_PACING_FAQS} headingId="pacing-faq-heading" />
+
+        <nav aria-labelledby="pacing-related-heading">
+          <h2 id="pacing-related-heading">Related tools</h2>
+          <ul>
+            <li>
+              <Link href="/hyrox-workout-generator">HYROX Workout Generator</Link>
+            </li>
+            <li>
+              <Link href="/athx-benchmark-calculator">ATHX Benchmark Calculator</Link>
+            </li>
+          </ul>
+        </nav>
+      </main>
+    </>
+  )
+}
