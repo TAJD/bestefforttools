@@ -1,5 +1,6 @@
+import { Tag } from 'lucide-react'
 import { getPostsByTag, resolveTaxonomyLabel, getAllTags } from '@/lib/blog'
-import { Link } from '@/components/Link'
+import { BlogTaxonomyPage } from '../components/BlogTaxonomyPage'
 import { breadcrumbStructuredData } from '@/lib/structuredData'
 import config from '@/config'
 
@@ -18,16 +19,15 @@ export function BlogTag({ params }: { params: Record<string, string> }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
-      <main>
-        <h1>Tag: {tag}</h1>
-        <ul>
-          {posts.map((post) => (
-            <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-            </li>
-          ))}
-        </ul>
-      </main>
+      <BlogTaxonomyPage
+        icon={<Tag className="h-8 w-8 text-fg-muted dark:text-fg-muted" aria-hidden="true" />}
+        title={tag}
+        subtitle={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'} tagged with "${tag}"`}
+        emptyText="No posts found with this tag."
+        posts={posts}
+        linkCategory
+        activeTag={tag}
+      />
     </>
   )
 }

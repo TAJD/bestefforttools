@@ -1,6 +1,5 @@
 import { getAllPostsMetadata, getAllCategories } from '@/lib/blog'
-import { slugify } from '@/lib/slugify'
-import { Link } from '@/components/Link'
+import { BlogPageContent } from '../components/BlogPageContent'
 import { breadcrumbStructuredData } from '@/lib/structuredData'
 import config from '@/config'
 
@@ -19,25 +18,7 @@ export function Blog() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
-      <main>
-        <h1>Iron Volume Blog</h1>
-        <nav aria-label="Categories">
-          <ul>
-            {categories.map((category) => (
-              <li key={category}>
-                <Link href={`/blog/category/${slugify(category)}`}>{category}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <ul>
-          {posts.map((post) => (
-            <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-            </li>
-          ))}
-        </ul>
-      </main>
+      <BlogPageContent posts={posts} categories={categories} />
     </>
   )
 }
