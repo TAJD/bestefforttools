@@ -66,6 +66,12 @@ export default [
     },
   },
   {
+    files: ['components/Image.tsx'],
+    rules: {
+      '@next/next/no-img-element': 'off',
+    },
+  },
+  {
     files: ['components/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-syntax': [

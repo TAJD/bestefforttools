@@ -1,5 +1,5 @@
-import Image from 'next/image'
-import Link from 'next/link'
+import Image from '@/components/Image'
+import Link from '@/components/Link'
 import { Calendar, Clock, Tag } from 'lucide-react'
 import type { BlogPostMetadata } from '@/lib/blog'
 import { slugify } from '@/lib/slugify'
