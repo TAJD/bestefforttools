@@ -1,9 +1,46 @@
-import { getDailyWodByDate } from '@/lib/dailyWodArchive'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+
 import { Link } from '@/components/Link'
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { DatedWodShare } from '../components/DatedWodShare'
+import { PageTitle } from '@/components/ui/page-title'
+import { FaqSection } from '@/components/FaqSection'
+import { WodOutput } from '@/components/hyrox/WodOutput'
+import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
+import { todayDateKey } from '@/lib/dailyHyroxWod'
+import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
+import { FORMAT_LABELS } from '@/lib/dailyWodEnrichmentContent'
+import { buildDatedWodIntro } from '@/lib/dailyWodArchivePageCopy'
+import { formatDuration } from '@/lib/hyroxPacingCalculator'
+import {
+  articleStructuredData,
+  breadcrumbStructuredData,
+  faqStructuredData,
+} from '@/lib/structuredData'
+import config from '@/config'
+
+const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+function dateLabel(dateKey: string): string {
+  return DATE_FORMAT.format(new Date(`${dateKey}T00:00:00Z`))
+}
+
+function allDatesDescending(): string[] {
+  const dates = new Set(listDailyWodDates())
+  dates.add(todayDateKey())
+  return [...dates].sort((a, b) => (a < b ? 1 : a > b ? -1 : 0))
+}
 
 export function DailyWod({ params }: { params: Record<string, string> }) {
-  const daily = getDailyWodByDate(params.date)
-  if (!daily) {
+  const date = params.date
+  const snapshot = getDailyWodByDate(date)
+
+  if (!snapshot) {
     return (
       <main>
         <h1>Not found</h1>
@@ -11,11 +48,144 @@ export function DailyWod({ params }: { params: Record<string, string> }) {
     )
   }
 
+  const label = dateLabel(date)
+  const enrichment = enrichDailyWod(snapshot.workout, snapshot.setup, label)
+  const stationNames = enrichment.splitTargets.map((t) => t.station)
+  const pageUrl = `${config.appUrl}/hyrox-wod/${date}`
+
+  const dates = allDatesDescending()
+  const idx = dates.indexOf(date)
+  const nextDate = idx > 0 ? dates[idx - 1] : null
+  const prevDate = idx >= 0 && idx < dates.length - 1 ? dates[idx + 1] : null
+
+  const intro = buildDatedWodIntro({
+    dateLabel: label,
+    format: snapshot.setup.format,
+    estimatedMinutes: enrichment.estimatedMinutes,
+    stationNames,
+  })
+
+  const articleData = articleStructuredData({
+    headline: `HYROX WOD for ${label}`,
+    description: intro,
+    url: pageUrl,
+    datePublished: `${date}T00:05:00Z`,
+    dateModified: snapshot.generatedAt,
+  })
+  const faqData = faqStructuredData(enrichment.faqs)
+  const breadcrumbData = breadcrumbStructuredData([
+    { name: 'Home', url: config.appUrl },
+    { name: 'HYROX Workout of the Day', url: `${config.appUrl}/hyrox-wod` },
+    { name: label, url: pageUrl },
+  ])
+
   return (
-    <main>
-      <h1>Hyrox WOD — {daily.dateKey}</h1>
-      <p>Seed: {daily.seed}</p>
-      <Link href="/">Home</Link>
-    </main>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+      />
+      <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-4xl">
+        <Breadcrumbs
+          items={[
+            { label: 'HYROX Workout of the Day', href: '/hyrox-wod' },
+            { label, href: `/hyrox-wod/${date}` },
+          ]}
+        />
+
+        <PageTitle
+          title={`HYROX WOD for ${label}`}
+          eyebrow={FORMAT_LABELS[snapshot.setup.format]}
+        />
+
+        <nav aria-label="WOD archive" className="flex items-center justify-between text-sm text-fg">
+          {prevDate ? (
+            <Link
+              href={`/hyrox-wod/${prevDate}`}
+              aria-label={`Previous WOD: ${dateLabel(prevDate)}`}
+              className="flex min-h-[44px] items-center gap-1 hover:underline"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              {dateLabel(prevDate)}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {nextDate ? (
+            <Link
+              href={`/hyrox-wod/${nextDate}`}
+              aria-label={`Next WOD: ${dateLabel(nextDate)}`}
+              className="flex min-h-[44px] items-center gap-1 hover:underline"
+            >
+              {dateLabel(nextDate)}
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+
+        <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+          <p className="text-sm leading-relaxed text-fg">{intro}</p>
+        </div>
+
+        <div className="rounded-none border-2 border-ink bg-surface-2 p-5 dark:border-bone dark:bg-ink-2">
+          <WodOutput workout={snapshot.workout} />
+        </div>
+
+        <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+          <h2 className="mb-3 text-lg font-semibold text-fg">
+            Split targets · est. {enrichment.estimatedMinutes} min
+          </h2>
+          <p className="mb-3 text-sm text-fg-muted">{enrichment.formatCue}</p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[420px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-ink dark:border-bone">
+                  <th className="py-2 pr-4 font-medium text-fg">Station</th>
+                  <th className="py-2 pr-4 font-medium text-fg">Prescribed</th>
+                  <th className="py-2 pr-4 font-medium text-fg">Target split</th>
+                </tr>
+              </thead>
+              <tbody>
+                {enrichment.splitTargets.map((t) => (
+                  <tr key={t.station} className="border-b border-ink/20 dark:border-bone/20">
+                    <td className="py-2 pr-4 text-fg">{t.station}</td>
+                    <td className="py-2 pr-4 text-fg">
+                      {t.amount}
+                      {t.unit === 'distance' ? 'm' : ' reps'}
+                    </td>
+                    <td className="py-2 pr-4 text-lime">{formatDuration(t.targetSeconds)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
+          <h2 className="mb-3 text-lg font-semibold text-fg">Scaling notes</h2>
+          <ul className="space-y-2 text-sm text-fg">
+            {enrichment.scalingNotes.map((s) => (
+              <li key={s.station}>
+                <span className="font-medium">{s.station}:</span> {s.note}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <DatedWodShare workout={snapshot.workout} setup={snapshot.setup} seed={snapshot.seed} />
+
+        <FaqSection faqs={enrichment.faqs} headingId="dated-wod-faq-heading" />
+      </div>
+    </>
   )
 }
