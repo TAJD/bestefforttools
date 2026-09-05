@@ -24,7 +24,11 @@ import { ResultPanel } from './athx/ResultPanel'
 import { ProfileRadar } from './athx/ProfileRadar'
 import { PlacingPanel } from './athx/PlacingPanel'
 import { ShareBar } from './athx/ShareBar'
-import { softwareApplicationStructuredData, faqStructuredData } from '@/lib/structuredData'
+import {
+  softwareApplicationStructuredData,
+  breadcrumbStructuredData,
+  faqStructuredData,
+} from '@/lib/structuredData'
 import config from '@/config'
 import { ATHX_FAQS } from './athxFaqs'
 
@@ -35,6 +39,10 @@ const structuredData = softwareApplicationStructuredData({
   url: `${config.appUrl}/athx-benchmark-calculator`,
   category: 'ATHX Training',
 })
+const breadcrumbData = breadcrumbStructuredData([
+  { name: 'Home', url: config.appUrl },
+  { name: 'ATHX Benchmark Calculator', url: `${config.appUrl}/athx-benchmark-calculator` },
+])
 const faqData = faqStructuredData(ATHX_FAQS)
 
 interface ComputedScores {
@@ -68,13 +76,11 @@ export function AthxBenchmarkCalculator() {
   const [inputs, setInputs] = useState<AthleteInputs>(DEFAULT_INPUTS)
   const [showMetcon, setShowMetcon] = useState(false)
   const dirtyRef = useRef(false)
-  const hydratedRef = useRef(false)
 
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     const params = new URLSearchParams(window.location.search)
     if (hasAthxStateParams(params)) {
-      hydratedRef.current = true
       setInputs(decodeAthxState(params))
     }
     /* eslint-enable react-hooks/set-state-in-effect */
@@ -113,6 +119,10 @@ export function AthxBenchmarkCalculator() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
       <main>
         <nav>

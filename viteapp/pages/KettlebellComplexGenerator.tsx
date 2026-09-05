@@ -9,6 +9,7 @@ import type { ComplexSetup } from '@/lib/kettlebellComplex/shareLink'
 import {
   howToStructuredData,
   softwareApplicationStructuredData,
+  breadcrumbStructuredData,
   faqStructuredData,
 } from '@/lib/structuredData'
 import config from '@/config'
@@ -51,6 +52,11 @@ const howToData = howToStructuredData({
   ],
 })
 
+const breadcrumbData = breadcrumbStructuredData([
+  { name: 'Home', url: config.appUrl },
+  { name: 'Kettlebell Complex Generator', url: `${config.appUrl}/kettlebell-complex-generator` },
+])
+
 const faqData = faqStructuredData(KETTLEBELL_COMPLEX_FAQS)
 
 export function KettlebellComplexGenerator() {
@@ -81,6 +87,10 @@ export function KettlebellComplexGenerator() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
       <main>
         <nav>

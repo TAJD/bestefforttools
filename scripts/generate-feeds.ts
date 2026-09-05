@@ -3,7 +3,7 @@ import path from 'node:path'
 import config from '../config'
 import { getAllPostsMetadata } from '../lib/blog'
 import { escapeXml } from '../lib/xmlEscape'
-import { getLatestDailyWods } from '../lib/dailyWodArchive'
+import { getDailyWodByDate, listDailyWodDates } from '../lib/dailyWodArchive'
 import { enrichDailyWod } from '../lib/dailyWodEnrichment'
 import { buildHyroxWodShareSpec } from '../lib/hyroxWodSharePayload'
 import { shareSpecToText } from '../lib/sharePayload'
@@ -93,7 +93,10 @@ ${entries}
 }
 
 function renderHyroxWodRss(): string {
-  const snapshots = getLatestDailyWods(HYROX_FEED_LIMIT)
+  const snapshots = listDailyWodDates()
+    .slice(0, HYROX_FEED_LIMIT)
+    .map(getDailyWodByDate)
+    .filter((s) => s !== null)
 
   const lastBuildDate =
     snapshots.length > 0

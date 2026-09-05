@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
 import { Link } from '@/components/Link'
 import { FaqSection } from '@/components/FaqSection'
@@ -16,7 +16,11 @@ import { buildHyroxPacingShareSpec } from '@/lib/hyroxPacingSharePayload'
 import { decodePacingSetup, hasPacingSetupParams } from '@/lib/hyroxPacingSetupLink'
 import { DIVISIONS, PROVISIONAL_DIVISIONS, type Division } from '@/lib/hyroxPacingData'
 import { WorkoutValidationError } from '@/lib/hyroxWorkoutGenerator'
-import { softwareApplicationStructuredData, faqStructuredData } from '@/lib/structuredData'
+import {
+  softwareApplicationStructuredData,
+  breadcrumbStructuredData,
+  faqStructuredData,
+} from '@/lib/structuredData'
 import config from '@/config'
 import { HYROX_PACING_FAQS } from './hyroxPacingFaqs'
 
@@ -27,6 +31,10 @@ const structuredData = softwareApplicationStructuredData({
   url: `${config.appUrl}/hyrox-pacing-calculator`,
   category: 'HYROX Training',
 })
+const breadcrumbData = breadcrumbStructuredData([
+  { name: 'Home', url: config.appUrl },
+  { name: 'HYROX Pacing Calculator', url: `${config.appUrl}/hyrox-pacing-calculator` },
+])
 const faqData = faqStructuredData(HYROX_PACING_FAQS)
 
 const DIVISION_LABELS: Record<Division, string> = {
@@ -44,49 +52,53 @@ export function HyroxPacingCalculator() {
   const [result, setResult] = useState<PacingResult | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  const autofiredRef = useRef(false)
-  const decodedRef = useRef<ReturnType<typeof decodePacingSetup> | null>(null)
+  const runCalculation = useCallback(
+    (goalSeconds: number, div: Division, bias: number) => {
+      setError(null)
+      try {
+        const res = calculatePacing({
+          goalSeconds,
+          division: div,
+          runStationBias: bias / 100,
+        })
+        setResult(res)
+      } catch (err) {
+        if (err instanceof WorkoutValidationError) {
+          setError(err.message)
+        } else {
+          setError('Unexpected error generating pacing plan.')
+        }
+        setResult(null)
+      }
+    },
+    [setError, setResult]
+  )
 
   const handleCalculate = useCallback(() => {
-    setError(null)
-    const goalSeconds = hours * 3600 + minutes * 60
-    try {
-      const res = calculatePacing({
-        goalSeconds,
-        division,
-        runStationBias: biasPercent / 100,
-      })
-      setResult(res)
-    } catch (err) {
-      if (err instanceof WorkoutValidationError) {
-        setError(err.message)
-      } else {
-        setError('Unexpected error generating pacing plan.')
-      }
-      setResult(null)
-    }
-  }, [hours, minutes, division, biasPercent])
+    runCalculation(hours * 3600 + minutes * 60, division, biasPercent)
+  }, [runCalculation, hours, minutes, division, biasPercent])
 
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     const params = new URLSearchParams(window.location.search)
     if (!hasPacingSetupParams(params)) return
     const decoded = decodePacingSetup(params)
-    decodedRef.current = decoded
-    if (decoded.goalSeconds) {
-      setHours(Math.floor(decoded.goalSeconds / 3600))
-      setMinutes(Math.floor((decoded.goalSeconds % 3600) / 60))
+    const decodedHours =
+      decoded.goalSeconds != null ? Math.floor(decoded.goalSeconds / 3600) : hours
+    const decodedMinutes =
+      decoded.goalSeconds != null ? Math.floor((decoded.goalSeconds % 3600) / 60) : minutes
+    const decodedDivision = decoded.division ?? division
+    const decodedBias = decoded.biasPercent ?? biasPercent
+    if (decoded.goalSeconds != null) {
+      setHours(decodedHours)
+      setMinutes(decodedMinutes)
     }
-    if (decoded.division) setDivision(decoded.division)
-    if (decoded.biasPercent != null) setBiasPercent(decoded.biasPercent)
+    if (decoded.division) setDivision(decodedDivision)
+    if (decoded.biasPercent != null) setBiasPercent(decodedBias)
+    runCalculation(decodedHours * 3600 + decodedMinutes * 60, decodedDivision, decodedBias)
     /* eslint-enable react-hooks/set-state-in-effect */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  useEffect(() => {
-    if (!decodedRef.current || autofiredRef.current) return
-    autofiredRef.current = true
-    handleCalculate()
-  }, [handleCalculate])
 
   const goalSeconds = hours * 3600 + minutes * 60
 
@@ -115,6 +127,10 @@ export function HyroxPacingCalculator() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
       <main>
         <nav>

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { getDailyWodByDate } from '@/lib/dailyWodArchive'
+import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
 import { todayDateKey } from '@/lib/dailyHyroxWod'
 import { Link } from '@/components/Link'
 
@@ -12,6 +12,7 @@ export function Home() {
     () => null
   )
   const daily = dateKey ? getDailyWodByDate(dateKey) : null
+  const linkedDateKey = dateKey ? (listDailyWodDates()[0] ?? null) : null
 
   return (
     <main>
@@ -19,9 +20,9 @@ export function Home() {
       <p data-testid="daily-wod-status">
         {dateKey ? (daily ? `Today's WOD seed: ${daily.seed}` : 'No WOD available') : 'Loading...'}
       </p>
-      {dateKey && (
+      {linkedDateKey && (
         <nav>
-          <Link href={`/hyrox-wod/${dateKey}`}>Today&apos;s HYROX WOD</Link>
+          <Link href={`/hyrox-wod/${linkedDateKey}`}>Today&apos;s HYROX WOD</Link>
         </nav>
       )}
     </main>
