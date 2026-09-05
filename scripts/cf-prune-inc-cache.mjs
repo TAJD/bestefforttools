@@ -3,8 +3,6 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-const KEEP_BUILDS = 2
-
 const env = process.argv.includes('--env')
   ? process.argv[process.argv.indexOf('--env') + 1]
   : undefined
@@ -51,13 +49,11 @@ function main() {
   }
 
   const allPrefixes = [...prefixes.keys()]
-  const keepPrefixes = new Set(
-    [buildId, ...allPrefixes.filter((p) => p !== buildId)].slice(0, KEEP_BUILDS)
-  )
-  const staleKeys = allPrefixes.filter((p) => !keepPrefixes.has(p)).flatMap((p) => prefixes.get(p))
+  const staleKeys = allPrefixes.filter((p) => p !== buildId).flatMap((p) => prefixes.get(p))
+  const staleBuildCount = allPrefixes.length - (allPrefixes.includes(buildId) ? 1 : 0)
 
   console.log(
-    `cf-prune-inc-cache: ${allPrefixes.length} build(s) present, keeping [${[...keepPrefixes].join(', ')}], deleting ${staleKeys.length} key(s) from ${allPrefixes.length - keepPrefixes.size} stale build(s)`
+    `cf-prune-inc-cache: ${allPrefixes.length} build(s) present, keeping current build ${buildId}, deleting ${staleKeys.length} key(s) from ${staleBuildCount} stale build(s)`
   )
 
   if (staleKeys.length === 0) return
