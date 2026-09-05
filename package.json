@@ -23,6 +23,7 @@
     "build:cf": "pnpm run generate:hyrox-seeds && pnpm run generate:blog-content && pnpm run generate:daily-wod-archive && opennextjs-cloudflare build",
     "build:vite": "pnpm run generate:hyrox-seeds && pnpm run generate:blog-content && pnpm run generate:daily-wod-archive && node scripts/prerender.mjs && npx tsx scripts/generate-og-images.tsx && npx tsx scripts/generate-seo-files.ts && npx tsx scripts/generate-feeds.ts",
     "dev:vite": "vite",
+    "deploy:vite-preview": "pnpm run build:vite && wrangler deploy --config wrangler.vite.jsonc",
     "preview": "opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy && node scripts/cf-prune-inc-cache.mjs",
     "deploy:staging": "opennextjs-cloudflare build && opennextjs-cloudflare deploy -- --env staging && node scripts/cf-prune-inc-cache.mjs --env staging",
