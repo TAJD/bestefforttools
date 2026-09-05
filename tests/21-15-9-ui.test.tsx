@@ -1,10 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import WorkoutGenerator from '@/components/WorkoutGenerator'
+import { generateWorkout } from '@/lib/workoutGenerator'
 
 // Mock the workout generator
 vi.mock('@/lib/workoutGenerator', () => ({
   generateWorkout: vi.fn(),
+  findSubstitute: vi.fn(),
+  replaceMovement: vi.fn(),
 }))
 
 const openCustomize = () => {
@@ -42,10 +45,7 @@ describe('21-15-9 UI Behavior', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     window.localStorage.clear()
-    global.fetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve(mockWorkout),
-    })
+    vi.mocked(generateWorkout).mockReturnValue(mockWorkout)
   })
 
   it('should disable time dropdown when 21-15-9 is selected', async () => {

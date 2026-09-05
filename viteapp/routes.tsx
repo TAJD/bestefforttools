@@ -28,6 +28,7 @@ import { Goals } from './pages/Goals'
 import { History } from './pages/History'
 import { Profile } from './pages/Profile'
 import { SettingsReset } from './pages/SettingsReset'
+import { WorkoutGeneratorPage } from './pages/WorkoutGenerator'
 import { renderHeadTags } from './seoHead'
 
 export interface RouteEntry {
@@ -254,6 +255,11 @@ const routeDefs: RouteDef[] = [
           robots: { index: false, follow: false },
         })
       ),
+  },
+  {
+    pattern: '/workout-generator',
+    Component: WorkoutGeneratorPage,
+    getHead: () => renderHeadTags(seoConfigs.workouts),
   },
 ]
 
