@@ -1,21 +1,46 @@
 import { MDXProvider } from '@mdx-js/react'
 import { useMDXComponents } from '@/mdx-components'
+import { ThemeProvider } from '@/components/theme-provider'
+import { Header } from './components/Header'
+import { Footer } from './components/Footer'
 import { matchRoute } from './routes'
+import './globals.css'
 
 export function App({ path }: { path: string }) {
   const components = useMDXComponents({})
   const route = matchRoute(path)
-  if (!route) {
-    return (
-      <main>
-        <h1>404</h1>
-      </main>
-    )
-  }
-  const { Component, params } = route
-  return (
+  const content = route ? (
     <MDXProvider components={components}>
-      <Component params={params} />
+      <route.Component params={route.params} />
     </MDXProvider>
+  ) : (
+    <main>
+      <h1>404</h1>
+    </main>
+  )
+
+  return (
+    <div className="flex min-h-screen flex-col bg-bone font-sans text-ink antialiased dark:bg-ink dark:text-bone">
+      <a
+        href="#main-content"
+        className={[
+          'sr-only',
+          'focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50',
+          'focus:rounded focus:bg-ink focus:px-4 focus:py-2',
+          'focus:font-mono focus:text-sm focus:font-semibold focus:uppercase focus:tracking-widest',
+          'focus:text-bone focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-lime',
+          'dark:focus:bg-bone dark:focus:text-ink',
+        ].join(' ')}
+      >
+        Skip to main content
+      </a>
+      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+        <Header path={path} />
+        <main id="main-content" tabIndex={-1} className="flex-1">
+          {content}
+        </main>
+        <Footer />
+      </ThemeProvider>
+    </div>
   )
 }
