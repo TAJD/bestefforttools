@@ -4,7 +4,11 @@ import { Link } from '@/components/Link'
 import { FaqSection } from '@/components/FaqSection'
 import DeckOfCardsWorkoutGenerator from '@/components/DeckOfCardsWorkoutGenerator'
 import { decodeDeckSetup } from '@/lib/deckShareLink'
-import { softwareApplicationStructuredData, faqStructuredData } from '@/lib/structuredData'
+import {
+  softwareApplicationStructuredData,
+  breadcrumbStructuredData,
+  faqStructuredData,
+} from '@/lib/structuredData'
 import config from '@/config'
 import { DECK_FAQS } from './deckOfCardsFaqs'
 
@@ -15,6 +19,10 @@ const structuredData = softwareApplicationStructuredData({
   url: `${config.appUrl}/deckofcards`,
   category: 'Fitness Games',
 })
+const breadcrumbData = breadcrumbStructuredData([
+  { name: 'Home', url: config.appUrl },
+  { name: 'Deck of Cards Workout Generator', url: `${config.appUrl}/deckofcards` },
+])
 const faqData = faqStructuredData(DECK_FAQS)
 
 export function DeckOfCards() {
@@ -41,6 +49,10 @@ export function DeckOfCards() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
       <main>
         <nav>

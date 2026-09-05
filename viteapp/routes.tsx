@@ -69,11 +69,13 @@ const routeDefs: RouteDef[] = [
         ...base,
         openGraph: {
           ...base.openGraph,
+          title: post.title,
           type: 'article' as const,
           publishedTime: post.date,
           authors: [post.author],
           tags: post.tags,
         },
+        twitter: { ...base.twitter, title: post.title },
       }
       const ogImage = `${config.appUrl}/blog/${params.slug}/opengraph-image.png`
       return renderHeadTags(meta, ogImage)
@@ -86,8 +88,8 @@ const routeDefs: RouteDef[] = [
     getHead: (params) => {
       const tag = resolveTaxonomyLabel(params.tag, getAllTags) ?? params.tag
       const meta = getSEOTags({
-        title: `${tag} | Iron Volume Blog`,
-        description: `Iron Volume blog posts tagged ${tag}.`,
+        title: `${tag} Posts | Iron Volume Blog`,
+        description: `All blog posts tagged with ${tag}. Expert fitness guides and training tips.`,
         canonicalUrlRelative: `/blog/tag/${params.tag}`,
       })
       return renderHeadTags(meta)
@@ -109,7 +111,15 @@ const routeDefs: RouteDef[] = [
   {
     pattern: '/deckofcards',
     Component: DeckOfCards,
-    getHead: () => renderHeadTags(seoConfigs.deckofcards),
+    getHead: () =>
+      renderHeadTags(
+        getSEOTags({
+          title: 'Deck of Cards Workout Generator | Free Random WOD Builder | Iron Volume',
+          description:
+            "Build unpredictable workouts with Iron Volume's free deck of cards workout generator. Assign exercises to suits, draw cards, and let chance determine your reps — no equipment needed.",
+          canonicalUrlRelative: '/deckofcards',
+        })
+      ),
   },
   {
     pattern: '/kettlebell-complex-generator',
@@ -119,12 +129,20 @@ const routeDefs: RouteDef[] = [
   {
     pattern: '/athx-benchmark-calculator',
     Component: AthxBenchmarkCalculator,
-    getHead: () => renderHeadTags(seoConfigs.athxBenchmark),
+    getHead: () =>
+      renderHeadTags(
+        seoConfigs.athxBenchmark,
+        `${config.appUrl}/athx-benchmark-calculator/opengraph-image.png`
+      ),
   },
   {
     pattern: '/hyrox-pacing-calculator',
     Component: HyroxPacingCalculator,
-    getHead: () => renderHeadTags(seoConfigs.hyroxPacing),
+    getHead: () =>
+      renderHeadTags(
+        seoConfigs.hyroxPacing,
+        `${config.appUrl}/hyrox-pacing-calculator/opengraph-image.png`
+      ),
   },
   {
     pattern: '/about',
@@ -149,7 +167,7 @@ const routeDefs: RouteDef[] = [
           'Expert fitness guides, HYROX training tips, CrossFit WOD strategies, and workout programming advice for athletes.',
         canonicalUrlRelative: '/blog',
       })
-      return renderHeadTags(meta)
+      return renderHeadTags(meta, `${config.appUrl}/blog/opengraph-image.png`)
     },
   },
   {
@@ -240,19 +258,24 @@ function fillPattern(pattern: string, params: Record<string, string>): string {
     .join('/')
 }
 
-/** Expands every route definition's static fanout into concrete, renderable routes. */
+let allRoutesCache: RouteEntry[] | undefined
+
+/** Expands every route definition's static fanout into concrete, renderable routes. Route data is static, so the result is computed once and cached. */
 export function getAllRoutes(): RouteEntry[] {
-  return routeDefs.flatMap((def) => {
-    if (!def.getStaticParams) {
-      return [{ path: def.pattern, Component: def.Component, params: {}, head: def.getHead({}) }]
-    }
-    return def.getStaticParams().map((params) => ({
-      path: fillPattern(def.pattern, params),
-      Component: def.Component,
-      params,
-      head: def.getHead(params),
-    }))
-  })
+  if (!allRoutesCache) {
+    allRoutesCache = routeDefs.flatMap((def) => {
+      if (!def.getStaticParams) {
+        return [{ path: def.pattern, Component: def.Component, params: {}, head: def.getHead({}) }]
+      }
+      return def.getStaticParams().map((params) => ({
+        path: fillPattern(def.pattern, params),
+        Component: def.Component,
+        params,
+        head: def.getHead(params),
+      }))
+    })
+  }
+  return allRoutesCache
 }
 
 function normalizePath(urlPath: string): string {
