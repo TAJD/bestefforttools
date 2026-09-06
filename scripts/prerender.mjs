@@ -25,21 +25,23 @@ async function buildServer() {
   })
 }
 
-function hoistStylesheets(html) {
-  const links = []
+function inlineStylesheets(html) {
+  const tags = []
   const stripped = html.replace(/[ \t]*<link rel="stylesheet"[^>]*>\n?/g, (m) => {
-    links.push(m.trim())
+    const href = m.match(/href="([^"]+)"/)[1]
+    const css = fs.readFileSync(path.join(outDir, href.replace(/^\//, '')), 'utf8')
+    tags.push(`<style>${css}</style>`)
     return ''
   })
-  if (!links.length) return stripped
+  if (!tags.length) return stripped
   return stripped.replace(
     /(<meta name="viewport"[^>]*>\n)/,
-    (m) => m + links.map((l) => `    ${l}\n`).join('')
+    (m) => m + tags.map((t) => `    ${t}\n`).join('')
   )
 }
 
 async function prerender() {
-  const template = hoistStylesheets(fs.readFileSync(path.join(outDir, 'index.html'), 'utf8'))
+  const template = inlineStylesheets(fs.readFileSync(path.join(outDir, 'index.html'), 'utf8'))
   const { render, getAllRoutes, renderNotFound } = await import(
     pathToFileURL(path.join(ssrOutDir, 'entry-server.js')).href
   )
