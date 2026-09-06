@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { matchRoute } from './routes'
+import { NotFound } from './pages/NotFound'
 import './globals.css'
 
 export function App({ path }: { path: string }) {
@@ -14,9 +15,7 @@ export function App({ path }: { path: string }) {
       <route.Component params={route.params} />
     </MDXProvider>
   ) : (
-    <main>
-      <h1>404</h1>
-    </main>
+    <NotFound />
   )
 
   return (

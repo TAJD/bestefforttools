@@ -345,7 +345,7 @@ export function getAllRoutes(): RouteEntry[] {
   return allRoutesCache
 }
 
-function normalizePath(urlPath: string): string {
+export function normalizePath(urlPath: string): string {
   const decoded = decodeURIComponent(urlPath)
   return decoded.length > 1 && decoded.endsWith('/') ? decoded.slice(0, -1) : decoded
 }

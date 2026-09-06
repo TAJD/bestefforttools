@@ -113,14 +113,14 @@ export function ResultPanel({ strength, enduranceMetres, metcon, division, gende
         </div>
       </div>
 
-      <p className="flex items-start gap-1 text-xs text-fg-muted">
+      <div className="flex items-start gap-1 text-xs text-fg-muted">
         <span>
           ATHX ranks athletes by rank-sum across all three zones (lower = better). Rank-sum is
           strongly corroborated by leaderboard data but has not been stated verbatim on the official
           site.
         </span>
         <HelpTooltip content="Rank-sum: your placing (rank) in each zone is added up across all three zones. The athlete with the lowest total wins — you don't need the best raw score in every zone." />
-      </p>
+      </div>
     </section>
   )
 }

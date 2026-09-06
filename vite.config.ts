@@ -7,6 +7,7 @@ import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { rehypeViteOgImageExt } from './scripts/rehype-vite-og-image-ext.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -14,7 +15,7 @@ export default defineConfig({
   plugins: [
     mdx({
       remarkPlugins: [remarkGfm, remarkFrontmatter],
-      rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
+      rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings, rehypeViteOgImageExt],
       providerImportSource: '@mdx-js/react',
     }),
     react(),
