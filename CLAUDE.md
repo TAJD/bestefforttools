@@ -26,8 +26,15 @@ it, it's in git history before this cleanup.
   `scripts/prerender.mjs` to statically render every route to `dist/`, then OG images
   (`generate-og-images.tsx`), SEO files, feeds, and production cache headers
   (`cf-prepare-vite-production-headers.mjs`).
-- `pnpm run deploy:production` - `build:vite:prod` then `wrangler deploy --config wrangler.production.jsonc`.
-  This is the only production deploy command.
+- **Auto-deploy**: Cloudflare Workers Builds is connected to `TAJD/bestefforttools` (configured on
+  the `ironvolume` Worker under Settings > Builds — not in this repo, and no GitHub Actions deploy
+  workflow is wanted). Every push to `main` runs `pnpm run build:vite:prod` then
+  `npx wrangler deploy --config wrangler.production.jsonc`; other branches upload a preview version.
+  Build vars (`NEXT_PUBLIC_FEEDBACK_*`) are set on the production trigger there. A merge to `main`
+  is live in about a minute — check the build in the dashboard or via the Builds API, then verify
+  the live page.
+- `pnpm run deploy:production` - the same build + deploy run by hand. Only for when Workers Builds
+  is unavailable or for a rollback.
 - **After each production deploy is live**, run `pnpm indexnow` (submits URLs derived from
   `lib/blog.ts` + the static list in `scripts/submit-indexnow.ts`). IndexNow verifies ownership by
   fetching `public/b7e4f2a1c8d39052e6f1a0b3d7c49812.txt` from the live site, so submitting before the
