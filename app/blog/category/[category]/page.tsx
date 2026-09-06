@@ -4,6 +4,7 @@ import { FolderOpen } from 'lucide-react'
 import { getPostsByCategory, getAllCategories, resolveTaxonomyLabel } from '@/lib/blog'
 import { slugify } from '@/lib/slugify'
 import { BlogTaxonomyPage } from '@/components/BlogTaxonomyPage'
+import { getSEOTags } from '@/lib/seo'
 
 interface CategoryPageProps {
   params: Promise<{ category: string }>
@@ -17,10 +18,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { category } = await params
   const label = resolveTaxonomyLabel(category, getAllCategories) ?? decodeURIComponent(category)
-  return {
+  return getSEOTags({
     title: `${label} | Iron Volume Blog`,
     description: `All ${label} blog posts. Expert fitness guides and training tips.`,
-  }
+    canonicalUrlRelative: `/blog/category/${category}`,
+  })
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
