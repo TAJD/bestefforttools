@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { encodeComplexSetup, decodeComplexSetup, type ComplexSetup } from './shareLink'
+import { encodeComplexSetup, decodeComplexSetup, isStaleLink, type ComplexSetup } from './shareLink'
+import { VOCAB_VERSION } from './movements'
 
 const setup: ComplexSetup = {
   bells: 'double',
@@ -13,8 +14,25 @@ const setup: ComplexSetup = {
 const decode = (query: string) => decodeComplexSetup(new URLSearchParams(query))
 
 describe('complex share link', () => {
-  it('round-trips a full setup', () => {
-    expect(decode(encodeComplexSetup(setup))).toEqual(setup)
+  it('round-trips a full setup, stamping the current vocabulary version', () => {
+    expect(decode(encodeComplexSetup(setup))).toEqual({ ...setup, vocabVersion: VOCAB_VERSION })
+  })
+
+  it('ignores a malformed vocabulary version', () => {
+    expect(decode('v=abc').vocabVersion).toBeUndefined()
+    expect(decode('v=0').vocabVersion).toBeUndefined()
+    expect(decode('v=1').vocabVersion).toBe(1)
+  })
+
+  it('flags a seeded link whose version is missing or behind as stale', () => {
+    expect(isStaleLink(decode('seed=abc123'))).toBe(true)
+    expect(isStaleLink(decode('seed=abc123&v=1'))).toBe(VOCAB_VERSION !== 1)
+    expect(isStaleLink(decode(encodeComplexSetup(setup)))).toBe(false)
+  })
+
+  it('never flags a link with no seed', () => {
+    expect(isStaleLink(decode(''))).toBe(false)
+    expect(isStaleLink(decode('b=d&n=4'))).toBe(false)
   })
 
   it('omits the exclusion key when nothing is excluded', () => {

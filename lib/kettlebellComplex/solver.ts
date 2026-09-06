@@ -12,7 +12,7 @@ import { nameComplex } from './naming'
 
 const MIN_LENGTH = 3
 const MAX_LENGTH = 5
-const MAX_CONSECUTIVE_BALLISTICS = 2
+const MAX_CONSECUTIVE_SAME_DRIVE = 2
 const MAX_CONSECUTIVE_HIGH_GRIP = 2
 const MIN_DISTINCT_POSITIONS = 2
 const HOLD_SECONDS_PER_REP = 5
@@ -58,9 +58,12 @@ function canAppend(prefix: ComplexMovement[], candidate: ComplexMovement, length
   }
   if (prefix.some((movement) => movement.id === candidate.id)) return false
 
-  if (isBallistic(candidate)) {
-    if (prefix.length >= Math.ceil(length / 2)) return false
-    if (trailingRun(prefix, isBallistic) >= MAX_CONSECUTIVE_BALLISTICS) return false
+  if (isBallistic(candidate) && prefix.length >= Math.ceil(length / 2)) return false
+  if (
+    trailingRun(prefix, (movement) => movement.drive === candidate.drive) >=
+    MAX_CONSECUTIVE_SAME_DRIVE
+  ) {
+    return false
   }
   if (isHighGrip(candidate) && trailingRun(prefix, isHighGrip) >= MAX_CONSECUTIVE_HIGH_GRIP) {
     return false

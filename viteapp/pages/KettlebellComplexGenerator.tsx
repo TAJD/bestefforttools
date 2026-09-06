@@ -120,8 +120,10 @@ export function KettlebellComplexGenerator() {
             It also counts drive patterns rather than movement names. Swing, clean, snatch and high
             pull are one hip drive projecting the bell to four different heights: a complex built
             from all four looks varied but hits the posterior chain four times, and the movement
-            names hide that. Ballistic work is confined to the first half for the same reason
-            technique fails before strength does.
+            names hide that. No drive pattern runs more than twice in a row, so a strict press into
+            a push press into a jerk is rejected just as three ballistics are. Ballistic work is
+            also confined to the first half, for the same reason technique fails before strength
+            does.
           </p>
           <p>
             Load for the weakest link. The whole complex runs at the weight of the hardest single
