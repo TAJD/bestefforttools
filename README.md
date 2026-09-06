@@ -13,14 +13,18 @@ pnpm dev
 
 ## Production build & deploy
 
+Production deploys automatically: Cloudflare Workers Builds is connected to this repo and, on every
+push to `main`, runs `pnpm run build:vite:prod` then `wrangler deploy --config wrangler.production.jsonc`,
+publishing `dist/` as static assets to the `ironvolume` Worker (custom domain `www.ironvolume.com`).
+Non-main branches get a preview build, reported as a status check on the PR.
+
 ```bash
 pnpm run build:vite:prod   # prerender every route to dist/, generate OG images/SEO files/feeds
-pnpm run deploy:production # wrangler deploy --config wrangler.production.jsonc
+pnpm run deploy:production # the same build + deploy by hand, only if Workers Builds is unavailable
 ```
 
-`deploy:production` publishes `dist/` as static assets to the `ironvolume` Cloudflare Worker (custom
-domain `www.ironvolume.com`). After each production deploy is live, run `pnpm indexnow` (submitting
-before the deploy is live 403s on IndexNow's ownership check).
+After each production deploy is live, run `pnpm indexnow` (submitting before the deploy is live 403s
+on IndexNow's ownership check).
 
 A separate `pnpm run deploy:vite-preview` command deploys the same static build to a `noindex`
 preview Worker (`ironvolume-vite-preview`) for pre-production checks.

@@ -15,6 +15,7 @@ export default [
       '.claude/worktrees/**',
       '.worktrees/**',
       'dist/**',
+      '.next/**',
       '.vite-ssr/**',
     ],
   },

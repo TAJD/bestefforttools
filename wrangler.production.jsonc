@@ -1,10 +1,7 @@
 {
   // Production config for the Vite SSG static build (dist/), serving the
-  // "ironvolume" Worker/custom-domain (www.ironvolume.com) directly as static
-  // assets — no OpenNext/Next runtime involved. Deliberately additive:
-  // wrangler.jsonc (the OpenNext/Next-on-Workers config) and its "staging" env
-  // are untouched so the Next build path stays a one-config-change rollback.
-  // See IV-281.
+  // "ironvolume" Worker/custom-domain (www.ironvolume.com) as static assets.
+  // No runtime, no bindings. Deployed by Workers Builds on push to main (IV-281).
   "name": "ironvolume",
   "compatibility_date": "2026-09-03",
   "workers_dev": false,
