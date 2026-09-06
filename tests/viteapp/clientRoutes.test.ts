@@ -1,10 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { clientRoutes, matchRoute, normalizePath } from '@/viteapp/clientRoutes'
-import { getAllRoutes, routePatterns } from '@/viteapp/routes'
+import { clientRoutes, loaders, matchRoute, normalizePath } from '@/viteapp/clientRoutes'
+import { getAllRoutes, routeDefs } from '@/viteapp/routes'
 
 describe('clientRoutes', () => {
   it('covers exactly the patterns the build-time table prerenders', () => {
-    expect([...clientRoutes.map((r) => r.pattern)].sort()).toEqual([...routePatterns].sort())
+    expect([...clientRoutes.map((r) => r.pattern)].sort()).toEqual(
+      [...routeDefs.map((def) => def.pattern)].sort()
+    )
   })
 
   it('resolves every prerendered path to a route', () => {
@@ -35,5 +37,25 @@ describe('clientRoutes', () => {
   it('returns undefined for an unknown path', () => {
     expect(matchRoute('/nope')).toBeUndefined()
     expect(matchRoute('/blog/category/hyrox/extra')).toBeUndefined()
+  })
+
+  it('matches param patterns that were never prerendered, which is why the 404 shell is marked', () => {
+    const prerendered = new Set(getAllRoutes().map((r) => r.path))
+    for (const path of [
+      '/blog/typo',
+      '/blog/tag/nope',
+      '/blog/category/nope',
+      '/hyrox-wod/2020-01-01',
+    ]) {
+      expect(prerendered.has(path), path).toBe(false)
+      expect(matchRoute(path), path).toBeDefined()
+    }
+  })
+
+  it('maps each pattern to the same page on both sides of the split', () => {
+    const build = new Map(routeDefs.map((def) => [def.pattern, def.load]))
+    for (const { pattern, key } of clientRoutes) {
+      expect(build.get(pattern), pattern).toBe(loaders[key])
+    }
   })
 })

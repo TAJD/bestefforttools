@@ -42,7 +42,7 @@ export interface RouteDef {
   getHead: (params: Record<string, string>) => string
 }
 
-const routeDefs: RouteDef[] = [
+export const routeDefs: RouteDef[] = [
   {
     pattern: '/',
     load: loaders.Home,
@@ -298,8 +298,6 @@ const routeDefs: RouteDef[] = [
     getHead: () => renderHeadTags(seoConfigs.workouts),
   },
 ]
-
-export const routePatterns = routeDefs.map((def) => def.pattern)
 
 function fillPattern(pattern: string, params: Record<string, string>): string {
   return pattern

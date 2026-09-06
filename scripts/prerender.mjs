@@ -33,11 +33,17 @@ function inlineStylesheets(html) {
     tags.push(`<style>${css}</style>`)
     return ''
   })
-  if (!tags.length) return stripped
-  return stripped.replace(
+  if (!tags.length) throw new Error('prerender: no stylesheet link found to inline')
+  const inlined = stripped.replace(
     /(<meta name="viewport"[^>]*>\n)/,
     (m) => m + tags.map((t) => `    ${t}\n`).join('')
   )
+  if (inlined === stripped) {
+    throw new Error(
+      'prerender: stripped the stylesheet but found no viewport meta to inline it after'
+    )
+  }
+  return inlined
 }
 
 async function prerender() {
@@ -62,7 +68,11 @@ async function prerender() {
   }
 
   const { html: notFoundHtml, head: notFoundHead } = renderNotFound()
-  const notFoundPage = template
+  const notFoundTemplate = template.replace('<div id="root">', '<div id="root" data-not-found>')
+  if (notFoundTemplate === template) {
+    throw new Error('prerender: could not mark the 404 shell — #root div not found in template')
+  }
+  const notFoundPage = notFoundTemplate
     .replace('%%APP_HEAD%%', () => notFoundHead)
     .replace('%%APP_HTML%%', () => notFoundHtml)
   const notFoundPath = path.join(outDir, '404.html')
