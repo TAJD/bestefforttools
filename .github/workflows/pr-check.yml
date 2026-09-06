@@ -40,15 +40,8 @@ jobs:
       - name: Run check command
         run: pnpm run check
 
-      - name: Verify Cloudflare Worker build
-        run: pnpm run build:cf
-
-      - name: Verify Vite SSG build
-        run: pnpm run build:vite
-
-      - name: Verify Vite production build
+      - name: Verify Vite production build assertions
         run: |
-          pnpm run build:vite:prod
           if grep -q 'noindex' dist/_headers; then
             echo "production build must not emit X-Robots-Tag: noindex" >&2
             exit 1

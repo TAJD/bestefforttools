@@ -1,5 +1,11 @@
-import type { Metadata } from 'next'
 import config from '@/config'
+
+interface SeoTagsInput {
+  title?: string
+  description?: string
+  keywords?: string[]
+  robots?: { index?: boolean; follow?: boolean }
+}
 
 // These are all the SEO tags you can add to your pages.
 // It prefills data with default title/description/OG, etc.. and you can cusotmize it for each page.
@@ -12,7 +18,7 @@ export const getSEOTags = ({
   canonicalUrlRelative,
   extraTags,
   robots,
-}: Metadata & {
+}: SeoTagsInput & {
   canonicalUrlRelative?: string
   extraTags?: Record<string, string>
 } = {}) => {

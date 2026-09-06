@@ -1268,4 +1268,144 @@ export const DAILY_WOD_SNAPSHOTS: Record<string, DailyWodSnapshot> = {
     generatedAt: '2026-09-02T07:42:43.285Z',
     generatorVersion: '3',
   },
+  '2026-09-04': {
+    dateKey: '2026-09-04',
+    seed: 'tuh57p',
+    setup: {
+      format: 'amrap',
+      exerciseIds: [2, 3, 1, 4],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'tuh57p',
+    },
+    workout: {
+      format: 'amrap',
+      durationMinutes: 12,
+      prescriptions: [
+        {
+          name: 'Sled Push',
+          amount: 37.5,
+          unit: 'distance',
+        },
+        {
+          name: 'Sled Pull',
+          amount: 50,
+          unit: 'distance',
+        },
+        {
+          name: 'Burpee Broad Jumps',
+          amount: 30,
+          unit: 'distance',
+        },
+        {
+          name: 'SkiErg',
+          amount: 300,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-04T03:52:43.988Z',
+    generatorVersion: '3',
+  },
+  '2026-09-05': {
+    dateKey: '2026-09-05',
+    seed: 'tj7raj',
+    setup: {
+      format: 'amrap',
+      exerciseIds: [3, 7],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'tj7raj',
+    },
+    workout: {
+      format: 'amrap',
+      durationMinutes: 12,
+      prescriptions: [
+        {
+          name: 'Wall Balls',
+          amount: 30,
+          unit: 'rep',
+        },
+        {
+          name: 'Sled Pull',
+          amount: 37.5,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-05T03:47:11.659Z',
+    generatorVersion: '3',
+  },
+  '2026-09-06': {
+    dateKey: '2026-09-06',
+    seed: 'o1ac5f',
+    setup: {
+      format: '21-15-9',
+      exerciseIds: [2, 1],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'o1ac5f',
+    },
+    workout: {
+      format: '21-15-9',
+      rounds: [
+        {
+          reps: 21,
+          prescriptions: [
+            {
+              name: 'Sled Push',
+              amount: 50,
+              unit: 'distance',
+            },
+            {
+              name: 'SkiErg',
+              amount: 400,
+              unit: 'distance',
+            },
+          ],
+        },
+        {
+          reps: 15,
+          prescriptions: [
+            {
+              name: 'Sled Push',
+              amount: 37.5,
+              unit: 'distance',
+            },
+            {
+              name: 'SkiErg',
+              amount: 300,
+              unit: 'distance',
+            },
+          ],
+        },
+        {
+          reps: 9,
+          prescriptions: [
+            {
+              name: 'Sled Push',
+              amount: 25,
+              unit: 'distance',
+            },
+            {
+              name: 'SkiErg',
+              amount: 200,
+              unit: 'distance',
+            },
+          ],
+        },
+      ],
+    },
+    generatedAt: '2026-09-06T03:51:07.838Z',
+    generatorVersion: '3',
+  },
 }

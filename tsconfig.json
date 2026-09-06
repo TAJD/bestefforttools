@@ -13,25 +13,12 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
+    "types": ["vite/client"],
     "paths": {
       "@/*": ["./*"]
     },
     "baseUrl": "."
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    "next-env.d.ts",
-    ".next/types/**/*.ts",
-    "public/timer.js",
-    ".next/dev/types/**/*.ts",
-    "viteapp/**/*.ts",
-    "viteapp/**/*.tsx"
-  ],
+  "include": ["**/*.ts", "**/*.tsx", "public/timer.js", "viteapp/**/*.ts", "viteapp/**/*.tsx"],
   "exclude": ["node_modules", "**/*.test.ts", "**/*.test.tsx", "tests"]
 }
