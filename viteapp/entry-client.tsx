@@ -5,6 +5,6 @@ import { loaders, matchRoute, normalizePath } from './clientRoutes'
 const root = document.getElementById('root')!
 const path = normalizePath(window.location.pathname)
 const match = root.hasAttribute('data-not-found') ? undefined : matchRoute(path)
-const Component = match ? (await loaders[match.key]()).default : undefined
+const Component = match ? (await loaders[match.key](match.params)).default : undefined
 
 hydrateRoot(root, <App path={path} Component={Component} params={match?.params} />)

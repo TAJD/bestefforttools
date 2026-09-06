@@ -6,6 +6,7 @@ import { Resvg } from '@resvg/resvg-js'
 import { getAllPosts } from '../lib/blog'
 import { renderOgCard, OG_SIZE, INK, IRON, LIME, BONE } from '../lib/ogCard'
 
+const THUMB_WIDTH = 480
 const outDir = path.join(process.cwd(), 'dist')
 const fontsDir = path.join(process.cwd(), 'scripts/assets/fonts')
 
@@ -295,12 +296,23 @@ function blogPostCard(post: { title: string; category: string; readingTime: stri
   })
 }
 
-async function writeCard(node: ReactElement, outPath: string) {
+async function writeCard(node: ReactElement, outPath: string, alsoThumbnail = false) {
   const svg = await satori(node, { width: OG_SIZE.width, height: OG_SIZE.height, fonts })
   const png = new Resvg(svg).render().asPng()
   fs.mkdirSync(path.dirname(outPath), { recursive: true })
   fs.writeFileSync(outPath, png)
   console.log(`og image -> ${path.relative(process.cwd(), outPath)}`)
+
+  if (alsoThumbnail) {
+    const thumb = new Resvg(svg, {
+      fitTo: { mode: 'width', value: THUMB_WIDTH },
+    })
+      .render()
+      .asPng()
+    const thumbPath = path.join(path.dirname(outPath), 'thumbnail.png')
+    fs.writeFileSync(thumbPath, thumb)
+    console.log(`thumbnail -> ${path.relative(process.cwd(), thumbPath)}`)
+  }
 }
 
 async function main() {
@@ -313,7 +325,11 @@ async function main() {
   )
 
   for (const post of getAllPosts()) {
-    await writeCard(blogPostCard(post), path.join(outDir, 'blog', post.slug, 'opengraph-image.png'))
+    await writeCard(
+      blogPostCard(post),
+      path.join(outDir, 'blog', post.slug, 'opengraph-image.png'),
+      true
+    )
   }
 }
 

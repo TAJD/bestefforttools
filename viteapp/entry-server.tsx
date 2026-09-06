@@ -5,10 +5,11 @@ import { matchRoute } from './routes'
 import { renderHeadTags } from './seoHead'
 
 export { getAllRoutes } from './routes'
+export { pageSources } from './clientRoutes'
 
 export async function render(path: string): Promise<string> {
   const route = matchRoute(path)
-  const Component = route ? (await route.load()).default : undefined
+  const Component = route ? (await route.load(route.params)).default : undefined
   return renderToString(<App path={path} Component={Component} params={route?.params} />)
 }
 

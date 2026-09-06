@@ -9,3 +9,10 @@ export function resolveBlogImageSrc(image: string | undefined): string | undefin
   if (image && OG_IMAGE_PATTERN.test(image)) return `${image}.png`
   return image
 }
+
+export function resolveBlogThumbnailSrc(image: string | undefined): string | undefined {
+  if (image && OG_IMAGE_PATTERN.test(image)) {
+    return image.replace(/opengraph-image$/, 'thumbnail.png')
+  }
+  return image
+}

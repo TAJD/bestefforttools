@@ -10,7 +10,7 @@ const ssrOutDir = path.join(root, '.vite-ssr')
 async function buildClient() {
   await build({
     root,
-    build: { outDir: 'dist', ssrManifest: false },
+    build: { outDir: 'dist', ssrManifest: false, manifest: true },
   })
 }
 
@@ -46,17 +46,49 @@ function inlineStylesheets(html) {
   return inlined
 }
 
+/**
+ * Chunk URLs a route needs beyond the entry's own static graph, so the browser
+ * can fetch them in parallel with the entry rather than discovering them only
+ * once the entry has run. These go after the inline <style>: putting preloads
+ * ahead of the styles is what regressed first paint in IV-320.
+ */
+function routePreloads(manifest, pageSources, alreadyInTemplate) {
+  const closure = (key, seen = new Set()) => {
+    if (seen.has(key)) return seen
+    seen.add(key)
+    for (const dep of manifest[key]?.imports ?? []) closure(dep, seen)
+    return seen
+  }
+
+  const byKey = {}
+  for (const [routeKey, src] of Object.entries(pageSources)) {
+    if (!manifest[src]) throw new Error(`prerender: ${src} is not in the Vite manifest`)
+    byKey[routeKey] = [...closure(src)]
+      .map((k) => manifest[k]?.file)
+      .filter((f) => f && !alreadyInTemplate.has(`/${f}`))
+  }
+  return byKey
+}
+
 async function prerender() {
-  const template = inlineStylesheets(fs.readFileSync(path.join(outDir, 'index.html'), 'utf8'))
-  const { render, getAllRoutes, renderNotFound } = await import(
+  const manifest = JSON.parse(fs.readFileSync(path.join(outDir, '.vite', 'manifest.json'), 'utf8'))
+  const { render, getAllRoutes, renderNotFound, pageSources } = await import(
     pathToFileURL(path.join(ssrOutDir, 'entry-server.js')).href
   )
+  const template = inlineStylesheets(fs.readFileSync(path.join(outDir, 'index.html'), 'utf8'))
+  const alreadyInTemplate = new Set(
+    [...template.matchAll(/<link rel="modulepreload"[^>]*href="([^"]+)"/g)].map((m) => m[1])
+  )
+  const preloadsByKey = routePreloads(manifest, pageSources, alreadyInTemplate)
   const routes = getAllRoutes()
 
   for (const route of routes) {
     const appHtml = await render(route.path)
+    const preloads = (preloadsByKey[route.key] ?? [])
+      .map((f) => `    <link rel="modulepreload" crossorigin href="/${f}">\n`)
+      .join('')
     const html = template
-      .replace('%%APP_HEAD%%', () => route.head)
+      .replace('%%APP_HEAD%%', () => preloads + route.head)
       .replace('%%APP_HTML%%', () => appHtml)
     const outPath =
       route.path === '/'
@@ -78,6 +110,8 @@ async function prerender() {
   const notFoundPath = path.join(outDir, '404.html')
   fs.writeFileSync(notFoundPath, notFoundPage)
   console.log(`prerendered 404 -> ${path.relative(root, notFoundPath)}`)
+
+  fs.rmSync(path.join(outDir, '.vite'), { recursive: true, force: true })
 }
 
 await buildClient()

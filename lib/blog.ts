@@ -19,21 +19,7 @@ export interface BlogHowTo {
   steps: BlogHowToStep[]
 }
 
-export interface BlogPost {
-  slug: string
-  title: string
-  description: string
-  date: string
-  updated?: string
-  author: string
-  category: string
-  tags: string[]
-  image?: string
-  readingTime: string
-  faqs?: BlogFaq[]
-  howTo?: BlogHowTo
-  content: string
-}
+export type BlogPost = BlogPostMetadata
 
 export interface BlogPostMetadata {
   slug: string
@@ -50,47 +36,12 @@ export interface BlogPostMetadata {
   howTo?: BlogHowTo
 }
 
-/**
- * Get all blog posts with full content
- */
 export function getAllPosts(): BlogPost[] {
   return [...BLOG_POSTS].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
 
-/**
- * Get metadata for all blog posts (without content)
- */
 export function getAllPostsMetadata(): BlogPostMetadata[] {
-  const posts = getAllPosts()
-  return posts.map(
-    ({
-      slug,
-      title,
-      description,
-      date,
-      updated,
-      author,
-      category,
-      tags,
-      image,
-      readingTime,
-      faqs,
-      howTo,
-    }) => ({
-      slug,
-      title,
-      description,
-      date,
-      author,
-      category,
-      tags,
-      image,
-      readingTime,
-      ...(updated ? { updated } : {}),
-      ...(faqs ? { faqs } : {}),
-      ...(howTo ? { howTo } : {}),
-    })
-  )
+  return getAllPosts()
 }
 
 /**

@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest'
-import { clientRoutes, loaders, matchRoute, normalizePath } from '@/viteapp/clientRoutes'
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+import {
+  clientRoutes,
+  loaders,
+  matchRoute,
+  normalizePath,
+  pageSources,
+} from '@/viteapp/clientRoutes'
 import { getAllRoutes, routeDefs } from '@/viteapp/routes'
 
 describe('clientRoutes', () => {
@@ -49,6 +57,13 @@ describe('clientRoutes', () => {
     ]) {
       expect(prerendered.has(path), path).toBe(false)
       expect(matchRoute(path), path).toBeDefined()
+    }
+  })
+
+  it('declares a real source file for every loader', () => {
+    expect(Object.keys(pageSources).sort()).toEqual(Object.keys(loaders).sort())
+    for (const [key, src] of Object.entries(pageSources)) {
+      expect(existsSync(resolve(import.meta.dirname, '../..', src)), `${key} -> ${src}`).toBe(true)
     }
   })
 

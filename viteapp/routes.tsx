@@ -14,7 +14,13 @@ import { slugify } from '@/lib/slugify'
 import { getSEOTags } from '@/lib/seo'
 import { seoConfigs } from '@/lib/seoConfigs'
 import config from '@/config'
-import { loaders, normalizePath, type PageLoader } from './clientRoutes'
+import {
+  clientRoutes,
+  loaders,
+  normalizePath,
+  type PageLoader,
+  type RouteKey,
+} from './clientRoutes'
 import { renderHeadTags } from './seoHead'
 
 const SHORT_DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
@@ -30,6 +36,7 @@ export interface RouteEntry {
   load: PageLoader
   params: Record<string, string>
   head: string
+  key: RouteKey
 }
 
 export interface RouteDef {
@@ -311,15 +318,19 @@ let allRoutesCache: RouteEntry[] | undefined
 /** Expands every route definition's static fanout into concrete, renderable routes. Route data is static, so the result is computed once and cached. */
 export function getAllRoutes(): RouteEntry[] {
   if (!allRoutesCache) {
+    const keyByPattern = new Map(clientRoutes.map((r) => [r.pattern, r.key]))
     allRoutesCache = routeDefs.flatMap((def) => {
+      const key = keyByPattern.get(def.pattern)
+      if (!key) throw new Error(`routes: no client route declared for pattern ${def.pattern}`)
       if (!def.getStaticParams) {
-        return [{ path: def.pattern, load: def.load, params: {}, head: def.getHead({}) }]
+        return [{ path: def.pattern, load: def.load, params: {}, head: def.getHead({}), key }]
       }
       return def.getStaticParams().map((params) => ({
         path: fillPattern(def.pattern, params),
         load: def.load,
         params,
         head: def.getHead(params),
+        key,
       }))
     })
   }

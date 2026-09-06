@@ -1,7 +1,10 @@
 import type { ComponentType } from 'react'
+import { preloadMDXPost } from './mdxPosts'
 
 export type PageProps = { params: Record<string, string> }
-export type PageLoader = () => Promise<{ default: ComponentType<PageProps> }>
+export type PageLoader = (
+  params: Record<string, string>
+) => Promise<{ default: ComponentType<PageProps> }>
 
 /**
  * Per-page dynamic imports. Rollup gives each its own chunk, so a visitor
@@ -27,7 +30,10 @@ export const loaders = {
   HyroxWorkoutGenerator: () =>
     import('./pages/HyroxWorkoutGenerator').then((m) => ({ default: m.HyroxWorkoutGenerator })),
   HyroxWod: () => import('./pages/HyroxWod').then((m) => ({ default: m.HyroxWod })),
-  BlogPost: () => import('./pages/BlogPost').then((m) => ({ default: m.BlogPost })),
+  BlogPost: async (params) => {
+    const [page] = await Promise.all([import('./pages/BlogPost'), preloadMDXPost(params.slug)])
+    return { default: page.BlogPost }
+  },
   BlogTag: () => import('./pages/BlogTag').then((m) => ({ default: m.BlogTag })),
   DailyWod: () => import('./pages/DailyWod').then((m) => ({ default: m.DailyWod })),
   About: () => import('./pages/About').then((m) => ({ default: m.About })),
@@ -43,6 +49,35 @@ export const loaders = {
 } satisfies Record<string, PageLoader>
 
 export type RouteKey = keyof typeof loaders
+
+/**
+ * Manifest keys for the module each loader pulls in, so the prerenderer can
+ * emit a modulepreload for the route's own chunk instead of leaving the browser
+ * to discover it only after the entry has downloaded and run. `prerender.mjs`
+ * fails the build if any of these is missing from the Vite manifest.
+ */
+export const pageSources: Record<RouteKey, string> = {
+  Home: 'viteapp/pages/Home.tsx',
+  DeckOfCards: 'viteapp/pages/DeckOfCards.tsx',
+  KettlebellComplexGenerator: 'viteapp/pages/KettlebellComplexGenerator.tsx',
+  AthxBenchmarkCalculator: 'viteapp/pages/AthxBenchmarkCalculator.tsx',
+  HyroxPacingCalculator: 'viteapp/pages/HyroxPacingCalculator.tsx',
+  CoreActivationPage: 'viteapp/pages/CoreActivation.tsx',
+  HyroxWorkoutGenerator: 'viteapp/pages/HyroxWorkoutGenerator.tsx',
+  HyroxWod: 'viteapp/pages/HyroxWod.tsx',
+  BlogPost: 'viteapp/pages/BlogPost.tsx',
+  BlogTag: 'viteapp/pages/BlogTag.tsx',
+  DailyWod: 'viteapp/pages/DailyWod.tsx',
+  About: 'viteapp/pages/About.tsx',
+  Blog: 'viteapp/pages/Blog.tsx',
+  BlogCategory: 'viteapp/pages/BlogCategory.tsx',
+  Feedback: 'viteapp/pages/Feedback.tsx',
+  Goals: 'viteapp/pages/Goals.tsx',
+  History: 'viteapp/pages/History.tsx',
+  Profile: 'viteapp/pages/Profile.tsx',
+  SettingsReset: 'viteapp/pages/SettingsReset.tsx',
+  WorkoutGeneratorPage: 'viteapp/pages/WorkoutGenerator.tsx',
+}
 
 /**
  * Pattern table, client-safe. The build-time table in `routes.tsx` pairs these
