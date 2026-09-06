@@ -7,6 +7,7 @@ import {
 } from '@/components/animations'
 import { slugify } from '@/lib/slugify'
 import { Link } from '@/components/Link'
+import { resolveBlogImageSrc } from '../lib/resolveBlogImageSrc'
 
 interface PostMetadata {
   slug: string
@@ -89,7 +90,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                   {post.image && (
                     <div className="aspect-video border-b-2 border-ink dark:border-bone">
                       <img
-                        src={post.image}
+                        src={resolveBlogImageSrc(post.image)}
                         alt=""
                         width={800}
                         height={450}

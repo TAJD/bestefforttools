@@ -2,6 +2,7 @@ import { Calendar, Clock, Tag } from 'lucide-react'
 import type { BlogPostMetadata } from '@/lib/blog'
 import { slugify } from '@/lib/slugify'
 import { Link } from '@/components/Link'
+import { resolveBlogImageSrc } from '../lib/resolveBlogImageSrc'
 
 interface BlogPostCardProps {
   post: BlogPostMetadata
@@ -15,7 +16,7 @@ export function BlogPostCard({ post, linkCategory, activeTag }: BlogPostCardProp
       {post.image && (
         <div className="aspect-video bg-surface-2 dark:bg-ink-2">
           <img
-            src={post.image}
+            src={resolveBlogImageSrc(post.image)}
             alt=""
             width={800}
             height={450}

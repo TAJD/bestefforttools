@@ -27,7 +27,7 @@ async function buildServer() {
 
 async function prerender() {
   const template = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8')
-  const { render, getAllRoutes } = await import(
+  const { render, getAllRoutes, renderNotFound } = await import(
     pathToFileURL(path.join(ssrOutDir, 'entry-server.js')).href
   )
   const routes = getAllRoutes()
@@ -45,6 +45,14 @@ async function prerender() {
     fs.writeFileSync(outPath, html)
     console.log(`prerendered ${route.path} -> ${path.relative(root, outPath)}`)
   }
+
+  const { html: notFoundHtml, head: notFoundHead } = renderNotFound()
+  const notFoundPage = template
+    .replace('%%APP_HEAD%%', () => notFoundHead)
+    .replace('%%APP_HTML%%', () => notFoundHtml)
+  const notFoundPath = path.join(outDir, '404.html')
+  fs.writeFileSync(notFoundPath, notFoundPage)
+  console.log(`prerendered 404 -> ${path.relative(root, notFoundPath)}`)
 }
 
 await buildClient()
