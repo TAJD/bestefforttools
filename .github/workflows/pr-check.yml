@@ -45,3 +45,15 @@ jobs:
 
       - name: Verify Vite SSG build
         run: pnpm run build:vite
+
+      - name: Verify Vite production build
+        run: |
+          pnpm run build:vite:prod
+          if grep -q 'noindex' dist/_headers; then
+            echo "production build must not emit X-Robots-Tag: noindex" >&2
+            exit 1
+          fi
+          if ! grep -q 'Allow: /' dist/robots.txt; then
+            echo "production robots.txt must Allow: /" >&2
+            exit 1
+          fi
