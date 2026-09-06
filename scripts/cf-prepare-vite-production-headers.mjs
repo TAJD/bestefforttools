@@ -7,6 +7,7 @@ const headersPath = path.join(distDir, '_headers')
 const rules = [
   '/*\n  X-DNS-Prefetch-Control: on\n  X-Frame-Options: SAMEORIGIN\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n',
   '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n',
+  '/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n',
   '/b7e4f2a1c8d39052e6f1a0b3d7c49812.txt\n  Content-Type: text/plain; charset=utf-8\n',
   '/favicon.ico\n  Cache-Control: public, max-age=86400\n',
   '/favicon.svg\n  Cache-Control: public, max-age=86400\n',
