@@ -59,9 +59,11 @@ const breadcrumbData = breadcrumbStructuredData([
 
 const faqData = faqStructuredData(KETTLEBELL_COMPLEX_FAQS)
 
+const SSR_SEED = 'aaaaaa'
+
 export function KettlebellComplexGenerator() {
   const [initialSetup, setInitialSetup] = useState<Partial<ComplexSetup>>({})
-  const [initialSeed, setInitialSeed] = useState<string>(() => makeSeed())
+  const [initialSeed, setInitialSeed] = useState<string>(SSR_SEED)
   const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
