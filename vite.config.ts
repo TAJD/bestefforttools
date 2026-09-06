@@ -25,6 +25,15 @@ export default defineConfig({
       '@': path.resolve(__dirname, './'),
     },
   },
+  define: {
+    'process.env.NEXT_PUBLIC_FEEDBACK_ENDPOINT': JSON.stringify(
+      process.env.NEXT_PUBLIC_FEEDBACK_ENDPOINT ?? ''
+    ),
+    'process.env.NEXT_PUBLIC_FEEDBACK_TOKEN': JSON.stringify(
+      process.env.NEXT_PUBLIC_FEEDBACK_TOKEN ?? ''
+    ),
+    'process.env.NEXT_PUBLIC_COMMIT_SHA': JSON.stringify(process.env.NEXT_PUBLIC_COMMIT_SHA ?? ''),
+  },
   build: {
     outDir: 'dist',
   },
