@@ -25,8 +25,21 @@ async function buildServer() {
   })
 }
 
+function hoistStylesheets(html) {
+  const links = []
+  const stripped = html.replace(/[ \t]*<link rel="stylesheet"[^>]*>\n?/g, (m) => {
+    links.push(m.trim())
+    return ''
+  })
+  if (!links.length) return stripped
+  return stripped.replace(
+    /(<meta name="viewport"[^>]*>\n)/,
+    (m) => m + links.map((l) => `    ${l}\n`).join('')
+  )
+}
+
 async function prerender() {
-  const template = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8')
+  const template = hoistStylesheets(fs.readFileSync(path.join(outDir, 'index.html'), 'utf8'))
   const { render, getAllRoutes, renderNotFound } = await import(
     pathToFileURL(path.join(ssrOutDir, 'entry-server.js')).href
   )
