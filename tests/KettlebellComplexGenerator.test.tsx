@@ -4,6 +4,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import { KettlebellComplexGenerator } from '@/components/KettlebellComplexGenerator'
+import { VOCAB_VERSION } from '@/lib/kettlebellComplex/movements'
 import { decodeComplexSetup } from '@/lib/kettlebellComplex/shareLink'
 import { generateComplex } from '@/lib/kettlebellComplex/solver'
 import { rngFromSeed } from '@/lib/seededRng'
@@ -67,6 +68,22 @@ describe('KettlebellComplexGenerator', () => {
     })
     const lowerings = complex.steps.filter((step) => step.descendTo !== null).length
     expect(within(sequence).getAllByText(/^↓ lower to /i)).toHaveLength(lowerings)
+  })
+
+  it('warns when a shared link predates the current movement list', async () => {
+    renderGenerator({ initialSeed: 'abc123', initialSetup: { seed: 'abc123' } })
+    expect(screen.getByRole('status')).toHaveTextContent(/older movement list/i)
+
+    await userEvent.click(screen.getByRole('button', { name: /generate complex/i }))
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('does not warn on a link stamped with the current movement list', () => {
+    renderGenerator({
+      initialSeed: 'abc123',
+      initialSetup: { seed: 'abc123', vocabVersion: VOCAB_VERSION },
+    })
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 
   it('describes the bell path for screen readers', () => {

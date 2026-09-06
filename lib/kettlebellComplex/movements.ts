@@ -1,6 +1,14 @@
 import type { ComplexMovement, MovementTag } from '@/types/kettlebellComplex'
 
 /**
+ * Bump whenever COMPLEX_MOVEMENTS changes in any way (add, remove, reorder).
+ * The solver draws from a shuffled copy of this list, so any change alters
+ * what an existing seed produces; share links carry this so a stale one can
+ * be flagged instead of silently showing a different complex.
+ */
+export const VOCAB_VERSION = 2
+
+/**
  * The movement vocabulary from the grammar spec, as graph edges.
  *
  * Transitions change position; loops preserve it. Down-transitions
@@ -102,6 +110,18 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     gripCost: 1,
     technicalDemand: 3,
     relativeCostPerUnit: 1.2,
+    doublesCompatible: true,
+  },
+  {
+    id: 'thruster',
+    name: 'Thruster',
+    from: 'rack',
+    to: 'overhead',
+    drive: 'squat',
+    action: 'transition',
+    gripCost: 1,
+    technicalDemand: 2,
+    relativeCostPerUnit: 1.7,
     doublesCompatible: true,
   },
 
@@ -228,6 +248,18 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     relativeCostPerUnit: 0.15,
     isHold: true,
     doublesCompatible: true,
+  },
+  {
+    id: 'halo',
+    name: 'Halo',
+    from: 'rack',
+    to: 'rack',
+    drive: 'grind',
+    action: 'rotation',
+    gripCost: 1,
+    technicalDemand: 1,
+    relativeCostPerUnit: 0.8,
+    doublesCompatible: false,
   },
 
   {

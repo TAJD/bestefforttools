@@ -123,6 +123,16 @@ describe('generateComplex', () => {
       })
     })
 
+    it('never stacks more than two consecutive movements of the same drive', () => {
+      complexes.forEach((c) => {
+        let run = 0
+        c.steps.forEach((step, i) => {
+          run = i > 0 && c.steps[i - 1].movement.drive === step.movement.drive ? run + 1 : 1
+          expect(run).toBeLessThanOrEqual(2)
+        })
+      })
+    })
+
     it('never stacks more than two consecutive high-grip movements', () => {
       complexes.forEach((c) => {
         let run = 0
@@ -160,6 +170,24 @@ describe('generateComplex', () => {
       expect(isLegalSequence([sequence[0], sequence[1], byId('sldl'), byId('bent-row')])).toBe(true)
     })
 
+    it('rejects a press ladder: strict press > push press > jerk is one shoulder drive three times', () => {
+      const ladder = [byId('dead-clean'), byId('strict-press'), byId('push-press'), byId('jerk')]
+      expect(ladder.slice(1).every((m) => m.drive === 'press')).toBe(true)
+      expect(isLegalSequence(ladder)).toBe(false)
+      expect(isLegalSequence(ladder.slice(0, 3))).toBe(true)
+    })
+
+    it('rejects three squat-drive movements in a row', () => {
+      const squats = [
+        byId('dead-clean'),
+        byId('front-squat'),
+        byId('thruster'),
+        byId('overhead-squat'),
+      ]
+      expect(squats.slice(1).every((m) => m.drive === 'squat')).toBe(true)
+      expect(isLegalSequence(squats)).toBe(false)
+    })
+
     it('accepts a complex that spreads the load across drive patterns', () => {
       const sequence = [
         byId('dead-clean'),
@@ -190,6 +218,7 @@ describe('generateComplex', () => {
         c.steps.forEach((step) => expect(step.movement.doublesCompatible).toBe(true))
       })
       expect(doubles.some((c) => c.steps.some((s) => s.movement.id === 'windmill'))).toBe(false)
+      expect(doubles.some((c) => c.steps.some((s) => s.movement.id === 'halo'))).toBe(false)
     })
 
     it('applies the doubles name override', () => {
@@ -378,32 +407,39 @@ describe('the legal space', () => {
 
 describe('grip index', () => {
   it('sums repEquivalent times gripCost, converting hold seconds to rep-equivalents at 5s/rep', () => {
-    const c = generateComplex({ ...base, length: 3, rng: rngFromSeed('scratch6') })
-    const hold = c.steps.find((s) => s.movement.isHold)
-    expect(hold).toBeDefined()
-    const ids = c.steps.map((s) => s.movement.id)
-    expect(ids).toEqual(['dead-snatch', 'front-squat', 'farmer-carry'])
-    expect(c.metrics.gripIndex).toBe(23)
+    const c = generateAcross({ length: 3 }).find((candidate) =>
+      candidate.steps.some((s) => s.movement.isHold)
+    )
+    expect(c).toBeDefined()
+    const expected = c!.steps.reduce(
+      (total, s) => total + (s.unit === 'seconds' ? s.amount / 5 : s.amount) * s.movement.gripCost,
+      0
+    )
+    expect(c!.metrics.gripIndex).toBe(Math.round(expected))
   })
 })
 
 describe('hold duration', () => {
+  const holdIndexOf = (c: ReturnType<typeof generateComplex>) =>
+    c.steps.findIndex((s) => s.movement.isHold)
+
   it('prescribes hold seconds as reps times 5 when that exceeds the 10-second floor', () => {
-    const c = generateComplex({ ...base, length: 3, rng: rngFromSeed('scratch6') })
-    const holdIndex = c.steps.findIndex((s) => s.movement.isHold)
-    expect(holdIndex).toBeGreaterThanOrEqual(0)
-    const reps = base.baseReps - holdIndex
-    expect(reps * 5).toBeGreaterThan(10)
-    expect(c.steps[holdIndex].amount).toBe(reps * 5)
+    const c = generateAcross({ length: 3 }).find((candidate) => {
+      const i = holdIndexOf(candidate)
+      return i >= 0 && (base.baseReps - i) * 5 > 10
+    })
+    expect(c).toBeDefined()
+    const holdIndex = holdIndexOf(c!)
+    expect(c!.steps[holdIndex].amount).toBe((base.baseReps - holdIndex) * 5)
   })
 
   it('floors hold seconds at 10 when reps times 5 would fall below it', () => {
-    const c = generateComplex({ ...base, length: 5, rng: rngFromSeed('scratch0') })
-    const holdIndex = c.steps.findIndex((s) => s.movement.isHold)
-    expect(holdIndex).toBeGreaterThanOrEqual(0)
-    const reps = Math.max(1, base.baseReps - holdIndex)
-    expect(reps * 5).toBeLessThan(10)
-    expect(c.steps[holdIndex].amount).toBe(10)
+    const c = generateAcross({ length: 5 }).find((candidate) => {
+      const i = holdIndexOf(candidate)
+      return i >= 0 && Math.max(1, base.baseReps - i) * 5 < 10
+    })
+    expect(c).toBeDefined()
+    expect(c!.steps[holdIndexOf(c!)].amount).toBe(10)
   })
 })
 

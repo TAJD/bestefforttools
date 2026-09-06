@@ -7,7 +7,11 @@ import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { KettlebellPositionTrail } from '@/components/KettlebellPositionTrail'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import { generateComplex, ComplexConstraintError } from '@/lib/kettlebellComplex/solver'
-import { encodeComplexSetup, type ComplexSetup } from '@/lib/kettlebellComplex/shareLink'
+import {
+  encodeComplexSetup,
+  isStaleLink,
+  type ComplexSetup,
+} from '@/lib/kettlebellComplex/shareLink'
 import { makeSeed, rngFromSeed } from '@/lib/seededRng'
 import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
@@ -103,6 +107,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
   const { complex, error, setup } = outcome
   const parsedBaseReps = parseBaseReps(baseRepsInput)
   const repsInvalid = parsedBaseReps === null
+  const staleLink = seed === initialSeed && initialSetup !== undefined && isStaleLink(initialSetup)
 
   const run = useCallback(
     (nextSeed: string) => {
@@ -318,6 +323,15 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
           aria-labelledby={`${groupId}-result`}
           className="border-2 border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2"
         >
+          {staleLink && (
+            <p
+              role="status"
+              className="mb-4 border-l-4 border-lime bg-surface-2 p-3 text-sm text-fg dark:bg-ink"
+            >
+              This link was made with an older movement list. The complex below is rebuilt from the
+              same seed and may differ from the one that was shared.
+            </p>
+          )}
           <h2
             id={`${groupId}-result`}
             className="font-display text-2xl tracking-wide text-fg sm:text-3xl"

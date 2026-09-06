@@ -1,6 +1,7 @@
 import type { BellCount, MovementTag, RepScheme } from '@/types/kettlebellComplex'
 import { isValidSeed } from '@/lib/seededRng'
 import { readBoundedInt } from '@/lib/searchParamReader'
+import { VOCAB_VERSION } from './movements'
 
 export interface ComplexSetup {
   bells: BellCount
@@ -9,6 +10,7 @@ export interface ComplexSetup {
   baseReps: number
   exclude: MovementTag[]
   seed: string
+  vocabVersion?: number
 }
 
 const BELLS: Record<string, BellCount> = { s: 'single', d: 'double' }
@@ -30,6 +32,7 @@ export function encodeComplexSetup(setup: ComplexSetup): string {
   params.set('reps', String(setup.baseReps))
   if (setup.exclude.length > 0) params.set('x', setup.exclude.join(','))
   params.set('seed', setup.seed)
+  params.set('v', String(VOCAB_VERSION))
   return params.toString()
 }
 
@@ -59,5 +62,16 @@ export function decodeComplexSetup(params: URLSearchParams): Partial<ComplexSetu
   const seed = params.get('seed')
   if (isValidSeed(seed)) setup.seed = seed
 
+  const vocabVersion = readBoundedInt(params, 'v', 1, Number.MAX_SAFE_INTEGER)
+  if (vocabVersion !== undefined) setup.vocabVersion = vocabVersion
+
   return setup
+}
+
+/**
+ * A seed only reproduces its complex against the movement list it was drawn
+ * from. Links from before stamping carry no version and count as stale.
+ */
+export function isStaleLink(setup: Partial<ComplexSetup>): boolean {
+  return setup.seed !== undefined && setup.vocabVersion !== VOCAB_VERSION
 }
