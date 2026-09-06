@@ -31,10 +31,10 @@ it, it's in git history before this cleanup.
   workflow is wanted). Every push to `main` runs `pnpm run build:vite:prod` then
   `npx wrangler deploy --config wrangler.production.jsonc`; other branches upload a preview version.
   Build vars (`NEXT_PUBLIC_FEEDBACK_*`) are set on the production trigger there. A merge to `main`
-  is live in about a minute — check the build in the dashboard or via the Builds API, then verify
-  the live page.
+  is live in about a minute. Every PR and every `main` push carries a "Workers Builds: ironvolume"
+  status check, so `gh pr checks <n>` shows the build result; then verify the live page.
 - `pnpm run deploy:production` - the same build + deploy run by hand. Only for when Workers Builds
-  is unavailable or for a rollback.
+  is unavailable.
 - **After each production deploy is live**, run `pnpm indexnow` (submits URLs derived from
   `lib/blog.ts` + the static list in `scripts/submit-indexnow.ts`). IndexNow verifies ownership by
   fetching `public/b7e4f2a1c8d39052e6f1a0b3d7c49812.txt` from the live site, so submitting before the
@@ -43,8 +43,10 @@ it, it's in git history before this cleanup.
 - `pnpm run deploy:vite-preview` - deploys the same static build to a separate
   `ironvolume-vite-preview` Worker (`wrangler.vite.jsonc`, `noindex`) for pre-production checks —
   additive, doesn't touch production.
-- Rollback: redeploy an older commit's `dist/` via `deploy:production` (or `wrangler rollback`).
-  There is no framework fallback anymore — the Next/OpenNext path is deleted.
+- Rollback: `git revert` on `main` — Workers Builds redeploys it. For an instant rollback without a
+  commit, `wrangler rollback --config wrangler.production.jsonc` (or the dashboard). There is no
+  framework fallback anymore — the Next/OpenNext path is deleted, and the Worker has no bindings
+  (no KV; the OpenNext incremental cache went with it).
 
 ## Architecture
 
@@ -62,23 +64,23 @@ Non-obvious wiring (everything else is discoverable from the tree):
 - **Feeds**: generated at build time into `dist/` by `scripts/generate-feeds.ts` (RSS + Atom).
 - **Daily WOD archive**: `content/daily-wods/YYYY-MM-DD.json` are git-committed snapshots written by `.github/workflows/daily-wod.yml` (`pnpm snapshot:daily-wod`); `lib/dailyWodArchive.ts` reads them and falls back to computing today's WOD on the fly when the cron hasn't landed yet.
 - **History**: `lib/workoutHistory.ts` (`loadHistory`, `saveHistoryEntry`, `getCurrentStreak`, `getExerciseFrequency`) feeds the home `ContinueLastSession` tile and the "Repeat n/4" badge in `WorkoutGenerator.tsx`.
-- **Feedback**: a post-generation feedback widget (`components/FeedbackWidget.tsx`, `lib/feedbackClient.ts`) is mounted on `WorkoutDisplay`, `DeckOfCardsWorkoutGenerator`, and the three Hyrox modals; it POSTs thumbs-up/down + optional comments directly to a projektor feedback source (`NEXT_PUBLIC_FEEDBACK_ENDPOINT`/`NEXT_PUBLIC_FEEDBACK_TOKEN`, both public by design) and no-ops when those env vars are absent. `/feedback` keeps its `mailto:feedback@ironvolume.com` link and also renders the widget in `mode="comment-only"` (no rating, body-only) as a lower-friction alternative.
+- **Feedback**: a post-generation feedback widget (`components/FeedbackWidget.tsx`, `lib/feedbackClient.ts`) is mounted on `WorkoutDisplay`, `DeckOfCardsWorkoutGenerator`, `KettlebellComplexGenerator`, and the three Hyrox modals; it POSTs thumbs-up/down + optional comments directly to a projektor feedback source (`NEXT_PUBLIC_FEEDBACK_ENDPOINT`/`NEXT_PUBLIC_FEEDBACK_TOKEN`, both public by design) and no-ops when those env vars are absent. `/feedback` keeps its `mailto:feedback@ironvolume.com` link and also renders the widget in `mode="comment-only"` (no rating, body-only) as a lower-friction alternative.
 - **UI kit**: shadcn/ui in `components/ui/` with barrel export (`import { Button } from '@/components/ui'`); `cn()` from `@/lib/utils`; variants via class-variance-authority.
 
 ## Code Reuse (DRY)
 
 - **Rule of three**: extract shared logic at 3+ call sites, not the first repeat. Don't abstract speculatively; when in doubt leave a `TODO(dry):` and file a projektor issue.
-- Before writing, search for a nearby file solving the same problem (another modal, route handler, permalink encoder) and extend it instead of copying.
-- Modal scaffolding (Dialog shell, exercise-checkbox grid, loading skeleton) lives in dedicated wrappers — don't recreate inline.
-- API route error handling has a fixed shape: `WorkoutValidationError` → 400 `VALIDATION_ERROR`, `SyntaxError` → 400 `PARSE_ERROR`, fallback `console.error` + 500 `INTERNAL_ERROR` — use the shared helper.
+- Before writing, search for a nearby file solving the same problem (another modal, share-link encoder, generator page) and extend it instead of copying.
+- Modal scaffolding (Dialog shell, exercise-checkbox grid, loading skeleton) is still inline in each of the three Hyrox modals — it has not been extracted. A fourth modal is the trigger to extract it; until then, copy from one of those three rather than inventing a new layout.
 
 ## Gotchas
 
 - **ESLint 9 flat config**: lint is `eslint .`.
 - **MDX = `@mdx-js/rollup`**, configured directly in `vite.config.ts` (remark-gfm/remark-frontmatter, rehype-slug/rehype-autolink-headings, plus the OG-image rehype plugin). Don't reintroduce `next-mdx-remote` or any Next-specific MDX pipeline.
-- **Husky pre-commit shebang**: `.husky/pre-commit` needs `#!/usr/bin/env sh` first line or git fails with `Exec format error` on Windows.
+- **Husky pre-commit**: runs lint-staged (eslint --fix + prettier on staged files) and `pnpm typecheck` (`tsc --noEmit`). Typecheck is NOT part of `pnpm check`, so a green check can still fail at commit. The file needs `#!/usr/bin/env sh` as its first line or git fails with `Exec format error` on Windows.
 - **pnpm.overrides don't reach peer-dep auto-installs** — if a vuln is only reached via `peer` edges (`pnpm why <pkg>`), add the package as a direct devDependency instead (how `esbuild` stays pinned).
-- **CI (`pr-check.yml`) runs `pnpm install --frozen-lockfile`** — verify locally before pushing any deps change; an overrides entry disagreeing with a direct dep's range counts as a mismatch.
+- **CI installs with a frozen lockfile** — `pr-check.yml` runs plain `pnpm install`, but pnpm turns `--frozen-lockfile` on automatically when `CI` is set (daily-wod.yml passes the flag explicitly). Run `pnpm install --frozen-lockfile` locally before pushing any deps change; an overrides entry disagreeing with a direct dep's range counts as a mismatch.
+- **Stale build caches break lint**: `eslint .` ignores `dist/`, `.next/`, `.wrangler/` and worktree dirs via `eslint.config.mjs`. If lint suddenly reports thousands of errors in generated files, a cache dir is missing from that ignore list — add it there rather than deleting the cache.
 - **Windows worktree cleanup**: `git worktree remove` and `Remove-Item -Recurse` fail on long `node_modules` paths, and can also fail with `Directory not empty` right after removal (AV/indexer still has a file locked) — use `pnpm worktree:remove <path>` (`scripts/remove-worktree.ts`), which retries and falls back to a forced delete + `git worktree prune`.
 - **Hyrox engine uses injectable RNG**: `fisherYatesShuffle`, `solveWithGeneticAlgorithm`, and both `generateHyrox*Workout` take `rng: () => number = Math.random`. Thread it through new helpers — bare `Math.random()` there breaks deterministic tests.
 - **stop-writing-comments hook**: an `Edit` gets rejected ("Net comment count must decrease") if any comment line falls inside the edited hunk, even one whose text is unchanged — e.g. appending a new `it()` after the last test in a `describe` block re-includes the preceding `// comment` as context and trips it. Anchor `old_string`/`new_string` on the nearest non-comment line instead. A genuinely new WHY comment is rejected too — tell the user what you wanted to annotate so they can add it and mark it HUMAN-APPROVED to exempt it.
@@ -90,7 +92,7 @@ Issue tracking uses **projektor** (MCP-native). Project **Iron Volume**, key **I
 - Use `mcp__projektor__*` tools for ALL task tracking — not bd/beads, TodoWrite, or markdown TODOs
 - `get_issue` accepts refs like `IV-42`; `get_prioritized_issues` answers "what next?"; search before creating to avoid duplicates
 - Epics are issues labeled `epic`; children link via `parentId`
-- Persistent engineering knowledge lives in the IV project wiki (`engineering-notes` page)
+- Persistent engineering knowledge lives in the IV project wiki (`engineering-notes` page). When a note there contradicts this file, this file wins — update the wiki.
 - Migrated from beads 2026-07-03 (IV-6); `.beads/issues.jsonl` is a read-only historical export — no bd mutations in this repo
 
 ## Session Completion
