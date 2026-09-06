@@ -4,11 +4,11 @@ import { execFileSync } from 'node:child_process'
 import matter from 'gray-matter'
 import readingTime from 'reading-time'
 
-import type { BlogPost } from '../lib/blog'
+import type { BlogPostMetadata } from '../lib/blog'
 
 const contentDirectory = path.join(process.cwd(), 'content/blog')
 
-function loadPost(fileName: string): BlogPost | null {
+function loadPost(fileName: string): BlogPostMetadata | null {
   const slug = fileName.replace(/\.(mdx|md)$/, '')
   const fileContents = fs.readFileSync(path.join(contentDirectory, fileName), 'utf8')
   const { data, content } = matter(fileContents)
@@ -29,7 +29,6 @@ function loadPost(fileName: string): BlogPost | null {
     ...(data.howTo && Array.isArray(data.howTo.steps) && data.howTo.steps.length > 0
       ? { howTo: data.howTo }
       : {}),
-    content,
   }
 }
 
@@ -38,14 +37,14 @@ const posts = fs.existsSync(contentDirectory)
       .readdirSync(contentDirectory)
       .filter((fileName) => fileName.endsWith('.mdx') || fileName.endsWith('.md'))
       .map(loadPost)
-      .filter((post): post is BlogPost => post !== null)
+      .filter((post): post is BlogPostMetadata => post !== null)
   : []
 
 const outPath = path.join(process.cwd(), 'lib', 'blogContent.generated.ts')
 const contents = [
-  "import type { BlogPost } from './blog'",
+  "import type { BlogPostMetadata } from './blog'",
   '',
-  `export const BLOG_POSTS: BlogPost[] = ${JSON.stringify(posts, null, 2)}`,
+  `export const BLOG_POSTS: BlogPostMetadata[] = ${JSON.stringify(posts, null, 2)}`,
   '',
 ].join('\n')
 

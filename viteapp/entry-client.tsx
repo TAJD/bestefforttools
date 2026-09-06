@@ -1,8 +1,10 @@
 import { hydrateRoot } from 'react-dom/client'
 import { App } from './App'
-import { normalizePath } from './routes'
+import { loaders, matchRoute, normalizePath } from './clientRoutes'
 
-hydrateRoot(
-  document.getElementById('root')!,
-  <App path={normalizePath(window.location.pathname)} />
-)
+const root = document.getElementById('root')!
+const path = normalizePath(window.location.pathname)
+const match = root.hasAttribute('data-not-found') ? undefined : matchRoute(path)
+const Component = match ? (await loaders[match.key](match.params)).default : undefined
+
+hydrateRoot(root, <App path={path} Component={Component} params={match?.params} />)

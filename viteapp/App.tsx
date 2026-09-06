@@ -3,16 +3,29 @@ import { useMDXComponents } from '@/mdx-components'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
-import { matchRoute } from './routes'
+import type { ComponentType } from 'react'
+import type { PageProps } from './clientRoutes'
 import { NotFound } from './pages/NotFound'
 import './globals.css'
 
-export function App({ path }: { path: string }) {
+/**
+ * `Component` is resolved by the caller rather than looked up here: both entries
+ * await the route's chunk before rendering, so neither the prerendered markup
+ * nor hydration ever shows a Suspense fallback.
+ */
+export function App({
+  path,
+  Component,
+  params = {},
+}: {
+  path: string
+  Component?: ComponentType<PageProps>
+  params?: Record<string, string>
+}) {
   const components = useMDXComponents({})
-  const route = matchRoute(path)
-  const content = route ? (
+  const content = Component ? (
     <MDXProvider components={components}>
-      <route.Component params={route.params} />
+      <Component params={params} />
     </MDXProvider>
   ) : (
     <NotFound />

@@ -1,17 +1,19 @@
 import type { ComponentType } from 'react'
 
-const modules = import.meta.glob('/content/blog/*.mdx', { eager: true }) as Record<
+const modules = import.meta.glob('/content/blog/*.mdx') as Record<
   string,
-  { default: ComponentType }
+  () => Promise<{ default: ComponentType }>
 >
 
-const postsBySlug = new Map<string, ComponentType>(
-  Object.entries(modules).map(([filePath, mod]) => {
-    const slug = filePath.replace('/content/blog/', '').replace(/\.mdx$/, '')
-    return [slug, mod.default]
-  })
-)
+const loaded = new Map<string, ComponentType>()
+
+export async function preloadMDXPost(slug: string): Promise<void> {
+  if (loaded.has(slug)) return
+  const load = modules[`/content/blog/${slug}.mdx`]
+  if (!load) return
+  loaded.set(slug, (await load()).default)
+}
 
 export function getMDXPostComponent(slug: string): ComponentType | undefined {
-  return postsBySlug.get(slug)
+  return loaded.get(slug)
 }

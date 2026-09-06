@@ -7,7 +7,7 @@ import {
 } from '@/components/animations'
 import { slugify } from '@/lib/slugify'
 import { Link } from '@/components/Link'
-import { resolveBlogImageSrc } from '../lib/resolveBlogImageSrc'
+import { resolveBlogThumbnailSrc } from '../lib/resolveBlogImageSrc'
 
 interface PostMetadata {
   slug: string
@@ -90,10 +90,13 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                   {post.image && (
                     <div className="aspect-video border-b-2 border-ink dark:border-bone">
                       <img
-                        src={resolveBlogImageSrc(post.image)}
+                        src={resolveBlogThumbnailSrc(post.image)}
                         alt=""
-                        width={800}
-                        height={450}
+                        width={480}
+                        height={270}
+                        loading={idx < 3 ? 'eager' : 'lazy'}
+                        fetchPriority={idx === 0 ? 'high' : undefined}
+                        decoding="async"
                         className="h-full w-full object-cover"
                       />
                     </div>
