@@ -33,7 +33,7 @@ async function prerender() {
   const routes = getAllRoutes()
 
   for (const route of routes) {
-    const appHtml = render(route.path)
+    const appHtml = await render(route.path)
     const html = template
       .replace('%%APP_HEAD%%', () => route.head)
       .replace('%%APP_HTML%%', () => appHtml)

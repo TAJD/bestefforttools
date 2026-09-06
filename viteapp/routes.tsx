@@ -1,4 +1,3 @@
-import type { ComponentType } from 'react'
 import {
   getAllPostsMetadata,
   getAllTags,
@@ -15,26 +14,7 @@ import { slugify } from '@/lib/slugify'
 import { getSEOTags } from '@/lib/seo'
 import { seoConfigs } from '@/lib/seoConfigs'
 import config from '@/config'
-import { Home } from './pages/Home'
-import { DeckOfCards } from './pages/DeckOfCards'
-import { KettlebellComplexGenerator } from './pages/KettlebellComplexGenerator'
-import { AthxBenchmarkCalculator } from './pages/AthxBenchmarkCalculator'
-import { HyroxPacingCalculator } from './pages/HyroxPacingCalculator'
-import { CoreActivationPage } from './pages/CoreActivation'
-import { HyroxWorkoutGenerator } from './pages/HyroxWorkoutGenerator'
-import { HyroxWod } from './pages/HyroxWod'
-import { BlogPost } from './pages/BlogPost'
-import { BlogTag } from './pages/BlogTag'
-import { DailyWod } from './pages/DailyWod'
-import { About } from './pages/About'
-import { Blog } from './pages/Blog'
-import { BlogCategory } from './pages/BlogCategory'
-import { Feedback } from './pages/Feedback'
-import { Goals } from './pages/Goals'
-import { History } from './pages/History'
-import { Profile } from './pages/Profile'
-import { SettingsReset } from './pages/SettingsReset'
-import { WorkoutGeneratorPage } from './pages/WorkoutGenerator'
+import { loaders, normalizePath, type PageLoader } from './clientRoutes'
 import { renderHeadTags } from './seoHead'
 
 const SHORT_DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
@@ -46,7 +26,8 @@ const SHORT_DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
 export interface RouteEntry {
   /** Concrete URL path, e.g. "/blog/my-post". No trailing slash except "/". */
   path: string
-  Component: ComponentType<{ params: Record<string, string> }>
+  /** Resolves the page component; awaited before render so the prerenderer never emits a Suspense fallback. */
+  load: PageLoader
   params: Record<string, string>
   head: string
 }
@@ -54,7 +35,7 @@ export interface RouteEntry {
 export interface RouteDef {
   /** Path template, e.g. "/blog/:slug". Static routes have no params. */
   pattern: string
-  Component: ComponentType<{ params: Record<string, string> }>
+  load: PageLoader
   /** Static fanout — the set of concrete param combinations to prerender. Omit for a single static route. */
   getStaticParams?: () => Record<string, string>[]
   /** Per-route <head> tags (title, description, canonical, OG, JSON-LD stays in the page body). */
@@ -64,12 +45,12 @@ export interface RouteDef {
 const routeDefs: RouteDef[] = [
   {
     pattern: '/',
-    Component: Home,
+    load: loaders.Home,
     getHead: () => renderHeadTags(seoConfigs.home, `${config.appUrl}/opengraph-image.png`),
   },
   {
     pattern: '/blog/:slug',
-    Component: BlogPost,
+    load: loaders.BlogPost,
     getStaticParams: () => getAllPostsMetadata().map((post) => ({ slug: post.slug })),
     getHead: (params) => {
       const post = getPostBySlug(params.slug)
@@ -97,7 +78,7 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/blog/tag/:tag',
-    Component: BlogTag,
+    load: loaders.BlogTag,
     getStaticParams: () => getAllTags().map((tag) => ({ tag: slugify(tag) })),
     getHead: (params) => {
       const tag = resolveTaxonomyLabel(params.tag, getAllTags) ?? params.tag
@@ -111,7 +92,7 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/hyrox-wod/:date',
-    Component: DailyWod,
+    load: loaders.DailyWod,
     getStaticParams: () => listDailyWodDates().map((date) => ({ date })),
     getHead: (params) => {
       const snapshot = getDailyWodByDate(params.date)
@@ -157,7 +138,7 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/deckofcards',
-    Component: DeckOfCards,
+    load: loaders.DeckOfCards,
     getHead: () =>
       renderHeadTags(
         getSEOTags({
@@ -170,12 +151,12 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/kettlebell-complex-generator',
-    Component: KettlebellComplexGenerator,
+    load: loaders.KettlebellComplexGenerator,
     getHead: () => renderHeadTags(seoConfigs.kettlebellComplex),
   },
   {
     pattern: '/athx-benchmark-calculator',
-    Component: AthxBenchmarkCalculator,
+    load: loaders.AthxBenchmarkCalculator,
     getHead: () =>
       renderHeadTags(
         seoConfigs.athxBenchmark,
@@ -184,7 +165,7 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/hyrox-pacing-calculator',
-    Component: HyroxPacingCalculator,
+    load: loaders.HyroxPacingCalculator,
     getHead: () =>
       renderHeadTags(
         seoConfigs.hyroxPacing,
@@ -193,22 +174,22 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/core-activation',
-    Component: CoreActivationPage,
+    load: loaders.CoreActivationPage,
     getHead: () => renderHeadTags(seoConfigs.coreActivation),
   },
   {
     pattern: '/hyrox-workout-generator',
-    Component: HyroxWorkoutGenerator,
+    load: loaders.HyroxWorkoutGenerator,
     getHead: () => renderHeadTags(seoConfigs.hyroxworkouts),
   },
   {
     pattern: '/hyrox-wod',
-    Component: HyroxWod,
+    load: loaders.HyroxWod,
     getHead: () => renderHeadTags(seoConfigs.hyroxWod),
   },
   {
     pattern: '/about',
-    Component: About,
+    load: loaders.About,
     getHead: () => {
       const meta = getSEOTags({
         title: 'About Iron Volume | Free Workout Generator',
@@ -221,7 +202,7 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/blog',
-    Component: Blog,
+    load: loaders.Blog,
     getHead: () => {
       const meta = getSEOTags({
         title: 'Fitness Blog - Training Guides & Workout Tips | Iron Volume',
@@ -234,7 +215,7 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/blog/category/:category',
-    Component: BlogCategory,
+    load: loaders.BlogCategory,
     getStaticParams: () => getAllCategories().map((category) => ({ category: slugify(category) })),
     getHead: (params) => {
       const label = resolveTaxonomyLabel(params.category, getAllCategories) ?? params.category
@@ -248,7 +229,7 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/feedback',
-    Component: Feedback,
+    load: loaders.Feedback,
     getHead: () => {
       const meta = getSEOTags({
         title: 'Feedback',
@@ -261,7 +242,7 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/goals',
-    Component: Goals,
+    load: loaders.Goals,
     getHead: () =>
       renderHeadTags(
         getSEOTags({
@@ -275,7 +256,7 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/history',
-    Component: History,
+    load: loaders.History,
     getHead: () =>
       renderHeadTags(
         getSEOTags({
@@ -289,7 +270,7 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/profile',
-    Component: Profile,
+    load: loaders.Profile,
     getHead: () =>
       renderHeadTags(
         getSEOTags({
@@ -302,7 +283,7 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/settings/reset',
-    Component: SettingsReset,
+    load: loaders.SettingsReset,
     getHead: () =>
       renderHeadTags(
         getSEOTags({
@@ -313,10 +294,12 @@ const routeDefs: RouteDef[] = [
   },
   {
     pattern: '/workout-generator',
-    Component: WorkoutGeneratorPage,
+    load: loaders.WorkoutGeneratorPage,
     getHead: () => renderHeadTags(seoConfigs.workouts),
   },
 ]
+
+export const routePatterns = routeDefs.map((def) => def.pattern)
 
 function fillPattern(pattern: string, params: Record<string, string>): string {
   return pattern
@@ -332,22 +315,17 @@ export function getAllRoutes(): RouteEntry[] {
   if (!allRoutesCache) {
     allRoutesCache = routeDefs.flatMap((def) => {
       if (!def.getStaticParams) {
-        return [{ path: def.pattern, Component: def.Component, params: {}, head: def.getHead({}) }]
+        return [{ path: def.pattern, load: def.load, params: {}, head: def.getHead({}) }]
       }
       return def.getStaticParams().map((params) => ({
         path: fillPattern(def.pattern, params),
-        Component: def.Component,
+        load: def.load,
         params,
         head: def.getHead(params),
       }))
     })
   }
   return allRoutesCache
-}
-
-export function normalizePath(urlPath: string): string {
-  const decoded = decodeURIComponent(urlPath)
-  return decoded.length > 1 && decoded.endsWith('/') ? decoded.slice(0, -1) : decoded
 }
 
 export function matchRoute(urlPath: string): RouteEntry | undefined {
