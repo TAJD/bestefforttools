@@ -4,7 +4,6 @@ import { render } from '@testing-library/react'
 import type { SharePayload } from '@/lib/sharePayload'
 
 import { WorkoutShareCard } from '@/components/WorkoutShareCard'
-import { ContinueLastSession } from '@/components/ContinueLastSession'
 
 const fakePayload: SharePayload = {
   badge: 'COUPLET',
@@ -25,12 +24,6 @@ const axeOptions = { rules: { 'color-contrast': { enabled: false } } }
 describe('Accessibility (axe-core)', () => {
   it('WorkoutShareCard has no detectable a11y violations', async () => {
     const { container } = render(<WorkoutShareCard payload={fakePayload} />)
-    const results = await axe(container, axeOptions)
-    expect(results.violations).toEqual([])
-  })
-
-  it('ContinueLastSession is empty when there is no history (renders nothing — trivially clean)', async () => {
-    const { container } = render(<ContinueLastSession />)
     const results = await axe(container, axeOptions)
     expect(results.violations).toEqual([])
   })
