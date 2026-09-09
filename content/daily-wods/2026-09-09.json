@@ -1,0 +1,37 @@
+{
+  "dateKey": "2026-09-09",
+  "seed": "kqhjyd",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [7, 4, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "kqhjyd"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Rowing",
+        "amount": 200,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 40,
+        "unit": "distance"
+      },
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-09T03:58:19.357Z",
+  "generatorVersion": "3"
+}
