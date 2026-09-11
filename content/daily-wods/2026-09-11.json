@@ -1,0 +1,43 @@
+{
+  "dateKey": "2026-09-11",
+  "seed": "7g8xgt",
+  "setup": {
+    "format": "emom",
+    "exerciseIds": [4, 8, 2, 1],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "7g8xgt"
+  },
+  "workout": {
+    "format": "emom",
+    "totalMinutes": 12,
+    "intervalSeconds": 60,
+    "rotation": [
+      {
+        "name": "SkiErg",
+        "amount": 150,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 35,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-11T03:54:27.020Z",
+  "generatorVersion": "3"
+}
