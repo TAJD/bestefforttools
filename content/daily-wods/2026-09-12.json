@@ -1,0 +1,42 @@
+{
+  "dateKey": "2026-09-12",
+  "seed": "vskth2",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [4, 1, 5, 2],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "vskth2"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Rowing",
+        "amount": 400,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 37.5,
+        "unit": "distance"
+      },
+      {
+        "name": "SkiErg",
+        "amount": 400,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 20,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-12T03:56:24.986Z",
+  "generatorVersion": "3"
+}
