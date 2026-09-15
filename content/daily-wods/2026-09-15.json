@@ -1,0 +1,81 @@
+{
+  "dateKey": "2026-09-15",
+  "seed": "kqb67a",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [8, 4, 3],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "kqb67a"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "Sled Pull",
+            "amount": 100,
+            "unit": "distance"
+          },
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 60,
+            "unit": "distance"
+          },
+          {
+            "name": "Farmers Carry",
+            "amount": 150,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "Sled Pull",
+            "amount": 75,
+            "unit": "distance"
+          },
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 50,
+            "unit": "distance"
+          },
+          {
+            "name": "Farmers Carry",
+            "amount": 125,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "Sled Pull",
+            "amount": 50,
+            "unit": "distance"
+          },
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 30,
+            "unit": "distance"
+          },
+          {
+            "name": "Farmers Carry",
+            "amount": 75,
+            "unit": "distance"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-09-15T04:13:30.161Z",
+  "generatorVersion": "3"
+}
