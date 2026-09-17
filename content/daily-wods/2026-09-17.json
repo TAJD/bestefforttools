@@ -1,0 +1,32 @@
+{
+  "dateKey": "2026-09-17",
+  "seed": "5zcj0v",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [1, 6],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "5zcj0v"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "SkiErg",
+        "amount": 400,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 50,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-17T04:16:37.364Z",
+  "generatorVersion": "3"
+}
