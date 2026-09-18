@@ -1,0 +1,37 @@
+{
+  "dateKey": "2026-09-18",
+  "seed": "4mylcn",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [8, 5, 2],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "4mylcn"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Farmers Carry",
+        "amount": 100,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 400,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 25,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-18T04:00:29.090Z",
+  "generatorVersion": "3"
+}
