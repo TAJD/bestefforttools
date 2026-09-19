@@ -1,0 +1,66 @@
+{
+  "dateKey": "2026-09-19",
+  "seed": "aa72xk",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [7, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "aa72xk"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "Rowing",
+            "amount": 600,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 21,
+            "unit": "rep"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "Rowing",
+            "amount": 500,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 15,
+            "unit": "rep"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "Rowing",
+            "amount": 300,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 9,
+            "unit": "rep"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-09-19T03:57:54.874Z",
+  "generatorVersion": "3"
+}
