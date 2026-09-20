@@ -1,0 +1,39 @@
+{
+  "dateKey": "2026-09-20",
+  "seed": "uox3ym",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [4, 2, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "uox3ym"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Sled Push",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 100,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 15,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-20T04:16:07.488Z",
+  "generatorVersion": "3"
+}
