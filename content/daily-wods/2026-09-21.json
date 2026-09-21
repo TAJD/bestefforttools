@@ -1,0 +1,44 @@
+{
+  "dateKey": "2026-09-21",
+  "seed": "fa4mgp",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [6, 1, 4, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "fa4mgp"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Rowing",
+        "amount": 100,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "SkiErg",
+        "amount": 150,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 20,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-21T04:13:22.024Z",
+  "generatorVersion": "3"
+}
