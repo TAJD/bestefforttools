@@ -221,3 +221,22 @@ describe('IV-330: exercise data carries tier and contraindication tags', () => {
     }
   }
 })
+
+describe('IV-336: pinned movements survive a 21-15-9 re-roll', () => {
+  it('keeps a pin at index 2 across many seeds', () => {
+    const thrusters = EXERCISES.find((e) => e.name === 'Thrusters')!
+    const pinned = { exercise: thrusters, units: 21 }
+    for (let i = 0; i < 200; i++) {
+      const w = generateWorkout({
+        focus: 'total',
+        availableEquipment: HOME,
+        type: '21-15-9',
+        targetTime: 600,
+        lockedMovements: [undefined, undefined, pinned],
+        rng: rngFromSeed(`s${String(i).padStart(5, '0')}`),
+      })
+      expect(w.movements.length).toBeGreaterThanOrEqual(3)
+      expect(w.movements[2]).toEqual(pinned)
+    }
+  })
+})
