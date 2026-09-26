@@ -11,6 +11,11 @@ vi.mock('@/lib/dailyWodArchive', () => ({
   listDailyWodDates: vi.fn(() => ['2026-09-04']),
 }))
 
+vi.mock('@/lib/dailyHyroxWod', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  todayDateKey: () => '2026-09-04',
+}))
+
 describe('Home', () => {
   it('links to the latest committed WOD date, not a not-yet-prerendered today', () => {
     render(<Home />)
@@ -22,9 +27,10 @@ describe('Home', () => {
   })
 
   it('falls back gracefully when no committed snapshot exists', () => {
-    vi.mocked(listDailyWodDates).mockReturnValueOnce(['2099-01-01'])
+    vi.mocked(listDailyWodDates).mockReturnValue(['2099-01-01'])
     render(<Home />)
 
     expect(screen.getByText('Same WOD for everyone today')).toBeInTheDocument()
+    vi.mocked(listDailyWodDates).mockReturnValue(['2026-09-04'])
   })
 })

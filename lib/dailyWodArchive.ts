@@ -16,10 +16,7 @@ const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/
 
 /** All snapshot dates on disk, sorted descending (most recent first). */
 export function listDailyWodDates(): string[] {
-  const today = todayDateKey()
-  return Object.keys(DAILY_WOD_SNAPSHOTS)
-    .filter((dateKey) => dateKey <= today)
-    .sort((a, b) => (a < b ? 1 : a > b ? -1 : 0))
+  return Object.keys(DAILY_WOD_SNAPSHOTS).sort((a, b) => (a < b ? 1 : a > b ? -1 : 0))
 }
 
 /**

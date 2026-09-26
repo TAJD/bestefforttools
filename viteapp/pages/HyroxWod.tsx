@@ -3,8 +3,8 @@ import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { WodOutput } from '@/components/hyrox/WodOutput'
-import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
-import { todayDateKey } from '@/lib/dailyHyroxWod'
+import { listDailyWodDates } from '@/lib/dailyWodArchive'
+import { useCurrentDailyWod } from '@/lib/useCurrentDailyWod'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
 import {
   softwareApplicationStructuredData,
@@ -34,10 +34,9 @@ const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
 })
 
 export function HyroxWod() {
-  const today = todayDateKey()
-  const daily = getDailyWodByDate(today)
+  const { daily, hasDatedPage } = useCurrentDailyWod()
   const previousDates = listDailyWodDates()
-    .filter((dateKey) => dateKey !== today)
+    .filter((dateKey) => dateKey !== daily?.dateKey)
     .slice(0, 7)
   const badge = daily
     ? buildHyroxWodShareSpec({
@@ -78,9 +77,11 @@ export function HyroxWod() {
           <section>
             <h2>{badge}</h2>
             <WodOutput workout={daily.workout} />
-            <p>
-              <Link href={`/hyrox-wod/${daily.dateKey}`}>Open &amp; share</Link>
-            </p>
+            {hasDatedPage && (
+              <p>
+                <Link href={`/hyrox-wod/${daily.dateKey}`}>Open &amp; share</Link>
+              </p>
+            )}
           </section>
         ) : (
           <p>No WOD available for today.</p>
