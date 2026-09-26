@@ -1,4 +1,5 @@
 import { QuickStartGuide } from '../components/QuickStartGuide'
+import { STORAGE_KEYS } from '@/lib/storageKeys'
 import { ClipboardList, Gauge, BarChart3 } from 'lucide-react'
 
 export function AthxQuickStart() {
@@ -8,7 +9,7 @@ export function AthxQuickStart() {
       title="How This Works"
       subtitle="Three steps from a blank form to your zone scores."
       headingLevel="h2"
-      storageKey="athx-quick-start-dismissed"
+      storageKey={STORAGE_KEYS.athxQuickStart}
       showCta={false}
       steps={[
         {

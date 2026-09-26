@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react'
 import { Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { STORAGE_KEYS } from '@/lib/storageKeys'
 
 interface InteractiveTutorialProps {
   isOpen: boolean
@@ -16,7 +17,7 @@ export const TutorialLauncher: React.FC = () => {
 
   useEffect(() => {
     try {
-      const completed = localStorage.getItem('tutorialCompleted')
+      const completed = localStorage.getItem(STORAGE_KEYS.interactiveTutorialCompleted)
       if (completed === 'true') {
         // Tutorial already completed
       }

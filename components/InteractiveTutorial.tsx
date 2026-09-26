@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { STORAGE_KEYS } from '@/lib/storageKeys'
 import {
   Dialog,
   DialogContent,
@@ -100,7 +101,7 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
 
   const handleSkip = () => {
     try {
-      localStorage.setItem('tutorialCompleted', 'true')
+      localStorage.setItem(STORAGE_KEYS.interactiveTutorialCompleted, 'true')
     } catch (error) {
       // Handle localStorage errors gracefully
       console.error('Error saving to localStorage:', error)
