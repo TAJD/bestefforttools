@@ -51,6 +51,11 @@ export function HyroxPacingCalculator() {
   const [division, setDivision] = useState<Division>('open')
   const [biasPercent, setBiasPercent] = useState<number>(0)
   const [result, setResult] = useState<PacingResult | null>(null)
+  const [calculatedWith, setCalculatedWith] = useState<{
+    goalSeconds: number
+    biasPercent: number
+    division: Division
+  } | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   const runCalculation = useCallback(
@@ -63,6 +68,7 @@ export function HyroxPacingCalculator() {
           runStationBias: bias / 100,
         })
         setResult(res)
+        setCalculatedWith({ goalSeconds, biasPercent: bias, division: div })
       } catch (err) {
         if (err instanceof WorkoutValidationError) {
           setError(err.message)
@@ -72,7 +78,7 @@ export function HyroxPacingCalculator() {
         setResult(null)
       }
     },
-    [setError, setResult]
+    [setError, setResult, setCalculatedWith]
   )
 
   const handleCalculate = useCallback(() => {
@@ -101,12 +107,10 @@ export function HyroxPacingCalculator() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const goalSeconds = hours * 3600 + minutes * 60
-
   const buildShareSpec = useCallback(() => {
-    if (!result) return null
-    return buildHyroxPacingShareSpec({ result, goalSeconds, biasPercent, division })
-  }, [result, goalSeconds, biasPercent, division])
+    if (!result || !calculatedWith) return null
+    return buildHyroxPacingShareSpec({ result, ...calculatedWith })
+  }, [result, calculatedWith])
 
   const share = useWorkoutShare(buildShareSpec)
 
