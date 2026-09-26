@@ -4,8 +4,9 @@ import React, { useState, useSyncExternalStore } from 'react'
 import { ChevronDown, ChevronUp, HelpCircle, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { STORAGE_KEYS } from '@/lib/storageKeys'
 
-const DISMISS_KEY = 'workoutTutorialDismissed'
+const DISMISS_KEY = STORAGE_KEYS.workoutTutorialDismissed
 
 function subscribeToDismissed(callback: () => void) {
   window.addEventListener('storage', callback)

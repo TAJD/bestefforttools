@@ -1,6 +1,7 @@
 'use client'
 
 import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
+import { ALL_STORAGE_KEYS, STORAGE_KEYS } from '@/lib/storageKeys'
 import type {
   EmomMode,
   Equipment,
@@ -33,7 +34,7 @@ export interface UserPrefs {
   intensityTier?: IntensityTier
 }
 
-const KEY = 'ironvolume.userPrefs.v1'
+const KEY = STORAGE_KEYS.userPrefs
 
 const DEFAULTS: UserPrefs = {
   version: 1,
@@ -125,20 +126,7 @@ export function setGoals(goals: UserGoals): UserPrefs {
   return next
 }
 
-/**
- * Keys to clear on a full reset. Centralized here so the reset page doesn't
- * have to know about every feature; new features should add their key to this
- * list when they introduce localStorage state.
- */
-export const ALL_STORAGE_KEYS: readonly string[] = [
-  KEY,
-  'ironvolume.workoutHistory.v1',
-  'ironvolume.prefs.v1',
-  'ironvolume.hyroxTemplates.v1',
-  'ironvolume.lastSession.v1',
-  'ironvolume.tutorial.v1',
-  'ironvolume.quickStart.v1',
-] as const
+export { ALL_STORAGE_KEYS }
 
 export function resetEverything() {
   if (typeof window === 'undefined') return

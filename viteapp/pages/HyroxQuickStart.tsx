@@ -1,4 +1,5 @@
 import { QuickStartGuide } from '../components/QuickStartGuide'
+import { STORAGE_KEYS } from '@/lib/storageKeys'
 import { ListChecks, SlidersHorizontal, Play } from 'lucide-react'
 
 export function HyroxQuickStart() {
@@ -8,7 +9,7 @@ export function HyroxQuickStart() {
       title="How This Works"
       subtitle="Three steps from picking a mode to a finished session."
       headingLevel="h2"
-      storageKey="hyrox-quick-start-dismissed"
+      storageKey={STORAGE_KEYS.hyroxQuickStart}
       showCta={false}
       steps={[
         {

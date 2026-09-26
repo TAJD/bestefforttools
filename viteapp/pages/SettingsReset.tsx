@@ -61,14 +61,15 @@ export function SettingsReset() {
           <section className="border-2 border-ink bg-surface-2 p-6 dark:border-bone dark:bg-ink-2">
             <h2 className="mb-3 font-display text-lg text-fg">What gets cleared</h2>
             <ul className="ml-5 list-disc space-y-1 text-sm text-fg-muted">
-              <li>Workout history (all sessions, streaks)</li>
+              <li>Workout history and completed-session days (all sessions, streaks)</li>
               <li>Generator preferences (focus, type, time, equipment)</li>
+              <li>Progressive overload and warm-up / cooldown toggles</li>
               <li>Favorite + banned exercises</li>
               <li>Local profile (height, weight, age, sex)</li>
               <li>Goals (sessions per week, monthly volume, streak target)</li>
               <li>Saved Hyrox templates</li>
-              <li>Continue-last-session tile state</li>
-              <li>Tutorial / quick-start progress</li>
+              <li>Workout tutorial and walkthrough dismissals</li>
+              <li>ATHX and HYROX quick-start guide expansion</li>
             </ul>
             <p className="mt-3 font-mono text-[10px] text-fg-muted">
               Keys: {ALL_STORAGE_KEYS.length}
