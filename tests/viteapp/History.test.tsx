@@ -8,6 +8,7 @@ vi.mock('@/lib/workoutHistory', () => ({
   getCurrentStreak: () => 0,
   getLongestStreak: () => 0,
   getDailyWorkoutCounts: () => [],
+  getTotalSessions: () => 0,
   historyToCsv: () => '',
   historyToJson: () => '{}',
   importHistoryFromJson: () => ({ imported: 0, skipped: 0 }),

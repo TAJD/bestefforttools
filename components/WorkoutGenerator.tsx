@@ -20,6 +20,7 @@ import { EQUIPMENT_PRESETS, type EquipmentPresetId } from '@/lib/equipmentPreset
 import { useLocalStorage } from '@/lib/useLocalStorage'
 import {
   loadHistory,
+  markEntryCompleted,
   removeEntry,
   saveHistoryEntry,
   setEntryRpe,
@@ -691,6 +692,9 @@ const WorkoutGenerator: React.FC = () => {
         <ActiveWorkoutRunner
           isOpen={runnerOpen}
           onClose={() => setRunnerOpen(false)}
+          onComplete={() => {
+            if (currentEntryId && markEntryCompleted(currentEntryId)) setHistory(loadHistory())
+          }}
           workout={workout}
           type={type}
           targetTime={targetTime}

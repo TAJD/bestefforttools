@@ -18,10 +18,98 @@ export interface HistoryEntry {
   source?: 'hyrox-wod'
   /** Present when source === 'hyrox-wod': the dateKey, doubling as the permalink to /hyrox-wod/<dateKey>. */
   hyroxDateKey?: string
+  completedAt?: number
 }
+
+export type ActivityDays = Record<string, number>
 
 const KEY = 'ironvolume.workoutHistory.v1'
 const MAX_ENTRIES = 25
+const ACTIVITY_KEY = 'ironvolume.activityDays.v1'
+
+interface ActivityDaysV1 {
+  version: 1
+  days: ActivityDays
+}
+
+function isoDay(ts: number): string {
+  const d = new Date(ts)
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${d.getFullYear()}-${m}-${day}`
+}
+
+function writeActivity(days: ActivityDays) {
+  try {
+    const envelope: ActivityDaysV1 = { version: 1, days }
+    window.localStorage.setItem(ACTIVITY_KEY, JSON.stringify(envelope))
+  } catch {
+    return
+  }
+}
+
+function readActivity(): ActivityDays {
+  if (typeof window === 'undefined') return {}
+  try {
+    const raw = window.localStorage.getItem(ACTIVITY_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<ActivityDaysV1>
+      if (parsed?.version === 1 && parsed.days && typeof parsed.days === 'object') {
+        return Object.fromEntries(
+          Object.entries(parsed.days).filter(
+            ([k, v]) => /^\d{4}-\d{2}-\d{2}$/.test(k) && typeof v === 'number' && v > 0
+          )
+        )
+      }
+    }
+  } catch {
+    return {}
+  }
+  const migrated: ActivityDays = {}
+  for (const e of read()) migrated[isoDay(e.createdAt)] = (migrated[isoDay(e.createdAt)] ?? 0) + 1
+  writeActivity(migrated)
+  return migrated
+}
+
+export function loadActivityDays(): ActivityDays {
+  return readActivity()
+}
+
+export function recordSession(ts: number = Date.now()): void {
+  const days = readActivity()
+  const key = isoDay(ts)
+  days[key] = (days[key] ?? 0) + 1
+  writeActivity(days)
+}
+
+export function markEntryCompleted(id: string, ts: number = Date.now()): boolean {
+  const days = readActivity()
+  const entries = read()
+  const entry = entries.find((e) => e.id === id)
+  if (!entry || entry.completedAt) return false
+  write(entries.map((e) => (e.id === id ? { ...e, completedAt: ts } : e)))
+  const key = isoDay(ts)
+  days[key] = (days[key] ?? 0) + 1
+  writeActivity(days)
+  return true
+}
+
+export function getTotalSessions(days: ActivityDays = readActivity()): number {
+  return Object.values(days).reduce((a, b) => a + b, 0)
+}
+
+function toDayCounts(source: HistoryEntry[] | ActivityDays): Map<string, number> {
+  const out = new Map<string, number>()
+  if (Array.isArray(source)) {
+    for (const e of source) out.set(dayKey(e.createdAt), (out.get(dayKey(e.createdAt)) ?? 0) + 1)
+    return out
+  }
+  for (const [iso, count] of Object.entries(source)) {
+    const [y, m, d] = iso.split('-').map(Number)
+    out.set(dayKey(new Date(y, m - 1, d).getTime()), count)
+  }
+  return out
+}
 
 function read(): HistoryEntry[] {
   if (typeof window === 'undefined') return []
@@ -68,6 +156,7 @@ export function saveHistoryEntry(
     favourite: false,
     ...entry,
   }
+  readActivity()
   const existing = read()
   // Keep all favourites + newest non-favourites up to MAX_ENTRIES total.
   const favourites = existing.filter((e) => e.favourite)
@@ -119,7 +208,8 @@ export function setEntryRpe(id: string, rpePerMovement: (number | undefined)[]):
     return { ...e, rpePerMovement, workoutRpe }
   })
   write(entries)
-  return entries
+  markEntryCompleted(id)
+  return read()
 }
 
 /**
@@ -151,9 +241,9 @@ function dayKey(ts: number): string {
  * Count consecutive calendar days (ending today, in local time) that have at
  * least one history entry. Returns 0 if today has no entry.
  */
-export function getCurrentStreak(entries: HistoryEntry[] = read()): number {
-  if (entries.length === 0) return 0
-  const days = new Set(entries.map((e) => dayKey(e.createdAt)))
+export function getCurrentStreak(source: HistoryEntry[] | ActivityDays = readActivity()): number {
+  const days = new Set(toDayCounts(source).keys())
+  if (days.size === 0) return 0
   let streak = 0
   const cursor = new Date()
   while (days.has(dayKey(cursor.getTime()))) {
@@ -167,9 +257,9 @@ export function getCurrentStreak(entries: HistoryEntry[] = read()): number {
  * Find the longest run of consecutive days in the history. Independent of
  * "today" — counts any run, past or current.
  */
-export function getLongestStreak(entries: HistoryEntry[] = read()): number {
-  if (entries.length === 0) return 0
-  const days = new Set(entries.map((e) => dayKey(e.createdAt)))
+export function getLongestStreak(source: HistoryEntry[] | ActivityDays = readActivity()): number {
+  const days = new Set(toDayCounts(source).keys())
+  if (days.size === 0) return 0
   let longest = 0
   for (const day of days) {
     // Only start counting from the first day of a run (the previous day must
@@ -193,12 +283,10 @@ export function getLongestStreak(entries: HistoryEntry[] = read()): number {
  * today, ending today). Returns an array of length `days`, oldest first.
  */
 export function getDailyWorkoutCounts(
-  entries: HistoryEntry[] = read(),
+  source: HistoryEntry[] | ActivityDays = readActivity(),
   days = 30
 ): { date: string; count: number }[] {
-  const buckets = new Map<string, number>()
-  for (const e of entries)
-    buckets.set(dayKey(e.createdAt), (buckets.get(dayKey(e.createdAt)) ?? 0) + 1)
+  const buckets = toDayCounts(source)
   const out: { date: string; count: number }[] = []
   const cursor = new Date()
   cursor.setDate(cursor.getDate() - (days - 1))
