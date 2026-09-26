@@ -5,6 +5,7 @@ import {
   WorkoutValidationError,
 } from './hyroxWorkoutGenerator'
 import { HYROX_EXERCISES, RACE_ORDERED_STATIONS, TIME_BOXES } from './hyroxExerciseData'
+import { rngFromSeed } from './seededRng'
 import { HyroxExercise, TimeBox } from '@/types/hyrox'
 
 describe('hyroxWorkoutGenerator', () => {
@@ -251,6 +252,46 @@ describe('hyroxWorkoutGenerator', () => {
         // At 100%, amount should equal competition distance
         const expectedAmount100 = validExercise.competitionDistance
         expect(workout100.exercises[0].amountPerRound).toBe(expectedAmount100)
+      })
+
+      it('has no float noise at any slider step for any station (IV-342)', () => {
+        const sliderSteps: number[] = []
+        for (let pct = 10; pct <= 150; pct += 5) sliderSteps.push(pct)
+        const decimalPlaces = (n: number) => (String(n).split('.')[1] ?? '').length
+        const failures: string[] = []
+
+        for (const station of HYROX_EXERCISES) {
+          for (const pct of sliderSteps) {
+            const workout = generateHyroxTransitionWorkout(
+              makeOpts({
+                selectedHyroxExercise: station,
+                percentageRaceDistance: pct / 100,
+                running: true,
+                rng: rngFromSeed(`iv342${station.id}${pct}`),
+              })
+            )
+            for (const ex of workout.exercises) {
+              const amount = ex.amountPerRound
+              const ok = ex.unit === 'rep' ? Number.isInteger(amount) : decimalPlaces(amount) <= 1
+              if (!ok) failures.push(`${station.name} @ ${pct}%: ${ex.name} = ${amount} ${ex.unit}`)
+            }
+          }
+        }
+
+        expect(failures).toEqual([])
+      })
+
+      it('rounds Sled Push at 55% and Wall Balls at 110% cleanly (IV-342)', () => {
+        const sledPush = HYROX_EXERCISES.find((ex) => ex.name === 'Sled Push')!
+        const wallBalls = HYROX_EXERCISES.find((ex) => ex.name === 'Wall Balls')!
+        const sled = generateHyroxTransitionWorkout(
+          makeOpts({ selectedHyroxExercise: sledPush, percentageRaceDistance: 0.55 })
+        )
+        const wb = generateHyroxTransitionWorkout(
+          makeOpts({ selectedHyroxExercise: wallBalls, percentageRaceDistance: 1.1 })
+        )
+        expect(sled.exercises[0].amountPerRound).toBe(27.5)
+        expect(wb.exercises[0].amountPerRound).toBe(110)
       })
     })
   })
