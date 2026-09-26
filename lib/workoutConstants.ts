@@ -72,6 +72,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'arrow-down-up',
     equipment: 'Body weight',
+    intensityTier: 'medium',
+    contraindications: ['shoulder', 'wrist'],
   },
   {
     name: 'Band pull aparts',
@@ -82,6 +84,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'arrow-left-right',
     equipment: 'Bands',
+    intensityTier: 'light',
+    contraindications: [],
   },
   {
     name: 'Bicep Curls',
@@ -92,6 +96,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'dumbbell',
     equipment: ['Barbell', 'Dumbbell', 'Kettlebell', 'Sandbag'],
+    intensityTier: 'light',
+    contraindications: [],
   },
   {
     name: 'Squats',
@@ -102,6 +108,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 30,
     icon: 'dumbbell',
     equipment: ['Body weight', 'Dumbbell', 'Kettlebell', 'Barbell'],
+    intensityTier: 'medium',
+    contraindications: ['knee'],
   },
   {
     name: 'Burpees',
@@ -112,6 +120,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'arrow-down-up',
     equipment: 'Body weight',
+    intensityTier: 'medium',
+    contraindications: ['knee', 'shoulder', 'wrist'],
   },
   {
     name: 'Rower',
@@ -122,6 +132,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'waves',
     equipment: 'Rower',
+    intensityTier: 'medium',
+    contraindications: ['back'],
   },
   {
     name: 'Assault Bike',
@@ -132,6 +144,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'bike',
     equipment: 'Assault bike',
+    intensityTier: 'medium',
+    contraindications: [],
   },
   {
     name: 'Ski-erg',
@@ -142,6 +156,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'mountain-snow',
     equipment: 'Ski-erg',
+    intensityTier: 'medium',
+    contraindications: ['shoulder'],
   },
   {
     name: 'Kettlebell Swings',
@@ -152,6 +168,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 21,
     icon: 'dumbbell',
     equipment: 'Kettlebell',
+    intensityTier: 'heavy',
+    contraindications: ['back'],
   },
   {
     name: 'Box Jumps',
@@ -162,6 +180,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'arrow-down-up',
     equipment: 'Body weight',
+    intensityTier: 'medium',
+    contraindications: ['knee'],
   },
   {
     name: 'Wall Balls',
@@ -172,6 +192,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'arrow-down-up',
     equipment: 'Medicine ball',
+    intensityTier: 'heavy',
+    contraindications: ['knee', 'shoulder'],
   },
   {
     name: 'Snatch',
@@ -182,6 +204,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'dumbbell',
     equipment: ['Dumbbell', 'Kettlebell', 'Barbell', 'Sandbag'],
+    intensityTier: 'heavy',
+    contraindications: ['back', 'shoulder', 'wrist'],
   },
   {
     name: 'Lunges',
@@ -192,6 +216,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 30,
     icon: 'arrow-down-up',
     equipment: ['Body weight', 'Dumbbell', 'Kettlebell', 'Barbell', 'Sandbag'],
+    intensityTier: 'medium',
+    contraindications: ['knee'],
   },
   {
     name: 'Cleans',
@@ -202,6 +228,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 21,
     icon: 'dumbbell',
     equipment: ['Dumbbell', 'Kettlebell', 'Barbell', 'Sandbag'],
+    intensityTier: 'heavy',
+    contraindications: ['back', 'wrist'],
   },
   {
     name: 'Goblet Squats',
@@ -212,6 +240,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 21,
     icon: 'dumbbell',
     equipment: ['Dumbbell', 'Kettlebell', 'Barbell', 'Sandbag'],
+    intensityTier: 'medium',
+    contraindications: ['knee'],
   },
   {
     name: 'Roll outs',
@@ -222,6 +252,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 5,
     icon: 'arrow-down-up',
     equipment: 'Roller',
+    intensityTier: 'light',
+    contraindications: ['back', 'shoulder', 'wrist'],
   },
   {
     name: 'Rows',
@@ -232,6 +264,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'dumbbell',
     equipment: ['Dumbbell', 'Kettlebell', 'Barbell', 'Bands', 'Sandbag'],
+    intensityTier: 'light',
+    contraindications: ['back'],
   },
   {
     name: 'Push Press',
@@ -242,6 +276,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'dumbbell',
     equipment: ['Dumbbell', 'Kettlebell', 'Barbell', 'Sandbag'],
+    intensityTier: 'heavy',
+    contraindications: ['shoulder'],
   },
   {
     name: 'Deadlifts',
@@ -252,6 +288,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'dumbbell',
     equipment: ['Dumbbell', 'Kettlebell', 'Barbell', 'Sandbag'],
+    intensityTier: 'heavy',
+    contraindications: ['back'],
   },
   {
     name: 'Thrusters',
@@ -262,6 +300,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'dumbbell',
     equipment: ['Dumbbell', 'Kettlebell', 'Barbell', 'Sandbag'],
+    intensityTier: 'heavy',
+    contraindications: ['knee', 'back', 'shoulder'],
   },
   {
     name: 'Mountain climbers',
@@ -272,6 +312,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'arrow-down-up',
     equipment: 'Body weight',
+    intensityTier: 'light',
+    contraindications: ['wrist'],
   },
   {
     name: '8 count Body Builder',
@@ -282,6 +324,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'arrow-down-up',
     equipment: 'Body weight',
+    intensityTier: 'medium',
+    contraindications: ['knee', 'shoulder', 'wrist'],
   },
   {
     name: 'Broad Jumps',
@@ -292,6 +336,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 10,
     icon: 'arrow-down-up',
     equipment: 'Body weight',
+    intensityTier: 'medium',
+    contraindications: ['knee'],
   },
   {
     name: 'Clean, Lunge and Press',
@@ -302,6 +348,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 10,
     icon: 'dumbbell',
     equipment: ['Dumbbell', 'Kettlebell', 'Barbell', 'Sandbag'],
+    intensityTier: 'heavy',
+    contraindications: ['knee', 'back', 'shoulder'],
   },
   {
     name: 'Medicine Ball Slams',
@@ -312,6 +360,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 25,
     icon: 'arrow-down-up',
     equipment: 'Medicine ball',
+    intensityTier: 'medium',
+    contraindications: ['back', 'shoulder'],
   },
   {
     name: 'Push up, row, clean and press',
@@ -322,6 +372,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 10,
     icon: 'dumbbell',
     equipment: ['Dumbbell', 'Kettlebell', 'Sandbag'],
+    intensityTier: 'heavy',
+    contraindications: ['back', 'shoulder', 'wrist'],
   },
   {
     name: '4 count flutter kicks',
@@ -332,6 +384,8 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 30,
     icon: 'arrow-down-up',
     equipment: 'Body weight',
+    intensityTier: 'light',
+    contraindications: ['back'],
   },
   {
     name: 'Kick throughs',
@@ -342,5 +396,7 @@ export const EXERCISES: Exercise[] = [
     maxUnits: 30,
     icon: 'arrow-down-up',
     equipment: 'Body weight',
+    intensityTier: 'light',
+    contraindications: ['wrist'],
   },
 ]
