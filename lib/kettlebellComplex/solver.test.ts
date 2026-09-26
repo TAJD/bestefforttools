@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { generateComplex, isLegalSequence, ComplexConstraintError } from './solver'
 import { COMPLEX_MOVEMENTS } from './movements'
 import { rngFromSeed } from '@/lib/seededRng'
-import type { ComplexGenConfig, ComplexMovement } from '@/types/kettlebellComplex'
+import type { ComplexGenConfig, ComplexMovement, GeneratedComplex } from '@/types/kettlebellComplex'
 
 const byId = (id: string): ComplexMovement => {
   const movement = COMPLEX_MOVEMENTS.find((m) => m.id === id)
@@ -18,6 +18,8 @@ const base: ComplexGenConfig = {
   baseReps: 5,
   repScheme: 'descending',
 }
+
+const positionsOf = (c: GeneratedComplex) => c.trail.map((point) => point.position)
 
 const seeds = Array.from({ length: 200 }, (_, i) => `seed${i}`)
 
@@ -73,7 +75,24 @@ describe('generateComplex', () => {
           walked.push(step.movement.to)
         })
         walked.push('ground')
-        expect(c.trail).toEqual(walked)
+        expect(positionsOf(c)).toEqual(walked)
+      })
+    })
+
+    it('tags each trail point with the step it finishes, and lowerings with none', () => {
+      complexes.forEach((c) => {
+        const expected: (number | null)[] = [null]
+        c.steps.forEach((step, i) => {
+          if (step.descendTo) expected.push(null)
+          expected.push(i)
+        })
+        expected.push(null)
+        expect(c.trail.map((point) => point.stepIndex)).toEqual(expected)
+        c.trail.forEach((point) => {
+          if (point.stepIndex !== null) {
+            expect(point.position).toBe(c.steps[point.stepIndex].movement.to)
+          }
+        })
       })
     })
 
@@ -86,20 +105,22 @@ describe('generateComplex', () => {
 
     it('never puts the bell back on the ground mid-complex', () => {
       complexes.forEach((c) => {
-        c.trail.slice(1, -1).forEach((position) => expect(position).not.toBe('ground'))
+        positionsOf(c)
+          .slice(1, -1)
+          .forEach((position) => expect(position).not.toBe('ground'))
       })
     })
 
     it('returns the bell to the ground at the end', () => {
       complexes.forEach((c) => {
-        expect(c.trail[0]).toBe('ground')
-        expect(c.trail[c.trail.length - 1]).toBe('ground')
+        expect(c.trail[0].position).toBe('ground')
+        expect(c.trail[c.trail.length - 1].position).toBe('ground')
       })
     })
 
     it('visits at least two distinct positions', () => {
       complexes.forEach((c) => {
-        const visited = new Set(c.trail.filter((p) => p !== 'ground'))
+        const visited = new Set(positionsOf(c).filter((p) => p !== 'ground'))
         expect(visited.size).toBeGreaterThanOrEqual(2)
       })
     })
@@ -272,7 +293,7 @@ describe('generateComplex', () => {
   describe('exclusions', () => {
     it('honours the overhead exclusion', () => {
       generateAcross({ exclude: ['overhead'] }).forEach((c) => {
-        c.trail.forEach((position) => expect(position).not.toBe('overhead'))
+        positionsOf(c).forEach((position) => expect(position).not.toBe('overhead'))
       })
     })
 
@@ -354,7 +375,7 @@ describe('generateComplex', () => {
 
     it('reports the highest position the bell reaches', () => {
       generateAcross().forEach((c) => {
-        const highest = Math.max(...c.trail.map((position) => HEIGHT[position]))
+        const highest = Math.max(...positionsOf(c).map((position) => HEIGHT[position]))
         expect(HEIGHT[c.metrics.peak]).toBe(highest)
       })
     })

@@ -1,8 +1,8 @@
 import React from 'react'
-import type { BellPosition } from '@/types/kettlebellComplex'
+import type { BellPosition, TrailPoint } from '@/types/kettlebellComplex'
 
 interface KettlebellPositionTrailProps {
-  trail: BellPosition[]
+  trail: TrailPoint[]
   className?: string
 }
 
@@ -29,8 +29,12 @@ const POSITION_LABEL: Record<BellPosition, string> = {
   overhead: 'overhead',
 }
 
-function describe(trail: BellPosition[]): string {
-  const walked = trail.slice(0, -1).map((position) => POSITION_LABEL[position])
+function describe(trail: TrailPoint[]): string {
+  const walked = trail.slice(0, -1).map((point, i) => {
+    const position = POSITION_LABEL[point.position]
+    if (point.stepIndex !== null) return `step ${point.stepIndex + 1} to ${position}`
+    return i === 0 ? position : `lowered to ${position}`
+  })
   return `Bell path: ${walked.join(', then ')}, then lowered to ground.`
 }
 
@@ -39,9 +43,11 @@ export const KettlebellPositionTrail: React.FC<KettlebellPositionTrailProps> = (
   className,
 }) => {
   const width = GUTTER + (trail.length - 1) * STEP + 20
-  const points = trail.map((position, i) => ({
+  const points = trail.map((point, i) => ({
     x: GUTTER + i * STEP,
-    y: LANE_Y[position],
+    y: LANE_Y[point.position],
+    position: point.position,
+    stepIndex: point.stepIndex,
   }))
   const climb = points.slice(0, -1)
   const lowering = points.slice(-2)
@@ -97,35 +103,52 @@ export const KettlebellPositionTrail: React.FC<KettlebellPositionTrailProps> = (
 
           {points.map((point, i) => {
             const isEnd = i === 0 || i === points.length - 1
+            if (isEnd) {
+              return (
+                <g key={i} data-trail-point="end">
+                  <circle cx={point.x} cy={point.y} r={5} className="fill-current text-fg-muted" />
+                </g>
+              )
+            }
+            if (point.stepIndex === null) {
+              return (
+                <g key={i} data-trail-point="lowering">
+                  <title>{`Lowered to ${POSITION_LABEL[point.position]}`}</title>
+                  <circle
+                    cx={point.x}
+                    cy={point.y}
+                    r={6}
+                    strokeWidth={2}
+                    strokeDasharray="3 2"
+                    className="fill-bone stroke-current text-fg-muted dark:fill-ink-2"
+                  />
+                </g>
+              )
+            }
             return (
-              <g key={i}>
+              <g key={i} data-trail-point="step">
                 <circle
                   cx={point.x}
                   cy={point.y}
-                  r={isEnd ? 5 : 9}
-                  className={
-                    isEnd
-                      ? 'fill-current text-fg-muted'
-                      : 'fill-current stroke-current stroke-1 text-lime'
-                  }
+                  r={9}
+                  className="fill-current stroke-current stroke-1 text-lime"
                 />
-                {!isEnd && (
-                  <text
-                    x={point.x}
-                    y={point.y + 4}
-                    textAnchor="middle"
-                    className="fill-current font-mono text-[12px] font-bold text-ink"
-                  >
-                    {i}
-                  </text>
-                )}
+                <text
+                  x={point.x}
+                  y={point.y + 4}
+                  textAnchor="middle"
+                  className="fill-current font-mono text-[12px] font-bold text-ink"
+                >
+                  {point.stepIndex + 1}
+                </text>
               </g>
             )
           })}
         </svg>
       </div>
       <figcaption className="mt-2 font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-        Solid = the complex. Dashed = lowering the bell once the last rep is done.
+        Numbers match the sequence. Hollow = lowering the bell between movements. Dashed = lowering
+        the bell once the last rep is done.
       </figcaption>
     </figure>
   )
