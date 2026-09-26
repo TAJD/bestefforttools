@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Check } from 'lucide-react'
-import { hasLoggedHyroxWod, saveHistoryEntry } from '@/lib/workoutHistory'
+import { hasLoggedHyroxWod, markEntryCompleted, saveHistoryEntry } from '@/lib/workoutHistory'
 
 interface DailyHyroxWodMarkDoneProps {
   dateKey: string
@@ -19,7 +19,7 @@ export function DailyHyroxWodMarkDone({ dateKey, estimatedMinutes }: DailyHyroxW
   }, [dateKey])
 
   function handleMarkDone() {
-    saveHistoryEntry({
+    const saved = saveHistoryEntry({
       type: 'hyrox-wod',
       focus: 'total',
       targetTime: estimatedMinutes,
@@ -27,6 +27,7 @@ export function DailyHyroxWodMarkDone({ dateKey, estimatedMinutes }: DailyHyroxW
       source: 'hyrox-wod',
       hyroxDateKey: dateKey,
     })
+    markEntryCompleted(saved.id)
     setLogged(true)
     setAnnouncement('Marked as done for today')
   }

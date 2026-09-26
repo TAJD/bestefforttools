@@ -7,6 +7,7 @@ import {
   clearHistory,
   getCurrentStreak,
   getDailyWorkoutCounts,
+  getTotalSessions,
   getLongestStreak,
   historyToCsv,
   historyToJson,
@@ -60,11 +61,11 @@ export function History() {
     )
   }
 
-  const currentStreak = getCurrentStreak(entries)
-  const longestStreak = getLongestStreak(entries)
-  const counts = getDailyWorkoutCounts(entries, 30)
+  const currentStreak = getCurrentStreak()
+  const longestStreak = getLongestStreak()
+  const counts = getDailyWorkoutCounts(undefined, 30)
   const maxCount = Math.max(1, ...counts.map((c) => c.count))
-  const totalSessions = entries.length
+  const totalSessions = getTotalSessions()
 
   const handleExport = () => {
     const csv = historyToCsv(entries)

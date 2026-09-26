@@ -38,7 +38,7 @@ export function ContinueLastSession() {
     setHydrated(true)
     const history = loadHistory()
     if (history.length > 0) setEntry(history[0])
-    setStreak(getCurrentStreak(history))
+    setStreak(getCurrentStreak())
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [])
 

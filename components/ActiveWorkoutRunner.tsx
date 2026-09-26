@@ -9,6 +9,7 @@ import type { GeneratedWorkout, WorkoutType } from '@/types/workouts'
 interface Props {
   isOpen: boolean
   onClose: () => void
+  onComplete?: () => void
   workout: GeneratedWorkout
   type: WorkoutType
   targetTime: number
@@ -90,7 +91,14 @@ function withStepTransition(update: () => void) {
   }
 }
 
-const ActiveWorkoutRunner: React.FC<Props> = ({ isOpen, onClose, workout, type, targetTime }) => {
+const ActiveWorkoutRunner: React.FC<Props> = ({
+  isOpen,
+  onClose,
+  onComplete,
+  workout,
+  type,
+  targetTime,
+}) => {
   const steps = useMemo(() => buildSteps(workout, type, targetTime), [workout, type, targetTime])
   const [index, setIndex] = useState(0)
   const [elapsed, setElapsed] = useState(0)
@@ -283,7 +291,14 @@ const ActiveWorkoutRunner: React.FC<Props> = ({ isOpen, onClose, workout, type, 
           </button>
 
           <button
-            onClick={isLast ? onClose : next}
+            onClick={
+              isLast
+                ? () => {
+                    onComplete?.()
+                    onClose()
+                  }
+                : next
+            }
             aria-label={isLast ? 'Finish workout' : 'Next step'}
             className="flex h-14 min-w-[8rem] items-center justify-center gap-2 rounded-full bg-lime px-6 font-semibold text-ink transition hover:bg-lime-2 focus:outline-none focus:ring-2 focus:ring-bone"
           >

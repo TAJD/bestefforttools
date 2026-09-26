@@ -10,6 +10,7 @@ vi.mock('@/lib/userPrefs', () => ({
 vi.mock('@/lib/workoutHistory', () => ({
   loadHistory: () => [],
   getCurrentStreak: () => 0,
+  getDailyWorkoutCounts: () => [],
 }))
 
 describe('Goals', () => {

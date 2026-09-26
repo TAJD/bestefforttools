@@ -4,14 +4,17 @@ import { Button } from '@/components/ui/button'
 import { PageTitle } from '@/components/ui/page-title'
 import { Link } from '@/components/Link'
 import { loadPrefs, setGoals, type UserGoals } from '@/lib/userPrefs'
-import { getCurrentStreak, loadHistory, type HistoryEntry } from '@/lib/workoutHistory'
+import {
+  getCurrentStreak,
+  getDailyWorkoutCounts,
+  loadHistory,
+  type HistoryEntry,
+} from '@/lib/workoutHistory'
 
-const ONE_WEEK = 7 * 24 * 60 * 60 * 1000
 const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000
 
-function sessionsLastWeek(entries: HistoryEntry[]): number {
-  const cutoff = Date.now() - ONE_WEEK
-  return entries.filter((e) => e.createdAt >= cutoff).length
+function sessionsLastWeek(): number {
+  return getDailyWorkoutCounts(undefined, 7).reduce((total, d) => total + d.count, 0)
 }
 
 function minutesLastMonth(entries: HistoryEntry[]): number {
@@ -88,9 +91,9 @@ export function Goals() {
   const minutesTarget = goals.monthlyVolumeMinutes ?? 240
   const streakTarget = goals.streakTargetDays ?? 7
 
-  const sessionsCurrent = sessionsLastWeek(entries)
+  const sessionsCurrent = sessionsLastWeek()
   const minutesCurrent = minutesLastMonth(entries)
-  const streakCurrent = getCurrentStreak(entries)
+  const streakCurrent = getCurrentStreak()
 
   return (
     <main className="container mx-auto max-w-2xl px-4 py-8">
