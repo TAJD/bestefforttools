@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useSyncExternalStore } from 'react'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
 import { ExternalLink, RefreshCw } from 'lucide-react'
@@ -8,7 +9,16 @@ import { ExerciseType } from '@/types/coreActivation'
 import {
   generateDailyCoreActivation,
   generateRandomCoreActivation,
+  localDateKey,
 } from '@/lib/coreActivationGenerator'
+
+function subscribeToNothing(): () => void {
+  return () => {}
+}
+
+function getServerDateKey(): string | null {
+  return null
+}
 
 const CoreActivation: React.FC = () => {
   const [exerciseType, setExerciseType] = useState<ExerciseType>('exercise')
@@ -16,12 +26,13 @@ const CoreActivation: React.FC = () => {
   const [isRegenerating, setIsRegenerating] = useState(false)
 
   // Generate exercises based on type and regeneration key
+  const dateKey = useSyncExternalStore(subscribeToNothing, localDateKey, getServerDateKey)
   const exercises = useMemo(() => {
     if (regenerationKey === 0) {
-      return generateDailyCoreActivation(exerciseType)
+      return dateKey ? generateDailyCoreActivation(exerciseType, dateKey) : null
     }
     return generateRandomCoreActivation(exerciseType)
-  }, [exerciseType, regenerationKey])
+  }, [exerciseType, regenerationKey, dateKey])
 
   // Handle manual regeneration
   const handleRegenerate = () => {
@@ -74,8 +85,20 @@ const CoreActivation: React.FC = () => {
       </div>
 
       {/* Exercise cards */}
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {exercises.map((exercise, index) => (
+      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy={!exercises}>
+        {!exercises &&
+          [0, 1, 2].map((index) => (
+            <div
+              key={index}
+              data-testid="core-activation-placeholder"
+              className="rounded-none border border-ink bg-bone p-4 dark:border-bone dark:bg-ink-2"
+            >
+              <Skeleton className="mb-3 h-6 w-3/4 rounded-none" />
+              <Skeleton className="mb-3 h-5 w-1/2 rounded-none" />
+              <Skeleton className="h-5 w-1/3 rounded-none" />
+            </div>
+          ))}
+        {exercises?.map((exercise, index) => (
           <div
             key={index}
             className="rounded-none border border-ink bg-bone p-4 transition-all hover:shadow-brutal dark:border-bone dark:bg-ink-2"
