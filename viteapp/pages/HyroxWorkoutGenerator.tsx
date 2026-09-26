@@ -195,6 +195,7 @@ export function HyroxWorkoutGenerator() {
       </main>
 
       <HyroxTransitionModal
+        key={decodedTransition ? 'shared' : 'default'}
         isOpen={transitionModalOpen}
         onClose={() => setTransitionModalOpen(false)}
         initialExerciseId={decodedTransition?.exerciseId}
@@ -206,6 +207,7 @@ export function HyroxWorkoutGenerator() {
       />
 
       <HyroxGenericModal
+        key={decodedGeneric ? 'shared' : 'default'}
         isOpen={genericModalOpen}
         onClose={() => setGenericModalOpen(false)}
         initialTimeBoxValue={decodedGeneric?.timeBoxValue}
@@ -217,6 +219,7 @@ export function HyroxWorkoutGenerator() {
       />
 
       <HyroxWodModal
+        key={decodedWod ? 'shared' : 'default'}
         isOpen={wodModalOpen}
         onClose={() => setWodModalOpen(false)}
         initialFormat={decodedWod?.format}
