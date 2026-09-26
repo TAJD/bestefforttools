@@ -63,3 +63,28 @@ describe('dailyWodArchive', () => {
     expect(latest.some((s) => s.dateKey === today)).toBe(true)
   })
 })
+
+describe('IV-350: daily WOD snapshots have no gaps', () => {
+  it('missingSnapshotDates lists every date after the latest snapshot up to today, plus holes', async () => {
+    const { missingSnapshotDates } = await import('./dailyWodBackfill')
+    expect(missingSnapshotDates(['2026-09-01', '2026-09-02', '2026-09-04'], '2026-09-06')).toEqual([
+      '2026-09-03',
+      '2026-09-05',
+      '2026-09-06',
+    ])
+    expect(missingSnapshotDates([], '2026-09-06')).toEqual(['2026-09-06'])
+    expect(missingSnapshotDates(['2026-12-31'], '2027-01-01')).toEqual(['2027-01-01'])
+  })
+
+  it('committed snapshots are contiguous from the first to the latest', async () => {
+    const fs = await import('node:fs')
+    const path = await import('node:path')
+    const dates = fs
+      .readdirSync(path.join(process.cwd(), 'content', 'daily-wods'))
+      .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+      .map((f) => f.slice(0, 10))
+      .sort()
+    const { missingSnapshotDates } = await import('./dailyWodBackfill')
+    expect(missingSnapshotDates(dates, dates[dates.length - 1])).toEqual([])
+  })
+})
