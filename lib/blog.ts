@@ -54,10 +54,17 @@ export function getPostBySlug(slug: string): BlogPost | null {
 /**
  * Get all unique categories from blog posts
  */
+function uniqueBySlug(labels: string[]): string[] {
+  const bySlug = new Map<string, string>()
+  for (const label of [...new Set(labels)].sort()) {
+    if (!bySlug.has(slugify(label))) bySlug.set(slugify(label), label)
+  }
+  return [...bySlug.values()]
+}
+
 export function getAllCategories(): string[] {
   const posts = getAllPosts()
-  const categories = new Set(posts.map((post) => post.category))
-  return Array.from(categories).sort()
+  return uniqueBySlug(posts.map((post) => post.category))
 }
 
 /**
@@ -65,8 +72,7 @@ export function getAllCategories(): string[] {
  */
 export function getAllTags(): string[] {
   const posts = getAllPosts()
-  const tags = new Set(posts.flatMap((post) => post.tags))
-  return Array.from(tags).sort()
+  return uniqueBySlug(posts.flatMap((post) => post.tags))
 }
 
 /**
@@ -86,7 +92,8 @@ export function resolveTaxonomyLabel(slug: string, getAll: () => string[]): stri
  */
 export function getPostsByCategory(category: string): BlogPostMetadata[] {
   const allPosts = getAllPostsMetadata()
-  return allPosts.filter((post) => post.category === category)
+  const target = slugify(category)
+  return allPosts.filter((post) => slugify(post.category) === target)
 }
 
 /**
@@ -94,7 +101,8 @@ export function getPostsByCategory(category: string): BlogPostMetadata[] {
  */
 export function getPostsByTag(tag: string): BlogPostMetadata[] {
   const allPosts = getAllPostsMetadata()
-  return allPosts.filter((post) => post.tags.includes(tag))
+  const target = slugify(tag)
+  return allPosts.filter((post) => post.tags.some((t) => slugify(t) === target))
 }
 
 /**
