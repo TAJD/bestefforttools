@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { MetconRates, MetconSplits, MetconInputMode } from '@/lib/athx/types'
 import { HelpTooltip } from '@/components/HelpTooltip'
 
@@ -35,6 +36,27 @@ function NumInput({
   note?: string
   helpText?: string
 }) {
+  const [draft, setDraft] = useState(String(value))
+  const [editing, setEditing] = useState(false)
+
+  const [syncedValue, setSyncedValue] = useState(value)
+  if (!editing && value !== syncedValue) {
+    setSyncedValue(value)
+    setDraft(String(value))
+  }
+
+  const commit = () => {
+    setEditing(false)
+    const n = parseFloat(draft)
+    if (!Number.isFinite(n)) {
+      setDraft(String(value))
+      return
+    }
+    const clamped = Math.min(max, Math.max(min, n))
+    setDraft(String(clamped))
+    if (clamped !== value) onChange(clamped)
+  }
+
   return (
     <div className="space-y-0.5">
       <div className="flex items-center gap-1">
@@ -50,10 +72,17 @@ function NumInput({
           min={min}
           max={max}
           step={step ?? 1}
-          value={value}
+          value={draft}
+          onFocus={() => setEditing(true)}
           onChange={(e) => {
+            setEditing(true)
+            setDraft(e.target.value)
             const n = parseFloat(e.target.value)
             if (Number.isFinite(n) && n >= min && n <= max) onChange(n)
+          }}
+          onBlur={commit}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') commit()
           }}
           className="h-11 w-20 rounded-none border-2 border-ink/40 bg-bone px-2 text-right text-sm text-fg focus:border-ink dark:border-bone/40 dark:bg-ink-2 dark:text-bone dark:focus:border-bone"
         />
