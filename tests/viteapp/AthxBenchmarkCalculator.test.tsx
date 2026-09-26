@@ -18,10 +18,10 @@ describe('AthxBenchmarkCalculator', () => {
     expect(screen.getByRole('heading', { name: 'How This Works' })).toBeInTheDocument()
   })
 
-  it('shows the endurance score from default pace inputs', () => {
+  it('shows the empty state until the user enters values', () => {
     render(<AthxBenchmarkCalculator />)
 
-    expect(screen.getByText('Your scores')).toBeInTheDocument()
+    expect(screen.getByText('Enter values above to see your scores.')).toBeInTheDocument()
   })
 
   it('renders the FAQ section', () => {
