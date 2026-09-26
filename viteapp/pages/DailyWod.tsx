@@ -7,7 +7,6 @@ import { PageTitle } from '@/components/ui/page-title'
 import { FaqSection } from '@/components/FaqSection'
 import { WodOutput } from '@/components/hyrox/WodOutput'
 import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
-import { todayDateKey } from '@/lib/dailyHyroxWod'
 import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
 import { FORMAT_LABELS } from '@/lib/dailyWodEnrichmentContent'
 import { buildDatedWodIntro } from '@/lib/dailyWodArchivePageCopy'
@@ -30,12 +29,6 @@ function dateLabel(dateKey: string): string {
   return DATE_FORMAT.format(new Date(`${dateKey}T00:00:00Z`))
 }
 
-function allDatesDescending(): string[] {
-  const dates = new Set(listDailyWodDates())
-  dates.add(todayDateKey())
-  return [...dates].sort((a, b) => (a < b ? 1 : a > b ? -1 : 0))
-}
-
 export function DailyWod({ params }: { params: Record<string, string> }) {
   const date = params.date
   const snapshot = getDailyWodByDate(date)
@@ -53,7 +46,7 @@ export function DailyWod({ params }: { params: Record<string, string> }) {
   const stationNames = enrichment.splitTargets.map((t) => t.station)
   const pageUrl = `${config.appUrl}/hyrox-wod/${date}`
 
-  const dates = allDatesDescending()
+  const dates = listDailyWodDates()
   const idx = dates.indexOf(date)
   const nextDate = idx > 0 ? dates[idx - 1] : null
   const prevDate = idx >= 0 && idx < dates.length - 1 ? dates[idx + 1] : null

@@ -14,9 +14,10 @@ const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
 interface DailyHyroxWodProps {
   className?: string
   daily: DailyHyroxWodData | null
+  hasDatedPage?: boolean
 }
 
-export function DailyHyroxWod({ className = '', daily }: DailyHyroxWodProps) {
+export function DailyHyroxWod({ className = '', daily, hasDatedPage = true }: DailyHyroxWodProps) {
   const card = daily
     ? buildHyroxWodShareSpec({
         workout: daily.workout,
@@ -100,7 +101,7 @@ export function DailyHyroxWod({ className = '', daily }: DailyHyroxWodProps) {
             )}
             {daily && (
               <Link
-                href={`/hyrox-wod/${daily.dateKey}`}
+                href={hasDatedPage ? `/hyrox-wod/${daily.dateKey}` : '/hyrox-wod'}
                 className="inline-flex min-h-[44px] items-center gap-2 text-lime no-underline hover:underline"
               >
                 Open &amp; share

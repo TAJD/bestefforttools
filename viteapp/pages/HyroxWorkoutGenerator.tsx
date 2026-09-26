@@ -7,7 +7,7 @@ import { HyroxTransitionModal } from '@/components/HyroxTransitionModal'
 import { HyroxGenericModal } from '@/components/HyroxGenericModal'
 import { HyroxWodModal } from '@/components/HyroxWodModal'
 import { FaqSection } from '@/components/FaqSection'
-import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
+import { useCurrentDailyWod } from '@/lib/useCurrentDailyWod'
 import { decodeWodSetup, hasWodSetupParams, type DecodedWodSetup } from '@/lib/hyroxWodSetupLink'
 import {
   decodeTransitionSetup,
@@ -71,7 +71,7 @@ const breadcrumbData = breadcrumbStructuredData([
 const faqData = faqStructuredData(HYROX_GENERATOR_FAQS)
 
 export function HyroxWorkoutGenerator() {
-  const daily = getDailyWodByDate(listDailyWodDates()[0])
+  const { daily, hasDatedPage } = useCurrentDailyWod()
   const [decodedTransition, setDecodedTransition] = useState<DecodedTransitionSetup | null>(null)
   const [decodedGeneric, setDecodedGeneric] = useState<DecodedGenericSetup | null>(null)
   const [decodedWod, setDecodedWod] = useState<DecodedWodSetup | null>(null)
@@ -131,7 +131,7 @@ export function HyroxWorkoutGenerator() {
 
         <HyroxQuickStart />
 
-        <DailyHyroxWod daily={daily} />
+        <DailyHyroxWod daily={daily} hasDatedPage={hasDatedPage} />
 
         <section>
           <h2>Transition Workouts</h2>
