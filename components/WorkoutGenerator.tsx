@@ -308,6 +308,13 @@ const WorkoutGenerator: React.FC = () => {
           ...generateWorkout({ ...genConfig, rng: rngFromSeed(resolvedSeed) }),
           seed: resolvedSeed,
         }
+        if (data.movements.length === 0) {
+          setWorkout(null)
+          setError(
+            'No movements match your settings. Try adding equipment, changing focus, or unbanning a movement.'
+          )
+          return
+        }
         setWorkout(data)
         if (data.seed) setSeed(data.seed)
         setPendingSeed(null) // consumed (or wasn't set) — re-roll will be fresh

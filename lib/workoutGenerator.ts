@@ -22,13 +22,14 @@ type FilterFields = Pick<
  */
 function filterExercisesForConfig(
   config: FilterFields,
-  exercises: Exercise[] = EXERCISES
+  exercises: Exercise[] = EXERCISES,
+  ignoreFocus = false
 ): Exercise[] {
   const banned = new Set(config.bannedNames ?? [])
   const injuries = config.injuryFlags ?? []
   return exercises.filter((ex) => {
     if (banned.has(ex.name)) return false
-    if (!ex.type.includes(config.focus)) return false
+    if (!ignoreFocus && !ex.type.includes(config.focus)) return false
     if (config.availableEquipment.length > 0) {
       const equipOk = ex.equipment
         ? Array.isArray(ex.equipment)
@@ -42,6 +43,25 @@ function filterExercisesForConfig(
     if (injuries.length > 0 && ex.contraindications?.some((c) => injuries.includes(c))) return false
     return true
   })
+}
+
+function filterWithSoftRelaxation(
+  config: FilterFields,
+  exercises: Exercise[] = EXERCISES,
+  minCount = 1
+): Exercise[] {
+  const stages: { filter: FilterFields; ignoreFocus: boolean }[] = [
+    { filter: config, ignoreFocus: false },
+    { filter: { ...config, intensityTier: undefined }, ignoreFocus: false },
+    { filter: { ...config, intensityTier: undefined }, ignoreFocus: true },
+  ]
+  let best: Exercise[] = []
+  for (const { filter, ignoreFocus } of stages) {
+    const pool = filterExercisesForConfig(filter, exercises, ignoreFocus)
+    if (pool.length > best.length) best = pool
+    if (pool.length >= minCount) return pool
+  }
+  return best
 }
 
 /**
@@ -140,7 +160,7 @@ interface WorkoutCtx {
   rng: () => number
   favorites: Set<string>
   overload: number
-  filterExercises: (exercises: Exercise[]) => Exercise[]
+  filterExercises: (exercises: Exercise[], minCount?: number) => Exercise[]
   locks: (WorkoutMovement | undefined)[]
   lockedNames: Set<string>
   lockedCount: number
@@ -303,7 +323,10 @@ function generateTwentyOneFifteenNine(
   const { rng, favorites, overload, filterExercises, locks, lockedCount, excludingLocked } = ctx
 
   const availableExercises = excludingLocked(
-    filterExercises(EXERCISES.filter((ex) => ex.modality === 'reps' && (ex.maxUnits ?? 20) >= 21))
+    filterExercises(
+      EXERCISES.filter((ex) => ex.modality === 'reps' && (ex.maxUnits ?? 20) >= 21),
+      2 + lockedCount
+    )
   )
 
   // Select 2-3 exercises for 21-15-9 format
@@ -353,7 +376,8 @@ function generateTotalReps(config: WorkoutGenConfig, ctx: WorkoutCtx): Generated
   const { rng, favorites, overload, filterExercises } = ctx
 
   const availableExercises = filterExercises(
-    EXERCISES.filter((ex) => ex.modality === 'reps' || ex.modality === 'calories')
+    EXERCISES.filter((ex) => ex.modality === 'reps' || ex.modality === 'calories'),
+    3
   )
 
   const numExercises = Math.min(
@@ -391,15 +415,9 @@ function generateCoupletOrTriplet(config: WorkoutGenConfig, ctx: WorkoutCtx): Ge
   const { rng, favorites, overload, filterExercises, locks, lockedCount, excludingLocked } = ctx
 
   // For couplet/triplet workouts - targetTime is in seconds
-  const availableExercises = excludingLocked(filterExercises(EXERCISES))
-
-  // Check if we have enough exercises
-  if (availableExercises.length === 0 && lockedCount === 0) {
-    console.warn('No exercises found for focus:', config.focus)
-    availableExercises.push(...EXERCISES)
-  }
-
   const numExercises = config.type === 'couplet' ? 2 : 3
+  const availableExercises = excludingLocked(filterExercises(EXERCISES, numExercises))
+
   const newExercises = selectUniqueExercises(
     availableExercises,
     Math.min(Math.max(0, numExercises - lockedCount), availableExercises.length),
@@ -459,7 +477,8 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
   const overload = config.overloadFactor ?? 0
 
   // Filter using the centralized rules (equipment + focus + intensity + injuries + bans).
-  const filterExercises = (exercises: Exercise[]) => filterExercisesForConfig(config, exercises)
+  const filterExercises = (exercises: Exercise[], minCount = 1) =>
+    filterWithSoftRelaxation(config, exercises, minCount)
 
   if (config.type === 'emom') {
     return generateEmom(config, filterExercises, (exercises, count) =>
@@ -504,7 +523,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
  */
 function generateEmom(
   config: WorkoutGenConfig,
-  filterExercises: (exercises: Exercise[]) => Exercise[],
+  filterExercises: (exercises: Exercise[], minCount?: number) => Exercise[],
   selectUniqueExercises: (exercises: Exercise[], count: number) => Exercise[]
 ): GeneratedWorkout {
   const mode: EmomMode = config.emomMode ?? 'single'
@@ -514,12 +533,19 @@ function generateEmom(
   const rounds = Math.max(1, Math.floor(totalMinutes / intervalMinutes))
 
   // Only pick reps-based moves — calorie/time modalities don't fit the "do X then rest" loop cleanly.
-  const pool = filterExercises(EXERCISES.filter((ex) => ex.modality === 'reps'))
-  if (pool.length === 0) {
-    pool.push(...EXERCISES.filter((ex) => ex.modality === 'reps'))
-  }
-
   const movementsPerRound = mode === 'single' ? 1 : 2
+  const pool = filterExercises(
+    EXERCISES.filter((ex) => ex.modality === 'reps'),
+    movementsPerRound
+  )
+  if (pool.length === 0) {
+    return {
+      movements: [],
+      rounds,
+      estimatedTime: 0,
+      emom: { mode, intervalSeconds, totalMinutes, schedule: [] },
+    }
+  }
   const selected = selectUniqueExercises(pool, Math.min(movementsPerRound, pool.length))
 
   // Target: each round of work fills ~60% of the interval, leaving ~40% rest.
