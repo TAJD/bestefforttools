@@ -99,10 +99,14 @@ const ActiveWorkoutRunner: React.FC<Props> = ({ isOpen, onClose, workout, type, 
   const wakeLockRef = useRef<WakeLockSentinel | null>(null)
   const prevOpenRef = useRef(false)
   const prevRunningRef = useRef(true)
+  const accumulatedMsRef = useRef(0)
+  const segmentStartRef = useRef(0)
 
   // Reset when opening with a fresh workout — bridging dialog-open state into internal progress.
   useEffect(() => {
     if (isOpen) {
+      accumulatedMsRef.current = 0
+      segmentStartRef.current = Date.now()
       /* eslint-disable react-hooks/set-state-in-effect */
       setIndex(0)
       setElapsed(0)
@@ -114,8 +118,13 @@ const ActiveWorkoutRunner: React.FC<Props> = ({ isOpen, onClose, workout, type, 
   // Timer
   useEffect(() => {
     if (!isOpen || !running) return
-    const id = window.setInterval(() => setElapsed((e) => e + 1), 1000)
-    return () => window.clearInterval(id)
+    segmentStartRef.current = Date.now()
+    const readElapsedMs = () => accumulatedMsRef.current + (Date.now() - segmentStartRef.current)
+    const id = window.setInterval(() => setElapsed(Math.floor(readElapsedMs() / 1000)), 1000)
+    return () => {
+      window.clearInterval(id)
+      accumulatedMsRef.current = readElapsedMs()
+    }
   }, [isOpen, running])
 
   // Screen wake lock
