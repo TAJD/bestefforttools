@@ -21,6 +21,7 @@ import { useLocalStorage } from '@/lib/useLocalStorage'
 import {
   loadHistory,
   markEntryCompleted,
+  updateEntryMovements,
   removeEntry,
   saveHistoryEntry,
   setEntryRpe,
@@ -43,6 +44,7 @@ import type {
   Exercise,
   GeneratedWorkout,
   WorkoutFocus,
+  WorkoutMovement,
   WorkoutType,
 } from '@/types/workouts'
 
@@ -355,6 +357,20 @@ const WorkoutGenerator: React.FC = () => {
     void generateNewWorkout()
   }, [shouldAutoGenerate, generateNewWorkout])
 
+  const syncEntryAfterSwap = useCallback(
+    (newMovements: WorkoutMovement[], estimatedTime: number) => {
+      const previous = workout?.movements ?? []
+      setRpeValues((prev) =>
+        newMovements.map((m, i) =>
+          previous[i]?.exercise.name === m.exercise.name ? prev[i] : undefined
+        )
+      )
+      if (currentEntryId)
+        setHistory(updateEntryMovements(currentEntryId, newMovements, estimatedTime))
+    },
+    [workout, currentEntryId]
+  )
+
   const handleReplaceMovement = useCallback(
     (index: number) => {
       if (!workout) return
@@ -396,12 +412,22 @@ const WorkoutGenerator: React.FC = () => {
             ? perRound
             : perRound * workout.rounds
       setWorkout({ ...workout, movements: newMovements, estimatedTime })
+      syncEntryAfterSwap(newMovements, estimatedTime)
       // Replacing a pinned movement implicitly unpins it — user clearly
       // wanted a different exercise at that slot.
       unpinMovement(index)
       // Don't save to history — user is iterating, not committing.
     },
-    [workout, focus, type, targetTime, selectedEquipment, userPrefsState, unpinMovement]
+    [
+      workout,
+      focus,
+      type,
+      targetTime,
+      selectedEquipment,
+      userPrefsState,
+      unpinMovement,
+      syncEntryAfterSwap,
+    ]
   )
 
   const copySetupLink = useCallback(async () => {
@@ -429,6 +455,9 @@ const WorkoutGenerator: React.FC = () => {
     if (type === 'hyrox-wod') return
     setPrefs((p) => ({ ...p, type, focus: entry.focus, targetTime: entry.targetTime }))
     setWorkout(entry.workout)
+    setCurrentEntryId(entry.id)
+    setRpeValues(entry.rpePerMovement ?? new Array(entry.workout.movements.length).fill(undefined))
+    setRpeStatus(null)
     setShowHistory(false)
   }
 
@@ -474,6 +503,7 @@ const WorkoutGenerator: React.FC = () => {
           ? perRound
           : perRound * workout.rounds
     setWorkout({ ...workout, movements: newMovements, estimatedTime })
+    syncEntryAfterSwap(newMovements, estimatedTime)
     return true
   }
 

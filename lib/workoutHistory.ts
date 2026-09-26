@@ -1,6 +1,6 @@
 'use client'
 
-import type { GeneratedWorkout, WorkoutFocus, WorkoutType } from '@/types/workouts'
+import type { GeneratedWorkout, WorkoutFocus, WorkoutMovement, WorkoutType } from '@/types/workouts'
 
 export interface HistoryEntry {
   id: string
@@ -184,6 +184,49 @@ export function clearHistory() {
   write([])
 }
 
+function computeWorkoutRpe(
+  movements: WorkoutMovement[],
+  rpePerMovement: (number | undefined)[]
+): number | undefined {
+  let totalWork = 0
+  let weightedRpeSum = 0
+  let any = false
+  for (let i = 0; i < movements.length; i++) {
+    const rpe = rpePerMovement[i]
+    if (typeof rpe !== 'number') continue
+    any = true
+    const work = movements[i].units * movements[i].exercise.timePerStandardMeasure
+    totalWork += work
+    weightedRpeSum += rpe * work
+  }
+  return any && totalWork > 0 ? Math.round((weightedRpeSum / totalWork) * 10) / 10 : undefined
+}
+
+export function updateEntryMovements(
+  id: string,
+  movements: WorkoutMovement[],
+  estimatedTime: number
+): HistoryEntry[] {
+  const entries = read().map((e) => {
+    if (e.id !== id) return e
+    const rpePerMovement = e.rpePerMovement
+      ? movements.map((m, i) =>
+          e.workout.movements[i]?.exercise.name === m.exercise.name
+            ? e.rpePerMovement![i]
+            : undefined
+        )
+      : undefined
+    return {
+      ...e,
+      workout: { ...e.workout, movements, estimatedTime },
+      rpePerMovement,
+      workoutRpe: rpePerMovement ? computeWorkoutRpe(movements, rpePerMovement) : e.workoutRpe,
+    }
+  })
+  write(entries)
+  return entries
+}
+
 /**
  * Save RPE values (per-movement, plus a derived workout-level RPE) onto an
  * existing history entry. No-op if the id isn't found. Returns the updated list.
@@ -191,20 +234,7 @@ export function clearHistory() {
 export function setEntryRpe(id: string, rpePerMovement: (number | undefined)[]): HistoryEntry[] {
   const entries = read().map((e) => {
     if (e.id !== id) return e
-    const movements = e.workout.movements
-    let totalWork = 0
-    let weightedRpeSum = 0
-    let any = false
-    for (let i = 0; i < movements.length; i++) {
-      const rpe = rpePerMovement[i]
-      if (typeof rpe !== 'number') continue
-      any = true
-      const work = movements[i].units * movements[i].exercise.timePerStandardMeasure
-      totalWork += work
-      weightedRpeSum += rpe * work
-    }
-    const workoutRpe =
-      any && totalWork > 0 ? Math.round((weightedRpeSum / totalWork) * 10) / 10 : undefined
+    const workoutRpe = computeWorkoutRpe(e.workout.movements, rpePerMovement)
     return { ...e, rpePerMovement, workoutRpe }
   })
   write(entries)
