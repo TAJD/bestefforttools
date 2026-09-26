@@ -28,11 +28,22 @@ function read(): HistoryEntry[] {
   try {
     const raw = window.localStorage.getItem(KEY)
     if (!raw) return []
-    const parsed = JSON.parse(raw) as HistoryEntry[]
-    return Array.isArray(parsed) ? parsed : []
+    const parsed: unknown = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed.filter(isValidEntry) : []
   } catch {
     return []
   }
+}
+
+function isValidEntry(e: unknown): e is HistoryEntry {
+  if (!e || typeof e !== 'object') return false
+  const entry = e as Partial<HistoryEntry>
+  return (
+    typeof entry.id === 'string' &&
+    typeof entry.createdAt === 'number' &&
+    !!entry.workout &&
+    Array.isArray(entry.workout.movements)
+  )
 }
 
 function write(entries: HistoryEntry[]) {
@@ -58,12 +69,13 @@ export function saveHistoryEntry(
     ...entry,
   }
   const existing = read()
-  const next = [newEntry, ...existing].slice(0, MAX_ENTRIES + 10)
   // Keep all favourites + newest non-favourites up to MAX_ENTRIES total.
-  const favourites = next.filter((e) => e.favourite)
-  const others = next.filter((e) => !e.favourite)
-  const trimmedOthers = others.slice(0, Math.max(0, MAX_ENTRIES - favourites.length))
-  write([...favourites, ...trimmedOthers].sort((a, b) => b.createdAt - a.createdAt))
+  const favourites = existing.filter((e) => e.favourite)
+  const others = existing.filter((e) => !e.favourite)
+  const room = Math.max(0, MAX_ENTRIES - favourites.length - 1)
+  write(
+    [newEntry, ...favourites, ...others.slice(0, room)].sort((a, b) => b.createdAt - a.createdAt)
+  )
   return newEntry
 }
 
@@ -238,10 +250,7 @@ export function importHistoryFromJson(json: string, mode: ImportMode = 'merge'):
   if (!envelope || envelope.version !== 1 || !Array.isArray(envelope.entries)) {
     throw new Error('Unrecognized export format (expected version: 1)')
   }
-  const incoming = envelope.entries.filter(
-    (e): e is HistoryEntry =>
-      !!e && typeof e.id === 'string' && typeof e.createdAt === 'number' && !!e.workout
-  )
+  const incoming = envelope.entries.filter(isValidEntry)
 
   if (mode === 'replace') {
     const trimmed = incoming.slice(0, MAX_ENTRIES)
