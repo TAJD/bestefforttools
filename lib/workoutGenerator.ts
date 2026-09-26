@@ -378,7 +378,7 @@ function generateTwentyOneFifteenNine(
 }
 
 function generateTotalReps(config: WorkoutGenConfig, ctx: WorkoutCtx): GeneratedWorkout {
-  const { rng, favorites, overload, filterExercises } = ctx
+  const { rng, favorites, filterExercises } = ctx
 
   const availableExercises = filterExercises(
     EXERCISES.filter((ex) => ex.modality === 'reps' || ex.modality === 'calories'),
@@ -387,7 +387,8 @@ function generateTotalReps(config: WorkoutGenConfig, ctx: WorkoutCtx): Generated
 
   const numExercises = Math.min(
     Math.floor(rng() * 3) + 3, // 3-5 exercises
-    availableExercises.length // but no more than available
+    availableExercises.length, // but no more than available
+    Math.max(1, config.targetTime)
   )
 
   const selectedExercises = selectUniqueExercises(availableExercises, numExercises, favorites, rng)
@@ -400,7 +401,7 @@ function generateTotalReps(config: WorkoutGenConfig, ctx: WorkoutCtx): Generated
   const movements: WorkoutMovement[] = selectedExercises.map((exercise, index) => ({
     exercise,
     // Add an extra rep to early exercises if there are remaining reps
-    units: applyOverload(baseRepsPerExercise + (index < remainingReps ? 1 : 0), exercise, overload),
+    units: baseRepsPerExercise + (index < remainingReps ? 1 : 0),
   }))
 
   // Calculate estimated time
