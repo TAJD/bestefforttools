@@ -1408,4 +1408,992 @@ export const DAILY_WOD_SNAPSHOTS: Record<string, DailyWodSnapshot> = {
     generatedAt: '2026-09-06T03:51:07.838Z',
     generatorVersion: '3',
   },
+  '2026-09-07': {
+    dateKey: '2026-09-07',
+    seed: 'ah4p5c',
+    setup: {
+      format: '21-15-9',
+      exerciseIds: [8, 7, 2],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'ah4p5c',
+    },
+    workout: {
+      format: '21-15-9',
+      rounds: [
+        {
+          reps: 21,
+          prescriptions: [
+            {
+              name: 'Sled Push',
+              amount: 75,
+              unit: 'distance',
+            },
+            {
+              name: 'Wall Balls',
+              amount: 21,
+              unit: 'rep',
+            },
+            {
+              name: 'Farmers Carry',
+              amount: 200,
+              unit: 'distance',
+            },
+          ],
+        },
+        {
+          reps: 15,
+          prescriptions: [
+            {
+              name: 'Sled Push',
+              amount: 62.5,
+              unit: 'distance',
+            },
+            {
+              name: 'Wall Balls',
+              amount: 15,
+              unit: 'rep',
+            },
+            {
+              name: 'Farmers Carry',
+              amount: 150,
+              unit: 'distance',
+            },
+          ],
+        },
+        {
+          reps: 9,
+          prescriptions: [
+            {
+              name: 'Sled Push',
+              amount: 37.5,
+              unit: 'distance',
+            },
+            {
+              name: 'Wall Balls',
+              amount: 9,
+              unit: 'rep',
+            },
+            {
+              name: 'Farmers Carry',
+              amount: 100,
+              unit: 'distance',
+            },
+          ],
+        },
+      ],
+    },
+    generatedAt: '2026-09-07T03:49:50.531Z',
+    generatorVersion: '3',
+  },
+  '2026-09-08': {
+    dateKey: '2026-09-08',
+    seed: 'me36a7',
+    setup: {
+      format: 'intervals',
+      exerciseIds: [6, 4, 8, 1],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'me36a7',
+    },
+    workout: {
+      format: 'intervals',
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      rotation: [
+        {
+          name: 'Farmers Carry',
+          amount: 35,
+          unit: 'distance',
+        },
+        {
+          name: 'Burpee Broad Jumps',
+          amount: 15,
+          unit: 'distance',
+        },
+        {
+          name: 'SkiErg',
+          amount: 150,
+          unit: 'distance',
+        },
+        {
+          name: 'Sandbag Lunges',
+          amount: 20,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-08T03:53:30.502Z',
+    generatorVersion: '3',
+  },
+  '2026-09-09': {
+    dateKey: '2026-09-09',
+    seed: 'kqhjyd',
+    setup: {
+      format: 'amrap',
+      exerciseIds: [7, 4, 5],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'kqhjyd',
+    },
+    workout: {
+      format: 'amrap',
+      durationMinutes: 12,
+      prescriptions: [
+        {
+          name: 'Rowing',
+          amount: 200,
+          unit: 'distance',
+        },
+        {
+          name: 'Burpee Broad Jumps',
+          amount: 40,
+          unit: 'distance',
+        },
+        {
+          name: 'Wall Balls',
+          amount: 15,
+          unit: 'rep',
+        },
+      ],
+    },
+    generatedAt: '2026-09-09T03:58:19.357Z',
+    generatorVersion: '3',
+  },
+  '2026-09-10': {
+    dateKey: '2026-09-10',
+    seed: 'j9l0rl',
+    setup: {
+      format: 'amrap',
+      exerciseIds: [4, 2, 1, 7],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'j9l0rl',
+    },
+    workout: {
+      format: 'amrap',
+      durationMinutes: 12,
+      prescriptions: [
+        {
+          name: 'Burpee Broad Jumps',
+          amount: 30,
+          unit: 'distance',
+        },
+        {
+          name: 'Wall Balls',
+          amount: 23,
+          unit: 'rep',
+        },
+        {
+          name: 'Sled Push',
+          amount: 25,
+          unit: 'distance',
+        },
+        {
+          name: 'SkiErg',
+          amount: 200,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-10T03:57:47.527Z',
+    generatorVersion: '3',
+  },
+  '2026-09-11': {
+    dateKey: '2026-09-11',
+    seed: '7g8xgt',
+    setup: {
+      format: 'emom',
+      exerciseIds: [4, 8, 2, 1],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: '7g8xgt',
+    },
+    workout: {
+      format: 'emom',
+      totalMinutes: 12,
+      intervalSeconds: 60,
+      rotation: [
+        {
+          name: 'SkiErg',
+          amount: 150,
+          unit: 'distance',
+        },
+        {
+          name: 'Sled Push',
+          amount: 15,
+          unit: 'distance',
+        },
+        {
+          name: 'Burpee Broad Jumps',
+          amount: 15,
+          unit: 'distance',
+        },
+        {
+          name: 'Farmers Carry',
+          amount: 35,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-11T03:54:27.020Z',
+    generatorVersion: '3',
+  },
+  '2026-09-12': {
+    dateKey: '2026-09-12',
+    seed: 'vskth2',
+    setup: {
+      format: 'amrap',
+      exerciseIds: [4, 1, 5, 2],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'vskth2',
+    },
+    workout: {
+      format: 'amrap',
+      durationMinutes: 12,
+      prescriptions: [
+        {
+          name: 'Rowing',
+          amount: 400,
+          unit: 'distance',
+        },
+        {
+          name: 'Sled Push',
+          amount: 37.5,
+          unit: 'distance',
+        },
+        {
+          name: 'SkiErg',
+          amount: 400,
+          unit: 'distance',
+        },
+        {
+          name: 'Burpee Broad Jumps',
+          amount: 20,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-12T03:56:24.986Z',
+    generatorVersion: '3',
+  },
+  '2026-09-13': {
+    dateKey: '2026-09-13',
+    seed: 'y9v63y',
+    setup: {
+      format: 'amrap',
+      exerciseIds: [4, 5],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'y9v63y',
+    },
+    workout: {
+      format: 'amrap',
+      durationMinutes: 12,
+      prescriptions: [
+        {
+          name: 'Burpee Broad Jumps',
+          amount: 30,
+          unit: 'distance',
+        },
+        {
+          name: 'Rowing',
+          amount: 400,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-13T04:06:17.903Z',
+    generatorVersion: '3',
+  },
+  '2026-09-14': {
+    dateKey: '2026-09-14',
+    seed: 'bw2g7v',
+    setup: {
+      format: '21-15-9',
+      exerciseIds: [3, 6, 7],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'bw2g7v',
+    },
+    workout: {
+      format: '21-15-9',
+      rounds: [
+        {
+          reps: 21,
+          prescriptions: [
+            {
+              name: 'Sandbag Lunges',
+              amount: 100,
+              unit: 'distance',
+            },
+            {
+              name: 'Sled Pull',
+              amount: 75,
+              unit: 'distance',
+            },
+            {
+              name: 'Wall Balls',
+              amount: 21,
+              unit: 'rep',
+            },
+          ],
+        },
+        {
+          reps: 15,
+          prescriptions: [
+            {
+              name: 'Sandbag Lunges',
+              amount: 75,
+              unit: 'distance',
+            },
+            {
+              name: 'Sled Pull',
+              amount: 62.5,
+              unit: 'distance',
+            },
+            {
+              name: 'Wall Balls',
+              amount: 15,
+              unit: 'rep',
+            },
+          ],
+        },
+        {
+          reps: 9,
+          prescriptions: [
+            {
+              name: 'Sandbag Lunges',
+              amount: 50,
+              unit: 'distance',
+            },
+            {
+              name: 'Sled Pull',
+              amount: 37.5,
+              unit: 'distance',
+            },
+            {
+              name: 'Wall Balls',
+              amount: 9,
+              unit: 'rep',
+            },
+          ],
+        },
+      ],
+    },
+    generatedAt: '2026-09-14T04:13:53.312Z',
+    generatorVersion: '3',
+  },
+  '2026-09-15': {
+    dateKey: '2026-09-15',
+    seed: 'kqb67a',
+    setup: {
+      format: '21-15-9',
+      exerciseIds: [8, 4, 3],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'kqb67a',
+    },
+    workout: {
+      format: '21-15-9',
+      rounds: [
+        {
+          reps: 21,
+          prescriptions: [
+            {
+              name: 'Sled Pull',
+              amount: 100,
+              unit: 'distance',
+            },
+            {
+              name: 'Burpee Broad Jumps',
+              amount: 60,
+              unit: 'distance',
+            },
+            {
+              name: 'Farmers Carry',
+              amount: 150,
+              unit: 'distance',
+            },
+          ],
+        },
+        {
+          reps: 15,
+          prescriptions: [
+            {
+              name: 'Sled Pull',
+              amount: 75,
+              unit: 'distance',
+            },
+            {
+              name: 'Burpee Broad Jumps',
+              amount: 50,
+              unit: 'distance',
+            },
+            {
+              name: 'Farmers Carry',
+              amount: 125,
+              unit: 'distance',
+            },
+          ],
+        },
+        {
+          reps: 9,
+          prescriptions: [
+            {
+              name: 'Sled Pull',
+              amount: 50,
+              unit: 'distance',
+            },
+            {
+              name: 'Burpee Broad Jumps',
+              amount: 30,
+              unit: 'distance',
+            },
+            {
+              name: 'Farmers Carry',
+              amount: 75,
+              unit: 'distance',
+            },
+          ],
+        },
+      ],
+    },
+    generatedAt: '2026-09-15T04:13:30.161Z',
+    generatorVersion: '3',
+  },
+  '2026-09-16': {
+    dateKey: '2026-09-16',
+    seed: 'lrzwol',
+    setup: {
+      format: 'amrap',
+      exerciseIds: [5, 6],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'lrzwol',
+    },
+    workout: {
+      format: 'amrap',
+      durationMinutes: 12,
+      prescriptions: [
+        {
+          name: 'Rowing',
+          amount: 300,
+          unit: 'distance',
+        },
+        {
+          name: 'Sandbag Lunges',
+          amount: 37.5,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-16T04:09:31.827Z',
+    generatorVersion: '3',
+  },
+  '2026-09-17': {
+    dateKey: '2026-09-17',
+    seed: '5zcj0v',
+    setup: {
+      format: 'amrap',
+      exerciseIds: [1, 6],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: '5zcj0v',
+    },
+    workout: {
+      format: 'amrap',
+      durationMinutes: 12,
+      prescriptions: [
+        {
+          name: 'SkiErg',
+          amount: 400,
+          unit: 'distance',
+        },
+        {
+          name: 'Sandbag Lunges',
+          amount: 50,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-17T04:16:37.364Z',
+    generatorVersion: '3',
+  },
+  '2026-09-18': {
+    dateKey: '2026-09-18',
+    seed: '4mylcn',
+    setup: {
+      format: 'amrap',
+      exerciseIds: [8, 5, 2],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: '4mylcn',
+    },
+    workout: {
+      format: 'amrap',
+      durationMinutes: 12,
+      prescriptions: [
+        {
+          name: 'Farmers Carry',
+          amount: 100,
+          unit: 'distance',
+        },
+        {
+          name: 'Rowing',
+          amount: 400,
+          unit: 'distance',
+        },
+        {
+          name: 'Sled Push',
+          amount: 25,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-18T04:00:29.090Z',
+    generatorVersion: '3',
+  },
+  '2026-09-19': {
+    dateKey: '2026-09-19',
+    seed: 'aa72xk',
+    setup: {
+      format: '21-15-9',
+      exerciseIds: [7, 5],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'aa72xk',
+    },
+    workout: {
+      format: '21-15-9',
+      rounds: [
+        {
+          reps: 21,
+          prescriptions: [
+            {
+              name: 'Rowing',
+              amount: 600,
+              unit: 'distance',
+            },
+            {
+              name: 'Wall Balls',
+              amount: 21,
+              unit: 'rep',
+            },
+          ],
+        },
+        {
+          reps: 15,
+          prescriptions: [
+            {
+              name: 'Rowing',
+              amount: 500,
+              unit: 'distance',
+            },
+            {
+              name: 'Wall Balls',
+              amount: 15,
+              unit: 'rep',
+            },
+          ],
+        },
+        {
+          reps: 9,
+          prescriptions: [
+            {
+              name: 'Rowing',
+              amount: 300,
+              unit: 'distance',
+            },
+            {
+              name: 'Wall Balls',
+              amount: 9,
+              unit: 'rep',
+            },
+          ],
+        },
+      ],
+    },
+    generatedAt: '2026-09-19T03:57:54.874Z',
+    generatorVersion: '3',
+  },
+  '2026-09-20': {
+    dateKey: '2026-09-20',
+    seed: 'uox3ym',
+    setup: {
+      format: 'intervals',
+      exerciseIds: [4, 2, 5],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'uox3ym',
+    },
+    workout: {
+      format: 'intervals',
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      rotation: [
+        {
+          name: 'Sled Push',
+          amount: 15,
+          unit: 'distance',
+        },
+        {
+          name: 'Rowing',
+          amount: 100,
+          unit: 'distance',
+        },
+        {
+          name: 'Burpee Broad Jumps',
+          amount: 15,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-20T04:16:07.488Z',
+    generatorVersion: '3',
+  },
+  '2026-09-21': {
+    dateKey: '2026-09-21',
+    seed: 'fa4mgp',
+    setup: {
+      format: 'intervals',
+      exerciseIds: [6, 1, 4, 5],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'fa4mgp',
+    },
+    workout: {
+      format: 'intervals',
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      rotation: [
+        {
+          name: 'Rowing',
+          amount: 100,
+          unit: 'distance',
+        },
+        {
+          name: 'Burpee Broad Jumps',
+          amount: 15,
+          unit: 'distance',
+        },
+        {
+          name: 'SkiErg',
+          amount: 150,
+          unit: 'distance',
+        },
+        {
+          name: 'Sandbag Lunges',
+          amount: 20,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-21T04:13:22.024Z',
+    generatorVersion: '3',
+  },
+  '2026-09-22': {
+    dateKey: '2026-09-22',
+    seed: 'johpit',
+    setup: {
+      format: '21-15-9',
+      exerciseIds: [3, 6, 2],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'johpit',
+    },
+    workout: {
+      format: '21-15-9',
+      rounds: [
+        {
+          reps: 21,
+          prescriptions: [
+            {
+              name: 'Sandbag Lunges',
+              amount: 75,
+              unit: 'distance',
+            },
+            {
+              name: 'Sled Push',
+              amount: 75,
+              unit: 'distance',
+            },
+            {
+              name: 'Sled Pull',
+              amount: 75,
+              unit: 'distance',
+            },
+          ],
+        },
+        {
+          reps: 15,
+          prescriptions: [
+            {
+              name: 'Sandbag Lunges',
+              amount: 62.5,
+              unit: 'distance',
+            },
+            {
+              name: 'Sled Push',
+              amount: 62.5,
+              unit: 'distance',
+            },
+            {
+              name: 'Sled Pull',
+              amount: 62.5,
+              unit: 'distance',
+            },
+          ],
+        },
+        {
+          reps: 9,
+          prescriptions: [
+            {
+              name: 'Sandbag Lunges',
+              amount: 37.5,
+              unit: 'distance',
+            },
+            {
+              name: 'Sled Push',
+              amount: 37.5,
+              unit: 'distance',
+            },
+            {
+              name: 'Sled Pull',
+              amount: 37.5,
+              unit: 'distance',
+            },
+          ],
+        },
+      ],
+    },
+    generatedAt: '2026-09-22T04:09:45.743Z',
+    generatorVersion: '3',
+  },
+  '2026-09-23': {
+    dateKey: '2026-09-23',
+    seed: 'r46eca',
+    setup: {
+      format: 'emom',
+      exerciseIds: [3, 1, 2, 7],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'r46eca',
+    },
+    workout: {
+      format: 'emom',
+      totalMinutes: 12,
+      intervalSeconds: 60,
+      rotation: [
+        {
+          name: 'Sled Push',
+          amount: 15,
+          unit: 'distance',
+        },
+        {
+          name: 'Sled Pull',
+          amount: 15,
+          unit: 'distance',
+        },
+        {
+          name: 'Wall Balls',
+          amount: 15,
+          unit: 'rep',
+        },
+        {
+          name: 'SkiErg',
+          amount: 150,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-23T04:06:21.190Z',
+    generatorVersion: '3',
+  },
+  '2026-09-24': {
+    dateKey: '2026-09-24',
+    seed: 'z7xoy1',
+    setup: {
+      format: 'amrap',
+      exerciseIds: [2, 1],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'z7xoy1',
+    },
+    workout: {
+      format: 'amrap',
+      durationMinutes: 12,
+      prescriptions: [
+        {
+          name: 'Sled Push',
+          amount: 37.5,
+          unit: 'distance',
+        },
+        {
+          name: 'SkiErg',
+          amount: 300,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-24T04:01:27.869Z',
+    generatorVersion: '3',
+  },
+  '2026-09-25': {
+    dateKey: '2026-09-25',
+    seed: 'lq0ibg',
+    setup: {
+      format: 'emom',
+      exerciseIds: [4, 7],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'lq0ibg',
+    },
+    workout: {
+      format: 'emom',
+      totalMinutes: 12,
+      intervalSeconds: 60,
+      rotation: [
+        {
+          name: 'Wall Balls',
+          amount: 15,
+          unit: 'rep',
+        },
+        {
+          name: 'Burpee Broad Jumps',
+          amount: 15,
+          unit: 'distance',
+        },
+      ],
+    },
+    generatedAt: '2026-09-25T04:15:59.011Z',
+    generatorVersion: '3',
+  },
+  '2026-09-26': {
+    dateKey: '2026-09-26',
+    seed: 'm2b3ct',
+    setup: {
+      format: '21-15-9',
+      exerciseIds: [4, 1],
+      durationMinutes: 12,
+      intervalSeconds: 60,
+      workSeconds: 40,
+      restSeconds: 20,
+      totalRounds: 8,
+      seed: 'm2b3ct',
+    },
+    workout: {
+      format: '21-15-9',
+      rounds: [
+        {
+          reps: 21,
+          prescriptions: [
+            {
+              name: 'Burpee Broad Jumps',
+              amount: 60,
+              unit: 'distance',
+            },
+            {
+              name: 'SkiErg',
+              amount: 400,
+              unit: 'distance',
+            },
+          ],
+        },
+        {
+          reps: 15,
+          prescriptions: [
+            {
+              name: 'Burpee Broad Jumps',
+              amount: 50,
+              unit: 'distance',
+            },
+            {
+              name: 'SkiErg',
+              amount: 300,
+              unit: 'distance',
+            },
+          ],
+        },
+        {
+          reps: 9,
+          prescriptions: [
+            {
+              name: 'Burpee Broad Jumps',
+              amount: 30,
+              unit: 'distance',
+            },
+            {
+              name: 'SkiErg',
+              amount: 200,
+              unit: 'distance',
+            },
+          ],
+        },
+      ],
+    },
+    generatedAt: '2026-09-26T04:20:16.948Z',
+    generatorVersion: '3',
+  },
 }
