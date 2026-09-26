@@ -25,7 +25,7 @@ export function AthxQuickStart() {
         {
           icon: BarChart3,
           title: 'Read your scores',
-          description: 'Zone scores and rank-sum update live as you type.',
+          description: 'Zone scores update live as you type.',
         },
       ]}
     />

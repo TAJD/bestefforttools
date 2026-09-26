@@ -17,9 +17,9 @@ export const HYROX_PACING_FAQS: Faq[] = [
       'The bias slider redistributes time between running segments and work stations without changing your total goal time. A negative bias allocates more time to stations and tighter splits to the runs — useful if your running is strong but you fade on the ski erg or sled push. A positive bias gives conservative station targets if you plan to make up time on the run legs.',
   },
   {
-    question: 'How reliable are Doubles and Adaptive splits?',
+    question: 'How reliable are the splits for each division?',
     answer:
-      'Splits for Doubles and Adaptive divisions are marked provisional because the available results dataset is smaller than for Open and Pro. They are useful as a rough guide for pacing, but treat them with more caution than Open/Pro splits, which are based on a larger sample of published race data.',
+      'Open and Doubles splits are sourced from aggregated HYROX results data. Pro splits are partly sourced: SkiErg, Sled Push and Rowing come from results data, while the other five Pro stations are estimated from Pro’s heavier loads and longer distances. Adaptive splits are provisional estimates rather than sourced data, so treat them as a rough guide only.',
   },
   {
     question: 'Can I use the calculator during race week?',
