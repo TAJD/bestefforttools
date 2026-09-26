@@ -6,6 +6,7 @@ import type {
   DrivePattern,
   GeneratedComplex,
   PrescribedMovement,
+  TrailPoint,
 } from '@/types/kettlebellComplex'
 import { COMPLEX_MOVEMENTS, displayName, tagsFor } from './movements'
 import { nameComplex } from './naming'
@@ -160,13 +161,15 @@ function prescribe(sequence: ComplexMovement[], config: ComplexGenConfig): Presc
   })
 }
 
-function buildTrail(sequence: ComplexMovement[]): BellPosition[] {
-  const trail: BellPosition[] = ['ground']
-  for (const movement of sequence) {
-    if (movement.from !== trail[trail.length - 1]) trail.push(movement.from)
-    trail.push(movement.to)
-  }
-  trail.push('ground')
+function buildTrail(sequence: ComplexMovement[]): TrailPoint[] {
+  const trail: TrailPoint[] = [{ position: 'ground', stepIndex: null }]
+  sequence.forEach((movement, stepIndex) => {
+    if (movement.from !== trail[trail.length - 1].position) {
+      trail.push({ position: movement.from, stepIndex: null })
+    }
+    trail.push({ position: movement.to, stepIndex })
+  })
+  trail.push({ position: 'ground', stepIndex: null })
   return trail
 }
 

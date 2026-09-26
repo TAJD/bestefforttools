@@ -93,6 +93,39 @@ describe('KettlebellComplexGenerator', () => {
     expect(trail.getAttribute('aria-label')).toMatch(/lowered to ground/)
   })
 
+  it('numbers the trail circles by step so they match the sequence list', () => {
+    const setup = {
+      bells: 'single' as const,
+      length: 5 as const,
+      baseReps: 5,
+      repScheme: 'descending' as const,
+    }
+    const seed = 'aaaaaa'
+    const complex = generateComplex({ ...setup, rng: rngFromSeed(seed) })
+    const lowerings = complex.steps.filter((step) => step.descendTo !== null).length
+    expect(lowerings).toBeGreaterThan(0)
+
+    renderGenerator({ initialSeed: seed, initialSetup: setup })
+
+    const trail = screen.getByRole('img')
+    const labels = Array.from(trail.querySelectorAll('text'))
+      .map((node) => node.textContent ?? '')
+      .filter((text) => /^\d+$/.test(text))
+    expect(labels).toEqual(complex.steps.map((_, index) => String(index + 1)))
+
+    const sequence = screen.getByRole('list', { name: /the sequence/i })
+    expect(within(sequence).getAllByRole('listitem')).toHaveLength(labels.length)
+
+    expect(trail.querySelectorAll('[data-trail-point="lowering"]')).toHaveLength(lowerings)
+    complex.steps.forEach((step) => {
+      if (step.descendTo) {
+        expect(trail.getAttribute('aria-label')).toMatch(
+          new RegExp(`lowered to ${step.descendTo}`, 'i')
+        )
+      }
+    })
+  })
+
   it('announces a new complex, not just the same one restated', async () => {
     const user = userEvent.setup()
     const { container } = renderGenerator()

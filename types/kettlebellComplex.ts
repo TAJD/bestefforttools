@@ -23,6 +23,11 @@ export type RepScheme = 'descending' | 'flat' | 'ascending'
 
 export type BellCount = 'single' | 'double'
 
+export interface TrailPoint {
+  position: BellPosition
+  stepIndex: number | null
+}
+
 export interface ComplexMovement {
   id: string
   name: string
@@ -85,7 +90,7 @@ export interface GeneratedComplex {
    * Ground to ground. The trailing `ground` is the implicit lowering after the
    * last rep, not a movement the athlete performs.
    */
-  trail: BellPosition[]
+  trail: TrailPoint[]
   metrics: ComplexMetrics
   warnings: string[]
 }
