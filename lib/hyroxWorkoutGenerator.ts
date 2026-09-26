@@ -102,9 +102,13 @@ function generateRestPeriod(rng: () => number): number {
 function dimensionWorkout(exercise: HyroxExercise, multiplier: number): DimensionedExercise {
   return {
     name: exercise.name,
-    amountPerRound: multiplier * exercise.standardMeasure,
+    amountPerRound: roundAmount(multiplier * exercise.standardMeasure, exercise.unit),
     unit: exercise.unit,
   }
+}
+
+function roundAmount(amount: number, unit: HyroxExercise['unit']): number {
+  return unit === 'rep' ? Math.round(amount) : Math.round(amount * 2) / 2
 }
 
 function validateGenericWorkoutParams(
