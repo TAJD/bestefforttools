@@ -263,8 +263,7 @@ export function hasLoggedHyroxWod(dateKey: string, entries: HistoryEntry[] = rea
 }
 
 function dayKey(ts: number): string {
-  const d = new Date(ts)
-  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
+  return isoDay(ts)
 }
 
 /**
@@ -295,10 +294,10 @@ export function getLongestStreak(source: HistoryEntry[] | ActivityDays = readAct
     // Only start counting from the first day of a run (the previous day must
     // not be in the set), to avoid recounting the same run from each member.
     const [y, m, d] = day.split('-').map(Number)
-    const prev = new Date(y, m, d - 1)
+    const prev = new Date(y, m - 1, d - 1)
     if (days.has(dayKey(prev.getTime()))) continue
     let run = 1
-    const cursor = new Date(y, m, d + 1)
+    const cursor = new Date(y, m - 1, d + 1)
     while (days.has(dayKey(cursor.getTime()))) {
       run++
       cursor.setDate(cursor.getDate() + 1)
