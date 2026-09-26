@@ -53,18 +53,36 @@ interface ComputedScores {
   metcon: MetconResult | null
 }
 
-function computeScores(inputs: AthleteInputs): ComputedScores {
+interface TouchedZones {
+  endurance: boolean
+  metcon: boolean
+}
+
+const UNTOUCHED: TouchedZones = { endurance: false, metcon: false }
+
+function touchedFromShared(inputs: AthleteInputs): TouchedZones {
+  const defaults = encodeAthxState(DEFAULT_INPUTS)
+  return {
+    endurance: encodeAthxState({ ...DEFAULT_INPUTS, endurance: inputs.endurance }) !== defaults,
+    metcon: encodeAthxState({ ...DEFAULT_INPUTS, metcon: inputs.metcon }) !== defaults,
+  }
+}
+
+function computeScores(inputs: AthleteInputs, touched: TouchedZones): ComputedScores {
   const hasStrength =
     inputs.lifts.press1RM > 0 || inputs.lifts.squat.value > 0 || inputs.lifts.deadlift.value > 0
-  const hasEndurance = inputs.endurance.runPaceSecPerKm > 0 && inputs.endurance.rowPaceSecPer500 > 0
+  const hasEndurance =
+    touched.endurance &&
+    inputs.endurance.runPaceSecPerKm > 0 &&
+    inputs.endurance.rowPaceSecPer500 > 0
 
   const strength = hasStrength ? strengthTotal(inputs.lifts) : null
   const enduranceMetres = hasEndurance ? enduranceDistance(inputs.endurance, inputs.division) : null
 
   let metcon: MetconResult | null = null
-  if (inputs.metcon.mode === 'splits') {
+  if (touched.metcon && inputs.metcon.mode === 'splits') {
     metcon = metconTimeFromSplits(inputs.metcon.splits)
-  } else {
+  } else if (touched.metcon) {
     const r = inputs.metcon.rates
     if (r.skiCalPerMin > 0 && r.gtohRepsPerMin > 0 && r.boxRepsPerMin > 0) {
       metcon = metconTime(r, inputs.division, inputs.gender)
@@ -77,13 +95,18 @@ function computeScores(inputs: AthleteInputs): ComputedScores {
 export function AthxBenchmarkCalculator() {
   const [inputs, setInputs] = useState<AthleteInputs>(DEFAULT_INPUTS)
   const [showMetcon, setShowMetcon] = useState(false)
+  const [touched, setTouched] = useState<TouchedZones>(UNTOUCHED)
   const dirtyRef = useRef(false)
 
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     const params = new URLSearchParams(window.location.search)
     if (hasAthxStateParams(params)) {
-      setInputs(decodeAthxState(params))
+      const decoded = decodeAthxState(params)
+      const decodedTouched = touchedFromShared(decoded)
+      setInputs(decoded)
+      setTouched(decodedTouched)
+      if (decodedTouched.metcon) setShowMetcon(true)
     }
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [])
@@ -93,7 +116,7 @@ export function AthxBenchmarkCalculator() {
     setInputs(updater)
   }, [])
 
-  const scores = useMemo(() => computeScores(inputs), [inputs])
+  const scores = useMemo(() => computeScores(inputs, touched), [inputs, touched])
 
   useEffect(() => {
     if (!dirtyRef.current) return
@@ -158,7 +181,10 @@ export function AthxBenchmarkCalculator() {
             <div className="pt-6">
               <EnduranceInputs
                 endurance={inputs.endurance}
-                onChange={(endurance) => updateInputs((prev) => ({ ...prev, endurance }))}
+                onChange={(endurance) => {
+                  setTouched((t) => ({ ...t, endurance: true }))
+                  updateInputs((prev) => ({ ...prev, endurance }))
+                }}
               />
             </div>
 
@@ -177,7 +203,10 @@ export function AthxBenchmarkCalculator() {
                 <div id="metcon-section" className="mt-4">
                   <MetconInputs
                     metcon={inputs.metcon}
-                    onChange={(metcon) => updateInputs((prev) => ({ ...prev, metcon }))}
+                    onChange={(metcon) => {
+                      setTouched((t) => ({ ...t, metcon: true }))
+                      updateInputs((prev) => ({ ...prev, metcon }))
+                    }}
                   />
                 </div>
               )}
