@@ -1,7 +1,10 @@
+import { z } from 'zod'
 import { decodeSetup, hasSetupParams } from '@/lib/setupLink'
+import { EXERCISES, WORKOUT_CONFIG } from '@/lib/workoutConstants'
 import type {
   EmomMode,
   Equipment,
+  Exercise,
   GeneratedWorkout,
   WorkoutFocus,
   WorkoutType,
@@ -49,15 +52,58 @@ function readSetupPatch(params: URLSearchParams): UrlHydration['setupPatch'] {
   }
 }
 
+const EXERCISE_BY_NAME = new Map<string, Exercise>(EXERCISES.map((ex) => [ex.name, ex]))
+
+const typeValues = WORKOUT_CONFIG.typeOptions.map((o) => o.value) as [WorkoutType, ...WorkoutType[]]
+const focusValues = WORKOUT_CONFIG.focusOptions.map((o) => o.value) as [
+  WorkoutFocus,
+  ...WorkoutFocus[],
+]
+
+const movementSchema = z
+  .object({
+    exercise: z.object({ name: z.string() }).passthrough(),
+    units: z.number().int().min(0).max(1000),
+  })
+  .transform((m, ctx) => {
+    const exercise = EXERCISE_BY_NAME.get(m.exercise.name)
+    if (!exercise) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'unknown exercise' })
+      return z.NEVER
+    }
+    return { exercise, units: m.units }
+  })
+
+const encodedWorkoutSchema = z.object({
+  type: z.enum(typeValues),
+  focus: z.enum(focusValues),
+  targetTime: z.number().int().min(1).max(7200),
+  workout: z.object({
+    movements: z.array(movementSchema).min(1).max(10),
+    rounds: z.number().int().min(1).max(100),
+    estimatedTime: z.number().min(0).max(36000),
+    emom: z
+      .object({
+        mode: z.enum(['single', 'alternating', 'combo']),
+        intervalSeconds: z.number().int().min(1).max(600),
+        totalMinutes: z.number().int().min(1).max(120),
+        schedule: z.array(z.array(movementSchema).max(4)).max(120),
+      })
+      .optional(),
+  }),
+})
+
 function readEncodedWorkout(params: URLSearchParams): UrlHydration['fullWorkout'] {
   const encoded = params.get('w')
   if (!encoded) return null
+  let raw: unknown
   try {
-    const json = decodeURIComponent(escape(atob(encoded)))
-    return JSON.parse(json) as NonNullable<UrlHydration['fullWorkout']>
+    raw = JSON.parse(decodeURIComponent(escape(atob(encoded))))
   } catch {
     return null
   }
+  const parsed = encodedWorkoutSchema.safeParse(raw)
+  return parsed.success ? parsed.data : null
 }
 
 /**

@@ -32,7 +32,7 @@ import { encodeSetup } from '@/lib/setupLink'
 import { hydrateFromUrl } from '@/lib/workoutGeneratorUrlHydration'
 import { useMovementLocks } from '@/lib/useMovementLocks'
 import { useUserPrefs } from '@/lib/useUserPrefs'
-import { type UserPrefs } from '@/lib/userPrefs'
+import { sanitizeGeneratorPrefs, type GeneratorPrefs, type UserPrefs } from '@/lib/userPrefs'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { buildMainShareSpec } from '@/lib/mainSharePayload'
 
@@ -67,15 +67,9 @@ const IconComponent = ({ iconName }: { iconName: string }) => {
   return <Icon className="text-ink-500 dark:text-ink-400 h-5 w-5" aria-hidden="true" />
 }
 
-interface StoredPrefs {
-  focus: WorkoutFocus
-  type: WorkoutType
-  targetTime: number
-  equipment: Equipment[]
-  emomMode: EmomMode
-  emomInterval: number
-  emomTotal: number
-}
+type StoredPrefs = GeneratorPrefs
+
+const parsePrefs = (raw: unknown): StoredPrefs => sanitizeGeneratorPrefs(raw, DEFAULT_PREFS)
 
 const DEFAULT_PREFS: StoredPrefs = {
   focus: WORKOUT_CONFIG.focusOptions[0].value as WorkoutFocus,
@@ -147,7 +141,11 @@ function buildWorkoutConfig(opts: BuildWorkoutConfigOpts) {
 }
 
 const WorkoutGenerator: React.FC = () => {
-  const [prefs, setPrefs] = useLocalStorage<StoredPrefs>('ironvolume.prefs.v1', DEFAULT_PREFS)
+  const [prefs, setPrefs] = useLocalStorage<StoredPrefs>(
+    'ironvolume.prefs.v1',
+    DEFAULT_PREFS,
+    parsePrefs
+  )
   const {
     focus,
     type,

@@ -8,7 +8,8 @@ import { useCallback, useEffect, useState } from 'react'
  */
 export function useLocalStorage<T>(
   key: string,
-  initial: T
+  initial: T,
+  parse?: (raw: unknown) => T
 ): [T, (value: T | ((prev: T) => T)) => void] {
   const [value, setValue] = useState<T>(initial)
   const [hydrated, setHydrated] = useState(false)
@@ -19,14 +20,14 @@ export function useLocalStorage<T>(
       if (raw !== null) {
         // Bridging external storage into React state — legitimate effect use.
         /* eslint-disable react-hooks/set-state-in-effect */
-        setValue(JSON.parse(raw) as T)
+        setValue(parse ? parse(JSON.parse(raw)) : (JSON.parse(raw) as T))
         /* eslint-enable react-hooks/set-state-in-effect */
       }
     } catch {
       // Ignore read/parse failures — fall back to initial value.
     }
     setHydrated(true)
-  }, [key])
+  }, [key, parse])
 
   useEffect(() => {
     if (!hydrated) return

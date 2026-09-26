@@ -1,6 +1,14 @@
 'use client'
 
-import type { InjuryFlag, IntensityTier } from '@/types/workouts'
+import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
+import type {
+  EmomMode,
+  Equipment,
+  InjuryFlag,
+  IntensityTier,
+  WorkoutFocus,
+  WorkoutType,
+} from '@/types/workouts'
 
 export interface UserProfile {
   heightCm?: number
@@ -140,5 +148,44 @@ export function resetEverything() {
     } catch {
       // ignore
     }
+  }
+}
+
+export interface GeneratorPrefs {
+  focus: WorkoutFocus
+  type: WorkoutType
+  targetTime: number
+  equipment: Equipment[]
+  emomMode: EmomMode
+  emomInterval: number
+  emomTotal: number
+}
+
+const oneOf =
+  <T>(values: readonly { value: T }[]) =>
+  (v: unknown): v is T =>
+    values.some((o) => o.value === v)
+
+const isFocus = oneOf(WORKOUT_CONFIG.focusOptions)
+const isType = oneOf(WORKOUT_CONFIG.typeOptions)
+const isEmomMode = oneOf(WORKOUT_CONFIG.emomModeOptions)
+const isEquipment = oneOf(WORKOUT_CONFIG.equipmentOptions)
+const isPositiveInt = (v: unknown): v is number =>
+  typeof v === 'number' && Number.isInteger(v) && v > 0 && v <= 7200
+
+export function sanitizeGeneratorPrefs(raw: unknown, defaults: GeneratorPrefs): GeneratorPrefs {
+  if (!raw || typeof raw !== 'object') return { ...defaults }
+  const r = raw as Record<string, unknown>
+  return {
+    focus: isFocus(r.focus) ? r.focus : defaults.focus,
+    type: isType(r.type) ? r.type : defaults.type,
+    targetTime: isPositiveInt(r.targetTime) ? r.targetTime : defaults.targetTime,
+    equipment:
+      Array.isArray(r.equipment) && r.equipment.every(isEquipment)
+        ? (r.equipment as Equipment[])
+        : defaults.equipment,
+    emomMode: isEmomMode(r.emomMode) ? r.emomMode : defaults.emomMode,
+    emomInterval: isPositiveInt(r.emomInterval) ? r.emomInterval : defaults.emomInterval,
+    emomTotal: isPositiveInt(r.emomTotal) ? r.emomTotal : defaults.emomTotal,
   }
 }
