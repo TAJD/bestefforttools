@@ -2,9 +2,19 @@ import { describe, it, expect } from 'vitest'
 import { generateWorkout } from './workoutGenerator'
 import { EXERCISES } from './workoutConstants'
 import { rngFromSeed } from './seededRng'
-import type { Equipment, Exercise, WorkoutGenConfig, WorkoutType } from '@/types/workouts'
+import { EQUIPMENT_PRESETS } from './equipmentPresets'
+import type {
+  Equipment,
+  Exercise,
+  InjuryFlag,
+  IntensityTier,
+  WorkoutGenConfig,
+  WorkoutType,
+} from '@/types/workouts'
 
 const HARD_TYPES: WorkoutType[] = ['couplet', 'triplet', 'emom']
+const ALL_TYPES: WorkoutType[] = ['couplet', 'triplet', 'totalreps', '21-15-9', 'emom']
+const HOME: Equipment[] = EQUIPMENT_PRESETS.find((p) => p.id === 'home')!.equipment
 const SEEDS = ['aaaaaa', 'bbbbbb', 'cccccc', 'dddddd', 'eeeeee', 'ffffff', 'zz9zz9', '123456']
 
 function equipmentOk(ex: Exercise, available: Equipment[]): boolean {
@@ -109,4 +119,105 @@ describe('IV-329: soft constraints relax in order (tier, then focus)', () => {
       for (const m of w.movements) expect(m.exercise.type).toContain('upper')
     }
   })
+})
+
+const EXPECTED_CONTRAINDICATIONS: Record<InjuryFlag, string[]> = {
+  knee: [
+    'Squats',
+    'Burpees',
+    'Box Jumps',
+    'Wall Balls',
+    'Lunges',
+    'Goblet Squats',
+    'Thrusters',
+    '8 count Body Builder',
+    'Broad Jumps',
+    'Clean, Lunge and Press',
+  ],
+  back: [
+    'Rower',
+    'Kettlebell Swings',
+    'Snatch',
+    'Cleans',
+    'Roll outs',
+    'Rows',
+    'Deadlifts',
+    'Thrusters',
+    'Clean, Lunge and Press',
+    'Medicine Ball Slams',
+    'Push up, row, clean and press',
+    '4 count flutter kicks',
+  ],
+  shoulder: [
+    'Push-ups',
+    'Burpees',
+    'Ski-erg',
+    'Wall Balls',
+    'Snatch',
+    'Roll outs',
+    'Push Press',
+    'Thrusters',
+    '8 count Body Builder',
+    'Clean, Lunge and Press',
+    'Medicine Ball Slams',
+    'Push up, row, clean and press',
+  ],
+  wrist: [
+    'Push-ups',
+    'Burpees',
+    'Snatch',
+    'Cleans',
+    'Roll outs',
+    'Mountain climbers',
+    '8 count Body Builder',
+    'Push up, row, clean and press',
+    'Kick throughs',
+  ],
+}
+
+describe('IV-330: exercise data carries tier and contraindication tags', () => {
+  it('every exercise sets intensityTier and contraindications explicitly', () => {
+    for (const ex of EXERCISES) {
+      expect(ex.intensityTier, ex.name).toBeDefined()
+      expect(ex.contraindications, ex.name).toBeDefined()
+    }
+  })
+
+  for (const [flag, expected] of Object.entries(EXPECTED_CONTRAINDICATIONS)) {
+    it(`the ${flag} flag excludes its contraindicated movements`, () => {
+      const tagged = EXERCISES.filter((ex) => ex.contraindications?.includes(flag as InjuryFlag))
+      expect(tagged.map((e) => e.name).sort()).toEqual([...expected].sort())
+      for (const type of ALL_TYPES) {
+        for (const seed of SEEDS) {
+          const w = generateWorkout({
+            focus: 'total',
+            availableEquipment: HOME,
+            type,
+            targetTime: type === 'totalreps' ? 100 : 600,
+            injuryFlags: [flag as InjuryFlag],
+            rng: rngFromSeed(seed),
+          })
+          for (const n of names(w)) expect(expected).not.toContain(n)
+        }
+      }
+    })
+  }
+
+  for (const tier of ['light', 'medium', 'heavy'] as IntensityTier[]) {
+    for (const type of ALL_TYPES) {
+      it(`${tier} tier yields a non-empty ${type} workout with the home preset`, () => {
+        for (const seed of SEEDS) {
+          const w = generateWorkout({
+            focus: 'total',
+            availableEquipment: HOME,
+            type,
+            targetTime: type === 'totalreps' ? 100 : 600,
+            intensityTier: tier,
+            rng: rngFromSeed(seed),
+          })
+          expect(w.movements.length).toBeGreaterThan(0)
+        }
+      })
+    }
+  }
 })
