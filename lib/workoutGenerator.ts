@@ -171,6 +171,10 @@ interface WorkoutCtx {
  * Splice locked movements into their original indices, filling the remaining
  * slots with newly-generated movements in order.
  */
+function highestLockedIndex(locks: (WorkoutMovement | undefined)[]): number {
+  return locks.reduce((highest, m, i) => (m ? i : highest), -1)
+}
+
 function spliceLockedIntoMovements(
   numExercises: number,
   locks: (WorkoutMovement | undefined)[],
@@ -334,10 +338,11 @@ function generateTwentyOneFifteenNine(
     Math.floor(rng() * 2) + 2, // 2-3 exercises
     availableExercises.length + lockedCount
   )
+  const slotCount = Math.max(numExercises, highestLockedIndex(locks) + 1)
 
   const newExercises = selectUniqueExercises(
     availableExercises,
-    Math.max(0, numExercises - lockedCount),
+    Math.max(0, slotCount - lockedCount),
     favorites,
     rng
   )
@@ -347,7 +352,7 @@ function generateTwentyOneFifteenNine(
     units: applyOverload(21, exercise, overload), // Start with 21 reps per exercise (bumped if overload)
   }))
 
-  const movements = spliceLockedIntoMovements(numExercises, locks, newMovements)
+  const movements = spliceLockedIntoMovements(slotCount, locks, newMovements)
 
   // Calculate estimated time for all three rounds (21, 15, 9)
   const timePerRound21 = movements.reduce(
