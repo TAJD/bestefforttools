@@ -240,3 +240,30 @@ describe('IV-336: pinned movements survive a 21-15-9 re-roll', () => {
     }
   })
 })
+
+describe('IV-337: total-reps workouts sum exactly to the target', () => {
+  it('sums to target with and without overload, never with 0-rep rows', () => {
+    const presets = EQUIPMENT_PRESETS.map((p) => p.equipment)
+    for (const equipment of presets) {
+      for (const target of [1, 2, 3, 4, 50, 80, 100, 120]) {
+        for (const overloadFactor of [0, 0.025, 0.1]) {
+          for (const seed of SEEDS) {
+            const w = generateWorkout({
+              focus: 'total',
+              availableEquipment: equipment,
+              type: 'totalreps',
+              targetTime: target,
+              overloadFactor,
+              rng: rngFromSeed(seed),
+            })
+            if (w.movements.length === 0) continue
+            const sum = w.movements.reduce((a, m) => a + m.units, 0)
+            expect(sum, `${target} ${overloadFactor} ${seed}`).toBe(target)
+            expect(w.movements.length).toBeLessThanOrEqual(target)
+            for (const m of w.movements) expect(m.units).toBeGreaterThan(0)
+          }
+        }
+      }
+    }
+  })
+})
