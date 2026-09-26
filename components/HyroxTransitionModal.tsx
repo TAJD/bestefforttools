@@ -1,5 +1,6 @@
 'use client'
 
+import { hyroxGeneratorFooterUrl } from '@/lib/hyroxShareFooter'
 import React, { useCallback, useEffect, useState } from 'react'
 import { Bookmark, Trash2 } from 'lucide-react'
 
@@ -73,6 +74,12 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
   const [templates, setTemplates] = useState<HyroxTransitionTemplate[]>([])
   const [templateName, setTemplateName] = useState<string>('')
   const { seed, setSeed, pendingSeed, setPendingSeed } = useHyroxSeedState(initialSeed)
+  const [generatedWith, setGeneratedWith] = useState<{
+    exercise: HyroxExercise
+    timeBoxValue: number
+    percentageRaceDistance: number
+    includeRunning: boolean
+  } | null>(null)
 
   useEffect(() => {
     if (!isOpen) return
@@ -139,6 +146,12 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
         seed: resolvedSeed,
       }
       setWorkout(data)
+      setGeneratedWith({
+        exercise: config.selectedExercise,
+        timeBoxValue: config.selectedTimeBox.value,
+        percentageRaceDistance,
+        includeRunning: config.includeRunning,
+      })
       if (data.seed) setSeed(data.seed)
       setPendingSeed(null)
     } catch (err) {
@@ -159,25 +172,27 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
   }
 
   const buildShareSpec = useCallback((): ShareSpec | null => {
-    if (!workout) return null
-    const eyebrow = `${selectedExercise.name} · ${selectedTimeBox.value} min · ${percentageRaceDistance}%${
-      includeRunning ? ' · running' : ''
-    }`
+    if (!workout || !generatedWith) return null
+    const {
+      exercise,
+      timeBoxValue,
+      percentageRaceDistance: pct,
+      includeRunning: running,
+    } = generatedWith
+    const eyebrow = `${exercise.name} · ${timeBoxValue} min · ${pct}%${running ? ' · running' : ''}`
     const rows = workout.exercises.map((ex: DimensionedExercise) => ({
       primary: ex.unit === 'distance' ? `${ex.amountPerRound}m` : `${ex.amountPerRound} reps`,
       secondary: ex.name,
     }))
     const headline = `${workout.rounds} rounds · ${rows.length} exercises`
     const setupQs = encodeTransitionSetup({
-      exerciseId: selectedExercise.id,
-      timeBoxValue: selectedTimeBox.value,
-      percentageRaceDistance,
-      includeRunning,
+      exerciseId: exercise.id,
+      timeBoxValue,
+      percentageRaceDistance: pct,
+      includeRunning: running,
       ...(seed ? { seed } : {}),
     })
-    const footerUrl = seed
-      ? `ironvolume.com/hyrox-workout-generator?hts=${seed}`
-      : 'ironvolume.com/hyrox-workout-generator'
+    const footerUrl = hyroxGeneratorFooterUrl(setupQs)
     return {
       card: {
         badge: 'TRANSITION',
@@ -190,9 +205,9 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
       },
       textHeader: `HYROX Transition · ${eyebrow}`,
       buildLink: () => `${window.location.origin}/hyrox-workout-generator?${setupQs}`,
-      fileStem: `ironvolume-hyrox-transition-${selectedExercise.id}-${seed ?? Date.now()}`,
+      fileStem: `ironvolume-hyrox-transition-${exercise.id}-${seed ?? Date.now()}`,
     }
-  }, [workout, selectedExercise, selectedTimeBox, percentageRaceDistance, includeRunning, seed])
+  }, [workout, generatedWith, seed])
 
   const share = useWorkoutShare(buildShareSpec)
 

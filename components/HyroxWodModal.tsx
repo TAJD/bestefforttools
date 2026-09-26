@@ -3,7 +3,7 @@
 import React, { useCallback, useState } from 'react'
 import { HYROX_EXERCISES } from '@/lib/hyroxExerciseData'
 import { generateHyroxWod, HYROX_WOD_DEFAULTS } from '@/lib/hyroxWodGenerator'
-import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
+import { buildHyroxWodShareSpec, type HyroxWodShareInputs } from '@/lib/hyroxWodSharePayload'
 import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import type { HyroxWodFormat, HyroxWodWorkout } from '@/types/hyrox'
@@ -152,6 +152,10 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
     setFieldValidity((prev) => (prev[key] === valid ? prev : { ...prev, [key]: valid }))
   }, [])
   const { seed, setSeed, pendingSeed, setPendingSeed } = useHyroxSeedState(initialSeed)
+  const [generatedWith, setGeneratedWith] = useState<Omit<
+    HyroxWodShareInputs,
+    'workout' | 'seed'
+  > | null>(null)
 
   const limits = STATION_LIMITS[format]
   const atMax = selectedIds.length >= limits.max
@@ -210,6 +214,15 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
         seed: resolvedSeed,
       }
       setWorkout(data)
+      setGeneratedWith({
+        format,
+        exerciseIds: selectedIds,
+        durationMinutes,
+        intervalSeconds,
+        workSeconds,
+        restSeconds,
+        totalRounds,
+      })
       if (data.seed) setSeed(data.seed)
       setPendingSeed(null)
       setIsSetupCollapsed(true)
@@ -230,30 +243,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
 
   const buildShareSpec = useCallback(
     () =>
-      workout
-        ? buildHyroxWodShareSpec({
-            workout,
-            format,
-            exerciseIds: selectedIds,
-            durationMinutes,
-            intervalSeconds,
-            workSeconds,
-            restSeconds,
-            totalRounds,
-            seed,
-          })
-        : null,
-    [
-      workout,
-      format,
-      selectedIds,
-      durationMinutes,
-      intervalSeconds,
-      workSeconds,
-      restSeconds,
-      totalRounds,
-      seed,
-    ]
+      workout && generatedWith ? buildHyroxWodShareSpec({ workout, ...generatedWith, seed }) : null,
+    [workout, generatedWith, seed]
   )
 
   const share = useWorkoutShare(buildShareSpec)

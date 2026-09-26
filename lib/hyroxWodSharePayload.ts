@@ -1,3 +1,4 @@
+import { hyroxGeneratorFooterUrl } from '@/lib/hyroxShareFooter'
 import { encodeWodSetup } from '@/lib/hyroxWodSetupLink'
 import type { ShareRow, ShareSpec } from '@/lib/sharePayload'
 import type { HyroxWodFormat, HyroxWodWorkout } from '@/types/hyrox'
@@ -93,9 +94,7 @@ export function buildHyroxWodShareSpec(inputs: HyroxWodShareInputs): ShareSpec {
     ...(inputs.seed ? { seed: inputs.seed } : {}),
   })
 
-  const footerUrl = inputs.seed
-    ? `ironvolume.com/hyrox-workout-generator?ws=${inputs.seed}`
-    : 'ironvolume.com/hyrox-workout-generator'
+  const footerUrl = hyroxGeneratorFooterUrl(setupQs)
 
   return {
     card: {

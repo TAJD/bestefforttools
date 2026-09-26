@@ -1,12 +1,13 @@
 'use client'
 
+import { hyroxGeneratorFooterUrl } from '@/lib/hyroxShareFooter'
 import React, { useCallback, useState } from 'react'
 import { HYROX_EXERCISES, TIME_BOXES } from '@/lib/hyroxExerciseData'
 import { generateHyroxGenericWorkout } from '@/lib/hyroxWorkoutGenerator'
 import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
 import { lookupSeedTable } from '@/lib/hyroxSeedTable'
 import { HYROX_SEED_TABLE } from '@/lib/hyroxSeedTable.generated'
-import { encodeGenericSetup } from '@/lib/hyroxGenericShareLink'
+import { encodeGenericSetup, type HyroxGenericSetup } from '@/lib/hyroxGenericShareLink'
 import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { TimeBox, HyroxWorkout, DimensionedExercise } from '../types/hyrox'
@@ -58,6 +59,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
     () => initialIncludeRunning ?? false
   )
   const { seed, setSeed, pendingSeed, setPendingSeed } = useHyroxSeedState(initialSeed)
+  const [generatedWith, setGeneratedWith] = useState<Omit<HyroxGenericSetup, 'seed'> | null>(null)
   const [selectedExercises, setSelectedExercises] = useState<number[]>(
     () => initialSelectedExerciseIds ?? HYROX_EXERCISES.slice(0, 4).map((ex) => ex.id)
   )
@@ -128,6 +130,12 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
             seed: resolvedSeed,
           }
       setWorkout(data)
+      setGeneratedWith({
+        timeBoxValue: config.selectedTimeBox.value,
+        exerciseCount: config.exerciseCount,
+        selectedExerciseIds: selectedExercises,
+        includeRunning: config.includeRunning,
+      })
       if (data.seed) setSeed(data.seed)
       setPendingSeed(null)
     } catch (err) {
@@ -156,25 +164,16 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
   }
 
   const buildShareSpec = useCallback((): ShareSpec | null => {
-    if (!workout) return null
-    const eyebrow = `${selectedTimeBox.value} min · ${exerciseCount} exercises${
-      includeRunning ? ' · running' : ''
-    }`
+    if (!workout || !generatedWith) return null
+    const { timeBoxValue, exerciseCount: count, includeRunning: running } = generatedWith
+    const eyebrow = `${timeBoxValue} min · ${count} exercises${running ? ' · running' : ''}`
     const rows = workout.exercises.map((ex: DimensionedExercise) => ({
       primary: ex.unit === 'distance' ? `${ex.amountPerRound}m` : `${ex.amountPerRound} reps`,
       secondary: ex.name,
     }))
     const headline = `${workout.rounds} rounds · ${rows.length} exercises`
-    const setupQs = encodeGenericSetup({
-      timeBoxValue: selectedTimeBox.value,
-      exerciseCount,
-      selectedExerciseIds: selectedExercises,
-      includeRunning,
-      ...(seed ? { seed } : {}),
-    })
-    const footerUrl = seed
-      ? `ironvolume.com/hyrox-workout-generator?hgs=${seed}`
-      : 'ironvolume.com/hyrox-workout-generator'
+    const setupQs = encodeGenericSetup({ ...generatedWith, ...(seed ? { seed } : {}) })
+    const footerUrl = hyroxGeneratorFooterUrl(setupQs)
     return {
       card: {
         badge: 'GENERIC',
@@ -191,7 +190,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
       buildLink: () => `${window.location.origin}/hyrox-workout-generator?${setupQs}`,
       fileStem: `ironvolume-hyrox-generic-${seed ?? Date.now()}`,
     }
-  }, [workout, selectedTimeBox, exerciseCount, selectedExercises, includeRunning, seed])
+  }, [workout, generatedWith, seed])
 
   const share = useWorkoutShare(buildShareSpec)
 
