@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { generateWorkout } from './workoutGenerator'
+import { generateWorkout, replaceMovement } from './workoutGenerator'
 import { EXERCISES } from './workoutConstants'
 import { rngFromSeed } from './seededRng'
 import { EQUIPMENT_PRESETS } from './equipmentPresets'
@@ -265,5 +265,37 @@ describe('IV-337: total-reps workouts sum exactly to the target', () => {
         }
       }
     }
+  })
+})
+
+describe('IV-347: generator off-by-ones', () => {
+  it('replacement unit rolls can reach maxUnits', () => {
+    const current = [
+      { exercise: EXERCISES.find((e) => e.name === 'Push-ups')!, units: 10 },
+      { exercise: EXERCISES.find((e) => e.name === 'Squats')!, units: 10 },
+    ]
+    const next = replaceMovement(
+      { focus: 'total', type: 'couplet', targetTime: 600, availableEquipment: HOME },
+      current,
+      0,
+      () => 0.999999
+    )
+    expect(next).not.toBeNull()
+    expect(next!.units).toBe(next!.exercise.maxUnits ?? 20)
+  })
+
+  it('EMOM reports rounds x interval as its duration', () => {
+    const w = generateWorkout({
+      focus: 'total',
+      availableEquipment: HOME,
+      type: 'emom',
+      targetTime: 600,
+      emomIntervalMinutes: 3,
+      emomTotalMinutes: 10,
+      rng: rngFromSeed('abcdef'),
+    })
+    expect(w.rounds).toBe(3)
+    expect(w.emom!.totalMinutes).toBe(9)
+    expect(w.estimatedTime).toBe(540)
   })
 })

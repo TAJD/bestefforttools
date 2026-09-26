@@ -147,9 +147,7 @@ export function replaceMovement(
   } else if (targetType === 'totalreps') {
     units = currentMovements[index].units // preserve rep-count contract
   } else {
-    const min = next.minUnits ?? 5
-    const max = next.maxUnits ?? 20
-    units = Math.floor(rng() * (max - min) + min)
+    units = rollUnits(next, rng)
   }
 
   return { exercise: next, units }
@@ -171,6 +169,12 @@ interface WorkoutCtx {
  * Splice locked movements into their original indices, filling the remaining
  * slots with newly-generated movements in order.
  */
+function rollUnits(exercise: Exercise, rng: () => number): number {
+  const min = exercise.minUnits ?? 5
+  const max = exercise.maxUnits ?? 20
+  return Math.floor(rng() * (max - min + 1)) + min
+}
+
 function highestLockedIndex(locks: (WorkoutMovement | undefined)[]): number {
   return locks.reduce((highest, m, i) => (m ? i : highest), -1)
 }
@@ -593,7 +597,7 @@ function generateEmom(
   const emom: GeneratedEmom = {
     mode,
     intervalSeconds,
-    totalMinutes,
+    totalMinutes: rounds * intervalMinutes,
     schedule,
   }
 
