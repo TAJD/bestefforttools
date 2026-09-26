@@ -133,7 +133,9 @@ function buildSitemapEntries(): SitemapEntry[] {
 
   const tags = getAllTags()
   const tagPages = tags.map((tag) => {
-    const postsWithTag = blogPosts.filter((post) => post.tags.includes(tag))
+    const postsWithTag = blogPosts.filter((post) =>
+      post.tags.some((t) => slugify(t) === slugify(tag))
+    )
     const lastModified =
       postsWithTag.length > 0
         ? new Date(

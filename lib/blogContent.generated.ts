@@ -119,7 +119,7 @@ export const BLOG_POSTS: BlogPostMetadata[] = [
       'Programming',
       'Monthly Plan',
       'Kettlebell',
-      'Hyrox',
+      'HYROX',
       'KB Pentathlon',
       'Autoregulation',
       'Work Capacity',
