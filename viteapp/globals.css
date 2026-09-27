@@ -363,3 +363,125 @@
     @apply mt-8;
   }
 }
+
+/* Kettlebell complex print card (components/KettlebellComplexPrintCard.tsx). */
+.print-card {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body:has(> .print-card) > :not(.print-card) {
+    display: none !important;
+  }
+
+  html:has(.print-card),
+  body:has(> .print-card) {
+    background: #fff !important;
+    color-scheme: light;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .print-card {
+    display: block;
+    color: #000;
+    background: #fff;
+    font-family: var(--font-sans), Inter, system-ui, sans-serif;
+    padding: 14mm;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    break-inside: avoid;
+  }
+
+  .print-card__eyebrow,
+  .print-card__lower,
+  .print-card__rule,
+  .print-card__footer {
+    font-family: var(--font-mono), 'JetBrains Mono', ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 9pt;
+  }
+
+  .print-card__title {
+    font-family: var(--font-display), 'Bebas Neue', Impact, sans-serif;
+    font-size: 40pt;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin: 4mm 0 2mm;
+  }
+
+  .print-card__rule {
+    border-bottom: 2px solid #000;
+    padding-bottom: 4mm;
+    margin-bottom: 2mm;
+  }
+
+  .print-card__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-card__steps > li {
+    border-bottom: 1px solid #bbb;
+    padding: 4mm 0;
+    break-inside: avoid;
+  }
+
+  .print-card__lower {
+    color: #444;
+    margin: 0 0 2mm;
+  }
+
+  .print-card__step {
+    display: flex;
+    align-items: baseline;
+    gap: 5mm;
+  }
+
+  .print-card__index {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 12pt;
+    color: #666;
+    min-width: 6mm;
+  }
+
+  .print-card__amount {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-weight: 700;
+    font-size: 22pt;
+    min-width: 20mm;
+  }
+
+  .print-card__movement {
+    font-size: 22pt;
+    font-weight: 600;
+  }
+
+  .print-card__note {
+    margin-top: 5mm;
+    font-size: 11pt;
+  }
+
+  .print-card__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+    margin-top: 8mm;
+    color: #444;
+    font-size: 7pt;
+  }
+
+  .print-card__link {
+    text-transform: none;
+    letter-spacing: 0;
+    word-break: break-all;
+  }
+}
