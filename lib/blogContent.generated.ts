@@ -478,6 +478,45 @@ export const BLOG_POSTS: BlogPostMetadata[] = [
     readingTime: '12 min read',
   },
   {
+    slug: 'kettlebell-complex-workouts-how-to-program',
+    title: 'Kettlebell Complex Workouts: Weight, Rounds and Rest',
+    description:
+      'How to turn a kettlebell complex into a session — choosing bell weight, rounds, rest and format for strength, strength endurance or conditioning.',
+    date: '2026-09-27T00:00:00.000Z',
+    author: 'Iron Volume',
+    category: 'Programming',
+    tags: ['Kettlebell', 'Kettlebell Training', 'Strength Training', 'Strength Endurance'],
+    image: '/blog/kettlebell-complex-workouts-how-to-program/opengraph-image',
+    readingTime: '7 min read',
+    faqs: [
+      {
+        question: 'How heavy should my kettlebell be for a complex?',
+        answer:
+          'Pick the bell for the hardest movement in the chain, not the easiest. If the complex contains a strict press, the bell is one you can press for a few more reps than the complex asks for. Everything else in the chain will feel light, and that is correct — the weakest link sets the load.',
+      },
+      {
+        question: 'How many rounds of a kettlebell complex should I do?',
+        answer:
+          'Three to six rounds covers most goals. Heavier bells and fewer reps suit three to five rounds with full rest; lighter bells and more reps suit five to eight rounds on a clock. Stop a round early when technique goes rather than grinding out the last reps.',
+      },
+      {
+        question: 'How long should I rest between kettlebell complexes?',
+        answer:
+          'For strength, rest until you could repeat the round at the same quality — often two to three minutes. For strength endurance, 60 to 90 seconds. For conditioning, let the clock decide: an EMOM or a fixed time block sets the rest for you.',
+      },
+      {
+        question: 'Do I do both sides on a single kettlebell complex?',
+        answer:
+          'Yes. Complete the whole chain on one side, switch hands, and complete it on the other. Count both sides as one round and rest after the second side.',
+      },
+      {
+        question: 'How often can I train kettlebell complexes?',
+        answer:
+          'Two or three times a week works for most people, either as the main piece of a session or as a short finisher after strength work. Keep at least a day between heavy complex sessions.',
+      },
+    ],
+  },
+  {
     slug: 'lock-base-5',
     title: 'The Lock Base 5 - 8-Minute Daily Core Routine',
     description:

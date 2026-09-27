@@ -33,6 +33,7 @@ import {
 import config from '@/config'
 import { ATHX_FAQS } from './athxFaqs'
 import { AthxQuickStart } from './AthxQuickStart'
+import { ToolPage } from '../components/ToolPage'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'ATHX Benchmark Calculator',
@@ -149,10 +150,7 @@ export function AthxBenchmarkCalculator() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
-      <main>
-        <nav>
-          <Link href="/">Home</Link>
-        </nav>
+      <ToolPage wide>
         <Breadcrumbs
           items={[{ label: 'ATHX Benchmark Calculator', href: '/athx-benchmark-calculator' }]}
         />
@@ -282,7 +280,7 @@ export function AthxBenchmarkCalculator() {
             </li>
           </ul>
         </nav>
-      </main>
+      </ToolPage>
     </>
   )
 }

@@ -24,6 +24,7 @@ import {
 } from '@/lib/structuredData'
 import config from '@/config'
 import { HYROX_PACING_FAQS } from './hyroxPacingFaqs'
+import { ToolPage } from '../components/ToolPage'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'HYROX Pacing Calculator',
@@ -137,10 +138,7 @@ export function HyroxPacingCalculator() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
-      <main>
-        <nav>
-          <Link href="/">Home</Link>
-        </nav>
+      <ToolPage>
         <Breadcrumbs
           items={[{ label: 'HYROX Pacing Calculator', href: '/hyrox-pacing-calculator' }]}
         />
@@ -399,7 +397,7 @@ export function HyroxPacingCalculator() {
             </li>
           </ul>
         </nav>
-      </main>
+      </ToolPage>
     </>
   )
 }

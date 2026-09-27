@@ -11,6 +11,7 @@ import {
 import config from '@/config'
 import { DECK_FAQS } from './deckOfCardsFaqs'
 import { Breadcrumbs } from '../components/Breadcrumbs'
+import { ToolPage } from '../components/ToolPage'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'Deck of Cards Workout Generator',
@@ -54,7 +55,7 @@ export function DeckOfCards() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
-      <main>
+      <ToolPage>
         <Breadcrumbs items={[{ label: 'Deck of Cards Workout Generator', href: '/deckofcards' }]} />
         <PageTitle title="Deck of Cards Workout Generator" />
 
@@ -95,7 +96,7 @@ export function DeckOfCards() {
         </section>
 
         <FaqSection faqs={DECK_FAQS} headingId="deck-faq-heading" />
-      </main>
+      </ToolPage>
     </>
   )
 }

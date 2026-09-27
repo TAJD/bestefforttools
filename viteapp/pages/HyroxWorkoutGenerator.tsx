@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
-import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { DailyHyroxWod } from '../components/DailyHyroxWod'
 import { HyroxTransitionModal } from '@/components/HyroxTransitionModal'
@@ -28,6 +27,7 @@ import {
 import config from '@/config'
 import { HYROX_GENERATOR_FAQS } from './hyroxGeneratorFaqs'
 import { HyroxQuickStart } from './HyroxQuickStart'
+import { ToolPage } from '../components/ToolPage'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'HYROX Workout Generator',
@@ -120,10 +120,7 @@ export function HyroxWorkoutGenerator() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
-      <main>
-        <nav>
-          <Link href="/">Home</Link>
-        </nav>
+      <ToolPage wide>
         <Breadcrumbs
           items={[{ label: 'HYROX Workout Generator', href: '/hyrox-workout-generator' }]}
         />
@@ -192,7 +189,7 @@ export function HyroxWorkoutGenerator() {
         </section>
 
         <FaqSection faqs={HYROX_GENERATOR_FAQS} headingId="hyrox-generator-faq-heading" />
-      </main>
+      </ToolPage>
 
       <HyroxTransitionModal
         key={decodedTransition ? 'shared' : 'default'}

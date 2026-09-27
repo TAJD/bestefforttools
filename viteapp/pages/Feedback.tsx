@@ -4,7 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 
 export function Feedback() {
   return (
-    <main className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
+    <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
       <Breadcrumbs items={[{ label: 'Feedback', href: '/feedback' }]} />
       <PageTitle title="Feedback" />
       <section className="rounded-none border border-ink bg-bone p-6 shadow-brutal dark:border-bone dark:bg-ink-2">
@@ -23,6 +23,6 @@ export function Feedback() {
           <FeedbackWidget mode="comment-only" sourceUrl="https://www.ironvolume.com/feedback" />
         </div>
       </section>
-    </main>
+    </div>
   )
 }

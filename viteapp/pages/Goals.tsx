@@ -96,7 +96,7 @@ export function Goals() {
   const streakCurrent = getCurrentStreak()
 
   return (
-    <main className="container mx-auto max-w-2xl px-4 py-8">
+    <div className="container mx-auto max-w-2xl px-4 py-8">
       <PageTitle eyebrow="Personalization" title="Goals" />
 
       {!hydrated ? (
@@ -196,6 +196,6 @@ export function Goals() {
           </div>
         </div>
       )}
-    </main>
+    </div>
   )
 }

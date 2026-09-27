@@ -19,7 +19,7 @@ export function SettingsReset() {
   }
 
   return (
-    <main className="container mx-auto max-w-2xl px-4 py-8">
+    <div className="container mx-auto max-w-2xl px-4 py-8">
       <PageTitle eyebrow="Settings" title="Reset everything" />
 
       {done ? (
@@ -101,6 +101,6 @@ export function SettingsReset() {
           </section>
         </div>
       )}
-    </main>
+    </div>
   )
 }

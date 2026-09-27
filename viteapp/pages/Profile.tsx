@@ -51,7 +51,7 @@ export function Profile() {
   }
 
   return (
-    <main className="container mx-auto max-w-2xl px-4 py-8">
+    <div className="container mx-auto max-w-2xl px-4 py-8">
       <PageTitle eyebrow="Personalization" title="Profile" />
 
       <p className="mb-6 text-sm text-fg-muted">
@@ -177,6 +177,6 @@ export function Profile() {
           </div>
         </div>
       )}
-    </main>
+    </div>
   )
 }

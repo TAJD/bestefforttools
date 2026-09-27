@@ -15,6 +15,7 @@ import {
 import config from '@/config'
 import { KETTLEBELL_COMPLEX_FAQS } from './kettlebellComplexFaqs'
 import { Breadcrumbs } from '../components/Breadcrumbs'
+import { ToolPage } from '../components/ToolPage'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'Kettlebell Complex Generator',
@@ -95,7 +96,7 @@ export function KettlebellComplexGenerator() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
-      <main>
+      <ToolPage>
         <Breadcrumbs
           items={[{ label: 'Kettlebell Complex Generator', href: '/kettlebell-complex-generator' }]}
         />
@@ -133,6 +134,13 @@ export function KettlebellComplexGenerator() {
             complexes comparatively safe to programme blind. Pick a bell that is too heavy and the
             chain simply stops, rather than breaking down under you.
           </p>
+          <p>
+            Rounds, rest and bell weight are left to you. See{' '}
+            <Link href="/blog/kettlebell-complex-workouts-how-to-program">
+              how to program kettlebell complex workouts
+            </Link>{' '}
+            for a framework by goal.
+          </p>
         </section>
 
         <section aria-labelledby="complex-positions-heading">
@@ -167,7 +175,7 @@ export function KettlebellComplexGenerator() {
             </li>
           </ul>
         </nav>
-      </main>
+      </ToolPage>
     </>
   )
 }
