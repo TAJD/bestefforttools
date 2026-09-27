@@ -7,6 +7,11 @@ export const KETTLEBELL_COMPLEX_FAQS: Faq[] = [
       'A kettlebell complex is a sequence of movements performed back to back without putting the bell down. Because the bell stays in your hands throughout, each movement has to begin in the position the previous one finished in — a clean ends in the rack, so whatever follows must start from the rack. That constraint is what separates a complex from a circuit, where you are free to reset between exercises.',
   },
   {
+    question: 'What is the difference between a single and double kettlebell complex?',
+    answer:
+      'A single kettlebell complex is performed with one bell on one side, then repeated on the other, so each round is really two sets. A double kettlebell complex uses a bell in each hand and works both sides at once. Doubles are heavier overall and drop the movements that only work with one bell, such as the windmill and halo; suitcase lunges become farmer lunges.',
+  },
+  {
     question: 'How does this generator avoid producing impossible sequences?',
     answer:
       "The generator treats the bell's positions — ground, hang, rack and overhead — as a graph, and each movement as an edge between two positions. It then walks that graph, so every movement it picks is one that can actually start where the last one ended. A random selection would happily produce '5 snatches, 5 front squats', which needs an undocumented bell drop between them. Walking the graph makes that output structurally impossible rather than filtering it out afterwards.",

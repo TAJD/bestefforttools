@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
 import { FaqSection } from '@/components/FaqSection'
+import { Link } from '@/components/Link'
 import KettlebellComplexGeneratorTool from '@/components/KettlebellComplexGenerator'
 import { decodeComplexSetup } from '@/lib/kettlebellComplex/shareLink'
 import { makeSeed } from '@/lib/seededRng'
@@ -108,7 +109,8 @@ export function KettlebellComplexGenerator() {
           />
         </div>
 
-        <section>
+        <section aria-labelledby="complex-how-heading">
+          <h2 id="complex-how-heading">How the kettlebell complex generator works</h2>
           <p>
             A complex is a walk through the bell&apos;s positions. The bell never touches down, so
             each movement has to begin where the last one finished — a clean ends in the rack, so
@@ -153,6 +155,18 @@ export function KettlebellComplexGenerator() {
         </section>
 
         <FaqSection faqs={KETTLEBELL_COMPLEX_FAQS} headingId="complex-faq-heading" />
+
+        <nav aria-labelledby="complex-related-heading">
+          <h2 id="complex-related-heading">Related tools</h2>
+          <ul>
+            <li>
+              <Link href="/workout-generator">WOD Generator</Link>
+            </li>
+            <li>
+              <Link href="/deckofcards">Deck of Cards Workout Generator</Link>
+            </li>
+          </ul>
+        </nav>
       </main>
     </>
   )
