@@ -10,81 +10,26 @@ import type {
 } from '@/types/kettlebellComplex'
 import { COMPLEX_MOVEMENTS, displayName, tagsFor } from './movements'
 import { nameComplex } from './naming'
+import {
+  canAppend,
+  hasEnoughPositions,
+  isBallistic,
+  isLegalSequence,
+  MAX_LENGTH,
+  MIN_LENGTH,
+  POSITION_HEIGHT,
+} from './grammar'
 
-const MIN_LENGTH = 3
-const MAX_LENGTH = 5
-const MAX_CONSECUTIVE_SAME_DRIVE = 2
-const MAX_CONSECUTIVE_HIGH_GRIP = 2
-const MIN_DISTINCT_POSITIONS = 2
 const HOLD_SECONDS_PER_REP = 5
 const MIN_HOLD_SECONDS = 10
 
-const POSITION_HEIGHT: Record<BellPosition, number> = {
-  ground: 0,
-  hang: 1,
-  rack: 2,
-  overhead: 3,
-}
+export { isLegalSequence }
 
 export class ComplexConstraintError extends Error {
   constructor(message: string) {
     super(message)
     this.name = 'ComplexConstraintError'
   }
-}
-
-const isBallistic = (movement: ComplexMovement) => movement.drive === 'ballistic'
-const isHighGrip = (movement: ComplexMovement) => movement.gripCost === 3
-
-function trailingRun(
-  sequence: ComplexMovement[],
-  predicate: (movement: ComplexMovement) => boolean
-): number {
-  let run = 0
-  for (let i = sequence.length - 1; i >= 0 && predicate(sequence[i]); i--) run++
-  return run
-}
-
-function distinctPositions(sequence: ComplexMovement[]): number {
-  return new Set(sequence.map((movement) => movement.to)).size
-}
-
-function canAppend(prefix: ComplexMovement[], candidate: ComplexMovement, length: number): boolean {
-  const position = prefix.length === 0 ? 'ground' : prefix[prefix.length - 1].to
-  if (prefix.length === 0) {
-    if (candidate.from !== 'ground') return false
-  } else {
-    if (candidate.from === 'ground') return false
-    if (POSITION_HEIGHT[candidate.from] > POSITION_HEIGHT[position]) return false
-  }
-  if (prefix.some((movement) => movement.id === candidate.id)) return false
-
-  if (isBallistic(candidate) && prefix.length >= Math.ceil(length / 2)) return false
-  if (
-    trailingRun(prefix, (movement) => movement.drive === candidate.drive) >=
-    MAX_CONSECUTIVE_SAME_DRIVE
-  ) {
-    return false
-  }
-  if (isHighGrip(candidate) && trailingRun(prefix, isHighGrip) >= MAX_CONSECUTIVE_HIGH_GRIP) {
-    return false
-  }
-  if (candidate.isHold && prefix.some((movement) => movement.isHold)) return false
-
-  return true
-}
-
-/**
- * Whether a finished sequence satisfies every grammar rule. Exported so the
- * drive-pattern rule can be checked against hand-built sequences.
- */
-export function isLegalSequence(movements: ComplexMovement[]): boolean {
-  const { length } = movements
-  if (length < MIN_LENGTH || length > MAX_LENGTH) return false
-  for (let i = 0; i < length; i++) {
-    if (!canAppend(movements.slice(0, i), movements[i], length)) return false
-  }
-  return distinctPositions(movements) >= MIN_DISTINCT_POSITIONS
 }
 
 function shuffled<T>(items: readonly T[], rng: () => number): T[] {
@@ -109,7 +54,7 @@ function search(
   const path: ComplexMovement[] = []
 
   const walk = (): boolean => {
-    if (path.length === length) return distinctPositions(path) >= MIN_DISTINCT_POSITIONS
+    if (path.length === length) return hasEnoughPositions(path)
     for (const candidate of shuffled(pool, rng)) {
       if (!canAppend(path, candidate, length)) continue
       path.push(candidate)
@@ -143,7 +88,10 @@ function repsAt(index: number, config: ComplexGenConfig): number {
   }
 }
 
-function prescribe(sequence: ComplexMovement[], config: ComplexGenConfig): PrescribedMovement[] {
+function prescribe(
+  sequence: readonly ComplexMovement[],
+  config: ComplexGenConfig
+): PrescribedMovement[] {
   return sequence.map((movement, index) => {
     const reps = repsAt(index, config)
     const name = displayName(movement, config.bells)
@@ -161,7 +109,7 @@ function prescribe(sequence: ComplexMovement[], config: ComplexGenConfig): Presc
   })
 }
 
-function buildTrail(sequence: ComplexMovement[]): TrailPoint[] {
+function buildTrail(sequence: readonly ComplexMovement[]): TrailPoint[] {
   const trail: TrailPoint[] = [{ position: 'ground', stepIndex: null }]
   sequence.forEach((movement, stepIndex) => {
     if (movement.from !== trail[trail.length - 1].position) {
@@ -248,7 +196,7 @@ export function generateComplex(config: ComplexGenConfig): GeneratedComplex {
   const metrics = measure(steps)
 
   return {
-    name: nameComplex(metrics.peak, rng),
+    name: nameComplex(config.bells, sequence),
     steps,
     trail: buildTrail(sequence),
     metrics,
