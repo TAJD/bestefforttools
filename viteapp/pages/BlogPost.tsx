@@ -17,9 +17,9 @@ export function BlogPost({ params }: { params: Record<string, string> }) {
   const PostContent = getMDXPostComponent(params.slug)
   if (!post || !PostContent) {
     return (
-      <main>
+      <div className="mx-auto max-w-2xl px-4 py-24 text-center">
         <h1>Not found</h1>
-      </main>
+      </div>
     )
   }
 

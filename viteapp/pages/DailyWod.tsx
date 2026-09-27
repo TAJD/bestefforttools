@@ -35,9 +35,9 @@ export function DailyWod({ params }: { params: Record<string, string> }) {
 
   if (!snapshot) {
     return (
-      <main>
+      <div className="mx-auto max-w-2xl px-4 py-24 text-center">
         <h1>Not found</h1>
-      </main>
+      </div>
     )
   }
 

@@ -10,6 +10,7 @@ import {
 import config from '@/config'
 import { CORE_FAQS } from './coreActivationFaqs'
 import { Breadcrumbs } from '../components/Breadcrumbs'
+import { ToolPage } from '../components/ToolPage'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'Core Activation Tool',
@@ -78,7 +79,7 @@ export function CoreActivationPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
-      <main>
+      <ToolPage>
         <Breadcrumbs items={[{ label: 'Core Activation', href: '/core-activation' }]} />
         <PageTitle title="Daily Core Activation Generator" />
 
@@ -135,7 +136,7 @@ export function CoreActivationPage() {
         </section>
 
         <FaqSection faqs={CORE_FAQS} headingId="core-faq-heading" />
-      </main>
+      </ToolPage>
     </>
   )
 }

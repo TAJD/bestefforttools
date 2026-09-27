@@ -38,7 +38,7 @@ export function About() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationStructuredData) }}
       />
-      <main className="mx-auto max-w-[95%] space-y-8 py-8 sm:max-w-4xl">
+      <div className="mx-auto max-w-[95%] space-y-8 py-8 sm:max-w-4xl">
         <Breadcrumbs items={[{ label: 'About', href: '/about' }]} />
         <PageTitle title="About Iron Volume" />
 
@@ -177,7 +177,7 @@ export function About() {
             Generate Your First Workout
           </Link>
         </section>
-      </main>
+      </div>
     </>
   )
 }

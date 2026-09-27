@@ -215,6 +215,8 @@ function resolveLocks(config: WorkoutGenConfig): {
   return { locks, lockedNames, lockedCount, excludingLocked }
 }
 
+export const MAX_ROUNDS = 25
+
 /**
  * Iterative optimizer: tries round counts from 3 to maxRounds and adjusts
  * per-rep counts to best match `targetTime`. Locked rows (by index) are
@@ -237,7 +239,7 @@ function fitToTimeBudget(
   const minPossibleTotalTime = minPossibleTimePerRound * 3
 
   const maxRounds = Math.min(
-    25,
+    MAX_ROUNDS,
     Math.max(15, Math.ceil(targetTime / (minPossibleTimePerRound * 0.5)))
   )
 

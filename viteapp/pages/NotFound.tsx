@@ -2,7 +2,7 @@ import { Link } from '@/components/Link'
 
 export function NotFound() {
   return (
-    <main className="mx-auto flex max-w-2xl flex-col items-center gap-4 px-4 py-24 text-center">
+    <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 px-4 py-24 text-center">
       <h1 className="font-mono text-sm font-semibold uppercase tracking-widest text-ink/60 dark:text-bone/60">
         404
       </h1>
@@ -16,6 +16,6 @@ export function NotFound() {
       >
         Back to home
       </Link>
-    </main>
+    </div>
   )
 }

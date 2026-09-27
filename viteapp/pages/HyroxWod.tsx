@@ -13,6 +13,7 @@ import {
 } from '@/lib/structuredData'
 import config from '@/config'
 import { HYROX_WOD_FAQS } from './hyroxWodFaqs'
+import { ToolPage } from '../components/ToolPage'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'HYROX Workout of the Day',
@@ -66,10 +67,7 @@ export function HyroxWod() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
-      <main>
-        <nav>
-          <Link href="/">Home</Link>
-        </nav>
+      <ToolPage>
         <Breadcrumbs items={[{ label: 'HYROX Workout of the Day', href: '/hyrox-wod' }]} />
         <PageTitle title="HYROX Workout of the Day" />
 
@@ -138,7 +136,7 @@ export function HyroxWod() {
         </p>
 
         <FaqSection faqs={HYROX_WOD_FAQS} headingId="hyrox-wod-faq-heading" />
-      </main>
+      </ToolPage>
     </>
   )
 }

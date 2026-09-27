@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { generateWorkout } from '@/lib/workoutGenerator'
+import { generateWorkout, MAX_ROUNDS } from '@/lib/workoutGenerator'
 import { WorkoutGenConfig, WorkoutType, WorkoutFocus } from '@/types/workouts'
 
 describe('Workout Generation Timing Logic', () => {
@@ -202,7 +202,7 @@ describe('Workout Generation Timing Logic', () => {
 
         // Verify round and rep counts are reasonable
         expect(workout.rounds).toBeGreaterThanOrEqual(3)
-        expect(workout.rounds).toBeLessThanOrEqual(20)
+        expect(workout.rounds).toBeLessThanOrEqual(MAX_ROUNDS)
 
         workout.movements.forEach((movement) => {
           expect(movement.units).toBeGreaterThanOrEqual(movement.exercise.minUnits ?? 5)
