@@ -489,3 +489,20 @@ describe('high-skill warning', () => {
     })
   })
 })
+
+describe('sampling', () => {
+  it('only draws complexes built from the movements left after exclusions', () => {
+    const rng = rngFromSeed('excluded')
+    for (let i = 0; i < 200; i++) {
+      const complex = generateComplex({
+        bells: 'single',
+        length: 5,
+        baseReps: 5,
+        repScheme: 'flat',
+        exclude: ['overhead'],
+        rng,
+      })
+      complex.steps.forEach((step) => expect(step.movement.to).not.toBe('overhead'))
+    }
+  })
+})

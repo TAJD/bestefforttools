@@ -75,6 +75,9 @@ function attempt(config: Omit<ComplexSetup, 'seed'>, seed: string): Outcome {
   }
 }
 
+/** A fresh seed can land on the complex already on screen; retry rather than show it again. */
+const MAX_REROLLS = 8
+
 function parseBaseReps(raw: string): number | null {
   if (!/^\d+$/.test(raw.trim())) return null
   const value = Number(raw)
@@ -109,15 +112,19 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
   const repsInvalid = parsedBaseReps === null
   const staleLink = seed === initialSeed && initialSetup !== undefined && isStaleLink(initialSetup)
 
-  const run = useCallback(
-    (nextSeed: string) => {
-      const reps = parseBaseReps(baseRepsInput)
-      if (reps === null) return
-      setOutcome(attempt({ bells, length, repScheme, baseReps: reps, exclude }, nextSeed))
-      setSeed(nextSeed)
-    },
-    [bells, length, repScheme, baseRepsInput, exclude]
-  )
+  const regenerate = useCallback(() => {
+    const reps = parseBaseReps(baseRepsInput)
+    if (reps === null) return
+    const config = { bells, length, repScheme, baseReps: reps, exclude }
+    let nextSeed = makeSeed()
+    let next = attempt(config, nextSeed)
+    for (let tries = 0; tries < MAX_REROLLS && next.complex?.name === complex?.name; tries++) {
+      nextSeed = makeSeed()
+      next = attempt(config, nextSeed)
+    }
+    setOutcome(next)
+    setSeed(nextSeed)
+  }, [bells, length, repScheme, baseRepsInput, exclude, complex])
 
   const buildShareSpec = useCallback((): ShareSpec | null => {
     if (!complex || !seed) return null
@@ -286,7 +293,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
 
         <Button
           type="button"
-          onClick={() => run(makeSeed())}
+          onClick={regenerate}
           disabled={repsInvalid}
           className="mt-5 min-h-[44px] w-full"
         >
