@@ -51,9 +51,9 @@ export const seoConfigs = {
   }),
 
   kettlebellComplex: getSEOTags({
-    title: 'Kettlebell Complex Generator | Free Complex Builder | Iron Volume',
+    title: 'Kettlebell Complex Generator | Single & Double Bell | Iron Volume',
     description:
-      'Generate kettlebell complexes where the bell never touches down. Every movement starts where the last one finished, ballistics stay in the first half, and the load is capped by the weakest link.',
+      'Free kettlebell complex generator for one or two bells. Each move starts where the last ended, so the bell never touches down. Build a 3–5 move chain.',
     keywords: [
       'kettlebell complex generator',
       'kettlebell complex',
