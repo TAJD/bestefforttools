@@ -2,10 +2,12 @@
 
 import React, { useCallback, useId, useState } from 'react'
 
+import { Printer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { KettlebellPositionTrail } from '@/components/KettlebellPositionTrail'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
+import { KettlebellComplexPrintCard } from '@/components/KettlebellComplexPrintCard'
 import { generateComplex, ComplexConstraintError } from '@/lib/kettlebellComplex/solver'
 import {
   encodeComplexSetup,
@@ -429,7 +431,16 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <WorkoutShareMenu controller={share} disabled={!complex} />
+            <Button type="button" variant="outline" size="lg" onClick={() => window.print()}>
+              <Printer className="h-4 w-4" aria-hidden="true" />
+              Print / save PDF
+            </Button>
           </div>
+          <KettlebellComplexPrintCard
+            complex={complex}
+            bells={setup.bells}
+            shareQuery={seed ? encodeComplexSetup({ ...setup, seed }) : null}
+          />
           <FeedbackWidget
             sourceUrl="/kettlebell-complex-generator"
             className="mt-5 flex flex-wrap items-center gap-3"

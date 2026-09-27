@@ -157,7 +157,7 @@ describe('KettlebellComplexGenerator', () => {
   it('shares the complex on screen even after a control changes without regenerating', async () => {
     installClipboardSpy()
     const user = userEvent.setup()
-    renderGenerator()
+    const { container } = renderGenerator()
 
     const displayedName = screen.getByRole('heading', { level: 2, name: /^The / }).textContent
     const displayedSteps = within(screen.getByRole('list', { name: /the sequence/i }))
@@ -165,8 +165,8 @@ describe('KettlebellComplexGenerator', () => {
       .map((item) => item.textContent)
 
     await user.click(screen.getByRole('radio', { name: /two bells/i }))
-    expect(screen.getByText(/one bell/i, { selector: 'p' })).toBeInTheDocument()
-    expect(screen.queryByText(/two bells/i, { selector: 'p' })).not.toBeInTheDocument()
+    expect(within(container).getByText(/one bell/i, { selector: 'p' })).toBeInTheDocument()
+    expect(within(container).queryByText(/two bells/i, { selector: 'p' })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: /copy share link/i }))
     await vi.waitFor(() => expect(writeTextSpy).toHaveBeenCalled())
@@ -227,6 +227,21 @@ describe('KettlebellComplexGenerator', () => {
 
     expect(screen.getByText(/reps must be between 1 and 20/i)).toBeInTheDocument()
     expect(screen.getAllByRole('heading', { name: /no legal complex/i })).toHaveLength(1)
+  })
+
+  it('renders a print card of the current complex and prints on demand', async () => {
+    const user = userEvent.setup()
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {})
+    renderGenerator()
+    const name = screen.getByRole('heading', { level: 2, name: /^The / }).textContent
+    const card = screen.getByTestId('complex-print-card')
+    expect(card.parentElement).toBe(document.body)
+    expect(card).toHaveTextContent(name!)
+    expect(card).toHaveTextContent(/seed=abc123/)
+
+    await user.click(screen.getByRole('button', { name: /print \/ save pdf/i }))
+    expect(print).toHaveBeenCalledOnce()
+    print.mockRestore()
   })
 
   it('has no detectable accessibility violations', async () => {
