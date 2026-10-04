@@ -37,6 +37,24 @@ describe('movement vocabulary', () => {
     })
   })
 
+  it.each([
+    'b-stance-squat',
+    'bulgarian-split-squat',
+    'reverse-lunge',
+    'curtsy-lunge',
+    'lateral-lunge',
+    'goblet-squat',
+    'b-stance-rdl',
+    'b-stance-deadlift',
+  ])('includes %s', (id) => {
+    expect(byId(id).id).toBe(id)
+  })
+
+  it('keeps goblet and lateral work to single-bell complexes', () => {
+    expect(byId('goblet-squat').doublesCompatible).toBe(false)
+    expect(byId('lateral-lunge').doublesCompatible).toBe(false)
+  })
+
   it('no longer lists the dead variants', () => {
     expect(COMPLEX_MOVEMENTS.some((m) => /dead-(clean|snatch)/.test(m.id))).toBe(false)
   })
