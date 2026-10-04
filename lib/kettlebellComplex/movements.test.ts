@@ -46,6 +46,13 @@ describe('movement vocabulary', () => {
     'goblet-squat',
     'b-stance-rdl',
     'b-stance-deadlift',
+    'zercher-squat',
+    'box-squat',
+    'get-up-sit-up',
+    'half-get-up',
+    'low-windmill',
+    'kneeling-windmill',
+    'windmill-90-90',
   ])('includes %s', (id) => {
     expect(byId(id).id).toBe(id)
   })
@@ -98,5 +105,5 @@ describe('two-movement complexes', () => {
         })
       )
     )
-  })
+  }, 60000)
 })

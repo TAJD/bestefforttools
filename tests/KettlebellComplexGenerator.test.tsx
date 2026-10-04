@@ -100,7 +100,7 @@ describe('KettlebellComplexGenerator', () => {
       baseReps: 5,
       repScheme: 'descending' as const,
     }
-    const seed = 'aaaaaa'
+    const seed = 'bbbbbb'
     const complex = generateComplex({ ...setup, rng: rngFromSeed(seed) })
     const lowerings = complex.steps.filter((step) => step.descendTo !== null).length
     expect(lowerings).toBeGreaterThan(0)

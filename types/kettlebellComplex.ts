@@ -9,7 +9,7 @@ export type DrivePattern = 'ballistic' | 'press' | 'squat' | 'grind'
 
 /** The spec's vocabulary is roughly position x action rather than a flat list. */
 export type MovementAction =
-  'transition' | 'squat' | 'lunge' | 'hinge' | 'pull' | 'carry' | 'rotation'
+  'transition' | 'squat' | 'lunge' | 'hinge' | 'pull' | 'carry' | 'rotation' | 'core'
 
 /**
  * `ballistic` covers every hip-driven movement, including the cleans and
