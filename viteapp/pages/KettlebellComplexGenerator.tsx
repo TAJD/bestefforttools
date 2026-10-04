@@ -37,7 +37,7 @@ const howToData = howToStructuredData({
     },
     {
       name: 'Pick the length and rep scheme',
-      text: 'Three to five movements is the working range. A descending ladder — five reps of the first movement, four of the next, and so on — keeps total time down as the movements get harder to hold together.',
+      text: 'Two to five movements is the working range. A descending ladder — five reps of the first movement, four of the next, and so on — keeps total time down as the movements get harder to hold together.',
     },
     {
       name: 'Load for the weakest link',

@@ -3,6 +3,7 @@ import path from 'node:path'
 import config from '../config'
 import { getAllPostsMetadata, getAllCategories, getAllTags } from '../lib/blog'
 import { slugify } from '../lib/slugify'
+import { getDailyKettlebellByDate, listDailyKettlebellDates } from '../lib/dailyKettlebellArchive'
 import { getDailyWodByDate, listDailyWodDates } from '../lib/dailyWodArchive'
 
 const outDir = path.join(process.cwd(), 'dist')
@@ -61,6 +62,12 @@ function buildSitemapEntries(): SitemapEntry[] {
       priority: 0.8,
     },
     {
+      url: `${config.appUrl}/kettlebell-wod`,
+      lastModified: STATIC_CONTENT_DATE,
+      changeFrequency: 'daily',
+      priority: 0.8,
+    },
+    {
       url: `${config.appUrl}/about`,
       lastModified: STATIC_CONTENT_DATE,
       changeFrequency: 'monthly',
@@ -85,6 +92,16 @@ function buildSitemapEntries(): SitemapEntry[] {
     .filter((snapshot): snapshot is NonNullable<typeof snapshot> => snapshot !== null)
     .map((snapshot) => ({
       url: `${config.appUrl}/hyrox-wod/${snapshot.dateKey}`,
+      lastModified: new Date(snapshot.generatedAt),
+      changeFrequency: 'yearly',
+      priority: 0.5,
+    }))
+
+  const datedKettlebellPages = listDailyKettlebellDates()
+    .map((dateKey) => getDailyKettlebellByDate(dateKey))
+    .filter((snapshot): snapshot is NonNullable<typeof snapshot> => snapshot !== null)
+    .map((snapshot) => ({
+      url: `${config.appUrl}/kettlebell-wod/${snapshot.dateKey}`,
       lastModified: new Date(snapshot.generatedAt),
       changeFrequency: 'yearly',
       priority: 0.5,
@@ -153,6 +170,7 @@ function buildSitemapEntries(): SitemapEntry[] {
   return [
     ...staticRoutes,
     ...datedWodPages,
+    ...datedKettlebellPages,
     blogIndexPage,
     ...blogPages,
     ...categoryPages,

@@ -30,6 +30,9 @@ export const loaders = {
   HyroxWorkoutGenerator: () =>
     import('./pages/HyroxWorkoutGenerator').then((m) => ({ default: m.HyroxWorkoutGenerator })),
   HyroxWod: () => import('./pages/HyroxWod').then((m) => ({ default: m.HyroxWod })),
+  KettlebellWod: () => import('./pages/KettlebellWod').then((m) => ({ default: m.KettlebellWod })),
+  DailyKettlebellWod: () =>
+    import('./pages/DailyKettlebellWod').then((m) => ({ default: m.DailyKettlebellWod })),
   BlogPost: async (params) => {
     const [page] = await Promise.all([import('./pages/BlogPost'), preloadMDXPost(params.slug)])
     return { default: page.BlogPost }
@@ -65,6 +68,8 @@ export const pageSources: Record<RouteKey, string> = {
   CoreActivationPage: 'viteapp/pages/CoreActivation.tsx',
   HyroxWorkoutGenerator: 'viteapp/pages/HyroxWorkoutGenerator.tsx',
   HyroxWod: 'viteapp/pages/HyroxWod.tsx',
+  KettlebellWod: 'viteapp/pages/KettlebellWod.tsx',
+  DailyKettlebellWod: 'viteapp/pages/DailyKettlebellWod.tsx',
   BlogPost: 'viteapp/pages/BlogPost.tsx',
   BlogTag: 'viteapp/pages/BlogTag.tsx',
   DailyWod: 'viteapp/pages/DailyWod.tsx',
@@ -96,6 +101,8 @@ export const clientRoutes: { pattern: string; key: RouteKey }[] = [
   { pattern: '/core-activation', key: 'CoreActivationPage' },
   { pattern: '/hyrox-workout-generator', key: 'HyroxWorkoutGenerator' },
   { pattern: '/hyrox-wod', key: 'HyroxWod' },
+  { pattern: '/kettlebell-wod/:date', key: 'DailyKettlebellWod' },
+  { pattern: '/kettlebell-wod', key: 'KettlebellWod' },
   { pattern: '/about', key: 'About' },
   { pattern: '/blog', key: 'Blog' },
   { pattern: '/blog/category/:category', key: 'BlogCategory' },

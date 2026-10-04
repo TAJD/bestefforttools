@@ -35,6 +35,7 @@ export interface ComplexMovement {
   to: BellPosition
   drive: DrivePattern
   action: MovementAction
+  family?: 'clean' | 'snatch'
   /** 1-3; 3 counts as high-grip for the consecutive-grip constraint. */
   gripCost: 1 | 2 | 3
   technicalDemand: 0 | 1 | 2 | 3

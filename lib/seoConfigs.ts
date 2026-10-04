@@ -53,7 +53,7 @@ export const seoConfigs = {
   kettlebellComplex: getSEOTags({
     title: 'Kettlebell Complex Generator | Single & Double Bell | Iron Volume',
     description:
-      'Free kettlebell complex generator for one or two bells. Each move starts where the last ended, so the bell never touches down. Build a 3–5 move chain.',
+      'Free kettlebell complex generator for one or two bells. Each move starts where the last ended, so the bell never touches down. Build a 2–5 move chain.',
     keywords: [
       'kettlebell complex generator',
       'kettlebell complex',
@@ -64,6 +64,13 @@ export const seoConfigs = {
       'Iron Volume kettlebell',
     ],
     canonicalUrlRelative: '/kettlebell-complex-generator',
+  }),
+
+  kettlebellWod: getSEOTags({
+    title: 'Kettlebell Complex of the Day | Free Daily Complex | Iron Volume',
+    description:
+      "A new kettlebell complex every day, the same for everyone. See today's chain of movements, browse the last week, and open it in the generator to change bells or length.",
+    canonicalUrlRelative: '/kettlebell-wod',
   }),
 
   hyroxPacing: getSEOTags({

@@ -1,6 +1,6 @@
 import type { BellPosition, ComplexMovement } from '@/types/kettlebellComplex'
 
-export const MIN_LENGTH = 3
+export const MIN_LENGTH = 2
 export const MAX_LENGTH = 5
 export const MAX_CONSECUTIVE_SAME_DRIVE = 2
 export const MAX_CONSECUTIVE_HIGH_GRIP = 2
@@ -25,8 +25,12 @@ function trailingRun(
   return run
 }
 
+export function requiredPositions(length: number): number {
+  return length <= MIN_LENGTH ? 1 : MIN_DISTINCT_POSITIONS
+}
+
 export function hasEnoughPositions(sequence: readonly ComplexMovement[]): boolean {
-  return new Set(sequence.map((movement) => movement.to)).size >= MIN_DISTINCT_POSITIONS
+  return new Set(sequence.map((movement) => movement.to)).size >= requiredPositions(sequence.length)
 }
 
 export function canAppend(
@@ -42,6 +46,9 @@ export function canAppend(
     if (POSITION_HEIGHT[candidate.from] > POSITION_HEIGHT[position]) return false
   }
   if (prefix.some((movement) => movement.id === candidate.id)) return false
+  if (candidate.family && prefix.some((movement) => movement.family === candidate.family)) {
+    return false
+  }
 
   if (isBallistic(candidate) && prefix.length >= Math.ceil(length / 2)) return false
   if (

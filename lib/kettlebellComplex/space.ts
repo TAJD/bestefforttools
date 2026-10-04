@@ -5,9 +5,9 @@ import {
   MAX_CONSECUTIVE_HIGH_GRIP,
   MAX_CONSECUTIVE_SAME_DRIVE,
   MAX_LENGTH,
-  MIN_DISTINCT_POSITIONS,
   MIN_LENGTH,
   POSITION_HEIGHT,
+  requiredPositions,
 } from './grammar'
 
 export type Sequence = readonly ComplexMovement[]
@@ -57,6 +57,10 @@ function space(bells: BellCount, length: number): Space {
   const ballistic = vocabulary.map(isBallistic)
   const highGrip = vocabulary.map((m) => m.gripCost === 3)
   const hold = vocabulary.map((m) => m.isHold === true)
+  const familyBit = vocabulary.map((m) =>
+    m.family === 'clean' ? 1 : m.family === 'snatch' ? 2 : 0
+  )
+  const minPositions = requiredPositions(length)
   const ballisticCutoff = Math.ceil(length / 2)
 
   const out: Sequence[] = []
@@ -70,11 +74,12 @@ function space(bells: BellCount, length: number): Space {
     gripRun: number,
     holdUsed: boolean,
     visited: number,
-    peak: number
+    peak: number,
+    families: number
   ) => {
     const depth = path.length
     if (depth === length) {
-      if (popcount(visited) >= MIN_DISTINCT_POSITIONS) {
+      if (popcount(visited) >= minPositions) {
         out.push(path.map((i) => vocabulary[i]))
         peaks.push(peak)
       }
@@ -82,7 +87,7 @@ function space(bells: BellCount, length: number): Space {
     }
     const lastDrive = depth === 0 ? null : drive[path[depth - 1]]
     for (let i = 0; i < vocabulary.length; i++) {
-      if (used[i]) continue
+      if (used[i] || familyBit[i] & families) continue
       if (depth === 0 ? from[i] !== 0 : from[i] === 0 || from[i] > height) continue
       if (ballistic[i] && depth >= ballisticCutoff) continue
       const nextDriveRun = drive[i] === lastDrive ? driveRun + 1 : 1
@@ -98,13 +103,14 @@ function space(bells: BellCount, length: number): Space {
         nextGripRun,
         holdUsed || hold[i],
         visited | (1 << to[i]),
-        Math.max(peak, to[i])
+        Math.max(peak, to[i]),
+        families | familyBit[i]
       )
       path.pop()
       used[i] = false
     }
   }
-  walk(0, 0, 0, false, 0, 0)
+  walk(0, 0, 0, false, 0, 0, 0)
 
   const result = { sequences: out, peaks: Uint8Array.from(peaks) }
   cache.set(key, result)

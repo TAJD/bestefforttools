@@ -45,9 +45,10 @@ describe('complex share link', () => {
     expect(decode('b=triple').bells).toBeUndefined()
   })
 
-  it('ignores a length outside 3-5', () => {
-    expect(decode('n=2').length).toBeUndefined()
+  it('ignores a length outside 2-5', () => {
+    expect(decode('n=1').length).toBeUndefined()
     expect(decode('n=6').length).toBeUndefined()
+    expect(decode('n=2').length).toBe(2)
     expect(decode('n=4').length).toBe(4)
   })
 
