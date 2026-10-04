@@ -1,0 +1,39 @@
+{
+  "dateKey": "2026-10-04",
+  "seed": "49yewo",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [8, 1, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "49yewo"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "SkiErg",
+        "amount": 150,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 100,
+        "unit": "distance"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 35,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-10-04T05:09:39.089Z",
+  "generatorVersion": "3"
+}
