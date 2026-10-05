@@ -7,6 +7,10 @@ import {
 } from '@/lib/blog'
 import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
 import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
+import {
+  getDailyKettlebellSnapshot,
+  listDailyKettlebellDates,
+} from '@/lib/dailyKettlebellSnapshots'
 import { FORMAT_LABELS } from '@/lib/dailyWodEnrichmentContent'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
 import { hyroxWodFeedAlternates } from '@/lib/seoConfigs'
@@ -22,6 +26,12 @@ import {
   type RouteKey,
 } from './clientRoutes'
 import { renderHeadTags } from './seoHead'
+
+function fitDescription(text: string, max = 160): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 1)
+  return `${cut.slice(0, cut.lastIndexOf(' '))}…`
+}
 
 const SHORT_DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -144,6 +154,33 @@ export const routeDefs: RouteDef[] = [
     },
   },
   {
+    pattern: '/kettlebell-wod/:date',
+    load: loaders.DailyKettlebellWod,
+    getStaticParams: () => listDailyKettlebellDates().map((date) => ({ date })),
+    getHead: (params) => {
+      const snapshot = getDailyKettlebellSnapshot(params.date)
+      if (!snapshot) {
+        return renderHeadTags(
+          getSEOTags({
+            title: `Kettlebell Complex of the Day — ${params.date} | Iron Volume`,
+            canonicalUrlRelative: `/kettlebell-wod/${params.date}`,
+          })
+        )
+      }
+      const shortDateLabel = SHORT_DATE_FORMAT.format(new Date(`${params.date}T00:00:00Z`))
+      const movements = snapshot.complex.steps.map((step) => step.displayName)
+      const bells = snapshot.setup.bells === 'double' ? 'Two bells' : 'One bell'
+      const meta = getSEOTags({
+        title: `Kettlebell Complex ${shortDateLabel}: ${snapshot.complex.name} | Iron Volume`,
+        description: fitDescription(
+          `${bells}, ${movements.length} movements, the bell never touches down: ${movements.join(', ')}.`
+        ),
+        canonicalUrlRelative: `/kettlebell-wod/${params.date}`,
+      })
+      return renderHeadTags(meta)
+    },
+  },
+  {
     pattern: '/deckofcards',
     load: loaders.DeckOfCards,
     getHead: () =>
@@ -193,6 +230,11 @@ export const routeDefs: RouteDef[] = [
     pattern: '/hyrox-wod',
     load: loaders.HyroxWod,
     getHead: () => renderHeadTags(seoConfigs.hyroxWod),
+  },
+  {
+    pattern: '/kettlebell-wod',
+    load: loaders.KettlebellWod,
+    getHead: () => renderHeadTags(seoConfigs.kettlebellWod),
   },
   {
     pattern: '/about',

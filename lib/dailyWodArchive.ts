@@ -1,3 +1,4 @@
+import { isDateKey } from './dailyDateKey'
 /**
  * Reader for committed daily WOD snapshots (content/daily-wods/, bundled at
  * build time via scripts/generate-daily-wod-archive.ts). Falls back to
@@ -12,8 +13,6 @@ export interface DailyWodSnapshot extends DailyHyroxWod {
   generatorVersion: string
 }
 
-const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/
-
 /** All snapshot dates on disk, sorted descending (most recent first). */
 export function listDailyWodDates(): string[] {
   return Object.keys(DAILY_WOD_SNAPSHOTS).sort((a, b) => (a < b ? 1 : a > b ? -1 : 0))
@@ -25,7 +24,7 @@ export function listDailyWodDates(): string[] {
  * any other missing past date returns null.
  */
 export function getDailyWodByDate(dateKey: string): DailyWodSnapshot | null {
-  if (!DATE_KEY_RE.test(dateKey)) return null
+  if (!isDateKey(dateKey)) return null
   const snapshot = DAILY_WOD_SNAPSHOTS[dateKey]
   if (snapshot) {
     return snapshot

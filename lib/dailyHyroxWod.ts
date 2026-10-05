@@ -1,3 +1,4 @@
+import { todayDateKey } from './dailyDateKey'
 import { HYROX_EXERCISES } from './hyroxExerciseData'
 import { generateHyroxWod, HYROX_WOD_DEFAULTS } from './hyroxWodGenerator'
 import type { HyroxWodSetup } from './hyroxWodSetupLink'
@@ -21,10 +22,7 @@ const STATION_MAX: Record<HyroxWodFormat, number> = {
   intervals: 4,
 }
 
-/** Today's date as a UTC YYYY-MM-DD key, so every visitor shares one WOD. */
-export function todayDateKey(now: Date = new Date()): string {
-  return now.toISOString().slice(0, 10)
-}
+export { todayDateKey }
 
 function pickSetup(dateKey: string, seed: string): HyroxWodSetup {
   const rng = rngFromSeed(`daily-setup-${dateKey}`)

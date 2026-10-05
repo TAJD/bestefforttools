@@ -52,12 +52,15 @@ jobs:
       - name: Snapshot daily WOD
         run: pnpm snapshot:daily-wod "$SNAPSHOT_DATE"
 
+      - name: Snapshot daily kettlebell complex
+        run: pnpm snapshot:daily-kettlebell "$SNAPSHOT_DATE"
+
       - name: Commit and push snapshot
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add content/daily-wods
+          git add content/daily-wods content/daily-kettlebell-wods
           DATE="$SNAPSHOT_DATE"
           if [ -z "$DATE" ]; then
             DATE=$(date -u +%Y-%m-%d)
@@ -112,4 +115,4 @@ jobs:
             echo "Timed out after 15 minutes waiting for $URL in sitemap.xml — skipping IndexNow submission"
             exit 0
           fi
-          pnpm indexnow "$URL" "https://www.ironvolume.com/hyrox-wod"
+          pnpm indexnow "$URL" "https://www.ironvolume.com/hyrox-wod" "https://www.ironvolume.com/kettlebell-wod/$DATE" "https://www.ironvolume.com/kettlebell-wod"

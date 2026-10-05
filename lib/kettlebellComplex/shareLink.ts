@@ -1,6 +1,7 @@
 import type { BellCount, MovementTag, RepScheme } from '@/types/kettlebellComplex'
 import { isValidSeed } from '@/lib/seededRng'
 import { readBoundedInt } from '@/lib/searchParamReader'
+import { MAX_LENGTH, MIN_LENGTH } from './grammar'
 import { VOCAB_VERSION } from './movements'
 
 export interface ComplexSetup {
@@ -19,7 +20,14 @@ const SCHEMES: Record<string, RepScheme> = {
   flat: 'flat',
   asc: 'ascending',
 }
-const TAGS: MovementTag[] = ['overhead', 'ballistic', 'ballistic-loop', 'high-grip', 'lunge']
+const TAGS: MovementTag[] = [
+  'overhead',
+  'ballistic',
+  'ballistic-loop',
+  'high-grip',
+  'lunge',
+  'core',
+]
 
 const codeFor = <T extends string>(map: Record<string, T>, value: T): string =>
   Object.keys(map).find((key) => map[key] === value) ?? ''
@@ -42,7 +50,7 @@ export function decodeComplexSetup(params: URLSearchParams): Partial<ComplexSetu
   const bells = BELLS[params.get('b') ?? '']
   if (bells) setup.bells = bells
 
-  const length = readBoundedInt(params, 'n', 3, 5)
+  const length = readBoundedInt(params, 'n', MIN_LENGTH, MAX_LENGTH)
   if (length !== undefined) setup.length = length
 
   const repScheme = SCHEMES[params.get('r') ?? '']

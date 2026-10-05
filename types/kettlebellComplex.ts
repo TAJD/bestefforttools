@@ -9,7 +9,7 @@ export type DrivePattern = 'ballistic' | 'press' | 'squat' | 'grind'
 
 /** The spec's vocabulary is roughly position x action rather than a flat list. */
 export type MovementAction =
-  'transition' | 'squat' | 'lunge' | 'hinge' | 'pull' | 'carry' | 'rotation'
+  'transition' | 'squat' | 'lunge' | 'hinge' | 'pull' | 'carry' | 'rotation' | 'core'
 
 /**
  * `ballistic` covers every hip-driven movement, including the cleans and
@@ -17,7 +17,8 @@ export type MovementAction =
  * leaves no legal complex. `ballistic-loop` is the subset a user can actually
  * switch off: swings and high pulls.
  */
-export type MovementTag = 'overhead' | 'ballistic' | 'ballistic-loop' | 'high-grip' | 'lunge'
+export type MovementTag =
+  'overhead' | 'ballistic' | 'ballistic-loop' | 'high-grip' | 'lunge' | 'core'
 
 export type RepScheme = 'descending' | 'flat' | 'ascending'
 
@@ -35,13 +36,19 @@ export interface ComplexMovement {
   to: BellPosition
   drive: DrivePattern
   action: MovementAction
+  family?: 'clean' | 'snatch'
   /** 1-3; 3 counts as high-grip for the consecutive-grip constraint. */
   gripCost: 1 | 2 | 3
   technicalDemand: 0 | 1 | 2 | 3
+  /** Cost per rep, or per second for holds. */
   relativeCostPerUnit: number
   /** Holds are prescribed in seconds rather than reps. Max one per complex. */
   isHold?: boolean
   doublesCompatible: boolean
+  /** Needs two bells (double windmill); never offered to a single-bell complex. */
+  doublesOnly?: boolean
+  /** Coaching note shown under the movement in the sequence. */
+  cue?: string
   /** Name override when two bells are used (suitcase lunge -> farmer lunge). */
   doublesName?: string
 }

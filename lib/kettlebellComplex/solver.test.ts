@@ -38,7 +38,7 @@ describe('generateComplex', () => {
     expect(names.size).toBeGreaterThan(5)
   })
 
-  describe.each([3, 4, 5])('at length %i', (length) => {
+  describe.each([2, 3, 4, 5])('at length %i', (length) => {
     const complexes = generateAcross({ length })
 
     it('returns the requested number of movements', () => {
@@ -121,7 +121,7 @@ describe('generateComplex', () => {
     it('visits at least two distinct positions', () => {
       complexes.forEach((c) => {
         const visited = new Set(positionsOf(c).filter((p) => p !== 'ground'))
-        expect(visited.size).toBeGreaterThanOrEqual(2)
+        expect(visited.size).toBeGreaterThanOrEqual(length === 2 ? 1 : 2)
       })
     })
 
@@ -173,14 +173,14 @@ describe('generateComplex', () => {
 
   describe('drive-pattern counting', () => {
     it('rejects swing > clean > snatch: three names, one hip drive three times', () => {
-      const sequence = [byId('deadlift'), byId('swing'), byId('clean'), byId('snatch')]
+      const sequence = [byId('deadlift'), byId('swing'), byId('swing-clean'), byId('swing-snatch')]
       expect(sequence.filter((m) => m.drive === 'ballistic')).toHaveLength(3)
       expect(isLegalSequence(sequence)).toBe(false)
     })
 
     it('rejects a third consecutive ballistic even where the first half allows it', () => {
       const sequence = [
-        byId('dead-clean'),
+        byId('vertical-clean'),
         byId('swing'),
         byId('high-pull'),
         byId('sldl'),
@@ -192,7 +192,12 @@ describe('generateComplex', () => {
     })
 
     it('rejects a press ladder: strict press > push press > jerk is one shoulder drive three times', () => {
-      const ladder = [byId('dead-clean'), byId('strict-press'), byId('push-press'), byId('jerk')]
+      const ladder = [
+        byId('vertical-clean'),
+        byId('strict-press'),
+        byId('push-press'),
+        byId('jerk'),
+      ]
       expect(ladder.slice(1).every((m) => m.drive === 'press')).toBe(true)
       expect(isLegalSequence(ladder)).toBe(false)
       expect(isLegalSequence(ladder.slice(0, 3))).toBe(true)
@@ -200,7 +205,7 @@ describe('generateComplex', () => {
 
     it('rejects three squat-drive movements in a row', () => {
       const squats = [
-        byId('dead-clean'),
+        byId('vertical-clean'),
         byId('front-squat'),
         byId('thruster'),
         byId('overhead-squat'),
@@ -211,7 +216,7 @@ describe('generateComplex', () => {
 
     it('accepts a complex that spreads the load across drive patterns', () => {
       const sequence = [
-        byId('dead-clean'),
+        byId('vertical-clean'),
         byId('front-squat'),
         byId('strict-press'),
         byId('overhead-lunge'),
@@ -348,8 +353,8 @@ describe('generateComplex', () => {
       expect((thrown as Error).message).toMatch(/no complex/i)
     })
 
-    it('rejects a length outside 3-5', () => {
-      expect(() => generateComplex({ ...base, length: 2 })).toThrow(ComplexConstraintError)
+    it('rejects a length outside 2-5', () => {
+      expect(() => generateComplex({ ...base, length: 1 })).toThrow(ComplexConstraintError)
       expect(() => generateComplex({ ...base, length: 6 })).toThrow(ComplexConstraintError)
     })
 

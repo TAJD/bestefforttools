@@ -73,6 +73,7 @@ function eligibleMovements(config: ComplexGenConfig): ComplexMovement[] {
   return COMPLEX_MOVEMENTS.filter((movement) => {
     if (banned.has(movement.id)) return false
     if (config.bells === 'double' && !movement.doublesCompatible) return false
+    if (config.bells === 'single' && movement.doublesOnly) return false
     return tagsFor(movement).every((tag) => !excluded.has(tag))
   })
 }

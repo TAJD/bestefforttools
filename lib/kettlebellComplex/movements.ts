@@ -1,4 +1,10 @@
-import type { ComplexMovement, MovementTag } from '@/types/kettlebellComplex'
+import type {
+  BellPosition,
+  ComplexMovement,
+  DrivePattern,
+  MovementAction,
+  MovementTag,
+} from '@/types/kettlebellComplex'
 
 /**
  * Bump whenever COMPLEX_MOVEMENTS changes in any way (add, remove, reorder).
@@ -6,7 +12,7 @@ import type { ComplexMovement, MovementTag } from '@/types/kettlebellComplex'
  * what an existing seed produces; share links carry this so a stale one can
  * be flagged instead of silently showing a different complex.
  */
-export const VOCAB_VERSION = 2
+export const VOCAB_VERSION = 6
 
 /**
  * The movement vocabulary from the grammar spec, as graph edges.
@@ -15,303 +21,179 @@ export const VOCAB_VERSION = 2
  * (overhead->rack, rack->hang) are auto-inserted by the solver rather than
  * listed here, so only upward travel needs a named movement.
  */
+const BSTANCE_CUE =
+  'Back foot on its toes, in line with the front heel. About 70% of the load stays on the front leg.'
+
+function move(
+  id: string,
+  name: string,
+  from: BellPosition,
+  to: BellPosition,
+  drive: DrivePattern,
+  action: MovementAction,
+  gripCost: ComplexMovement['gripCost'],
+  technicalDemand: ComplexMovement['technicalDemand'],
+  relativeCostPerUnit: number,
+  extras: Partial<ComplexMovement> = {}
+): ComplexMovement {
+  return {
+    id,
+    name,
+    from,
+    to,
+    drive,
+    action,
+    gripCost,
+    technicalDemand,
+    relativeCostPerUnit,
+    doublesCompatible: true,
+    ...extras,
+  }
+}
+
 export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
-  {
-    id: 'deadlift',
-    name: 'Deadlift',
-    from: 'ground',
-    to: 'hang',
-    drive: 'grind',
-    action: 'transition',
-    gripCost: 2,
-    technicalDemand: 0,
-    relativeCostPerUnit: 1,
-    doublesCompatible: true,
-  },
-  {
-    id: 'dead-clean',
-    name: 'Dead clean',
-    from: 'ground',
-    to: 'rack',
-    drive: 'ballistic',
-    action: 'transition',
-    gripCost: 2,
-    technicalDemand: 2,
-    relativeCostPerUnit: 1.4,
-    doublesCompatible: true,
-  },
-  {
-    id: 'dead-snatch',
-    name: 'Dead snatch',
-    from: 'ground',
-    to: 'overhead',
-    drive: 'ballistic',
-    action: 'transition',
-    gripCost: 2,
-    technicalDemand: 3,
-    relativeCostPerUnit: 1.8,
-    doublesCompatible: true,
-  },
-  {
-    id: 'clean',
-    name: 'Clean',
-    from: 'hang',
-    to: 'rack',
-    drive: 'ballistic',
-    action: 'transition',
-    gripCost: 2,
-    technicalDemand: 2,
-    relativeCostPerUnit: 1.3,
-    doublesCompatible: true,
-  },
-  {
-    id: 'snatch',
-    name: 'Snatch',
-    from: 'hang',
-    to: 'overhead',
-    drive: 'ballistic',
-    action: 'transition',
-    gripCost: 3,
-    technicalDemand: 3,
-    relativeCostPerUnit: 1.7,
-    doublesCompatible: true,
-  },
-  {
-    id: 'strict-press',
-    name: 'Strict press',
-    from: 'rack',
-    to: 'overhead',
-    drive: 'press',
-    action: 'transition',
-    gripCost: 1,
-    technicalDemand: 1,
-    relativeCostPerUnit: 1.5,
-    doublesCompatible: true,
-  },
-  {
-    id: 'push-press',
-    name: 'Push press',
-    from: 'rack',
-    to: 'overhead',
-    drive: 'press',
-    action: 'transition',
-    gripCost: 1,
-    technicalDemand: 2,
-    relativeCostPerUnit: 1.3,
-    doublesCompatible: true,
-  },
-  {
-    id: 'jerk',
-    name: 'Jerk',
-    from: 'rack',
-    to: 'overhead',
-    drive: 'press',
-    action: 'transition',
-    gripCost: 1,
-    technicalDemand: 3,
-    relativeCostPerUnit: 1.2,
-    doublesCompatible: true,
-  },
-  {
-    id: 'thruster',
-    name: 'Thruster',
-    from: 'rack',
-    to: 'overhead',
-    drive: 'squat',
-    action: 'transition',
-    gripCost: 1,
-    technicalDemand: 2,
-    relativeCostPerUnit: 1.7,
-    doublesCompatible: true,
-  },
+  move('deadlift', 'Deadlift', 'ground', 'hang', 'grind', 'transition', 2, 0, 1),
+  move(
+    'b-stance-deadlift',
+    'B-stance deadlift',
+    'ground',
+    'hang',
+    'grind',
+    'transition',
+    2,
+    1,
+    1.1,
+    { cue: BSTANCE_CUE }
+  ),
 
-  {
-    id: 'swing',
-    name: 'Swing',
-    from: 'hang',
-    to: 'hang',
-    drive: 'ballistic',
-    action: 'hinge',
-    gripCost: 2,
-    technicalDemand: 1,
-    relativeCostPerUnit: 0.9,
-    doublesCompatible: true,
-  },
-  {
-    id: 'high-pull',
-    name: 'High pull',
-    from: 'hang',
-    to: 'hang',
-    drive: 'ballistic',
-    action: 'hinge',
-    gripCost: 3,
-    technicalDemand: 2,
-    relativeCostPerUnit: 1.1,
-    doublesCompatible: true,
-  },
-  {
-    id: 'sldl',
-    name: 'Stiff-leg deadlift',
-    from: 'hang',
-    to: 'hang',
-    drive: 'grind',
-    action: 'hinge',
-    gripCost: 2,
-    technicalDemand: 1,
-    relativeCostPerUnit: 1.1,
-    doublesCompatible: true,
-  },
-  {
-    id: 'bent-row',
-    name: 'Bent row',
-    from: 'hang',
-    to: 'hang',
-    drive: 'grind',
-    action: 'pull',
-    gripCost: 3,
-    technicalDemand: 1,
-    relativeCostPerUnit: 1.2,
-    doublesCompatible: true,
-  },
-  {
-    id: 'suitcase-lunge',
-    name: 'Suitcase lunge',
-    from: 'hang',
-    to: 'hang',
-    drive: 'squat',
-    action: 'lunge',
-    gripCost: 3,
-    technicalDemand: 1,
-    relativeCostPerUnit: 1.3,
-    doublesCompatible: true,
+  move('vertical-clean', 'Vertical clean', 'ground', 'rack', 'ballistic', 'transition', 2, 2, 1.4, {
+    family: 'clean',
+  }),
+
+  move(
+    'vertical-snatch',
+    'Vertical snatch',
+    'ground',
+    'overhead',
+    'ballistic',
+    'transition',
+    2,
+    3,
+    1.8,
+    { family: 'snatch' }
+  ),
+
+  move('swing-clean', 'Swing clean', 'hang', 'rack', 'ballistic', 'transition', 2, 2, 1.3, {
+    family: 'clean',
+  }),
+
+  move('swing-snatch', 'Swing snatch', 'hang', 'overhead', 'ballistic', 'transition', 3, 3, 1.7, {
+    family: 'snatch',
+  }),
+
+  move('hang-clean', 'Hang clean', 'hang', 'rack', 'ballistic', 'transition', 2, 2, 1.4, {
+    family: 'clean',
+  }),
+
+  move('hang-snatch', 'Hang snatch', 'hang', 'overhead', 'ballistic', 'transition', 3, 3, 1.8, {
+    family: 'snatch',
+  }),
+
+  move('strict-press', 'Strict press', 'rack', 'overhead', 'press', 'transition', 1, 1, 1.5),
+  move('push-press', 'Push press', 'rack', 'overhead', 'press', 'transition', 1, 2, 1.3),
+  move('jerk', 'Jerk', 'rack', 'overhead', 'press', 'transition', 1, 3, 1.2),
+  move('thruster', 'Thruster', 'rack', 'overhead', 'squat', 'transition', 1, 2, 1.7),
+
+  move('swing', 'Swing', 'hang', 'hang', 'ballistic', 'hinge', 2, 1, 0.9),
+  move('high-pull', 'High pull', 'hang', 'hang', 'ballistic', 'hinge', 3, 2, 1.1),
+  move('sldl', 'Stiff-leg deadlift', 'hang', 'hang', 'grind', 'hinge', 2, 1, 1.1),
+  move('bent-row', 'Bent row', 'hang', 'hang', 'grind', 'pull', 3, 1, 1.2),
+  move('b-stance-rdl', 'B-stance Romanian deadlift', 'hang', 'hang', 'grind', 'hinge', 2, 1, 1.1, {
+    cue: BSTANCE_CUE,
+  }),
+  move('suitcase-lunge', 'Suitcase lunge', 'hang', 'hang', 'squat', 'lunge', 3, 1, 1.3, {
     doublesName: 'Farmer lunge',
-  },
-  {
-    id: 'farmer-carry',
-    name: 'Farmer carry',
-    from: 'hang',
-    to: 'hang',
-    drive: 'grind',
-    action: 'carry',
-    gripCost: 3,
-    technicalDemand: 0,
-    relativeCostPerUnit: 0.2,
-    isHold: true,
-    doublesCompatible: true,
-  },
+  }),
 
-  {
-    id: 'front-squat',
-    name: 'Front squat',
-    from: 'rack',
-    to: 'rack',
-    drive: 'squat',
-    action: 'squat',
-    gripCost: 1,
-    technicalDemand: 1,
-    relativeCostPerUnit: 1.5,
-    doublesCompatible: true,
-  },
-  {
-    id: 'rack-lunge',
-    name: 'Rack lunge',
-    from: 'rack',
-    to: 'rack',
-    drive: 'squat',
-    action: 'lunge',
-    gripCost: 1,
-    technicalDemand: 1,
-    relativeCostPerUnit: 1.4,
-    doublesCompatible: true,
-  },
-  {
-    id: 'good-morning',
-    name: 'Good morning',
-    from: 'rack',
-    to: 'rack',
-    drive: 'grind',
-    action: 'hinge',
-    gripCost: 1,
-    technicalDemand: 1,
-    relativeCostPerUnit: 1.1,
-    doublesCompatible: true,
-  },
-  {
-    id: 'rack-hold',
-    name: 'Rack hold',
-    from: 'rack',
-    to: 'rack',
-    drive: 'grind',
-    action: 'carry',
-    gripCost: 1,
-    technicalDemand: 0,
-    relativeCostPerUnit: 0.15,
-    isHold: true,
-    doublesCompatible: true,
-  },
-  {
-    id: 'halo',
-    name: 'Halo',
-    from: 'rack',
-    to: 'rack',
-    drive: 'grind',
-    action: 'rotation',
-    gripCost: 1,
-    technicalDemand: 1,
-    relativeCostPerUnit: 0.8,
+  move('front-squat', 'Front squat', 'rack', 'rack', 'squat', 'squat', 1, 1, 1.5),
+  move('rack-lunge', 'Rack lunge', 'rack', 'rack', 'squat', 'lunge', 1, 1, 1.4),
+  move('goblet-squat', 'Goblet squat', 'rack', 'rack', 'squat', 'squat', 1, 1, 1.4, {
     doublesCompatible: false,
-  },
+  }),
+  move('b-stance-squat', 'B-stance squat', 'rack', 'rack', 'squat', 'squat', 1, 1, 1.4, {
+    cue: BSTANCE_CUE,
+  }),
+  move(
+    'bulgarian-split-squat',
+    'Bulgarian split squat',
+    'rack',
+    'rack',
+    'squat',
+    'lunge',
+    1,
+    2,
+    1.5
+  ),
+  move('reverse-lunge', 'Reverse lunge', 'rack', 'rack', 'squat', 'lunge', 1, 1, 1.4),
+  move('curtsy-lunge', 'Curtsy lunge', 'rack', 'rack', 'squat', 'lunge', 1, 2, 1.4),
+  move('lateral-lunge', 'Lateral lunge', 'rack', 'rack', 'squat', 'lunge', 1, 1, 1.3, {
+    doublesCompatible: false,
+  }),
+  move('zercher-squat', 'Zercher squat', 'rack', 'rack', 'squat', 'squat', 1, 2, 1.5),
+  move('box-squat', 'Box squat', 'rack', 'rack', 'squat', 'squat', 1, 1, 1.4, {
+    doublesCompatible: false,
+  }),
+  move('good-morning', 'Good morning', 'rack', 'rack', 'grind', 'hinge', 1, 1, 1.1),
+  move('rack-hold', 'Rack hold', 'rack', 'rack', 'grind', 'carry', 1, 0, 0.15, { isHold: true }),
+  move('halo', 'Halo', 'rack', 'rack', 'grind', 'rotation', 1, 1, 0.8, {
+    doublesCompatible: false,
+  }),
 
-  {
-    id: 'overhead-squat',
-    name: 'Overhead squat',
-    from: 'overhead',
-    to: 'overhead',
-    drive: 'squat',
-    action: 'squat',
-    gripCost: 2,
-    technicalDemand: 3,
-    relativeCostPerUnit: 1.9,
-    doublesCompatible: true,
-  },
-  {
-    id: 'overhead-lunge',
-    name: 'Overhead lunge',
-    from: 'overhead',
-    to: 'overhead',
-    drive: 'squat',
-    action: 'lunge',
-    gripCost: 2,
-    technicalDemand: 3,
-    relativeCostPerUnit: 1.8,
-    doublesCompatible: true,
-  },
-  {
-    id: 'windmill',
-    name: 'Windmill',
-    from: 'overhead',
-    to: 'overhead',
-    drive: 'grind',
-    action: 'hinge',
-    gripCost: 2,
-    technicalDemand: 3,
-    relativeCostPerUnit: 1.6,
+  move('overhead-squat', 'Overhead squat', 'overhead', 'overhead', 'squat', 'squat', 2, 3, 1.9),
+  move('overhead-lunge', 'Overhead lunge', 'overhead', 'overhead', 'squat', 'lunge', 2, 3, 1.8),
+  move('windmill', 'Windmill', 'overhead', 'overhead', 'grind', 'core', 2, 3, 1.6, {
     doublesCompatible: false,
-  },
-  {
-    id: 'waiter-walk',
-    name: 'Waiter walk',
-    from: 'overhead',
-    to: 'overhead',
-    drive: 'grind',
-    action: 'carry',
-    gripCost: 1,
-    technicalDemand: 2,
-    relativeCostPerUnit: 0.25,
+  }),
+  move('get-up-sit-up', 'Get-up sit-up', 'overhead', 'overhead', 'grind', 'core', 2, 3, 1.5, {
+    doublesCompatible: false,
+  }),
+  move('half-get-up', 'Half get-up', 'overhead', 'overhead', 'grind', 'core', 2, 2, 1.2, {
+    doublesCompatible: false,
+  }),
+  move('low-windmill', 'Low windmill', 'overhead', 'overhead', 'grind', 'core', 2, 2, 1.4, {
+    doublesCompatible: false,
+  }),
+  move(
+    'kneeling-windmill',
+    'Kneeling windmill',
+    'overhead',
+    'overhead',
+    'grind',
+    'core',
+    2,
+    2,
+    1.3,
+    { doublesCompatible: false }
+  ),
+  move('windmill-90-90', '90/90 windmill', 'overhead', 'overhead', 'grind', 'core', 2, 3, 1.5, {
+    doublesCompatible: false,
+  }),
+  move('anyhow-windmill', 'Anyhow windmill', 'overhead', 'overhead', 'grind', 'core', 2, 2, 1.4, {
+    doublesCompatible: false,
+  }),
+  move('double-windmill', 'Double windmill', 'overhead', 'overhead', 'grind', 'core', 2, 3, 1.8, {
+    doublesOnly: true,
+  }),
+  move('get-up-lunge', 'Get-up lunge', 'overhead', 'overhead', 'grind', 'core', 2, 3, 1.5, {
+    doublesCompatible: false,
+  }),
+  move('get-up-squat', 'Get-up squat', 'overhead', 'overhead', 'grind', 'core', 2, 3, 1.5, {
+    doublesCompatible: false,
+  }),
+  move('waiter-walk', 'Waiter walk', 'overhead', 'overhead', 'grind', 'carry', 1, 2, 0.25, {
     isHold: true,
-    doublesCompatible: true,
-  },
-] as const
+  }),
+]
 
 export function displayName(movement: ComplexMovement, bells: 'single' | 'double'): string {
   return bells === 'double' && movement.doublesName ? movement.doublesName : movement.name
@@ -326,5 +208,6 @@ export function tagsFor(movement: ComplexMovement): MovementTag[] {
   }
   if (movement.gripCost === 3) tags.push('high-grip')
   if (movement.action === 'lunge') tags.push('lunge')
+  if (movement.action === 'core') tags.push('core')
   return tags
 }

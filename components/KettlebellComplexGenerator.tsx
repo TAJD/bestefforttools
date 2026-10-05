@@ -5,7 +5,7 @@ import React, { useCallback, useId, useState } from 'react'
 import { Printer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
-import { KettlebellPositionTrail } from '@/components/KettlebellPositionTrail'
+import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import { KettlebellComplexPrintCard } from '@/components/KettlebellComplexPrintCard'
 import { generateComplex, ComplexConstraintError } from '@/lib/kettlebellComplex/solver'
@@ -39,7 +39,7 @@ const BELL_OPTIONS: { value: BellCount; label: string }[] = [
   { value: 'double', label: 'Two bells' },
 ]
 
-const LENGTH_OPTIONS = [3, 4, 5]
+const LENGTH_OPTIONS = [2, 3, 4, 5]
 
 const SCHEME_OPTIONS: { value: RepScheme; label: string }[] = [
   { value: 'descending', label: 'Descending' },
@@ -54,15 +54,19 @@ const EXCLUSION_OPTIONS: { value: MovementTag; label: string; hint: string }[] =
     label: 'No swings or high pulls',
     hint: 'Cleans stay in — they are the only way to lift the bell',
   },
-  { value: 'high-grip', label: 'No high-grip work', hint: 'Drops rows, carries and suitcase work' },
+  {
+    value: 'high-grip',
+    label: 'No high-grip work',
+    hint: 'Drops rows, high pulls, snatches and suitcase work',
+  },
   { value: 'lunge', label: 'No lunges', hint: 'Drops every lunge variation' },
+  { value: 'core', label: 'No windmills or get-ups', hint: 'Drops windmill and get-up stages' },
 ]
 
 const CHIP =
   'inline-flex min-h-[44px] items-center justify-center border-2 border-ink px-3 font-mono text-[11px] font-bold uppercase tracking-widest text-fg transition-colors hover:bg-ink hover:text-bone has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-lime dark:border-bone dark:hover:bg-lime dark:hover:text-ink'
 const CHIP_SELECTED = 'bg-ink text-bone dark:bg-lime dark:text-ink'
 const LEGEND = 'mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted'
-const GRIP_LABEL: Record<number, string> = { 1: 'Low grip', 2: 'Moderate grip', 3: 'High grip' }
 
 function attempt(config: Omit<ComplexSetup, 'seed'>, seed: string): Outcome {
   try {
@@ -352,82 +356,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
             · seed {seed}
           </p>
 
-          <KettlebellPositionTrail trail={complex.trail} className="mt-5" />
-
-          <h3
-            id={`${groupId}-sequence`}
-            className="mt-6 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted"
-          >
-            The sequence
-          </h3>
-          <ol
-            aria-labelledby={`${groupId}-sequence`}
-            className="mt-2 divide-y divide-ink/20 dark:divide-bone/20"
-          >
-            {complex.steps.map((step, index) => (
-              <li key={step.movement.id} className="py-3">
-                {step.descendTo && (
-                  <p className="mb-2 font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-                    ↓ Lower to {step.descendTo}
-                  </p>
-                )}
-                <div className="flex flex-wrap items-baseline gap-x-3">
-                  <span className="font-mono text-sm font-bold text-fg-muted">{index + 1}</span>
-                  <span className="font-mono text-sm font-bold text-fg">
-                    {step.unit === 'seconds' ? `${step.amount}s` : `${step.amount} reps`}
-                  </span>
-                  <span className="text-base text-fg">{step.displayName}</span>
-                  <span className="basis-full font-mono text-[10px] uppercase tracking-widest text-fg-muted sm:basis-auto">
-                    {step.movement.from} → {step.movement.to} · {step.movement.drive} ·{' '}
-                    {GRIP_LABEL[step.movement.gripCost]}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <h3 className="mt-6 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
-            What it costs
-          </h3>
-          <dl className="mt-2 grid grid-cols-3 gap-3">
-            <div>
-              <dt className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-                Relative load
-              </dt>
-              <dd className="font-mono text-lg font-bold text-fg">
-                {complex.metrics.relativeLoad}
-              </dd>
-            </div>
-            <div>
-              <dt className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-                Grip index
-              </dt>
-              <dd className="font-mono text-lg font-bold text-fg">{complex.metrics.gripIndex}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-                Drive patterns
-              </dt>
-              <dd className="font-mono text-lg font-bold text-fg">
-                {complex.metrics.drivePatterns.length}
-              </dd>
-            </div>
-          </dl>
-          <p className="mt-2 text-xs text-fg-muted">
-            Relative load is a weighted rep sum for comparing complexes with each other. It is not a
-            difficulty rating.
-          </p>
-
-          <ul className="mt-5 space-y-2">
-            {complex.warnings.map((warning) => (
-              <li
-                key={warning}
-                className="border-l-4 border-lime bg-surface-2 p-3 text-sm text-fg dark:bg-ink"
-              >
-                {warning}
-              </li>
-            ))}
-          </ul>
+          <KettlebellComplexResult complex={complex} />
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <WorkoutShareMenu controller={share} disabled={!complex} />

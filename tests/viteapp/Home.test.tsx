@@ -1,36 +1,52 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { Home } from '@/viteapp/pages/Home'
-import { listDailyWodDates } from '@/lib/dailyWodArchive'
-import { getDailyHyroxWod } from '@/lib/dailyHyroxWod'
+import { getDailyKettlebellComplex } from '@/lib/dailyKettlebellComplex'
+import {
+  getDailyKettlebellSnapshot,
+  listDailyKettlebellDates,
+} from '@/lib/dailyKettlebellSnapshots'
 
-const FIXTURE_WOD = getDailyHyroxWod('2026-09-04')
+const FIXTURE = { ...getDailyKettlebellComplex('2026-09-04'), generatedAt: '2026-09-04T00:05:00Z' }
 
-vi.mock('@/lib/dailyWodArchive', () => ({
-  getDailyWodByDate: (date: string) => (date === '2026-09-04' ? FIXTURE_WOD : undefined),
-  listDailyWodDates: vi.fn(() => ['2026-09-04']),
+vi.mock('@/lib/dailyKettlebellSnapshots', () => ({
+  getDailyKettlebellSnapshot: vi.fn((date: string) => (date === '2026-09-04' ? FIXTURE : null)),
+  listDailyKettlebellDates: vi.fn(() => ['2026-09-04']),
 }))
 
-vi.mock('@/lib/dailyHyroxWod', async (importOriginal) => ({
-  ...(await importOriginal<object>()),
+vi.mock('@/lib/dailyDateKey', () => ({
   todayDateKey: () => '2026-09-04',
 }))
 
 describe('Home', () => {
-  it('links to the latest committed WOD date, not a not-yet-prerendered today', () => {
+  it("shows today's kettlebell complex and links to its dated page", () => {
     render(<Home />)
 
+    expect(screen.getByRole('heading', { name: FIXTURE.complex.name })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Open & share/ })).toHaveAttribute(
       'href',
-      '/hyrox-wod/2026-09-04'
+      '/kettlebell-wod/2026-09-04'
     )
   })
 
-  it('falls back gracefully when no committed snapshot exists', () => {
-    vi.mocked(listDailyWodDates).mockReturnValue(['2099-01-01'])
+  it('links to the daily HYROX WOD beneath the kettlebell card', () => {
     render(<Home />)
 
-    expect(screen.getByText('Same WOD for everyone today')).toBeInTheDocument()
-    vi.mocked(listDailyWodDates).mockReturnValue(['2026-09-04'])
+    expect(screen.getByRole('link', { name: /Today's HYROX WOD/ })).toHaveAttribute(
+      'href',
+      '/hyrox-wod'
+    )
+  })
+
+  it('shows the placeholder when no snapshot is available yet', () => {
+    vi.mocked(listDailyKettlebellDates).mockReturnValue([])
+    vi.mocked(getDailyKettlebellSnapshot).mockReturnValue(null)
+    render(<Home />)
+
+    expect(screen.getByText('Same complex for everyone today')).toBeInTheDocument()
+    vi.mocked(listDailyKettlebellDates).mockReturnValue(['2026-09-04'])
+    vi.mocked(getDailyKettlebellSnapshot).mockImplementation((date) =>
+      date === '2026-09-04' ? FIXTURE : null
+    )
   })
 })

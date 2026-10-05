@@ -43,6 +43,12 @@ export const navigationItems: NavigationItem[] = [
       'Generate kettlebell complexes where the bell never touches down. Each movement starts where the last one finished, ballistic work stays in the first half, and the bell weight is capped by the weakest link in the chain.',
   },
   {
+    href: '/kettlebell-wod',
+    label: 'Kettlebell Complex of the Day',
+    description:
+      'A free daily kettlebell complex — the same chain of movements for everyone, refreshed every day. Browse the last week and open any day in the generator.',
+  },
+  {
     href: '/deckofcards',
     label: 'Deck of Cards Workout Generator',
     description:
