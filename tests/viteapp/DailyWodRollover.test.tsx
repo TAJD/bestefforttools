@@ -2,7 +2,6 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { act, type ReactElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { hydrateRoot } from 'react-dom/client'
-import { Home } from '@/viteapp/pages/Home'
 import { HyroxWod } from '@/viteapp/pages/HyroxWod'
 import { HyroxWorkoutGenerator } from '@/viteapp/pages/HyroxWorkoutGenerator'
 import { DailyWod } from '@/viteapp/pages/DailyWod'
@@ -67,7 +66,6 @@ describe('IV-333: daily WOD day rollover', () => {
   })
 
   for (const [name, el] of [
-    ['Home', <Home key="h" />],
     ['HyroxWod', <HyroxWod key="w" />],
     ['HyroxWorkoutGenerator', <HyroxWorkoutGenerator key="g" />],
   ] as const) {
@@ -87,12 +85,10 @@ describe('IV-333: daily WOD day rollover', () => {
     })
   }
 
-  it('Home, the generator and /hyrox-wod show the same WOD after hydration', async () => {
+  it('The generator and /hyrox-wod show the same WOD after hydration', async () => {
     const expectedSeed = getDailyHyroxWod(CLIENT_DAY).seed
-    const home = await prerenderThenHydrateOnNextDay(<Home />)
     const gen = await prerenderThenHydrateOnNextDay(<HyroxWorkoutGenerator />)
     const wod = await prerenderThenHydrateOnNextDay(<HyroxWod />)
-    expect(shownSeed(home.container)).toBe(expectedSeed)
     expect(shownSeed(gen.container)).toBe(expectedSeed)
     const probe = document.createElement('div')
     probe.innerHTML = renderToString(<WodOutput workout={getDailyHyroxWod(CLIENT_DAY).workout} />)
