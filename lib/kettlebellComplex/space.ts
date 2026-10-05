@@ -23,7 +23,7 @@ const cache = new Map<string, Space>()
 export function vocabularyFor(bells: BellCount): readonly ComplexMovement[] {
   return bells === 'double'
     ? COMPLEX_MOVEMENTS.filter((movement) => movement.doublesCompatible)
-    : COMPLEX_MOVEMENTS
+    : COMPLEX_MOVEMENTS.filter((movement) => !movement.doublesOnly)
 }
 
 /**

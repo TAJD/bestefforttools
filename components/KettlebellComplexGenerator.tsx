@@ -60,6 +60,7 @@ const EXCLUSION_OPTIONS: { value: MovementTag; label: string; hint: string }[] =
     hint: 'Drops rows, high pulls, snatches and suitcase work',
   },
   { value: 'lunge', label: 'No lunges', hint: 'Drops every lunge variation' },
+  { value: 'core', label: 'No windmills or get-ups', hint: 'Drops windmill and get-up stages' },
 ]
 
 const CHIP =

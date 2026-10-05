@@ -1,0 +1,135 @@
+{
+  "dateKey": "2026-10-05",
+  "seed": "yst8ts",
+  "setup": {
+    "bells": "double",
+    "length": 4,
+    "repScheme": "ascending",
+    "baseReps": 4,
+    "exclude": [],
+    "seed": "yst8ts",
+    "vocabVersion": 6
+  },
+  "complex": {
+    "name": "The Great Hearth Wagon",
+    "steps": [
+      {
+        "movement": {
+          "id": "b-stance-deadlift",
+          "name": "B-stance deadlift",
+          "from": "ground",
+          "to": "hang",
+          "drive": "grind",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.1,
+          "doublesCompatible": true,
+          "cue": "Back foot on its toes, in line with the front heel. About 70% of the load stays on the front leg."
+        },
+        "displayName": "B-stance deadlift",
+        "descendTo": null,
+        "amount": 4,
+        "unit": "reps"
+      },
+      {
+        "movement": {
+          "id": "hang-clean",
+          "name": "Hang clean",
+          "from": "hang",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "family": "clean"
+        },
+        "displayName": "Hang clean",
+        "descendTo": null,
+        "amount": 5,
+        "unit": "reps"
+      },
+      {
+        "movement": {
+          "id": "suitcase-lunge",
+          "name": "Suitcase lunge",
+          "from": "hang",
+          "to": "hang",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 3,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.3,
+          "doublesCompatible": true,
+          "doublesName": "Farmer lunge"
+        },
+        "displayName": "Farmer lunge",
+        "descendTo": "hang",
+        "amount": 6,
+        "unit": "reps"
+      },
+      {
+        "movement": {
+          "id": "sldl",
+          "name": "Stiff-leg deadlift",
+          "from": "hang",
+          "to": "hang",
+          "drive": "grind",
+          "action": "hinge",
+          "gripCost": 2,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.1,
+          "doublesCompatible": true
+        },
+        "displayName": "Stiff-leg deadlift",
+        "descendTo": null,
+        "amount": 7,
+        "unit": "reps"
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "hang",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 2
+      },
+      {
+        "position": "hang",
+        "stepIndex": 3
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 26.9,
+      "gripIndex": 50,
+      "drivePatterns": ["grind", "ballistic", "squat"],
+      "ballisticCount": 1,
+      "peak": "rack"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-10-05T05:32:28.429Z",
+  "generatorVersion": "6"
+}

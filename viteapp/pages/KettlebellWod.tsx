@@ -3,7 +3,7 @@ import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
-import { listDailyKettlebellDates } from '@/lib/dailyKettlebellArchive'
+import { listDailyKettlebellDates } from '@/lib/dailyKettlebellSnapshots'
 import { encodeComplexSetup, isStaleLink } from '@/lib/kettlebellComplex/shareLink'
 import { useCurrentDailyKettlebell } from '@/lib/useCurrentDailyKettlebell'
 import {
@@ -71,7 +71,8 @@ export function KettlebellWod() {
             <p>
               {hasDatedPage && (
                 <Link href={`/kettlebell-wod/${daily.dateKey}`}>Open &amp; share</Link>
-              )}{' '}
+              )}
+              {hasDatedPage && !isStaleLink(daily.setup) && ' · '}
               {!isStaleLink(daily.setup) && (
                 <Link href={`/kettlebell-complex-generator?${encodeComplexSetup(daily.setup)}`}>
                   Open in the generator

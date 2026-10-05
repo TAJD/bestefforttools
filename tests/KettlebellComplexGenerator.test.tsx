@@ -67,7 +67,7 @@ describe('KettlebellComplexGenerator', () => {
       }
     })
     const lowerings = complex.steps.filter((step) => step.descendTo !== null).length
-    expect(within(sequence).getAllByText(/^↓ lower to /i)).toHaveLength(lowerings)
+    expect(within(sequence).getAllByText(/^lower to /i)).toHaveLength(lowerings)
   })
 
   it('warns when a shared link predates the current movement list', async () => {

@@ -7,7 +7,10 @@ import {
 } from '@/lib/blog'
 import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodArchive'
 import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
-import { getDailyKettlebellByDate, listDailyKettlebellDates } from '@/lib/dailyKettlebellArchive'
+import {
+  getDailyKettlebellSnapshot,
+  listDailyKettlebellDates,
+} from '@/lib/dailyKettlebellSnapshots'
 import { FORMAT_LABELS } from '@/lib/dailyWodEnrichmentContent'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
 import { hyroxWodFeedAlternates } from '@/lib/seoConfigs'
@@ -23,6 +26,12 @@ import {
   type RouteKey,
 } from './clientRoutes'
 import { renderHeadTags } from './seoHead'
+
+function fitDescription(text: string, max = 160): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 1)
+  return `${cut.slice(0, cut.lastIndexOf(' '))}…`
+}
 
 const SHORT_DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -149,7 +158,7 @@ export const routeDefs: RouteDef[] = [
     load: loaders.DailyKettlebellWod,
     getStaticParams: () => listDailyKettlebellDates().map((date) => ({ date })),
     getHead: (params) => {
-      const snapshot = getDailyKettlebellByDate(params.date)
+      const snapshot = getDailyKettlebellSnapshot(params.date)
       if (!snapshot) {
         return renderHeadTags(
           getSEOTags({
@@ -162,12 +171,10 @@ export const routeDefs: RouteDef[] = [
       const movements = snapshot.complex.steps.map((step) => step.displayName)
       const bells = snapshot.setup.bells === 'double' ? 'Two bells' : 'One bell'
       const meta = getSEOTags({
-        title: `Kettlebell Complex ${shortDateLabel}: ${snapshot.complex.name} · ${movements.join(', ')}`,
-        description:
-          `${bells}, ${movements.length} movements, the bell never touches down: ${movements.join(', ')}.`.slice(
-            0,
-            160
-          ),
+        title: `Kettlebell Complex ${shortDateLabel}: ${snapshot.complex.name} | Iron Volume`,
+        description: fitDescription(
+          `${bells}, ${movements.length} movements, the bell never touches down: ${movements.join(', ')}.`
+        ),
         canonicalUrlRelative: `/kettlebell-wod/${params.date}`,
       })
       return renderHeadTags(meta)

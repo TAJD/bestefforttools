@@ -20,7 +20,14 @@ const SCHEMES: Record<string, RepScheme> = {
   flat: 'flat',
   asc: 'ascending',
 }
-const TAGS: MovementTag[] = ['overhead', 'ballistic', 'ballistic-loop', 'high-grip', 'lunge']
+const TAGS: MovementTag[] = [
+  'overhead',
+  'ballistic',
+  'ballistic-loop',
+  'high-grip',
+  'lunge',
+  'core',
+]
 
 const codeFor = <T extends string>(map: Record<string, T>, value: T): string =>
   Object.keys(map).find((key) => map[key] === value) ?? ''

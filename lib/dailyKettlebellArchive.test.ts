@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getDailyKettlebellComplex, todayDateKey } from './dailyKettlebellComplex'
+import { getDailyKettlebellComplex } from './dailyKettlebellComplex'
+import { todayDateKey } from './dailyDateKey'
 
 describe('dailyKettlebellArchive', () => {
   const today = todayDateKey()

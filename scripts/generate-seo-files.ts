@@ -3,7 +3,10 @@ import path from 'node:path'
 import config from '../config'
 import { getAllPostsMetadata, getAllCategories, getAllTags } from '../lib/blog'
 import { slugify } from '../lib/slugify'
-import { getDailyKettlebellByDate, listDailyKettlebellDates } from '../lib/dailyKettlebellArchive'
+import {
+  getDailyKettlebellSnapshot,
+  listDailyKettlebellDates,
+} from '../lib/dailyKettlebellSnapshots'
 import { getDailyWodByDate, listDailyWodDates } from '../lib/dailyWodArchive'
 
 const outDir = path.join(process.cwd(), 'dist')
@@ -98,7 +101,7 @@ function buildSitemapEntries(): SitemapEntry[] {
     }))
 
   const datedKettlebellPages = listDailyKettlebellDates()
-    .map((dateKey) => getDailyKettlebellByDate(dateKey))
+    .map((dateKey) => getDailyKettlebellSnapshot(dateKey))
     .filter((snapshot): snapshot is NonNullable<typeof snapshot> => snapshot !== null)
     .map((snapshot) => ({
       url: `${config.appUrl}/kettlebell-wod/${snapshot.dateKey}`,

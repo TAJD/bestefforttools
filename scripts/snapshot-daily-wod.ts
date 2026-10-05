@@ -1,3 +1,4 @@
+import { isDateKey } from '../lib/dailyDateKey'
 /**
  * Persists a day's HYROX WOD as a committed JSON snapshot so the generator's
  * output for that date is immutable even if generation rules change later.
@@ -11,8 +12,6 @@ import { getDailyHyroxWod, todayDateKey } from '../lib/dailyHyroxWod'
 import { HYROX_WOD_GENERATOR_VERSION } from '../lib/hyroxWodGenerator'
 import { missingSnapshotDates } from '../lib/dailyWodBackfill'
 
-const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/
-
 const OUT_DIR = path.join(process.cwd(), 'content', 'daily-wods')
 
 async function main(): Promise<void> {
@@ -23,7 +22,7 @@ async function main(): Promise<void> {
   }
   const existing = existsSync(OUT_DIR)
     ? readdirSync(OUT_DIR)
-        .filter((f) => DATE_KEY_RE.test(f.slice(0, -5)) && f.endsWith('.json'))
+        .filter((f) => isDateKey(f.slice(0, -5)) && f.endsWith('.json'))
         .map((f) => f.slice(0, -5))
     : []
   for (const dateKey of missingSnapshotDates(existing, todayDateKey())) {
@@ -32,7 +31,7 @@ async function main(): Promise<void> {
 }
 
 async function snapshot(dateKey: string): Promise<void> {
-  if (!DATE_KEY_RE.test(dateKey)) {
+  if (!isDateKey(dateKey)) {
     console.error(`Invalid date "${dateKey}" — expected YYYY-MM-DD`)
     process.exit(1)
   }

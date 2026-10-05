@@ -4,7 +4,10 @@ import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { PageTitle } from '@/components/ui/page-title'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
-import { getDailyKettlebellByDate, listDailyKettlebellDates } from '@/lib/dailyKettlebellArchive'
+import {
+  getDailyKettlebellSnapshot,
+  listDailyKettlebellDates,
+} from '@/lib/dailyKettlebellSnapshots'
 import { encodeComplexSetup, isStaleLink } from '@/lib/kettlebellComplex/shareLink'
 import { articleStructuredData, breadcrumbStructuredData } from '@/lib/structuredData'
 import config from '@/config'
@@ -22,7 +25,7 @@ function dateLabel(dateKey: string): string {
 
 export function DailyKettlebellWod({ params }: { params: Record<string, string> }) {
   const date = params.date
-  const snapshot = getDailyKettlebellByDate(date)
+  const snapshot = getDailyKettlebellSnapshot(date)
 
   if (!snapshot) {
     return (
@@ -112,7 +115,7 @@ export function DailyKettlebellWod({ params }: { params: Record<string, string> 
         </div>
 
         <div className="rounded-none border-2 border-ink bg-surface-2 p-5 dark:border-bone dark:bg-ink-2">
-          <KettlebellComplexResult complex={snapshot.complex} />
+          <KettlebellComplexResult complex={snapshot.complex} headingLevel={2} />
         </div>
 
         <p className="text-sm text-fg">

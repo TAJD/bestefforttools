@@ -6,8 +6,6 @@ import { LENGTHS } from './kettlebellComplex/space'
 import { deriveSeed, rngFromSeed } from './seededRng'
 import type { BellCount, GeneratedComplex, RepScheme } from '@/types/kettlebellComplex'
 
-export { todayDateKey }
-
 export interface DailyKettlebellComplex {
   /** UTC calendar day this complex belongs to, as YYYY-MM-DD. */
   dateKey: string

@@ -7,27 +7,32 @@ const GRIP_LABEL: Record<number, string> = { 1: 'Low grip', 2: 'Moderate grip', 
 
 interface KettlebellComplexResultProps {
   complex: GeneratedComplex
+  headingLevel?: 2 | 3
 }
 
-export const KettlebellComplexResult: React.FC<KettlebellComplexResultProps> = ({ complex }) => {
+export const KettlebellComplexResult: React.FC<KettlebellComplexResultProps> = ({
+  complex,
+  headingLevel = 3,
+}) => {
   const sequenceId = useId()
+  const Heading = headingLevel === 2 ? 'h2' : 'h3'
 
   return (
     <>
       <KettlebellPositionTrail trail={complex.trail} className="mt-5" />
 
-      <h3
+      <Heading
         id={sequenceId}
         className="mt-6 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted"
       >
         The sequence
-      </h3>
+      </Heading>
       <ol aria-labelledby={sequenceId} className="mt-2 divide-y divide-ink/20 dark:divide-bone/20">
         {complex.steps.map((step, index) => (
           <li key={step.movement.id} className="py-3">
             {step.descendTo && (
               <p className="mb-2 font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-                ↓ Lower to {step.descendTo}
+                <span aria-hidden="true">↓ </span>Lower to {step.descendTo}
               </p>
             )}
             <div className="flex flex-wrap items-baseline gap-x-3">
@@ -41,13 +46,14 @@ export const KettlebellComplexResult: React.FC<KettlebellComplexResultProps> = (
                 {GRIP_LABEL[step.movement.gripCost]}
               </span>
             </div>
+            {step.movement.cue && <p className="mt-1 text-sm text-fg-muted">{step.movement.cue}</p>}
           </li>
         ))}
       </ol>
 
-      <h3 className="mt-6 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
+      <Heading className="mt-6 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
         What it costs
-      </h3>
+      </Heading>
       <dl className="mt-2 grid grid-cols-3 gap-3">
         <div>
           <dt className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
