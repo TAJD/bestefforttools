@@ -1,0 +1,44 @@
+{
+  "dateKey": "2026-10-05",
+  "seed": "s5ytap",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [3, 7, 1, 6],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "s5ytap"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Sled Pull",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 20,
+        "unit": "distance"
+      },
+      {
+        "name": "SkiErg",
+        "amount": 150,
+        "unit": "distance"
+      },
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      }
+    ]
+  },
+  "generatedAt": "2026-10-05T04:54:32.325Z",
+  "generatorVersion": "3"
+}
