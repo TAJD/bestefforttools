@@ -1,0 +1,140 @@
+{
+  "dateKey": "2026-10-06",
+  "seed": "4o02z0",
+  "setup": {
+    "bells": "double",
+    "length": 4,
+    "repScheme": "descending",
+    "baseReps": 6,
+    "exclude": [],
+    "seed": "4o02z0",
+    "vocabVersion": 6
+  },
+  "complex": {
+    "name": "The Sharp Ocean Cairnstone",
+    "steps": [
+      {
+        "movement": {
+          "id": "vertical-snatch",
+          "name": "Vertical snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "family": "snatch"
+        },
+        "displayName": "Vertical snatch",
+        "descendTo": null,
+        "amount": 6,
+        "unit": "reps"
+      },
+      {
+        "movement": {
+          "id": "bulgarian-split-squat",
+          "name": "Bulgarian split squat",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 1,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true
+        },
+        "displayName": "Bulgarian split squat",
+        "descendTo": "rack",
+        "amount": 5,
+        "unit": "reps"
+      },
+      {
+        "movement": {
+          "id": "rack-hold",
+          "name": "Rack hold",
+          "from": "rack",
+          "to": "rack",
+          "drive": "grind",
+          "action": "carry",
+          "gripCost": 1,
+          "technicalDemand": 0,
+          "relativeCostPerUnit": 0.15,
+          "doublesCompatible": true,
+          "isHold": true
+        },
+        "displayName": "Rack hold",
+        "descendTo": null,
+        "amount": 20,
+        "unit": "seconds"
+      },
+      {
+        "movement": {
+          "id": "suitcase-lunge",
+          "name": "Suitcase lunge",
+          "from": "hang",
+          "to": "hang",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 3,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.3,
+          "doublesCompatible": true,
+          "doublesName": "Farmer lunge"
+        },
+        "displayName": "Farmer lunge",
+        "descendTo": "hang",
+        "amount": 3,
+        "unit": "reps"
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "rack",
+        "stepIndex": 2
+      },
+      {
+        "position": "hang",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 3
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 25.2,
+      "gripIndex": 30,
+      "drivePatterns": ["ballistic", "squat", "grind"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-10-06T05:42:13.767Z",
+  "generatorVersion": "6"
+}
