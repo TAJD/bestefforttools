@@ -1,0 +1,39 @@
+{
+  "dateKey": "2026-10-07",
+  "seed": "rzlmdh",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [8, 4, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "rzlmdh"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 35,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 15,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-10-07T05:13:00.736Z",
+  "generatorVersion": "3"
+}
