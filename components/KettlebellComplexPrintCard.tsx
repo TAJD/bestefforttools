@@ -39,9 +39,7 @@ export function KettlebellComplexPrintCard({
             {step.descendTo && <p className="print-card__lower">↓ Lower to {step.descendTo}</p>}
             <div className="print-card__step">
               <span className="print-card__index">{index + 1}</span>
-              <span className="print-card__amount">
-                {step.unit === 'seconds' ? `${step.amount}s` : `${step.amount}×`}
-              </span>
+              <span className="print-card__amount">{step.amount}×</span>
               <span className="print-card__movement">{step.displayName}</span>
             </div>
           </li>

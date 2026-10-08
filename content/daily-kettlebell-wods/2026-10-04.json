@@ -8,66 +8,63 @@
     "baseReps": 8,
     "exclude": [],
     "seed": "qy9k5m",
-    "vocabVersion": 6
+    "vocabVersion": 8
   },
   "complex": {
-    "name": "The Gruff Storm Bluff",
+    "name": "The Grim Dune Signal",
     "steps": [
       {
         "movement": {
-          "id": "vertical-snatch",
-          "name": "Vertical snatch",
+          "id": "vertical-clean",
+          "name": "Vertical clean",
           "from": "ground",
-          "to": "overhead",
+          "to": "rack",
           "drive": "ballistic",
           "action": "transition",
           "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "family": "clean"
+        },
+        "displayName": "Vertical clean",
+        "descendTo": null,
+        "amount": 8
+      },
+      {
+        "movement": {
+          "id": "swing-snatch",
+          "name": "Swing snatch",
+          "from": "hang",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 3,
           "technicalDemand": 3,
-          "relativeCostPerUnit": 1.8,
+          "relativeCostPerUnit": 1.7,
           "doublesCompatible": true,
           "family": "snatch"
         },
-        "displayName": "Vertical snatch",
-        "descendTo": null,
-        "amount": 8,
-        "unit": "reps"
-      },
-      {
-        "movement": {
-          "id": "b-stance-rdl",
-          "name": "B-stance Romanian deadlift",
-          "from": "hang",
-          "to": "hang",
-          "drive": "grind",
-          "action": "hinge",
-          "gripCost": 2,
-          "technicalDemand": 1,
-          "relativeCostPerUnit": 1.1,
-          "doublesCompatible": true,
-          "cue": "Back foot on its toes, in line with the front heel. About 70% of the load stays on the front leg."
-        },
-        "displayName": "B-stance Romanian deadlift",
+        "displayName": "Swing snatch",
         "descendTo": "hang",
-        "amount": 7,
-        "unit": "reps"
+        "amount": 7
       },
       {
         "movement": {
-          "id": "sldl",
-          "name": "Stiff-leg deadlift",
-          "from": "hang",
-          "to": "hang",
-          "drive": "grind",
-          "action": "hinge",
+          "id": "overhead-squat",
+          "name": "Overhead squat",
+          "from": "overhead",
+          "to": "overhead",
+          "drive": "squat",
+          "action": "squat",
           "gripCost": 2,
-          "technicalDemand": 1,
-          "relativeCostPerUnit": 1.1,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.9,
           "doublesCompatible": true
         },
-        "displayName": "Stiff-leg deadlift",
+        "displayName": "Overhead squat",
         "descendTo": null,
-        "amount": 6,
-        "unit": "reps"
+        "amount": 6
       }
     ],
     "trail": [
@@ -76,7 +73,7 @@
         "stepIndex": null
       },
       {
-        "position": "overhead",
+        "position": "rack",
         "stepIndex": 0
       },
       {
@@ -84,11 +81,11 @@
         "stepIndex": null
       },
       {
-        "position": "hang",
+        "position": "overhead",
         "stepIndex": 1
       },
       {
-        "position": "hang",
+        "position": "overhead",
         "stepIndex": 2
       },
       {
@@ -97,17 +94,18 @@
       }
     ],
     "metrics": {
-      "relativeLoad": 28.7,
-      "gripIndex": 42,
-      "drivePatterns": ["ballistic", "grind"],
-      "ballisticCount": 1,
+      "relativeLoad": 34.5,
+      "gripIndex": 49,
+      "drivePatterns": ["ballistic", "squat"],
+      "ballisticCount": 2,
       "peak": "overhead"
     },
     "warnings": [
+      "2 ballistics land here. Swing, clean, snatch and high pull are one hip drive at different heights, so the posterior-chain cost stacks even though the movements read as varied.",
       "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
       "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
     ]
   },
-  "generatedAt": "2026-10-05T05:36:03.858Z",
-  "generatorVersion": "6"
+  "generatedAt": "2026-10-08T15:32:42.633Z",
+  "generatorVersion": "8"
 }

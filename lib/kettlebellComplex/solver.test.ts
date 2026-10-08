@@ -163,12 +163,6 @@ describe('generateComplex', () => {
         })
       })
     })
-
-    it('includes at most one hold', () => {
-      complexes.forEach((c) => {
-        expect(c.steps.filter((s) => s.movement.isHold).length).toBeLessThanOrEqual(1)
-      })
-    })
   })
 
   describe('drive-pattern counting', () => {
@@ -263,35 +257,27 @@ describe('generateComplex', () => {
   describe('rep schemes', () => {
     it('descends from the base reps', () => {
       const c = generateComplex({ ...base, repScheme: 'descending', baseReps: 5, length: 4 })
-      const reps = c.steps.filter((s) => s.unit === 'reps').map((s) => s.amount)
+      const reps = c.steps.map((s) => s.amount)
       expect(reps).toEqual([...reps].sort((a, b) => b - a))
       expect(reps[0]).toBe(5)
     })
 
     it('ascends from the base reps', () => {
       const c = generateComplex({ ...base, repScheme: 'ascending', baseReps: 3, length: 4 })
-      const reps = c.steps.filter((s) => s.unit === 'reps').map((s) => s.amount)
+      const reps = c.steps.map((s) => s.amount)
       expect(reps).toEqual([...reps].sort((a, b) => a - b))
       expect(reps[0]).toBe(3)
     })
 
     it('keeps every movement at the base reps when flat', () => {
       const c = generateComplex({ ...base, repScheme: 'flat', baseReps: 6, length: 5 })
-      c.steps.filter((s) => s.unit === 'reps').forEach((step) => expect(step.amount).toBe(6))
+      c.steps.forEach((step) => expect(step.amount).toBe(6))
     })
 
     it('never prescribes fewer than one rep', () => {
       generateAcross({ repScheme: 'descending', baseReps: 2, length: 5 }).forEach((c) => {
         c.steps.forEach((step) => expect(step.amount).toBeGreaterThanOrEqual(1))
       })
-    })
-
-    it('prescribes holds in seconds', () => {
-      const withHold = generateAcross().find((c) => c.steps.some((s) => s.movement.isHold))
-      expect(withHold).toBeDefined()
-      const hold = withHold!.steps.find((s) => s.movement.isHold)!
-      expect(hold.unit).toBe('seconds')
-      expect(hold.amount).toBeGreaterThanOrEqual(10)
     })
   })
 
@@ -432,40 +418,10 @@ describe('the legal space', () => {
 })
 
 describe('grip index', () => {
-  it('sums repEquivalent times gripCost, converting hold seconds to rep-equivalents at 5s/rep', () => {
-    const c = generateAcross({ length: 3 }).find((candidate) =>
-      candidate.steps.some((s) => s.movement.isHold)
-    )
-    expect(c).toBeDefined()
-    const expected = c!.steps.reduce(
-      (total, s) => total + (s.unit === 'seconds' ? s.amount / 5 : s.amount) * s.movement.gripCost,
-      0
-    )
-    expect(c!.metrics.gripIndex).toBe(Math.round(expected))
-  })
-})
-
-describe('hold duration', () => {
-  const holdIndexOf = (c: ReturnType<typeof generateComplex>) =>
-    c.steps.findIndex((s) => s.movement.isHold)
-
-  it('prescribes hold seconds as reps times 5 when that exceeds the 10-second floor', () => {
-    const c = generateAcross({ length: 3 }).find((candidate) => {
-      const i = holdIndexOf(candidate)
-      return i >= 0 && (base.baseReps - i) * 5 > 10
-    })
-    expect(c).toBeDefined()
-    const holdIndex = holdIndexOf(c!)
-    expect(c!.steps[holdIndex].amount).toBe((base.baseReps - holdIndex) * 5)
-  })
-
-  it('floors hold seconds at 10 when reps times 5 would fall below it', () => {
-    const c = generateAcross({ length: 5 }).find((candidate) => {
-      const i = holdIndexOf(candidate)
-      return i >= 0 && Math.max(1, base.baseReps - i) * 5 < 10
-    })
-    expect(c).toBeDefined()
-    expect(c!.steps[holdIndexOf(c!)].amount).toBe(10)
+  it('sums reps times gripCost', () => {
+    const c = generateAcross({ length: 3 })[0]
+    const expected = c.steps.reduce((total, s) => total + s.amount * s.movement.gripCost, 0)
+    expect(c.metrics.gripIndex).toBe(Math.round(expected))
   })
 })
 

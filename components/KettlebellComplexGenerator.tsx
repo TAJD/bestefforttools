@@ -143,7 +143,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
         rows: complex.steps.flatMap((step) => [
           ...(step.descendTo ? [{ primary: '↓', secondary: `Lower to ${step.descendTo}` }] : []),
           {
-            primary: step.unit === 'seconds' ? `${step.amount}s` : `${step.amount} reps`,
+            primary: `${step.amount} reps`,
             secondary: step.displayName,
           },
         ]),

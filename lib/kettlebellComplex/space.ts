@@ -56,7 +56,6 @@ function space(bells: BellCount, length: number): Space {
   const drive = vocabulary.map((m) => m.drive)
   const ballistic = vocabulary.map(isBallistic)
   const highGrip = vocabulary.map((m) => m.gripCost === 3)
-  const hold = vocabulary.map((m) => m.isHold === true)
   const familyBit = vocabulary.map((m) =>
     m.family === 'clean' ? 1 : m.family === 'snatch' ? 2 : 0
   )
@@ -72,7 +71,6 @@ function space(bells: BellCount, length: number): Space {
     height: number,
     driveRun: number,
     gripRun: number,
-    holdUsed: boolean,
     visited: number,
     peak: number,
     families: number
@@ -94,14 +92,12 @@ function space(bells: BellCount, length: number): Space {
       if (nextDriveRun > MAX_CONSECUTIVE_SAME_DRIVE) continue
       const nextGripRun = highGrip[i] ? gripRun + 1 : 0
       if (nextGripRun > MAX_CONSECUTIVE_HIGH_GRIP) continue
-      if (hold[i] && holdUsed) continue
       used[i] = true
       path.push(i)
       walk(
         to[i],
         nextDriveRun,
         nextGripRun,
-        holdUsed || hold[i],
         visited | (1 << to[i]),
         Math.max(peak, to[i]),
         families | familyBit[i]
@@ -110,7 +106,7 @@ function space(bells: BellCount, length: number): Space {
       used[i] = false
     }
   }
-  walk(0, 0, 0, false, 0, 0, 0)
+  walk(0, 0, 0, 0, 0, 0)
 
   const result = { sequences: out, peaks: Uint8Array.from(peaks) }
   cache.set(key, result)

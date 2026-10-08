@@ -11,8 +11,8 @@ const byId = (id: string): ComplexMovement => {
 }
 
 describe('movement vocabulary', () => {
-  it('no longer includes the farmer carry', () => {
-    expect(COMPLEX_MOVEMENTS.some((m) => m.id === 'farmer-carry')).toBe(false)
+  it('includes no carries or holds', () => {
+    expect(COMPLEX_MOVEMENTS.some((m) => /carry|hold|walk/.test(m.id))).toBe(false)
   })
 
   it('uses a double suitcase lunge as the two-bell name for the suitcase lunge', () => {

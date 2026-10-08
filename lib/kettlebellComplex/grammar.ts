@@ -60,7 +60,6 @@ export function canAppend(
   if (isHighGrip(candidate) && trailingRun(prefix, isHighGrip) >= MAX_CONSECUTIVE_HIGH_GRIP) {
     return false
   }
-  if (candidate.isHold && prefix.some((movement) => movement.isHold)) return false
 
   return true
 }
