@@ -20,9 +20,6 @@ import {
   POSITION_HEIGHT,
 } from './grammar'
 
-const HOLD_SECONDS_PER_REP = 5
-const MIN_HOLD_SECONDS = 10
-
 export { isLegalSequence }
 
 export class ComplexConstraintError extends Error {
@@ -98,15 +95,7 @@ function prescribe(
     const name = displayName(movement, config.bells)
     const previous = index === 0 ? 'ground' : sequence[index - 1].to
     const descendTo = movement.from === previous ? null : movement.from
-    return movement.isHold
-      ? {
-          movement,
-          displayName: name,
-          descendTo,
-          amount: Math.max(MIN_HOLD_SECONDS, reps * HOLD_SECONDS_PER_REP),
-          unit: 'seconds' as const,
-        }
-      : { movement, displayName: name, descendTo, amount: reps, unit: 'reps' as const }
+    return { movement, displayName: name, descendTo, amount: reps }
   })
 }
 
@@ -122,19 +111,12 @@ function buildTrail(sequence: readonly ComplexMovement[]): TrailPoint[] {
   return trail
 }
 
-function repEquivalent(step: PrescribedMovement): number {
-  return step.unit === 'seconds' ? step.amount / HOLD_SECONDS_PER_REP : step.amount
-}
-
 function measure(steps: PrescribedMovement[]): ComplexMetrics {
   const relativeLoad = steps.reduce(
     (total, step) => total + step.amount * step.movement.relativeCostPerUnit,
     0
   )
-  const gripIndex = steps.reduce(
-    (total, step) => total + repEquivalent(step) * step.movement.gripCost,
-    0
-  )
+  const gripIndex = steps.reduce((total, step) => total + step.amount * step.movement.gripCost, 0)
   const drivePatterns: DrivePattern[] = []
   steps.forEach((step) => {
     if (!drivePatterns.includes(step.movement.drive)) drivePatterns.push(step.movement.drive)

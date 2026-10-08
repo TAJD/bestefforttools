@@ -12,7 +12,7 @@ import type {
  * what an existing seed produces; share links carry this so a stale one can
  * be flagged instead of silently showing a different complex.
  */
-export const VOCAB_VERSION = 7
+export const VOCAB_VERSION = 8
 
 /**
  * The movement vocabulary from the grammar spec, as graph edges.
@@ -165,7 +165,6 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     { doublesCompatible: false }
   ),
   move('good-morning', 'Good morning', 'rack', 'rack', 'grind', 'hinge', 1, 1, 1.1),
-  move('rack-hold', 'Rack hold', 'rack', 'rack', 'grind', 'carry', 1, 0, 0.15, { isHold: true }),
   move(
     'single-leg-abductor-box-squat',
     'Single-leg abductor box squat',
@@ -225,9 +224,6 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
   }),
   move('get-up-squat', 'Get-up squat', 'overhead', 'overhead', 'grind', 'core', 2, 3, 1.5, {
     doublesCompatible: false,
-  }),
-  move('waiter-walk', 'Waiter walk', 'overhead', 'overhead', 'grind', 'carry', 1, 2, 0.25, {
-    isHold: true,
   }),
 ]
 

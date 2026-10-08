@@ -56,9 +56,7 @@ export function DailyKettlebellCard({
               {daily.complex.steps.map((step) => (
                 <li key={step.movement.id} className="flex justify-between gap-4">
                   <span>{step.displayName}</span>
-                  <span className="text-lime">
-                    {step.unit === 'seconds' ? `${step.amount}s` : `${step.amount} reps`}
-                  </span>
+                  <span className="text-lime">{step.amount} reps</span>
                 </li>
               ))}
             </ul>

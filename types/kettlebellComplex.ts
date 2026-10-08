@@ -9,7 +9,7 @@ export type DrivePattern = 'ballistic' | 'press' | 'squat' | 'grind'
 
 /** The spec's vocabulary is roughly position x action rather than a flat list. */
 export type MovementAction =
-  'transition' | 'squat' | 'lunge' | 'hinge' | 'pull' | 'carry' | 'rotation' | 'core'
+  'transition' | 'squat' | 'lunge' | 'hinge' | 'pull' | 'rotation' | 'core'
 
 /**
  * `ballistic` covers every hip-driven movement, including the cleans and
@@ -40,10 +40,8 @@ export interface ComplexMovement {
   /** 1-3; 3 counts as high-grip for the consecutive-grip constraint. */
   gripCost: 1 | 2 | 3
   technicalDemand: 0 | 1 | 2 | 3
-  /** Cost per rep, or per second for holds. */
+  /** Cost per rep. */
   relativeCostPerUnit: number
-  /** Holds are prescribed in seconds rather than reps. Max one per complex. */
-  isHold?: boolean
   doublesCompatible: boolean
   /** Needs two bells (double windmill); never offered to a single-bell complex. */
   doublesOnly?: boolean
@@ -78,7 +76,6 @@ export interface PrescribedMovement {
    */
   descendTo: BellPosition | null
   amount: number
-  unit: 'reps' | 'seconds'
 }
 
 export interface ComplexMetrics {

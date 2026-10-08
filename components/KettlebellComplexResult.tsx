@@ -37,9 +37,7 @@ export const KettlebellComplexResult: React.FC<KettlebellComplexResultProps> = (
             )}
             <div className="flex flex-wrap items-baseline gap-x-3">
               <span className="font-mono text-sm font-bold text-fg-muted">{index + 1}</span>
-              <span className="font-mono text-sm font-bold text-fg">
-                {step.unit === 'seconds' ? `${step.amount}s` : `${step.amount} reps`}
-              </span>
+              <span className="font-mono text-sm font-bold text-fg">{step.amount} reps</span>
               <span className="text-base text-fg">{step.displayName}</span>
               <span className="basis-full font-mono text-[10px] uppercase tracking-widest text-fg-muted sm:basis-auto">
                 {step.movement.from} → {step.movement.to} · {step.movement.drive} ·{' '}

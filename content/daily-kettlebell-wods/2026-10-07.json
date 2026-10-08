@@ -8,10 +8,10 @@
     "baseReps": 3,
     "exclude": [],
     "seed": "uqpa6p",
-    "vocabVersion": 6
+    "vocabVersion": 8
   },
   "complex": {
-    "name": "The Taut Lichen Hammer",
+    "name": "The Proud Gust Mortar",
     "steps": [
       {
         "movement": {
@@ -29,45 +29,43 @@
         },
         "displayName": "Vertical clean",
         "descendTo": null,
-        "amount": 3,
-        "unit": "reps"
+        "amount": 3
       },
       {
         "movement": {
-          "id": "sldl",
-          "name": "Stiff-leg deadlift",
-          "from": "hang",
-          "to": "hang",
-          "drive": "grind",
-          "action": "hinge",
-          "gripCost": 2,
-          "technicalDemand": 1,
-          "relativeCostPerUnit": 1.1,
-          "doublesCompatible": true
+          "id": "single-leg-abductor-box-squat",
+          "name": "Single-leg abductor box squat",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "squat",
+          "gripCost": 1,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": false,
+          "cue": "Sit back to the box on one leg, knee tracking over the middle toes, outer hip working to stop the knee caving in."
         },
-        "displayName": "Stiff-leg deadlift",
-        "descendTo": "hang",
-        "amount": 4,
-        "unit": "reps"
-      },
-      {
-        "movement": {
-          "id": "b-stance-rdl",
-          "name": "B-stance Romanian deadlift",
-          "from": "hang",
-          "to": "hang",
-          "drive": "grind",
-          "action": "hinge",
-          "gripCost": 2,
-          "technicalDemand": 1,
-          "relativeCostPerUnit": 1.1,
-          "doublesCompatible": true,
-          "cue": "Back foot on its toes, in line with the front heel. About 70% of the load stays on the front leg."
-        },
-        "displayName": "B-stance Romanian deadlift",
+        "displayName": "Single-leg abductor box squat",
         "descendTo": null,
-        "amount": 5,
-        "unit": "reps"
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "suitcase-lunge",
+          "name": "Suitcase lunge",
+          "from": "hang",
+          "to": "hang",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 3,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.3,
+          "doublesCompatible": true,
+          "doublesName": "Double suitcase lunge"
+        },
+        "displayName": "Suitcase lunge",
+        "descendTo": "hang",
+        "amount": 5
       }
     ],
     "trail": [
@@ -80,12 +78,12 @@
         "stepIndex": 0
       },
       {
-        "position": "hang",
-        "stepIndex": null
+        "position": "rack",
+        "stepIndex": 1
       },
       {
         "position": "hang",
-        "stepIndex": 1
+        "stepIndex": null
       },
       {
         "position": "hang",
@@ -97,16 +95,17 @@
       }
     ],
     "metrics": {
-      "relativeLoad": 14.1,
-      "gripIndex": 24,
-      "drivePatterns": ["ballistic", "grind"],
+      "relativeLoad": 16.7,
+      "gripIndex": 25,
+      "drivePatterns": ["ballistic", "squat"],
       "ballisticCount": 1,
       "peak": "rack"
     },
     "warnings": [
-      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
     ]
   },
-  "generatedAt": "2026-10-07T05:13:07.604Z",
-  "generatorVersion": "6"
+  "generatedAt": "2026-10-08T15:32:48.140Z",
+  "generatorVersion": "8"
 }
