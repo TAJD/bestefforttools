@@ -15,8 +15,8 @@ describe('movement vocabulary', () => {
     expect(COMPLEX_MOVEMENTS.some((m) => m.id === 'farmer-carry')).toBe(false)
   })
 
-  it('keeps the farmer lunge as the two-bell name for the suitcase lunge', () => {
-    expect(displayName(byId('suitcase-lunge'), 'double')).toBe('Farmer lunge')
+  it('uses a double suitcase lunge as the two-bell name for the suitcase lunge', () => {
+    expect(displayName(byId('suitcase-lunge'), 'double')).toBe('Double suitcase lunge')
   })
 
   it.each(['clean', 'snatch'] as const)(
@@ -57,6 +57,11 @@ describe('movement vocabulary', () => {
     'double-windmill',
     'get-up-lunge',
     'get-up-squat',
+    'palm-assisted-squat',
+    'split-squat',
+    'cossack-squat',
+    'goblet-single-leg-box-squat',
+    'single-leg-abductor-box-squat',
   ])('includes %s', (id) => {
     expect(byId(id).id).toBe(id)
   })
