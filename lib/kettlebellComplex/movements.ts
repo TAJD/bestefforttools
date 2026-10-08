@@ -12,7 +12,7 @@ import type {
  * what an existing seed produces; share links carry this so a stale one can
  * be flagged instead of silently showing a different complex.
  */
-export const VOCAB_VERSION = 6
+export const VOCAB_VERSION = 7
 
 /**
  * The movement vocabulary from the grammar spec, as graph edges.
@@ -112,7 +112,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     cue: BSTANCE_CUE,
   }),
   move('suitcase-lunge', 'Suitcase lunge', 'hang', 'hang', 'squat', 'lunge', 3, 1, 1.3, {
-    doublesName: 'Farmer lunge',
+    doublesName: 'Double suitcase lunge',
   }),
 
   move('front-squat', 'Front squat', 'rack', 'rack', 'squat', 'squat', 1, 1, 1.5),
@@ -143,8 +143,44 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
   move('box-squat', 'Box squat', 'rack', 'rack', 'squat', 'squat', 1, 1, 1.4, {
     doublesCompatible: false,
   }),
+  move('palm-assisted-squat', 'Palm-assisted squat', 'rack', 'rack', 'squat', 'squat', 1, 1, 1.3, {
+    doublesCompatible: false,
+    cue: 'Goblet hold, one palm pressing the inside of the knee to open the hips at the bottom.',
+  }),
+  move('split-squat', 'Split squat', 'rack', 'rack', 'squat', 'lunge', 1, 1, 1.4),
+  move('cossack-squat', 'Cossack squat', 'rack', 'rack', 'squat', 'lunge', 1, 2, 1.4, {
+    doublesCompatible: false,
+    cue: 'Sit into one hip with the other leg straight and the heel down, then switch sides.',
+  }),
+  move(
+    'goblet-single-leg-box-squat',
+    'Goblet single-leg box squat',
+    'rack',
+    'rack',
+    'squat',
+    'squat',
+    1,
+    3,
+    1.5,
+    { doublesCompatible: false }
+  ),
   move('good-morning', 'Good morning', 'rack', 'rack', 'grind', 'hinge', 1, 1, 1.1),
   move('rack-hold', 'Rack hold', 'rack', 'rack', 'grind', 'carry', 1, 0, 0.15, { isHold: true }),
+  move(
+    'single-leg-abductor-box-squat',
+    'Single-leg abductor box squat',
+    'rack',
+    'rack',
+    'squat',
+    'squat',
+    1,
+    3,
+    1.5,
+    {
+      doublesCompatible: false,
+      cue: 'Sit back to the box on one leg, knee tracking over the middle toes, outer hip working to stop the knee caving in.',
+    }
+  ),
   move('halo', 'Halo', 'rack', 'rack', 'grind', 'rotation', 1, 1, 0.8, {
     doublesCompatible: false,
   }),

@@ -251,7 +251,7 @@ describe('generateComplex', () => {
       const withLunge = doubles.find((c) => c.steps.some((s) => s.movement.id === 'suitcase-lunge'))
       expect(withLunge).toBeDefined()
       const step = withLunge!.steps.find((s) => s.movement.id === 'suitcase-lunge')!
-      expect(step.displayName).toBe('Farmer lunge')
+      expect(step.displayName).toBe('Double suitcase lunge')
     })
 
     it('keeps the single-bell name when there is no override', () => {
