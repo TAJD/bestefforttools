@@ -1,0 +1,43 @@
+{
+  "dateKey": "2026-10-09",
+  "seed": "nq2mn7",
+  "setup": {
+    "format": "emom",
+    "exerciseIds": [2, 5, 6, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "nq2mn7"
+  },
+  "workout": {
+    "format": "emom",
+    "totalMinutes": 12,
+    "intervalSeconds": 60,
+    "rotation": [
+      {
+        "name": "Sled Push",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 20,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 100,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-10-09T05:27:43.688Z",
+  "generatorVersion": "3"
+}
