@@ -1,0 +1,104 @@
+{
+  "dateKey": "2026-10-12",
+  "seed": "abr1ul",
+  "setup": {
+    "bells": "single",
+    "length": 3,
+    "repScheme": "flat",
+    "baseReps": 5,
+    "exclude": [],
+    "seed": "abr1ul",
+    "vocabVersion": 8
+  },
+  "complex": {
+    "name": "The Grim Barley Wharf",
+    "steps": [
+      {
+        "movement": {
+          "id": "deadlift",
+          "name": "Deadlift",
+          "from": "ground",
+          "to": "hang",
+          "drive": "grind",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 0,
+          "relativeCostPerUnit": 1,
+          "doublesCompatible": true
+        },
+        "displayName": "Deadlift",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "swing-clean",
+          "name": "Swing clean",
+          "from": "hang",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.3,
+          "doublesCompatible": true,
+          "family": "clean"
+        },
+        "displayName": "Swing clean",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "lateral-lunge",
+          "name": "Lateral lunge",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.3,
+          "doublesCompatible": false
+        },
+        "displayName": "Lateral lunge",
+        "descendTo": null,
+        "amount": 5
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "rack",
+        "stepIndex": 2
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 18,
+      "gripIndex": 25,
+      "drivePatterns": ["grind", "ballistic", "squat"],
+      "ballisticCount": 1,
+      "peak": "rack"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-10-12T05:14:57.124Z",
+  "generatorVersion": "8"
+}

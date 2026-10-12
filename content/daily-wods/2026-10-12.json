@@ -1,0 +1,66 @@
+{
+  "dateKey": "2026-10-12",
+  "seed": "8yb8tb",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [2, 1],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "8yb8tb"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 400,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Push",
+            "amount": 100,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 300,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Push",
+            "amount": 75,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 200,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Push",
+            "amount": 50,
+            "unit": "distance"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-10-12T05:14:52.362Z",
+  "generatorVersion": "3"
+}
