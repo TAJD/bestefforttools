@@ -1,0 +1,34 @@
+{
+  "dateKey": "2026-10-13",
+  "seed": "oe4jeo",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [6, 2],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "oe4jeo"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Sandbag Lunges",
+        "amount": 20,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 15,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-10-13T06:13:48.929Z",
+  "generatorVersion": "3"
+}
