@@ -1,0 +1,42 @@
+{
+  "dateKey": "2026-10-14",
+  "seed": "vf3u1j",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [3, 8, 1, 4],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "vf3u1j"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Farmers Carry",
+        "amount": 100,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Pull",
+        "amount": 50,
+        "unit": "distance"
+      },
+      {
+        "name": "SkiErg",
+        "amount": 200,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 30,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-10-14T04:15:57.648Z",
+  "generatorVersion": "3"
+}
