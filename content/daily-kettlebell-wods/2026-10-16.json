@@ -1,0 +1,106 @@
+{
+  "dateKey": "2026-10-16",
+  "seed": "nwxzw9",
+  "setup": {
+    "bells": "single",
+    "length": 3,
+    "repScheme": "ascending",
+    "baseReps": 4,
+    "exclude": [],
+    "seed": "nwxzw9",
+    "vocabVersion": 8
+  },
+  "complex": {
+    "name": "The Lone Jasper Skywalk",
+    "steps": [
+      {
+        "movement": {
+          "id": "b-stance-deadlift",
+          "name": "B-stance deadlift",
+          "from": "ground",
+          "to": "hang",
+          "drive": "grind",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.1,
+          "doublesCompatible": true,
+          "cue": "Back foot on its toes, in line with the front heel. About 70% of the load stays on the front leg."
+        },
+        "displayName": "B-stance deadlift",
+        "descendTo": null,
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "hang-snatch",
+          "name": "Hang snatch",
+          "from": "hang",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 3,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "family": "snatch"
+        },
+        "displayName": "Hang snatch",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "get-up-lunge",
+          "name": "Get-up lunge",
+          "from": "overhead",
+          "to": "overhead",
+          "drive": "grind",
+          "action": "core",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": false
+        },
+        "displayName": "Get-up lunge",
+        "descendTo": null,
+        "amount": 6
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 0
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 1
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 2
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 22.4,
+      "gripIndex": 35,
+      "drivePatterns": ["grind", "ballistic"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-10-16T03:55:08.421Z",
+  "generatorVersion": "8"
+}
