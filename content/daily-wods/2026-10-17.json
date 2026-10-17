@@ -1,0 +1,32 @@
+{
+  "dateKey": "2026-10-17",
+  "seed": "l12687",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [1, 8],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "l12687"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "SkiErg",
+        "amount": 200,
+        "unit": "distance"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 75,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-10-17T03:45:03.883Z",
+  "generatorVersion": "3"
+}
