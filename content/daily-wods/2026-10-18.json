@@ -1,0 +1,42 @@
+{
+  "dateKey": "2026-10-18",
+  "seed": "651vhq",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [4, 5, 6, 1],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "651vhq"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Sandbag Lunges",
+        "amount": 25,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 30,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 300,
+        "unit": "distance"
+      },
+      {
+        "name": "SkiErg",
+        "amount": 300,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-10-18T03:51:21.733Z",
+  "generatorVersion": "3"
+}

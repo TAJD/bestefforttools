@@ -1,0 +1,82 @@
+{
+  "dateKey": "2026-10-18",
+  "seed": "b3umxp",
+  "setup": {
+    "bells": "single",
+    "length": 2,
+    "repScheme": "descending",
+    "baseReps": 5,
+    "exclude": [],
+    "seed": "b3umxp",
+    "vocabVersion": 8
+  },
+  "complex": {
+    "name": "The Long Iron Undertow",
+    "steps": [
+      {
+        "movement": {
+          "id": "deadlift",
+          "name": "Deadlift",
+          "from": "ground",
+          "to": "hang",
+          "drive": "grind",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 0,
+          "relativeCostPerUnit": 1,
+          "doublesCompatible": true
+        },
+        "displayName": "Deadlift",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "sldl",
+          "name": "Stiff-leg deadlift",
+          "from": "hang",
+          "to": "hang",
+          "drive": "grind",
+          "action": "hinge",
+          "gripCost": 2,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.1,
+          "doublesCompatible": true
+        },
+        "displayName": "Stiff-leg deadlift",
+        "descendTo": null,
+        "amount": 4
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 0
+      },
+      {
+        "position": "hang",
+        "stepIndex": 1
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 9.4,
+      "gripIndex": 18,
+      "drivePatterns": ["grind"],
+      "ballisticCount": 0,
+      "peak": "hang"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-10-18T03:51:26.393Z",
+  "generatorVersion": "8"
+}
