@@ -1,0 +1,135 @@
+{
+  "dateKey": "2026-10-19",
+  "seed": "qhk9ic",
+  "setup": {
+    "bells": "double",
+    "length": 4,
+    "repScheme": "flat",
+    "baseReps": 3,
+    "exclude": [],
+    "seed": "qhk9ic",
+    "vocabVersion": 8
+  },
+  "complex": {
+    "name": "The Dry Fern Signal",
+    "steps": [
+      {
+        "movement": {
+          "id": "vertical-snatch",
+          "name": "Vertical snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "family": "snatch"
+        },
+        "displayName": "Vertical snatch",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "b-stance-squat",
+          "name": "B-stance squat",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "squat",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "cue": "Back foot on its toes, in line with the front heel. About 70% of the load stays on the front leg."
+        },
+        "displayName": "B-stance squat",
+        "descendTo": "rack",
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "good-morning",
+          "name": "Good morning",
+          "from": "rack",
+          "to": "rack",
+          "drive": "grind",
+          "action": "hinge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.1,
+          "doublesCompatible": true
+        },
+        "displayName": "Good morning",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "bent-row",
+          "name": "Bent row",
+          "from": "hang",
+          "to": "hang",
+          "drive": "grind",
+          "action": "pull",
+          "gripCost": 3,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.2,
+          "doublesCompatible": true
+        },
+        "displayName": "Bent row",
+        "descendTo": "hang",
+        "amount": 3
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "rack",
+        "stepIndex": 2
+      },
+      {
+        "position": "hang",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 3
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 16.5,
+      "gripIndex": 21,
+      "drivePatterns": ["ballistic", "squat", "grind"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-10-19T04:00:31.802Z",
+  "generatorVersion": "8"
+}
