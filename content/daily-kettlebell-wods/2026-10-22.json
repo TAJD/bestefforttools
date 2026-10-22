@@ -1,0 +1,109 @@
+{
+  "dateKey": "2026-10-22",
+  "seed": "87se9e",
+  "setup": {
+    "bells": "single",
+    "length": 3,
+    "repScheme": "ascending",
+    "baseReps": 4,
+    "exclude": [],
+    "seed": "87se9e",
+    "vocabVersion": 8
+  },
+  "complex": {
+    "name": "The Austere Indigo Aurora",
+    "steps": [
+      {
+        "movement": {
+          "id": "deadlift",
+          "name": "Deadlift",
+          "from": "ground",
+          "to": "hang",
+          "drive": "grind",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 0,
+          "relativeCostPerUnit": 1,
+          "doublesCompatible": true
+        },
+        "displayName": "Deadlift",
+        "descendTo": null,
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "swing-snatch",
+          "name": "Swing snatch",
+          "from": "hang",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 3,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.7,
+          "doublesCompatible": true,
+          "family": "snatch"
+        },
+        "displayName": "Swing snatch",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "front-squat",
+          "name": "Front squat",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "squat",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true
+        },
+        "displayName": "Front squat",
+        "descendTo": "rack",
+        "amount": 6
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 0
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 1
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 2
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 21.5,
+      "gripIndex": 29,
+      "drivePatterns": ["grind", "ballistic", "squat"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-10-22T04:02:12.061Z",
+  "generatorVersion": "8"
+}
