@@ -1,0 +1,34 @@
+{
+  "dateKey": "2026-10-23",
+  "seed": "evavc7",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [6, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "evavc7"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Sandbag Lunges",
+        "amount": 20,
+        "unit": "distance"
+      },
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      }
+    ]
+  },
+  "generatedAt": "2026-10-23T04:05:44.465Z",
+  "generatorVersion": "3"
+}
