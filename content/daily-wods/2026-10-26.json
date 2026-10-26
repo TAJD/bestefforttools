@@ -1,0 +1,34 @@
+{
+  "dateKey": "2026-10-26",
+  "seed": "cge6yo",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [3, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "cge6yo"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Rowing",
+        "amount": 100,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Pull",
+        "amount": 15,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-10-26T04:03:49.169Z",
+  "generatorVersion": "3"
+}
