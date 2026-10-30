@@ -1,0 +1,43 @@
+{
+  "dateKey": "2026-10-30",
+  "seed": "siglps",
+  "setup": {
+    "format": "emom",
+    "exerciseIds": [6, 5, 7, 4],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "siglps"
+  },
+  "workout": {
+    "format": "emom",
+    "totalMinutes": 12,
+    "intervalSeconds": 60,
+    "rotation": [
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 100,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 20,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-10-30T05:05:15.612Z",
+  "generatorVersion": "3"
+}
