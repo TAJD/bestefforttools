@@ -1,0 +1,42 @@
+{
+  "dateKey": "2026-11-01",
+  "seed": "1gh10h",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [8, 4, 6, 1],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "1gh10h"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "SkiErg",
+        "amount": 200,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 30,
+        "unit": "distance"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 100,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 25,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-11-01T05:17:12.522Z",
+  "generatorVersion": "3"
+}
