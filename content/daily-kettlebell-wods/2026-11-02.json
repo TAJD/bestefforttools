@@ -1,0 +1,89 @@
+{
+  "dateKey": "2026-11-02",
+  "seed": "r2ufjj",
+  "setup": {
+    "bells": "single",
+    "length": 2,
+    "repScheme": "ascending",
+    "baseReps": 4,
+    "exclude": [],
+    "seed": "r2ufjj",
+    "vocabVersion": 8
+  },
+  "complex": {
+    "name": "The Fresh Beech Heron",
+    "steps": [
+      {
+        "movement": {
+          "id": "vertical-snatch",
+          "name": "Vertical snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "family": "snatch"
+        },
+        "displayName": "Vertical snatch",
+        "descendTo": null,
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "suitcase-lunge",
+          "name": "Suitcase lunge",
+          "from": "hang",
+          "to": "hang",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 3,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.3,
+          "doublesCompatible": true,
+          "doublesName": "Double suitcase lunge"
+        },
+        "displayName": "Suitcase lunge",
+        "descendTo": "hang",
+        "amount": 5
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "hang",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 1
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 13.7,
+      "gripIndex": 23,
+      "drivePatterns": ["ballistic", "squat"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-11-02T05:16:59.664Z",
+  "generatorVersion": "8"
+}
