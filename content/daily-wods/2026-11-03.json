@@ -1,0 +1,43 @@
+{
+  "dateKey": "2026-11-03",
+  "seed": "z8lul5",
+  "setup": {
+    "format": "emom",
+    "exerciseIds": [1, 3, 2, 8],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "z8lul5"
+  },
+  "workout": {
+    "format": "emom",
+    "totalMinutes": 12,
+    "intervalSeconds": 60,
+    "rotation": [
+      {
+        "name": "Farmers Carry",
+        "amount": 35,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Pull",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "SkiErg",
+        "amount": 150,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 15,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-11-03T05:58:17.610Z",
+  "generatorVersion": "3"
+}
