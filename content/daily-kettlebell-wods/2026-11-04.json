@@ -1,0 +1,88 @@
+{
+  "dateKey": "2026-11-04",
+  "seed": "og8stn",
+  "setup": {
+    "bells": "single",
+    "length": 2,
+    "repScheme": "flat",
+    "baseReps": 5,
+    "exclude": [],
+    "seed": "og8stn",
+    "vocabVersion": 8
+  },
+  "complex": {
+    "name": "The Silent Birch Lookout",
+    "steps": [
+      {
+        "movement": {
+          "id": "vertical-snatch",
+          "name": "Vertical snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "family": "snatch"
+        },
+        "displayName": "Vertical snatch",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "good-morning",
+          "name": "Good morning",
+          "from": "rack",
+          "to": "rack",
+          "drive": "grind",
+          "action": "hinge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.1,
+          "doublesCompatible": true
+        },
+        "displayName": "Good morning",
+        "descendTo": "rack",
+        "amount": 5
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 14.5,
+      "gripIndex": 15,
+      "drivePatterns": ["ballistic", "grind"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-11-04T05:37:31.587Z",
+  "generatorVersion": "8"
+}

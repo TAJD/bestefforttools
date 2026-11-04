@@ -1,0 +1,66 @@
+{
+  "dateKey": "2026-11-04",
+  "seed": "j7yypn",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [8, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "j7yypn"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "Rowing",
+            "amount": 600,
+            "unit": "distance"
+          },
+          {
+            "name": "Farmers Carry",
+            "amount": 150,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "Rowing",
+            "amount": 500,
+            "unit": "distance"
+          },
+          {
+            "name": "Farmers Carry",
+            "amount": 125,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "Rowing",
+            "amount": 300,
+            "unit": "distance"
+          },
+          {
+            "name": "Farmers Carry",
+            "amount": 75,
+            "unit": "distance"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-11-04T05:37:26.204Z",
+  "generatorVersion": "3"
+}
