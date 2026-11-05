@@ -1,0 +1,136 @@
+{
+  "dateKey": "2026-11-05",
+  "seed": "hcincc",
+  "setup": {
+    "bells": "single",
+    "length": 4,
+    "repScheme": "descending",
+    "baseReps": 6,
+    "exclude": [],
+    "seed": "hcincc",
+    "vocabVersion": 8
+  },
+  "complex": {
+    "name": "The Faint Spruce Skylight",
+    "steps": [
+      {
+        "movement": {
+          "id": "vertical-snatch",
+          "name": "Vertical snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "family": "snatch"
+        },
+        "displayName": "Vertical snatch",
+        "descendTo": null,
+        "amount": 6
+      },
+      {
+        "movement": {
+          "id": "jerk",
+          "name": "Jerk",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "press",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.2,
+          "doublesCompatible": true
+        },
+        "displayName": "Jerk",
+        "descendTo": "rack",
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "single-leg-abductor-box-squat",
+          "name": "Single-leg abductor box squat",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "squat",
+          "gripCost": 1,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": false,
+          "cue": "Sit back to the box on one leg, knee tracking over the middle toes, outer hip working to stop the knee caving in."
+        },
+        "displayName": "Single-leg abductor box squat",
+        "descendTo": "rack",
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "cossack-squat",
+          "name": "Cossack squat",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 1,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": false,
+          "cue": "Sit into one hip with the other leg straight and the heel down, then switch sides."
+        },
+        "displayName": "Cossack squat",
+        "descendTo": null,
+        "amount": 3
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 1
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 2
+      },
+      {
+        "position": "rack",
+        "stepIndex": 3
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 27,
+      "gripIndex": 24,
+      "drivePatterns": ["ballistic", "press", "squat"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-11-05T05:55:51.822Z",
+  "generatorVersion": "8"
+}
