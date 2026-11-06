@@ -1,0 +1,110 @@
+{
+  "dateKey": "2026-11-06",
+  "seed": "gj04xz",
+  "setup": {
+    "bells": "double",
+    "length": 3,
+    "repScheme": "ascending",
+    "baseReps": 3,
+    "exclude": [],
+    "seed": "gj04xz",
+    "vocabVersion": 8
+  },
+  "complex": {
+    "name": "The Weathered Elm Harness",
+    "steps": [
+      {
+        "movement": {
+          "id": "vertical-clean",
+          "name": "Vertical clean",
+          "from": "ground",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "family": "clean"
+        },
+        "displayName": "Vertical clean",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "swing",
+          "name": "Swing",
+          "from": "hang",
+          "to": "hang",
+          "drive": "ballistic",
+          "action": "hinge",
+          "gripCost": 2,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 0.9,
+          "doublesCompatible": true
+        },
+        "displayName": "Swing",
+        "descendTo": "hang",
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "suitcase-lunge",
+          "name": "Suitcase lunge",
+          "from": "hang",
+          "to": "hang",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 3,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.3,
+          "doublesCompatible": true,
+          "doublesName": "Double suitcase lunge"
+        },
+        "displayName": "Double suitcase lunge",
+        "descendTo": null,
+        "amount": 5
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 0
+      },
+      {
+        "position": "hang",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 1
+      },
+      {
+        "position": "hang",
+        "stepIndex": 2
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 14.3,
+      "gripIndex": 29,
+      "drivePatterns": ["ballistic", "squat"],
+      "ballisticCount": 2,
+      "peak": "rack"
+    },
+    "warnings": [
+      "2 ballistics land here. Swing, clean, snatch and high pull are one hip drive at different heights, so the posterior-chain cost stacks even though the movements read as varied.",
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-11-06T05:52:15.824Z",
+  "generatorVersion": "8"
+}
