@@ -1,0 +1,43 @@
+{
+  "dateKey": "2026-11-07",
+  "seed": "aqirth",
+  "setup": {
+    "format": "emom",
+    "exerciseIds": [4, 1, 3, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "aqirth"
+  },
+  "workout": {
+    "format": "emom",
+    "totalMinutes": 12,
+    "intervalSeconds": 60,
+    "rotation": [
+      {
+        "name": "SkiErg",
+        "amount": 150,
+        "unit": "distance"
+      },
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      },
+      {
+        "name": "Sled Pull",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 15,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-11-07T05:23:31.977Z",
+  "generatorVersion": "3"
+}
