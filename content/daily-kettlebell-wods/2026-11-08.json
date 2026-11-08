@@ -1,0 +1,83 @@
+{
+  "dateKey": "2026-11-08",
+  "seed": "48plp0",
+  "setup": {
+    "bells": "single",
+    "length": 2,
+    "repScheme": "ascending",
+    "baseReps": 4,
+    "exclude": [],
+    "seed": "48plp0",
+    "vocabVersion": 8
+  },
+  "complex": {
+    "name": "The Hale Rain Rivet",
+    "steps": [
+      {
+        "movement": {
+          "id": "vertical-clean",
+          "name": "Vertical clean",
+          "from": "ground",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "family": "clean"
+        },
+        "displayName": "Vertical clean",
+        "descendTo": null,
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "goblet-squat",
+          "name": "Goblet squat",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "squat",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": false
+        },
+        "displayName": "Goblet squat",
+        "descendTo": null,
+        "amount": 5
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 12.6,
+      "gripIndex": 13,
+      "drivePatterns": ["ballistic", "squat"],
+      "ballisticCount": 1,
+      "peak": "rack"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-11-08T05:21:47.312Z",
+  "generatorVersion": "8"
+}
