@@ -1,0 +1,105 @@
+{
+  "dateKey": "2026-11-09",
+  "seed": "t5txax",
+  "setup": {
+    "bells": "double",
+    "length": 3,
+    "repScheme": "descending",
+    "baseReps": 5,
+    "exclude": [],
+    "seed": "t5txax",
+    "vocabVersion": 8
+  },
+  "complex": {
+    "name": "The Eager Bronze Ridgepole",
+    "steps": [
+      {
+        "movement": {
+          "id": "vertical-clean",
+          "name": "Vertical clean",
+          "from": "ground",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "family": "clean"
+        },
+        "displayName": "Vertical clean",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "b-stance-squat",
+          "name": "B-stance squat",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "squat",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "cue": "Back foot on its toes, in line with the front heel. About 70% of the load stays on the front leg."
+        },
+        "displayName": "B-stance squat",
+        "descendTo": null,
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "strict-press",
+          "name": "Strict press",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "press",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true
+        },
+        "displayName": "Strict press",
+        "descendTo": null,
+        "amount": 3
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 2
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 17.1,
+      "gripIndex": 17,
+      "drivePatterns": ["ballistic", "squat", "press"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-11-09T05:32:13.675Z",
+  "generatorVersion": "8"
+}
