@@ -150,10 +150,10 @@ describe('HelpTooltip — accessibility and content', () => {
     expect(button).toHaveAttribute('aria-label', 'More information')
   })
 
-  it('should have proper styling classes', () => {
+  it('has a 44px touch target', () => {
     render(<HelpTooltip content="Test tooltip content" />)
     const button = screen.getByRole('button')
-    expect(button).toHaveClass('p-1', 'h-6', 'w-6')
+    expect(button).toHaveClass('h-11', 'w-11')
   })
 
   it('should render custom children in tooltip', async () => {

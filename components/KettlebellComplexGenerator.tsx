@@ -120,6 +120,13 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
   const { complex, error, setup } = outcome
   const resultRef = useRevealResult<HTMLDivElement>(outcome)
   const repsInvalid = !repsValid
+  const settingsChanged =
+    setup.bells !== bells ||
+    setup.length !== length ||
+    setup.repScheme !== repScheme ||
+    setup.baseReps !== baseReps ||
+    setup.variations !== variations ||
+    [...setup.exclude].sort().join() !== [...exclude].sort().join()
   const changedOptions = [
     ...(variations ? ['Include variations'] : []),
     ...(baseReps !== DEFAULT_BASE_REPS ? [`Opening reps ${baseReps}`] : []),
@@ -279,6 +286,20 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
             aria-labelledby={`${groupId}-result`}
             className="border-2 border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2"
           >
+            {settingsChanged && (
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-l-4 border-ink bg-surface-2 p-3 text-sm text-fg dark:border-lime dark:bg-ink">
+                <span>Settings changed — this complex is from your previous settings.</span>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={regenerate}
+                  disabled={repsInvalid}
+                  className="min-h-[44px]"
+                >
+                  Update
+                </Button>
+              </div>
+            )}
             {staleLink && (
               <p
                 role="status"

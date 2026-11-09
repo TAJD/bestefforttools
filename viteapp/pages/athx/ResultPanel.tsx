@@ -137,7 +137,9 @@ function LiftRow({ label, load, reps }: { label: string; load: number; reps: num
           ({reps} rep{reps > 1 ? 's' : ''})
         </span>
       </span>
-      <span className="font-mono text-sm text-fg dark:text-bone">{load.toFixed(1)} kg</span>
+      <span className="font-mono text-sm text-fg dark:text-bone">
+        {load > 0 ? `${load.toFixed(1)} kg` : <span className="text-fg-muted">Not entered</span>}
+      </span>
     </div>
   )
 }

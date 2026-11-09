@@ -19,7 +19,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
   onLoadFromHistory,
   onRemove,
 }) => (
-  <div className="mt-4 rounded-none border border-ink bg-bone-2 p-3 dark:border-bone dark:bg-ink-2/50">
+  <div className="mt-4 rounded-none border-2 border-ink bg-bone-2 p-3 dark:border-bone dark:bg-ink-2/50">
     <div className="mb-2 flex items-center justify-between">
       <div className="text-sm font-semibold text-ink dark:text-bone">Recent workouts</div>
       <span className="text-xs text-fg-muted dark:text-fg-muted">{history.length} saved</span>
@@ -40,7 +40,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               onClick={() => onToggleFavourite(entry.id)}
               aria-label={entry.favourite ? 'Unfavourite' : 'Favourite'}
               aria-pressed={entry.favourite}
-              className="flex h-11 w-11 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink dark:hover:bg-ink-2 dark:focus-visible:ring-lime"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink dark:hover:bg-ink-2 dark:focus-visible:ring-lime"
             >
               <Heart
                 className={`h-4 w-4 ${entry.favourite ? 'fill-danger text-danger' : ''}`}
@@ -50,11 +50,13 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
             <button
               type="button"
               onClick={() => onLoadFromHistory(entry)}
-              className="flex-1 truncate text-left text-ink hover:underline dark:text-bone"
+              className="min-h-[44px] min-w-0 flex-1 text-left text-ink hover:underline dark:text-bone"
             >
-              {WORKOUT_CONFIG.focusOptions.find((o) => o.value === entry.focus)?.label} ·{' '}
-              {WORKOUT_CONFIG.typeOptions.find((o) => o.value === entry.type)?.label}
-              <span className="ml-1 text-xs text-fg-muted dark:text-fg-muted">
+              <span className="block truncate">
+                {WORKOUT_CONFIG.focusOptions.find((o) => o.value === entry.focus)?.label} ·{' '}
+                {WORKOUT_CONFIG.typeOptions.find((o) => o.value === entry.type)?.label}
+              </span>
+              <span className="block text-xs text-fg-muted">
                 {new Date(entry.createdAt).toLocaleDateString()}
               </span>
             </button>
@@ -62,7 +64,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               type="button"
               onClick={() => onRemove(entry.id)}
               aria-label="Delete saved workout"
-              className="flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink dark:hover:bg-ink-2 dark:focus-visible:ring-lime"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink dark:hover:bg-ink-2 dark:focus-visible:ring-lime"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
             </button>

@@ -127,7 +127,7 @@ const MovementRow: React.FC<MovementRowProps> = ({
             type="button"
             aria-pressed={isFav}
             onClick={() => onToggleFavoriteExercise(exName)}
-            aria-label={isFav ? `Unfavorite ${exName}` : `Favorite ${exName}`}
+            aria-label={`Favourite: ${exName}`}
             title="Favourites are suggested more often"
             className={chipClass(isFav, 'sm')}
           >
@@ -138,7 +138,7 @@ const MovementRow: React.FC<MovementRowProps> = ({
             type="button"
             aria-pressed={isBanned}
             onClick={() => onToggleBannedExercise(exName)}
-            aria-label={isBanned ? `Unban ${exName}` : `Ban ${exName}`}
+            aria-label={`Don't suggest: ${exName}`}
             title="Never suggest this exercise again"
             className={chipClass(isBanned, 'sm')}
           >
@@ -150,7 +150,7 @@ const MovementRow: React.FC<MovementRowProps> = ({
               type="button"
               aria-pressed={isLocked}
               onClick={() => onTogglePin(index)}
-              aria-label={isLocked ? `Unpin ${exName}` : `Pin ${exName}`}
+              aria-label={`Keep on re-roll: ${exName}`}
               title="Keep this exercise when you generate again"
               className={chipClass(isLocked, 'sm')}
             >

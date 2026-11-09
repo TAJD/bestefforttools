@@ -1,8 +1,7 @@
 'use client'
 
-import React, { useId, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import { HelpCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 interface HelpTooltipProps {
@@ -10,45 +9,84 @@ interface HelpTooltipProps {
   children?: React.ReactNode
 }
 
-export const HelpTooltip: React.FC<HelpTooltipProps> = ({ content, children }) => {
-  const [isVisible, setIsVisible] = useState(false)
-  const tooltipId = useId()
+const BUBBLE_WIDTH = 256
+const EDGE = 12
 
-  const show = () => setIsVisible(true)
-  const hide = () => setIsVisible(false)
+export const HelpTooltip: React.FC<HelpTooltipProps> = ({ content, children }) => {
+  const [open, setOpen] = useState(false)
+  const [position, setPosition] = useState<{ top: number; left: number } | null>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const bubbleRef = useRef<HTMLDivElement>(null)
+  const bubbleId = useId()
+
+  const place = () => {
+    const rect = buttonRef.current?.getBoundingClientRect()
+    if (!rect) return
+    const width = Math.min(BUBBLE_WIDTH, window.innerWidth - EDGE * 2)
+    const left = Math.min(Math.max(rect.left, EDGE), window.innerWidth - width - EDGE)
+    setPosition({ top: rect.bottom + 4, left })
+  }
+
+  const show = () => {
+    place()
+    setOpen(true)
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (e: PointerEvent) => {
+      const target = e.target as Node
+      if (!buttonRef.current?.contains(target) && !bubbleRef.current?.contains(target)) {
+        setOpen(false)
+      }
+    }
+    const onScroll = () => place()
+    document.addEventListener('pointerdown', onPointer)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [open])
 
   return (
-    <div className="relative inline-block shrink-0">
-      <Button
+    <span className="relative inline-flex shrink-0">
+      <button
+        ref={buttonRef}
         type="button"
-        variant="ghost"
-        size="sm"
-        className="h-6 w-6 p-1 text-fg-muted hover:text-fg-muted dark:text-fg-muted dark:hover:text-fg-muted"
+        className="-my-2 inline-flex h-11 w-11 items-center justify-center text-fg-muted hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink dark:focus-visible:outline-lime"
         aria-label="More information"
-        aria-describedby={isVisible ? tooltipId : undefined}
-        onMouseEnter={show}
-        onMouseLeave={hide}
+        aria-describedby={open ? bubbleId : undefined}
+        onClick={show}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && show()}
+        onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
         onFocus={show}
-        onBlur={hide}
+        onBlur={() => setOpen(false)}
         onKeyDown={(e) => {
-          if (e.key === 'Escape') hide()
+          if (e.key === 'Escape') setOpen(false)
         }}
       >
         <HelpCircle className="h-4 w-4" aria-hidden="true" />
-      </Button>
-      {isVisible && (
+      </button>
+      {open && position && (
         <div
-          id={tooltipId}
+          ref={bubbleRef}
+          id={bubbleId}
           role="tooltip"
+          style={{
+            top: position.top,
+            left: position.left,
+            width: `min(${BUBBLE_WIDTH}px, calc(100vw - ${EDGE * 2}px))`,
+          }}
           className={cn(
-            'absolute z-10 mt-1 w-64 rounded-none border border-ink',
-            'bg-bone p-3 text-sm shadow-brutal dark:border-bone dark:bg-ink-2 dark:text-fg'
+            'fixed z-50 border-2 border-ink bg-bone p-3 text-sm font-normal normal-case tracking-normal text-fg shadow-brutal',
+            'dark:border-bone dark:bg-ink-2'
           )}
         >
-          <div className="text-fg">{content}</div>
+          {content}
           {children}
         </div>
       )}
-    </div>
+    </span>
   )
 }
