@@ -128,6 +128,9 @@ export function History() {
   return (
     <div className="mx-auto max-w-[95%] space-y-8 py-8 sm:max-w-4xl">
       <PageTitle title="History" />
+      <p className="text-sm text-fg">
+        <Link href="/goals">Set weekly and monthly goals →</Link>
+      </p>
 
       {entries.length === 0 ? (
         <div className="border-2 border-ink bg-bone p-8 text-center dark:border-bone dark:bg-ink">

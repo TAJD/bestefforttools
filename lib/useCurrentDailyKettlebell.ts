@@ -1,11 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import type { DailyKettlebellSnapshot } from './dailyKettlebellSnapshots'
 import { getDailyKettlebellSnapshot, listDailyKettlebellDates } from './dailyKettlebellStore'
-import { todayDateKey } from './dailyDateKey'
-
-function subscribe(): () => void {
-  return () => {}
-}
+import { subscribeToDayChange, todayDateKey } from './dailyDateKey'
 
 function latestBuiltDate(): string | null {
   return listDailyKettlebellDates()[0] ?? null
@@ -23,7 +19,7 @@ export interface CurrentDailyKettlebell {
 }
 
 export function useCurrentDailyKettlebell(): CurrentDailyKettlebell {
-  const date = useSyncExternalStore(subscribe, clientDate, latestBuiltDate)
+  const date = useSyncExternalStore(subscribeToDayChange, clientDate, latestBuiltDate)
   const snapshot = date ? getDailyKettlebellSnapshot(date) : null
   const [computed, setComputed] = useState<DailyKettlebellSnapshot | null>(null)
 

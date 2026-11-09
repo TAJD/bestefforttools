@@ -79,3 +79,62 @@ export const navigationItems: NavigationItem[] = [
       'Set weekly session, monthly volume, and streak targets. Progress bars hydrate from local history — no account, no cloud.',
   },
 ]
+
+export interface NavigationGroup {
+  label: string
+  items: { href: string; label: string }[]
+  /** Paths that light up this group as the current section. */
+  matches: string[]
+}
+
+/**
+ * The header shows three groups instead of every page: thirteen flat links
+ * overflowed the desktop header below ~1440px.
+ */
+export const navigationGroups: NavigationGroup[] = [
+  {
+    label: 'Generate',
+    items: [
+      { href: '/workout-generator', label: 'Workout Generator' },
+      { href: '/hyrox-workout-generator', label: 'HYROX Workout Generator' },
+      { href: '/kettlebell-complex-generator', label: 'Kettlebell Complex Generator' },
+      { href: '/deckofcards', label: 'Deck of Cards' },
+      { href: '/core-activation', label: 'Core Activation' },
+      { href: '/hyrox-wod', label: 'HYROX WOD of the Day' },
+      { href: '/kettlebell-wod', label: 'Kettlebell Complex of the Day' },
+    ],
+    matches: [
+      '/workout-generator',
+      '/hyrox-workout-generator',
+      '/kettlebell-complex-generator',
+      '/deckofcards',
+      '/core-activation',
+      '/hyrox-wod',
+      '/kettlebell-wod',
+    ],
+  },
+  {
+    label: 'Track',
+    items: [
+      { href: '/history', label: 'Progress' },
+      { href: '/hyrox-pacing-calculator', label: 'HYROX Pacing Calculator' },
+      { href: '/athx-benchmark-calculator', label: 'ATHX Benchmark Calculator' },
+    ],
+    matches: ['/history', '/goals', '/hyrox-pacing-calculator', '/athx-benchmark-calculator'],
+  },
+  {
+    label: 'Learn',
+    items: [
+      { href: '/blog', label: 'Blog' },
+      { href: '/about', label: 'About' },
+    ],
+    matches: ['/blog', '/about'],
+  },
+]
+
+export function groupIsActive(group: NavigationGroup, path: string): boolean {
+  const normalized = path.length > 1 ? path.replace(/\/$/, '') : path
+  return group.matches.some(
+    (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`)
+  )
+}

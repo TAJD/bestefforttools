@@ -47,7 +47,8 @@ function renderHeader(workout: GeneratedWorkout, type: WorkoutType, targetTime: 
   if (type === 'emom' && workout.emom) {
     const intervalMinutes = workout.emom.intervalSeconds / 60
     const plural = workout.emom.intervalSeconds > 60 ? 's' : ''
-    return `${workout.emom.totalMinutes}-min EMOM, every ${intervalMinutes} min${plural}:`
+    const rounds = `${workout.rounds} round${workout.rounds === 1 ? '' : 's'}`
+    return `${workout.emom.totalMinutes}-min EMOM (${rounds}), every ${intervalMinutes} min${plural}:`
   }
   return `${workout.rounds} Rounds For Time:`
 }

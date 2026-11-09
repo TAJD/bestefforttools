@@ -443,7 +443,8 @@ function generateCoupletOrTriplet(config: WorkoutGenConfig, ctx: WorkoutCtx): Ge
     exercise,
     units: applyOverload(
       Math.floor(
-        rng() * ((exercise.maxUnits ?? 20) - (exercise.minUnits ?? 5)) + (exercise.minUnits ?? 5)
+        rng() * ((exercise.maxUnits ?? 20) - (exercise.minUnits ?? 5) + 1) +
+          (exercise.minUnits ?? 5)
       ),
       exercise,
       overload

@@ -11,7 +11,8 @@ vi.mock('@/lib/dailyKettlebellStore', () => ({
   listDailyKettlebellDates: () => ['2026-09-04'],
 }))
 
-vi.mock('@/lib/dailyDateKey', () => ({
+vi.mock('@/lib/dailyDateKey', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
   todayDateKey: () => '2026-09-04',
 }))
 

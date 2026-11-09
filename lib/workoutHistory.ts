@@ -2,6 +2,7 @@
 
 import type { GeneratedWorkout, WorkoutFocus, WorkoutMovement, WorkoutType } from '@/types/workouts'
 import { canonicalExerciseName } from './workoutConstants'
+import { STORAGE_KEYS } from './storageKeys'
 
 export interface HistoryEntry {
   id: string
@@ -24,9 +25,9 @@ export interface HistoryEntry {
 
 export type ActivityDays = Record<string, number>
 
-const KEY = 'ironvolume.workoutHistory.v1'
+const KEY = STORAGE_KEYS.workoutHistory
 const MAX_ENTRIES = 25
-const ACTIVITY_KEY = 'ironvolume.activityDays.v1'
+const ACTIVITY_KEY = STORAGE_KEYS.activityDays
 
 interface ActivityDaysV1 {
   version: 1
