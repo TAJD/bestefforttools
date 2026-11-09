@@ -1,4 +1,5 @@
 import { ChoiceChips } from '@/components/ui/choice-chips'
+import { NumberField } from '@/components/ui/number-field'
 import type { StrengthLifts } from '@/lib/athx/types'
 import { inverseEpley } from '@/lib/athx/scoring'
 
@@ -7,13 +8,8 @@ interface Props {
   onChange: (lifts: StrengthLifts) => void
 }
 
-function numOrEmpty(v: number): string {
-  return v === 0 ? '' : String(v)
-}
-
-function parseKg(s: string): number {
-  const n = parseFloat(s)
-  return Number.isFinite(n) && n >= 0 ? n : 0
+function Estimate({ text }: { text: string | null }) {
+  return text ? <p className="mt-1 text-xs text-fg-muted">{text}</p> : null
 }
 
 export function StrengthInputs({ lifts, onChange }: Props) {
@@ -26,106 +22,93 @@ export function StrengthInputs({ lifts, onChange }: Props) {
 
   return (
     <fieldset className="space-y-4">
-      <legend className="text-sm font-medium text-fg">Strength zone</legend>
+      <legend className="font-mono text-xs font-bold uppercase tracking-widest text-fg">
+        Strength zone
+      </legend>
       <p className="text-xs text-fg-muted">
         6-min strict press (1RM) · 6-min back squat (3RM) · 8-min deadlift (5RM)
       </p>
 
-      <div className="space-y-1">
-        <label htmlFor="press-1rm" className="text-sm text-fg">
-          Strict press 1RM (kg)
-        </label>
-        <input
+      <div className="grid gap-5">
+        <NumberField
           id="press-1rm"
-          type="number"
+          label="Strict press 1RM"
+          unit="kg"
           min={0}
           max={500}
           step={0.5}
-          value={numOrEmpty(lifts.press1RM)}
-          onChange={(e) => onChange({ ...lifts, press1RM: parseKg(e.target.value) })}
+          emptyValue={0}
+          live
           placeholder="e.g. 60"
-          className="h-11 w-32 rounded-none border-2 border-ink/40 bg-bone px-3 text-right text-fg placeholder:text-fg-muted focus:border-ink dark:border-bone/40 dark:bg-ink-2 dark:text-bone dark:focus:border-bone"
+          inputClassName="w-28"
+          value={lifts.press1RM}
+          onChange={(press1RM) => onChange({ ...lifts, press1RM })}
         />
-      </div>
 
-      <div className="space-y-1">
-        <div className="flex items-center gap-3">
-          <label htmlFor="squat-value" className="text-sm text-fg">
-            Back squat (kg)
-          </label>
-          <ChoiceChips
-            legend="Back squat rep max"
-            hideLegend
-            size="sm"
-            options={[
-              { value: 1, label: '1RM' },
-              { value: 3, label: '3RM' },
-            ]}
-            value={lifts.squat.asRepMax}
-            onChange={(rm) =>
-              onChange({ ...lifts, squat: { value: lifts.squat.value, asRepMax: rm } })
-            }
-          />
-        </div>
-        <div className="flex items-baseline gap-2">
-          <input
+        <div>
+          <NumberField
             id="squat-value"
-            type="number"
+            label="Back squat"
+            unit="kg"
             min={0}
             max={600}
             step={0.5}
-            value={numOrEmpty(lifts.squat.value)}
-            onChange={(e) =>
-              onChange({ ...lifts, squat: { ...lifts.squat, value: parseKg(e.target.value) } })
+            emptyValue={0}
+            live
+            placeholder={lifts.squat.asRepMax === 1 ? 'e.g. 110' : 'e.g. 100'}
+            inputClassName="w-28"
+            value={lifts.squat.value}
+            onChange={(value) => onChange({ ...lifts, squat: { ...lifts.squat, value } })}
+            trailing={
+              <ChoiceChips
+                legend="Back squat rep max"
+                hideLegend
+                size="sm"
+                options={[
+                  { value: 1, label: '1RM' },
+                  { value: 3, label: '3RM' },
+                ]}
+                value={lifts.squat.asRepMax}
+                onChange={(rm) =>
+                  onChange({ ...lifts, squat: { value: lifts.squat.value, asRepMax: rm } })
+                }
+              />
             }
-            placeholder={lifts.squat.asRepMax === 1 ? 'e.g. 110 (1RM)' : 'e.g. 100 (3RM)'}
-            className="h-11 w-36 rounded-none border-2 border-ink/40 bg-bone px-3 text-right text-fg placeholder:text-fg-muted focus:border-ink dark:border-bone/40 dark:bg-ink-2 dark:text-bone dark:focus:border-bone"
           />
-          {squatEst != null && (
-            <span className="text-xs text-fg-muted">→ 3RM ≈ {squatEst.toFixed(1)} kg</span>
-          )}
+          <Estimate text={squatEst != null ? `3RM ≈ ${squatEst.toFixed(1)} kg` : null} />
         </div>
-      </div>
 
-      <div className="space-y-1">
-        <div className="flex items-center gap-3">
-          <label htmlFor="deadlift-value" className="text-sm text-fg">
-            Deadlift (kg)
-          </label>
-          <ChoiceChips
-            legend="Deadlift rep max"
-            hideLegend
-            size="sm"
-            options={[
-              { value: 1, label: '1RM' },
-              { value: 5, label: '5RM' },
-            ]}
-            value={lifts.deadlift.asRepMax}
-            onChange={(rm) =>
-              onChange({ ...lifts, deadlift: { value: lifts.deadlift.value, asRepMax: rm } })
-            }
-          />
-        </div>
-        <div className="flex items-baseline gap-2">
-          <input
+        <div>
+          <NumberField
             id="deadlift-value"
-            type="number"
+            label="Deadlift"
+            unit="kg"
             min={0}
             max={700}
             step={0.5}
-            value={numOrEmpty(lifts.deadlift.value)}
-            onChange={(e) =>
-              onChange({
-                ...lifts,
-                deadlift: { ...lifts.deadlift, value: parseKg(e.target.value) },
-              })
+            emptyValue={0}
+            live
+            placeholder={lifts.deadlift.asRepMax === 1 ? 'e.g. 140' : 'e.g. 120'}
+            inputClassName="w-28"
+            value={lifts.deadlift.value}
+            onChange={(value) => onChange({ ...lifts, deadlift: { ...lifts.deadlift, value } })}
+            trailing={
+              <ChoiceChips
+                legend="Deadlift rep max"
+                hideLegend
+                size="sm"
+                options={[
+                  { value: 1, label: '1RM' },
+                  { value: 5, label: '5RM' },
+                ]}
+                value={lifts.deadlift.asRepMax}
+                onChange={(rm) =>
+                  onChange({ ...lifts, deadlift: { value: lifts.deadlift.value, asRepMax: rm } })
+                }
+              />
             }
-            placeholder={lifts.deadlift.asRepMax === 1 ? 'e.g. 140 (1RM)' : 'e.g. 120 (5RM)'}
-            className="h-11 w-36 rounded-none border-2 border-ink/40 bg-bone px-3 text-right text-fg placeholder:text-fg-muted focus:border-ink dark:border-bone/40 dark:bg-ink-2 dark:text-bone dark:focus:border-bone"
           />
-          {deadliftEst != null && (
-            <span className="text-xs text-fg-muted">→ 5RM ≈ {deadliftEst.toFixed(1)} kg</span>
-          )}
+          <Estimate text={deadliftEst != null ? `5RM ≈ ${deadliftEst.toFixed(1)} kg` : null} />
         </div>
       </div>
     </fieldset>

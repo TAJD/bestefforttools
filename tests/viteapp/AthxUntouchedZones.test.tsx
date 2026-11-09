@@ -18,16 +18,16 @@ describe('IV-343: ATHX only scores zones the user has entered', () => {
 
   it('shows the empty state and no share bar on a fresh load', () => {
     render(<AthxBenchmarkCalculator />)
-    expect(screen.getByText('Enter values above to see your scores.')).toBeInTheDocument()
+    expect(screen.getByText('Enter your numbers to see your scores.')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /copy share link/i })).not.toBeInTheDocument()
   })
 
   it('scores endurance only after it is edited, and skips an untouched MetCon', async () => {
     const user = userEvent.setup()
     render(<AthxBenchmarkCalculator />)
-    const run = document.getElementById('run-pace') as HTMLInputElement
+    const run = document.getElementById('run-pace-sec') as HTMLInputElement
     await user.clear(run)
-    await user.type(run, '280')
+    await user.type(run, '40')
     await user.tab()
     expect(screen.getByText('Your scores')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /copy share link/i })).toBeInTheDocument()

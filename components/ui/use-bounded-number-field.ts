@@ -5,6 +5,8 @@ interface UseBoundedNumberFieldOptions {
   onChange: (next: number) => void
   min: number
   max: number
+  emptyValue?: number
+  live?: boolean
 }
 
 interface BoundedNumberField {
@@ -21,27 +23,43 @@ export function useBoundedNumberField({
   onChange,
   min,
   max,
+  emptyValue,
+  live = false,
 }: UseBoundedNumberFieldOptions): BoundedNumberField {
-  const [text, setText] = useState(String(value))
+  const display = (n: number) => (emptyValue !== undefined && n === emptyValue ? '' : String(n))
+  const [text, setText] = useState(display(value))
   const [syncedValue, setSyncedValue] = useState(value)
+
+  const parse = (raw: string) => {
+    const blank = raw.trim() === ''
+    if (blank && emptyValue !== undefined) return { parsed: emptyValue, valid: true }
+    const parsed = blank ? NaN : Number(raw)
+    return { parsed, valid: Number.isFinite(parsed) && parsed >= min && parsed <= max }
+  }
 
   if (value !== syncedValue) {
     setSyncedValue(value)
-    if (Number(text) !== value) setText(String(value))
+    if (parse(text).parsed !== value) setText(display(value))
   }
 
-  const parsed = text.trim() === '' ? NaN : Number(text)
-  const isValid = Number.isFinite(parsed) && parsed >= min && parsed <= max
+  const { parsed, valid: isValid } = parse(text)
 
   const commit = () => {
     if (isValid) {
       onChange(parsed)
-      setText(String(parsed))
+      setText(display(parsed))
       return
     }
     const clamped = Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : value
     onChange(clamped)
-    setText(String(clamped))
+    setText(display(clamped))
+  }
+
+  const onTextChange = (next: string) => {
+    setText(next)
+    if (!live) return
+    const result = parse(next)
+    if (result.valid && result.parsed !== value) onChange(result.parsed)
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -52,7 +70,7 @@ export function useBoundedNumberField({
     text,
     isValid,
     errorMessage: isValid ? null : `Enter a value between ${min} and ${max}`,
-    onTextChange: setText,
+    onTextChange,
     onBlur: commit,
     onKeyDown,
   }

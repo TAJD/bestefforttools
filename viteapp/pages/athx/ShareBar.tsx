@@ -28,8 +28,8 @@ export function ShareBar({ buildLink }: Props) {
   }
 
   return (
-    <div className="flex items-center gap-3">
-      <Button type="button" variant="secondary" size="lg" onClick={handleCopy}>
+    <div className="space-y-2">
+      <Button type="button" variant="secondary" size="lg" onClick={handleCopy} className="w-full">
         {copied ? '✓ Copied' : 'Copy share link'}
       </Button>
       <p className="text-xs text-fg-muted">Link encodes your inputs for sharing.</p>

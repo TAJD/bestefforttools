@@ -1,6 +1,7 @@
-import { useState } from 'react'
 import type { MetconRates, MetconSplits, MetconInputMode } from '@/lib/athx/types'
 import { HelpTooltip } from '@/components/HelpTooltip'
+import { ChoiceChips } from '@/components/ui/choice-chips'
+import { NumberField } from '@/components/ui/number-field'
 
 interface MetconState {
   mode: MetconInputMode
@@ -36,59 +37,22 @@ function NumInput({
   note?: string
   helpText?: string
 }) {
-  const [draft, setDraft] = useState(String(value))
-  const [editing, setEditing] = useState(false)
-
-  const [syncedValue, setSyncedValue] = useState(value)
-  if (!editing && value !== syncedValue) {
-    setSyncedValue(value)
-    setDraft(String(value))
-  }
-
-  const commit = () => {
-    setEditing(false)
-    const n = parseFloat(draft)
-    if (!Number.isFinite(n)) {
-      setDraft(String(value))
-      return
-    }
-    const clamped = Math.min(max, Math.max(min, n))
-    setDraft(String(clamped))
-    if (clamped !== value) onChange(clamped)
-  }
-
   return (
-    <div className="space-y-0.5">
-      <div className="flex items-center gap-1">
-        <label htmlFor={id} className="text-xs text-fg">
-          {label}
-        </label>
-        {helpText && <HelpTooltip content={helpText} />}
-      </div>
-      <div className="flex items-center gap-1.5">
-        <input
-          id={id}
-          type="number"
-          min={min}
-          max={max}
-          step={step ?? 1}
-          value={draft}
-          onFocus={() => setEditing(true)}
-          onChange={(e) => {
-            setEditing(true)
-            setDraft(e.target.value)
-            const n = parseFloat(e.target.value)
-            if (Number.isFinite(n) && n >= min && n <= max) onChange(n)
-          }}
-          onBlur={commit}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') commit()
-          }}
-          className="h-11 w-20 rounded-none border-2 border-ink/40 bg-bone px-2 text-right text-sm text-fg focus:border-ink dark:border-bone/40 dark:bg-ink-2 dark:text-bone dark:focus:border-bone"
-        />
-        <span className="text-xs text-fg-muted">{unit}</span>
-      </div>
-      {note && <p className="text-xs text-warning-text">{note}</p>}
+    <div>
+      <NumberField
+        id={id}
+        label={label}
+        unit={unit}
+        min={min}
+        max={max}
+        step={step ?? 1}
+        live
+        value={value}
+        onChange={onChange}
+        labelAside={helpText ? <HelpTooltip content={helpText} /> : undefined}
+        inputClassName="w-20 text-right text-base"
+      />
+      {note && <p className="mt-1 text-xs text-warning-text">{note}</p>}
     </div>
   )
 }
@@ -98,28 +62,24 @@ export function MetconInputs({ metcon, onChange }: Props) {
 
   return (
     <fieldset className="space-y-4">
-      <legend className="flex items-center gap-1 text-sm font-medium text-fg">
+      <legend className="flex items-center gap-1 font-mono text-xs font-bold uppercase tracking-widest text-fg">
         MetCon X zone
         <HelpTooltip content="MetCon = metabolic conditioning: a timed, mixed-modal workout combining multiple exercises back to back." />
       </legend>
       <p className="text-xs text-fg-muted">25-min cap (1,500 s) · 7 stations</p>
 
-      <div className="flex items-center gap-2">
-        {(['rates', 'splits'] as MetconInputMode[]).map((m) => (
-          <button
-            key={m}
-            type="button"
-            onClick={() => onChange({ ...metcon, mode: m })}
-            className={`rounded-none border px-3 py-1.5 text-xs font-medium ${
-              mode === m
-                ? 'border-ink bg-ink text-bone dark:border-bone dark:bg-bone dark:text-ink'
-                : 'border-ink/30 text-fg-muted hover:border-ink dark:border-bone/30 dark:hover:border-bone'
-            }`}
-            aria-pressed={mode === m}
-          >
-            {m === 'rates' ? 'Rates (estimated)' : 'Known splits'}
-          </button>
-        ))}
+      <div className="flex items-end gap-2">
+        <ChoiceChips
+          legend="Input mode"
+          hideLegend
+          size="sm"
+          options={[
+            { value: 'rates', label: 'Rates (estimated)' },
+            { value: 'splits', label: 'Known splits' },
+          ]}
+          value={mode}
+          onChange={(m: MetconInputMode) => onChange({ ...metcon, mode: m })}
+        />
         <HelpTooltip content="Rates: enter your pace per station (e.g. cal/min) and we estimate total time. Known splits: enter the actual seconds each station took, for a more accurate total." />
       </div>
 

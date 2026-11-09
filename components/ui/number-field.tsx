@@ -1,4 +1,4 @@
-import { useEffect, useId } from 'react'
+import { useEffect, useId, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { FIELD_LABEL } from './tool-panel'
 import { useBoundedNumberField } from './use-bounded-number-field'
@@ -18,6 +18,11 @@ interface NumberFieldProps {
   inputClassName?: string
   onValidChange?: (valid: boolean) => void
   errorText?: string
+  emptyValue?: number
+  live?: boolean
+  placeholder?: string
+  trailing?: ReactNode
+  labelAside?: ReactNode
 }
 
 export function NumberField({
@@ -35,10 +40,15 @@ export function NumberField({
   inputClassName,
   onValidChange,
   errorText,
+  emptyValue,
+  live,
+  placeholder,
+  trailing,
+  labelAside,
 }: NumberFieldProps) {
   const autoId = useId()
   const inputId = id ?? autoId
-  const field = useBoundedNumberField({ value, onChange, min, max })
+  const field = useBoundedNumberField({ value, onChange, min, max, emptyValue, live })
   const describedBy = [
     hint ? `${inputId}-hint` : null,
     field.errorMessage ? `${inputId}-error` : null,
@@ -52,15 +62,25 @@ export function NumberField({
 
   return (
     <div className={className}>
-      <label htmlFor={inputId} className={hideLabel ? 'sr-only' : FIELD_LABEL}>
-        {label}
-      </label>
+      {labelAside && !hideLabel ? (
+        <div className="mb-2 flex items-center gap-1">
+          <label htmlFor={inputId} className={cn(FIELD_LABEL, 'mb-0')}>
+            {label}
+          </label>
+          {labelAside}
+        </div>
+      ) : (
+        <label htmlFor={inputId} className={hideLabel ? 'sr-only' : FIELD_LABEL}>
+          {label}
+        </label>
+      )}
       <div className="flex items-center gap-2">
         <input
           id={inputId}
           type="text"
           inputMode={Number.isInteger(step) ? 'numeric' : 'decimal'}
           autoComplete="off"
+          placeholder={placeholder}
           value={field.text}
           onChange={(e) => field.onTextChange(e.target.value)}
           onBlur={field.onBlur}
@@ -79,6 +99,7 @@ export function NumberField({
             {unit}
           </span>
         )}
+        {trailing}
       </div>
       {hint && !field.errorMessage && (
         <p id={`${inputId}-hint`} className="mt-1 text-xs text-fg-muted">
