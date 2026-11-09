@@ -10,6 +10,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
+import { useRevealResult } from '@/lib/useRevealResult'
 import { calculatePacing, formatDuration, type PacingResult } from '@/lib/hyroxPacingCalculator'
 import { buildHyroxPacingShareSpec } from '@/lib/hyroxPacingSharePayload'
 import { decodePacingSetup, hasPacingSetupParams } from '@/lib/hyroxPacingSetupLink'
@@ -112,6 +113,7 @@ export function HyroxPacingCalculator() {
   }, [result, calculatedWith])
 
   const share = useWorkoutShare(buildShareSpec)
+  const resultRef = useRevealResult<HTMLElement>(calculatedWith)
 
   const biasLabel =
     biasPercent === 0
@@ -231,7 +233,12 @@ export function HyroxPacingCalculator() {
           )}
 
           {result && (
-            <section aria-label="Pacing split targets">
+            <section
+              ref={resultRef}
+              tabIndex={-1}
+              aria-label="Pacing split targets"
+              className="scroll-mt-24 focus:outline-none"
+            >
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-sm">
                   <caption className="sr-only">Pacing split targets by segment</caption>

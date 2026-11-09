@@ -9,16 +9,15 @@ import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import type { HyroxWodFormat, HyroxWodWorkout } from '@/types/hyrox'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { FormErrorAlert } from '@/components/FormErrorAlert'
 import { NumberField } from '@/components/ui/number-field'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
+import { HyroxModalActions, HyroxResult } from '@/components/hyrox/HyroxResult'
 import {
   useAutogenerateFromSeed,
   useHyroxSeedState,
 } from '@/components/hyrox/useHyroxSeedAutogenerate'
 import { WodOutput } from '@/components/hyrox/WodOutput'
-import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 
 interface HyroxWodModalProps {
   isOpen: boolean
@@ -416,51 +415,43 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
 
           <FormErrorAlert error={error} />
 
-          <Button
-            type="submit"
-            variant="solid"
-            disabled={isLoading || hasInvalidVisibleField}
-            className="h-12 w-full px-4 py-2"
-          >
-            {isLoading ? 'Generating...' : 'Generate WOD'}
-          </Button>
+          <HyroxModalActions>
+            <Button
+              type="submit"
+              disabled={isLoading || hasInvalidVisibleField}
+              className="h-12 flex-1 px-4 py-2"
+            >
+              {isLoading ? 'Generating…' : 'Generate WOD'}
+            </Button>
+          </HyroxModalActions>
         </form>
       )}
 
       {isLoading && !workout && <HyroxLoadingSkeleton />}
 
       {workout && (
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2"
-        >
-          {isLoading ? (
-            <HyroxLoadingSkeleton srLabel="Regenerating workout" />
-          ) : (
-            <>
-              <WodOutput workout={workout} />
+        <HyroxResult
+          revealKey={workout}
+          announcement={isLoading ? 'Regenerating workout' : 'WOD ready.'}
+          share={share}
+          feedbackKey={seed}
+          footer={
+            isSetupCollapsed && (
               <div className="border-t-2 border-ink pt-4 dark:border-bone">
-                <WorkoutShareMenu controller={share} variant="solid" />
+                <Button
+                  type="button"
+                  onClick={handleRegenerate}
+                  disabled={isLoading}
+                  className="h-12 w-full px-4 py-2"
+                >
+                  {isLoading ? 'Regenerating…' : 'Regenerate'}
+                </Button>
               </div>
-              <FeedbackWidget key={seed} />
-            </>
-          )}
-          {isSetupCollapsed && (
-            <div className="border-t-2 border-ink pt-4 dark:border-bone">
-              <Button
-                type="button"
-                variant="solid"
-                onClick={handleRegenerate}
-                disabled={isLoading}
-                className="h-12 px-4 py-2"
-              >
-                {isLoading ? 'Regenerating...' : 'Regenerate'}
-              </Button>
-            </div>
-          )}
-        </div>
+            )
+          }
+        >
+          {isLoading ? <HyroxLoadingSkeleton /> : <WodOutput workout={workout} />}
+        </HyroxResult>
       )}
     </HyroxModalShell>
   )

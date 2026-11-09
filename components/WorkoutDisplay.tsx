@@ -102,10 +102,13 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
   return (
     <div
       ref={containerRef}
+      tabIndex={-1}
+      role="region"
+      aria-label="Your workout"
       style={
         { animation: 'fade-in-up 0.25s ease-out both', '--fade-y': '10px' } as React.CSSProperties
       }
-      className="mt-4 space-y-4 rounded-none bg-bone-2 p-4 dark:bg-ink-2"
+      className="mt-4 scroll-mt-24 space-y-4 rounded-none bg-bone-2 p-4 focus:outline-none dark:bg-ink-2"
     >
       <Bookend label="Warm-up" data={bookendOn ? getWarmup(focus) : null} />
 

@@ -152,6 +152,8 @@ describe('21-15-9 UI Behavior', () => {
       expect(screen.getByText('21-15-9 For Time:')).toBeInTheDocument()
     })
 
+    fireEvent.click(screen.getByRole('button', { name: /customize workout/i }))
+    await screen.findByText('21-15-9 (Descending reps)')
     const currentTypeButton = screen.getByText('21-15-9 (Descending reps)').closest('button')
     fireEvent.click(currentTypeButton!)
 

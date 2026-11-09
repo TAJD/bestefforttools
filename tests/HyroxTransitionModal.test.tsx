@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HyroxTransitionModal } from '@/components/HyroxTransitionModal'
 import { generateHyroxTransitionWorkout } from '@/lib/hyroxWorkoutGenerator'
@@ -78,9 +78,17 @@ describe('HyroxTransitionModal', () => {
     await user.click(generateButton)
 
     await waitFor(() => {
-      expect(screen.getByText('3 rounds, do:')).toBeInTheDocument()
-      expect(screen.getByText('SkiErg: 100 m')).toBeInTheDocument()
-      expect(screen.getByText('Sled Push: 50 m')).toBeInTheDocument()
+      expect(screen.getByText('3 rounds')).toBeInTheDocument()
+      expect(
+        within(screen.getByRole('region', { name: 'Your workout' }))
+          .getByText('SkiErg')
+          .closest('li')
+      ).toHaveTextContent('100 m')
+      expect(
+        within(screen.getByRole('region', { name: 'Your workout' }))
+          .getByText('Sled Push')
+          .closest('li')
+      ).toHaveTextContent('50 m')
     })
   })
 
@@ -108,14 +116,14 @@ describe('HyroxTransitionModal', () => {
     await user.click(generateButton)
 
     await waitFor(() => {
-      expect(screen.getByText('3 rounds, do:')).toBeInTheDocument()
+      expect(screen.getByText('3 rounds')).toBeInTheDocument()
     })
 
     // Reset
     const resetButton = screen.getByRole('button', { name: /reset/i })
     await user.click(resetButton)
 
-    expect(screen.queryByText('3 rounds, do:')).not.toBeInTheDocument()
+    expect(screen.queryByText('3 rounds')).not.toBeInTheDocument()
   })
 
   it('should handle API errors gracefully', async () => {

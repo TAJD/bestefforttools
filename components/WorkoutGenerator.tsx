@@ -54,6 +54,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { ActiveSettingsChips } from '@/components/ActiveSettingsChips'
 import { HistoryPanel } from '@/components/HistoryPanel'
 import { WorkoutDisplay } from '@/components/WorkoutDisplay'
+import { useRevealResult } from '@/lib/useRevealResult'
 
 const ActiveWorkoutRunner = lazy(() => import('@/components/ActiveWorkoutRunner'))
 const CustomizeDrawer = lazy(() =>
@@ -207,7 +208,7 @@ const WorkoutGenerator: React.FC = () => {
   const [currentEntryId, setCurrentEntryId] = useState<string | null>(null)
   const [rpeValues, setRpeValues] = useState<(number | undefined)[]>([])
   const [rpeStatus, setRpeStatus] = useState<string | null>(null)
-  const resultRef = useRef<HTMLDivElement | null>(null)
+  const [generation, setGeneration] = useState(0)
   const {
     lockedIndices,
     togglePin,
@@ -283,6 +284,8 @@ const WorkoutGenerator: React.FC = () => {
       e?.preventDefault()
       setIsLoading(true)
       setError(null)
+      setShowCustomize(false)
+      setGeneration((g) => g + 1)
 
       // Build sparse lockedMovements array — only for types the engine
       // supports (couplet/triplet/21-15-9). For others the API simply
@@ -571,6 +574,8 @@ const WorkoutGenerator: React.FC = () => {
     }
   }
 
+  const resultRef = useRevealResult<HTMLDivElement>(isLoading ? null : generation)
+
   const headerButtonClassName =
     'text-ink focus:ring-ink inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-none sm:flex-none ' +
     'border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none ' +
@@ -725,6 +730,7 @@ const WorkoutGenerator: React.FC = () => {
           shareUrl={feedbackSourceUrl}
           share={share}
           containerRef={resultRef}
+
           onToggleFavoriteExercise={handleToggleFavoriteExercise}
           onToggleBannedExercise={handleToggleBannedExercise}
           onTogglePin={togglePin}

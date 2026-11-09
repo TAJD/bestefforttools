@@ -21,14 +21,18 @@ import {
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { FormErrorAlert } from '@/components/FormErrorAlert'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
+import {
+  HyroxModalActions,
+  HyroxResult,
+  HyroxRounds,
+  hyroxRoundsAnnouncement,
+} from '@/components/hyrox/HyroxResult'
 import {
   useAutogenerateFromSeed,
   useHyroxSeedState,
 } from '@/components/hyrox/useHyroxSeedAutogenerate'
-import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 
 interface HyroxGenericModalProps {
   isOpen: boolean
@@ -332,60 +336,36 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
 
         <FormErrorAlert error={error} />
 
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Button
-            type="submit"
-            variant="solid"
-            disabled={isLoading || selectedExercises.length === 0}
-            className="h-12 flex-1 px-4 py-2"
-          >
-            {isLoading ? 'Generating...' : 'Generate Workout'}
-          </Button>
+        <HyroxModalActions>
           {workout && (
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleReset}
-              className="h-12 px-4 py-2 sm:w-auto"
-            >
+            <Button type="button" variant="ghost" onClick={handleReset} className="h-12 px-3">
               Reset
             </Button>
           )}
-        </div>
+          <Button
+            type="submit"
+            disabled={isLoading || selectedExercises.length === 0}
+            className="h-12 flex-1 px-4 py-2"
+          >
+            {isLoading ? 'Generating…' : 'Generate Workout'}
+          </Button>
+        </HyroxModalActions>
       </form>
 
       {isLoading && !workout && <HyroxLoadingSkeleton srLabel="Generating workout…" />}
 
       {workout && (
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2"
+        <HyroxResult
+          revealKey={workout}
+          announcement={hyroxRoundsAnnouncement(workout.rounds, workout.exercises)}
+          share={share}
+          feedbackKey={seed}
         >
-          <div className="space-y-2">
-            <p>{workout.rounds} rounds, do:</p>
-
-            <div className="mt-4">
-              <ul className="list-disc pl-5">
-                {workout.exercises.map((exercise: DimensionedExercise, index: number) => (
-                  <li key={index}>
-                    {exercise.name}: {exercise.amountPerRound}{' '}
-                    {exercise.unit === 'distance' ? 'm' : 'reps'}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p>
-              Rest periods are automatically randomized between 30-120 seconds for optimal training
-              variation.
-            </p>
-          </div>
-          <div className="border-t-2 border-ink pt-4 dark:border-bone">
-            <WorkoutShareMenu controller={share} variant="solid" />
-          </div>
-          <FeedbackWidget key={seed} />
-        </div>
+          <HyroxRounds rounds={workout.rounds} exercises={workout.exercises} />
+          <p className="text-sm text-fg-muted">
+            Rest 30–120 seconds between rounds, varied at random.
+          </p>
+        </HyroxResult>
       )}
     </HyroxModalShell>
   )

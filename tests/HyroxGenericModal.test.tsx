@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HyroxGenericModal } from '@/components/HyroxGenericModal'
 import { generateHyroxGenericWorkout } from '@/lib/hyroxWorkoutGenerator'
@@ -172,10 +172,22 @@ describe('HyroxGenericModal', () => {
     await user.click(generateButton)
 
     await waitFor(() => {
-      expect(screen.getByText('4 rounds, do:')).toBeInTheDocument()
-      expect(screen.getByText('SkiErg: 100 m')).toBeInTheDocument()
-      expect(screen.getByText('Wall Balls: 20 reps')).toBeInTheDocument()
-      expect(screen.getByText('Rowing: 250 m')).toBeInTheDocument()
+      expect(screen.getByText('4 rounds')).toBeInTheDocument()
+      expect(
+        within(screen.getByRole('region', { name: 'Your workout' }))
+          .getByText('SkiErg')
+          .closest('li')
+      ).toHaveTextContent('100 m')
+      expect(
+        within(screen.getByRole('region', { name: 'Your workout' }))
+          .getByText('Wall Balls')
+          .closest('li')
+      ).toHaveTextContent('20 reps')
+      expect(
+        within(screen.getByRole('region', { name: 'Your workout' }))
+          .getByText('Rowing')
+          .closest('li')
+      ).toHaveTextContent('250 m')
     })
   })
 
@@ -210,14 +222,14 @@ describe('HyroxGenericModal', () => {
     await user.click(generateButton)
 
     await waitFor(() => {
-      expect(screen.getByText('4 rounds, do:')).toBeInTheDocument()
+      expect(screen.getByText('4 rounds')).toBeInTheDocument()
     })
 
     // Reset
     const resetButton = screen.getByRole('button', { name: /reset/i })
     await user.click(resetButton)
 
-    expect(screen.queryByText('4 rounds, do:')).not.toBeInTheDocument()
+    expect(screen.queryByText('4 rounds')).not.toBeInTheDocument()
   })
 
   it('should handle API errors gracefully', async () => {

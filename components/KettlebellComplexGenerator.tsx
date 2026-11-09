@@ -21,6 +21,7 @@ import {
 import { makeSeed, rngFromSeed } from '@/lib/seededRng'
 import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
+import { useRevealResult } from '@/lib/useRevealResult'
 import type { BellCount, GeneratedComplex, MovementTag, RepScheme } from '@/types/kettlebellComplex'
 
 interface KettlebellComplexGeneratorProps {
@@ -117,6 +118,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
     )
   )
   const { complex, error, setup } = outcome
+  const resultRef = useRevealResult<HTMLDivElement>(outcome)
   const repsInvalid = !repsValid
   const changedOptions = [
     ...(variations ? ['Include variations'] : []),
@@ -258,67 +260,69 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
           : error}
       </div>
 
-      {error && (
-        <section
-          role="alert"
-          className="border-2 border-danger-text bg-surface-2 p-5 dark:bg-ink-2"
-          aria-labelledby={`${groupId}-error`}
-        >
-          <h2
-            id={`${groupId}-error`}
-            className="mb-2 font-mono text-xs font-bold uppercase tracking-widest text-danger-text"
+      <div ref={resultRef} tabIndex={-1} className="scroll-mt-24 space-y-6 focus:outline-none">
+        {error && (
+          <section
+            role="alert"
+            className="border-2 border-danger-text bg-surface-2 p-5 dark:bg-ink-2"
+            aria-labelledby={`${groupId}-error`}
           >
-            No legal complex
-          </h2>
-          <p className="text-sm text-fg">{error}</p>
-        </section>
-      )}
-
-      {complex && (
-        <section
-          aria-labelledby={`${groupId}-result`}
-          className="border-2 border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2"
-        >
-          {staleLink && (
-            <p
-              role="status"
-              className="mb-4 border-l-4 border-ink bg-surface-2 p-3 text-sm text-fg dark:border-lime dark:bg-ink"
+            <h2
+              id={`${groupId}-error`}
+              className="mb-2 font-mono text-xs font-bold uppercase tracking-widest text-danger-text"
             >
-              This link was made with an older movement list. The complex below is rebuilt from the
-              same seed and may differ from the one that was shared.
-            </p>
-          )}
-          <h2
-            id={`${groupId}-result`}
-            className="font-display text-2xl tracking-wide text-fg sm:text-3xl"
+              No legal complex
+            </h2>
+            <p className="text-sm text-fg">{error}</p>
+          </section>
+        )}
+
+        {complex && (
+          <section
+            aria-labelledby={`${groupId}-result`}
+            className="border-2 border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2"
           >
-            {complex.name}
-          </h2>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-            {complex.steps.length} movements · {setup.bells === 'double' ? 'two bells' : 'one bell'}{' '}
-            · seed {seed}
-          </p>
+            {staleLink && (
+              <p
+                role="status"
+                className="mb-4 border-l-4 border-ink bg-surface-2 p-3 text-sm text-fg dark:border-lime dark:bg-ink"
+              >
+                This link was made with an older movement list. The complex below is rebuilt from
+                the same seed and may differ from the one that was shared.
+              </p>
+            )}
+            <h2
+              id={`${groupId}-result`}
+              className="font-display text-2xl tracking-wide text-fg sm:text-3xl"
+            >
+              {complex.name}
+            </h2>
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-fg-muted">
+              {complex.steps.length} movements ·{' '}
+              {setup.bells === 'double' ? 'two bells' : 'one bell'} · seed {seed}
+            </p>
 
-          <KettlebellComplexResult complex={complex} bells={setup.bells} />
+            <KettlebellComplexResult complex={complex} bells={setup.bells} />
 
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <WorkoutShareMenu controller={share} disabled={!complex} />
-            <Button type="button" variant="outline" size="lg" onClick={() => window.print()}>
-              <Printer className="h-4 w-4" aria-hidden="true" />
-              Print / save PDF
-            </Button>
-          </div>
-          <KettlebellComplexPrintCard
-            complex={complex}
-            bells={setup.bells}
-            shareQuery={seed ? encodeComplexSetup({ ...setup, seed }) : null}
-          />
-          <FeedbackWidget
-            sourceUrl="/kettlebell-complex-generator"
-            className="mt-5 flex flex-wrap items-center gap-3"
-          />
-        </section>
-      )}
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <WorkoutShareMenu controller={share} disabled={!complex} />
+              <Button type="button" variant="outline" size="lg" onClick={() => window.print()}>
+                <Printer className="h-4 w-4" aria-hidden="true" />
+                Print / save PDF
+              </Button>
+            </div>
+            <KettlebellComplexPrintCard
+              complex={complex}
+              bells={setup.bells}
+              shareQuery={seed ? encodeComplexSetup({ ...setup, seed }) : null}
+            />
+            <FeedbackWidget
+              sourceUrl="/kettlebell-complex-generator"
+              className="mt-5 flex flex-wrap items-center gap-3"
+            />
+          </section>
+        )}
+      </div>
     </div>
   )
 }
