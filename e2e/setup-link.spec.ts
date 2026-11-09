@@ -22,7 +22,8 @@ test.describe('Shareable setup link', () => {
     await page.goto(`${ROUTE}?f=lower&t=couplet&m=20&eq=home`)
 
     await page.getByRole('button', { name: 'Customize workout' }).click()
-    await page.getByRole('button', { name: 'Copy setup link' }).click()
+    await page.getByRole('button', { name: 'Advanced settings' }).click()
+    await page.getByRole('button', { name: 'Copy settings-only share link' }).click()
 
     // Toast confirms the copy fired.
     await expect(page.getByRole('status')).toContainText(/copied|http/i)

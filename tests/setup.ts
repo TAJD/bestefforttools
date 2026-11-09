@@ -80,6 +80,7 @@ const classListMock = {
   remove: vi.fn(),
   contains: vi.fn(),
   toggle: vi.fn(),
+  [Symbol.iterator]: function* () {},
 }
 Object.defineProperty(document.documentElement, 'classList', {
   value: classListMock,

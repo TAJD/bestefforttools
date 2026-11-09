@@ -49,7 +49,12 @@ function escapeHtml(value: string): string {
     .replace(/"/g, '&quot;')
 }
 
-export function renderHeadTags(meta: SeoMeta, ogImage?: string): string {
+const DEFAULT_OG_IMAGE = '/opengraph-image.png'
+
+export function renderHeadTags(
+  meta: SeoMeta,
+  ogImage: string = toAbsolute(DEFAULT_OG_IMAGE)
+): string {
   const tags: string[] = []
 
   const title = resolveTitle(meta.title)
