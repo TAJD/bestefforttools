@@ -1,17 +1,16 @@
 import { useCallback, useEffect, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
+import { Button } from '@/components/ui/button'
+import { ToolPanel, FIELD_LABEL } from '@/components/ui/tool-panel'
+import { ChoiceChips } from '@/components/ui/choice-chips'
+import { NumberField } from '@/components/ui/number-field'
+import { MoreOptions } from '@/components/ui/more-options'
 import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { useRevealResult } from '@/lib/useRevealResult'
 import { calculatePacing, formatDuration, type PacingResult } from '@/lib/hyroxPacingCalculator'
 import { buildHyroxPacingShareSpec } from '@/lib/hyroxPacingSharePayload'
 import { decodePacingSetup, hasPacingSetupParams } from '@/lib/hyroxPacingSetupLink'
@@ -29,7 +28,7 @@ import { ToolPage } from '../components/ToolPage'
 const structuredData = softwareApplicationStructuredData({
   name: 'HYROX Pacing Calculator',
   description:
-    'Calculate race-day per-segment split targets for HYROX. Enter your goal time and division to get a full 16-segment pacing plan with pace targets.',
+    'Calculate race-day per-segment split targets for HYROX. Enter your goal time and division to get a full pacing plan for every run, station and transition.',
   url: `${config.appUrl}/hyrox-pacing-calculator`,
   category: 'HYROX Training',
 })
@@ -114,6 +113,7 @@ export function HyroxPacingCalculator() {
   }, [result, calculatedWith])
 
   const share = useWorkoutShare(buildShareSpec)
+  const resultRef = useRevealResult<HTMLElement>(calculatedWith)
 
   const biasLabel =
     biasPercent === 0
@@ -142,87 +142,60 @@ export function HyroxPacingCalculator() {
         <Breadcrumbs
           items={[{ label: 'HYROX Pacing Calculator', href: '/hyrox-pacing-calculator' }]}
         />
-        <PageTitle title="HYROX Race-Day Pacing Calculator" />
-
-        <p>
-          Enter your goal time and division to generate per-segment split targets for all 8 runs and
-          8 stations. Splits sum exactly to your goal time.
-        </p>
+        <PageTitle
+          eyebrow="HYROX · Calculator"
+          title="HYROX Race-Day Pacing Calculator"
+          description="Enter your goal time and division to get split targets for all 8 runs and 8 stations. Splits sum exactly to your goal time."
+        />
 
         <div data-testid="tool" className="space-y-6">
-          <section aria-label="Pacing calculator inputs" className="space-y-4">
-            <fieldset className="space-y-1">
-              <legend className="text-sm font-medium text-fg">Goal Time</legend>
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1">
-                  <label htmlFor="pace-hours" className="sr-only">
-                    Hours
-                  </label>
-                  <input
+          <ToolPanel title="Plan your race">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <fieldset>
+                <legend className={FIELD_LABEL}>Goal time</legend>
+                <div className="flex items-center gap-4">
+                  <NumberField
                     id="pace-hours"
-                    type="number"
+                    label="Hours"
+                    hideLabel
+                    unit="h"
                     min={0}
                     max={3}
                     value={hours}
-                    onChange={(e) =>
-                      setHours(Math.max(0, Math.min(3, Number(e.target.value) || 0)))
-                    }
-                    className="h-12 w-16 rounded-none border-2 border-ink bg-bone px-2 text-center text-lg text-fg dark:border-bone dark:bg-ink-2 dark:text-bone"
-                    aria-label="Hours"
+                    onChange={setHours}
+                    inputClassName="w-16 text-center"
                   />
-                  <span className="text-fg" aria-hidden="true">
-                    h
-                  </span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <label htmlFor="pace-minutes" className="sr-only">
-                    Minutes
-                  </label>
-                  <input
+                  <NumberField
                     id="pace-minutes"
-                    type="number"
+                    label="Minutes"
+                    hideLabel
+                    unit="min"
                     min={0}
                     max={59}
+                    pad={2}
                     value={minutes}
-                    onChange={(e) =>
-                      setMinutes(Math.max(0, Math.min(59, Number(e.target.value) || 0)))
-                    }
-                    className="h-12 w-20 rounded-none border-2 border-ink bg-bone px-2 text-center text-lg text-fg dark:border-bone dark:bg-ink-2 dark:text-bone"
-                    aria-label="Minutes"
+                    onChange={setMinutes}
+                    inputClassName="w-20 text-center"
                   />
-                  <span className="text-fg" aria-hidden="true">
-                    min
-                  </span>
                 </div>
-              </div>
-              <p className="text-xs text-fg-muted">30 min – 3 hours</p>
-            </fieldset>
+                <p className="mt-1 text-xs text-fg-muted">30 min – 3 hours</p>
+              </fieldset>
 
-            <div className="space-y-1">
-              <label htmlFor="pace-division" className="text-sm font-medium text-fg">
-                Division
-              </label>
-              <Select value={division} onValueChange={(v) => setDivision(v as Division)}>
-                <SelectTrigger
-                  id="pace-division"
-                  className="h-12 w-48 rounded-none text-fg dark:border-bone dark:bg-ink-2"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {DIVISIONS.map((d) => (
-                    <SelectItem key={d} value={d}>
-                      {DIVISION_LABELS[d]}
-                      {PROVISIONAL_DIVISIONS.has(d) ? ' (provisional)' : ''}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <ChoiceChips
+                legend="Division"
+                options={DIVISIONS.map((d) => ({ value: d, label: DIVISION_LABELS[d] }))}
+                value={division}
+                onChange={setDivision}
+              />
             </div>
 
-            <div className="space-y-1">
-              <label htmlFor="pace-bias" className="text-sm font-medium text-fg">
-                Run / Station bias — {biasLabel}
+            <MoreOptions
+              className="mt-5"
+              changed={biasPercent === 0 ? [] : [biasLabel]}
+              onReset={() => setBiasPercent(0)}
+            >
+              <label htmlFor="pace-bias" className={FIELD_LABEL}>
+                Run / station bias — <span className="text-fg">{biasLabel}</span>
               </label>
               <input
                 id="pace-bias"
@@ -232,23 +205,20 @@ export function HyroxPacingCalculator() {
                 step={1}
                 value={biasPercent}
                 onChange={(e) => setBiasPercent(Number(e.target.value))}
-                className="h-2 w-64 cursor-pointer accent-ink dark:accent-bone"
+                className="h-11 w-full cursor-pointer accent-ink dark:accent-lime"
                 aria-label="Run station bias"
                 aria-valuetext={biasLabel}
               />
-              <p className="text-xs text-fg-muted">
-                Negative = more time in stations; positive = more time in runs
-              </p>
-            </div>
+              <div className="mt-1 flex justify-between text-xs text-fg-muted">
+                <span>More time in stations</span>
+                <span>More time in runs</span>
+              </div>
+            </MoreOptions>
 
-            <button
-              type="button"
-              onClick={handleCalculate}
-              className="inline-flex min-h-[44px] items-center rounded-none border-2 border-ink bg-ink px-6 py-2 text-sm font-medium text-bone hover:bg-ink/90 dark:border-bone dark:bg-bone dark:text-ink dark:hover:bg-bone/90"
-            >
+            <Button type="button" onClick={handleCalculate} className="mt-5 min-h-[44px] w-full">
               Calculate splits
-            </button>
-          </section>
+            </Button>
+          </ToolPanel>
 
           {isProvisionalDivision && (
             <div className="border-l-4 border-warning bg-warning px-4 py-3 text-sm text-warning-text">
@@ -264,7 +234,18 @@ export function HyroxPacingCalculator() {
           )}
 
           {result && (
-            <section aria-label="Pacing split targets">
+            <section
+              ref={resultRef}
+              tabIndex={-1}
+              aria-label="Pacing split targets"
+              className="scroll-mt-24 border-2 border-ink bg-surface-2 p-4 focus:outline-none dark:border-bone dark:bg-ink-2 sm:p-5"
+            >
+              {calculatedWith && (
+                <h2 className="mb-3 font-display text-3xl tracking-wide text-fg">
+                  {formatDuration(calculatedWith.goalSeconds)} ·{' '}
+                  {DIVISION_LABELS[calculatedWith.division]}
+                </h2>
+              )}
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-sm">
                   <caption className="sr-only">Pacing split targets by segment</caption>
@@ -342,7 +323,12 @@ export function HyroxPacingCalculator() {
                 </table>
               </div>
 
-              <div className="mt-4">
+              <p className="mt-3 text-xs text-fg-muted">
+                RoxZone is the time spent moving between the runs and the stations. It counts toward
+                your finish time.
+              </p>
+
+              <div className="mt-4 border-t-2 border-ink pt-4 dark:border-bone">
                 <WorkoutShareMenu controller={share} variant="solid" />
               </div>
 
@@ -355,8 +341,8 @@ export function HyroxPacingCalculator() {
 
         <section>
           <p>
-            Iron Volume&apos;s HYROX pacing calculator turns a goal finish time into a full
-            16-segment race plan — eight runs and eight stations — with per-segment splits that sum
+            Iron Volume&apos;s HYROX pacing calculator turns a goal finish time into a full race
+            plan — eight runs, eight stations and the RoxZone transitions — with splits that sum
             exactly to your target. Enter your goal time, select your division (Open, Pro, Doubles,
             or Adaptive), and hit Calculate. You get a table of splits and kilometre paces for every
             run leg, plus station time targets calibrated to historical results data for your

@@ -13,12 +13,9 @@ const faqData: FAQItem[] = [
     question: 'How do I create a WOD?',
     answer: (
       <>
-        Head to the{' '}
-        <Link href="/workout-generator" className="text-lime underline-offset-4">
-          Workout Generator
-        </Link>
-        , pick WOD as your type, choose your focus and time, select your kit, and hit generate.
-        Every WOD is randomised — never the same twice.
+        Head to the <Link href="/workout-generator">Workout Generator</Link>, pick WOD as your type,
+        choose your focus and time, select your kit, and hit generate. Every WOD is randomised —
+        never the same twice.
       </>
     ),
   },

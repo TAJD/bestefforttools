@@ -54,13 +54,18 @@ export const KettlebellPositionTrail: React.FC<KettlebellPositionTrailProps> = (
 
   return (
     <figure className={className}>
-      <div className="overflow-x-auto">
+      <div
+        className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink dark:focus-visible:outline-lime"
+        tabIndex={0}
+        role="region"
+        aria-label="Bell path graph"
+      >
         <svg
           viewBox={`0 0 ${width} ${HEIGHT}`}
           role="img"
           aria-label={describe(trail)}
           className="h-auto w-full"
-          style={{ minWidth: width }}
+          style={{ minWidth: Math.round(width * 0.75) }}
           preserveAspectRatio="xMidYMid meet"
         >
           {LANES.map((lane) => (
@@ -87,7 +92,7 @@ export const KettlebellPositionTrail: React.FC<KettlebellPositionTrailProps> = (
           <polyline
             points={climb.map((p) => `${p.x},${p.y}`).join(' ')}
             fill="none"
-            className="stroke-current text-lime"
+            className="stroke-current text-ink dark:text-lime"
             strokeWidth={3}
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -131,13 +136,13 @@ export const KettlebellPositionTrail: React.FC<KettlebellPositionTrailProps> = (
                   cx={point.x}
                   cy={point.y}
                   r={9}
-                  className="fill-current stroke-current stroke-1 text-lime"
+                  className="fill-current stroke-current stroke-1 text-ink dark:text-lime"
                 />
                 <text
                   x={point.x}
                   y={point.y + 4}
                   textAnchor="middle"
-                  className="fill-current font-mono text-[12px] font-bold text-ink"
+                  className="fill-current font-mono text-[12px] font-bold text-bone dark:text-ink"
                 >
                   {point.stepIndex + 1}
                 </text>
@@ -146,9 +151,9 @@ export const KettlebellPositionTrail: React.FC<KettlebellPositionTrailProps> = (
           })}
         </svg>
       </div>
-      <figcaption className="mt-2 font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-        Numbers match the sequence. Hollow = lowering the bell between movements. Dashed = lowering
-        the bell once the last rep is done.
+      <figcaption className="mt-2 text-xs text-fg-muted">
+        Numbers match the sequence. A hollow circle means lowering the bell between movements; the
+        dashed line is lowering it once the last rep is done.
       </figcaption>
     </figure>
   )

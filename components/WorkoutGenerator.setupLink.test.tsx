@@ -83,7 +83,7 @@ describe('WorkoutGenerator — setup-link URL hydration', () => {
 
     await user.click(screen.getByRole('button', { name: /customize workout/i }))
     await waitFor(() => {
-      const bw = screen.getByRole('button', { name: 'Bodyweight', pressed: true })
+      const bw = screen.getByRole('radio', { name: 'Bodyweight', checked: true })
       expect(bw).toBeInTheDocument()
     })
   })

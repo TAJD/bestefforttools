@@ -45,9 +45,9 @@ describe('IV-338: RPE goes to the right history entry', () => {
     vi.mocked(generateWorkout).mockReturnValueOnce(workoutA).mockReturnValueOnce(workoutB)
     render(<WorkoutGenerator />)
     fireEvent.click(await screen.findByRole('button', { name: /generate workout/i }))
-    await screen.findByLabelText('RPE for Push-up')
+    await screen.findByRole('button', { name: 'Replace Push-up' })
     fireEvent.click(screen.getByRole('button', { name: /generate another/i }))
-    await screen.findByLabelText('RPE for Lunge')
+    await screen.findByRole('button', { name: 'Replace Lunge' })
     await waitFor(() => expect(history()).toHaveLength(2))
   }
 
@@ -56,6 +56,7 @@ describe('IV-338: RPE goes to the right history entry', () => {
     fireEvent.click(screen.getByRole('button', { name: 'View workout history' }))
     const entries = screen.getAllByRole('button', { name: /Total Body · Couplet/ })
     fireEvent.click(entries[1])
+    fireEvent.click(await screen.findByRole('button', { name: /log how hard it felt/i }))
     fireEvent.change(await screen.findByLabelText('RPE for Push-up'), { target: { value: '7' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save RPE' }))
 
@@ -66,10 +67,11 @@ describe('IV-338: RPE goes to the right history entry', () => {
   it('after Replace, RPE is not attributed to the swapped-out movement', async () => {
     await generateAThenB()
     vi.mocked(replaceMovement).mockReturnValueOnce(mv('Row'))
+    fireEvent.click(screen.getByRole('button', { name: /log how hard it felt/i }))
     fireEvent.change(screen.getByLabelText('RPE for Lunge'), { target: { value: '8' } })
     fireEvent.click(screen.getAllByRole('button', { name: /replace/i })[0])
     await screen.findByLabelText('RPE for Row')
-    expect(screen.getByLabelText('RPE for Row')).toHaveValue(null)
+    expect(screen.getByLabelText('RPE for Row')).toHaveValue('')
     fireEvent.change(screen.getByLabelText('RPE for Row'), { target: { value: '6' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save RPE' }))
 

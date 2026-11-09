@@ -19,6 +19,7 @@ export interface MainShareInputs {
   emomInterval: number
   emomTotal: number
   seed: string | null
+  edited?: boolean
 }
 
 const UNIT_SUFFIX: Record<string, string> = {
@@ -76,6 +77,39 @@ function footerUrlFor(seed: string | null): string {
  * same workout regardless of their last-used settings (the seed alone is only
  * deterministic given a matching config).
  */
+export function encodeFullWorkout(
+  workout: GeneratedWorkout,
+  type: WorkoutType,
+  focus: WorkoutFocus,
+  targetTime: number
+): string {
+  const slim = (m: GeneratedWorkout['movements'][number]) => ({
+    exercise: { name: m.exercise.name },
+    units: m.units,
+  })
+  const payload = {
+    type,
+    focus,
+    targetTime,
+    workout: {
+      movements: workout.movements.map(slim),
+      rounds: workout.rounds,
+      estimatedTime: Math.round(workout.estimatedTime),
+      ...(workout.emom
+        ? {
+            emom: {
+              mode: workout.emom.mode,
+              intervalSeconds: workout.emom.intervalSeconds,
+              totalMinutes: workout.emom.totalMinutes,
+              schedule: workout.emom.schedule.map((slot) => slot.map(slim)),
+            },
+          }
+        : {}),
+    },
+  }
+  return btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+}
+
 export function buildMainShareSpec(inputs: MainShareInputs): ShareSpec {
   const { workout, focus, type, targetTime, seed } = inputs
   const focusLabel = WORKOUT_CONFIG.focusOptions.find((o) => o.value === focus)?.label ?? focus
@@ -107,6 +141,9 @@ export function buildMainShareSpec(inputs: MainShareInputs): ShareSpec {
     textFooter: textFooterFor(workout.rounds, estMinutes),
     buildLink: () => {
       const base = `${window.location.origin}/workout-generator`
+      if (inputs.edited) {
+        return `${base}?w=${encodeURIComponent(encodeFullWorkout(workout, type, focus, targetTime))}`
+      }
       const qs = seed ? `seed=${seed}&v=${EXERCISE_LIST_VERSION}&${setupQs}` : setupQs
       return `${base}?${qs}`
     },

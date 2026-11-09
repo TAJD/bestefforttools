@@ -31,8 +31,8 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { showClose?: boolean }
+>(({ className, children, showClose = true, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
@@ -45,19 +45,16 @@ const DialogContent = React.forwardRef<
       )}
       {...props}
     >
-      {/* Drag handle — mobile only */}
-      <div
-        aria-hidden="true"
-        className="mx-auto -mt-3 mb-1 h-1.5 w-10 bg-ink/30 dark:bg-bone/30 sm:hidden"
-      />
       {children}
-      <DialogPrimitive.Close
-        aria-label="Close dialog"
-        className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center border-2 border-ink text-ink transition-colors hover:bg-ink hover:text-bone focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-bone disabled:pointer-events-none dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink dark:focus:ring-offset-ink"
-      >
-        <X className="h-4 w-4" />
-        <span className="sr-only">Close</span>
-      </DialogPrimitive.Close>
+      {showClose && (
+        <DialogPrimitive.Close
+          aria-label="Close dialog"
+          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center border-2 border-ink text-ink transition-colors hover:bg-ink hover:text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-bone disabled:pointer-events-none dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink dark:focus-visible:ring-lime dark:focus-visible:ring-offset-ink"
+        >
+          <X className="h-4 w-4" />
+          <span className="sr-only">Close</span>
+        </DialogPrimitive.Close>
+      )}
     </DialogPrimitive.Content>
   </DialogPortal>
 ))

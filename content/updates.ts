@@ -1,0 +1,103 @@
+export interface AppUpdate {
+  /** YYYY-MM-DD, newest first. */
+  date: string
+  title: string
+  summary: string
+  changes: string[]
+  links?: { label: string; href: string }[]
+}
+
+export const APP_UPDATES: AppUpdate[] = [
+  {
+    date: '2026-11-09',
+    title: 'Simpler, consistent tool pages',
+    summary:
+      'Every tool now opens with a short description, groups its settings in one panel, and puts the main button first.',
+    changes: [
+      'Optional settings sit behind "More options", which shows what you have changed and lets you reset it.',
+      'One style of option chips and number fields across every tool. Number fields can be cleared while typing.',
+      'HYROX generator modes are cards with clear buttons. Deck of Cards shows your progress through the deck.',
+      'Kettlebell results show the sequence first, with a short note on how to run the complex.',
+      'After you generate or calculate, the result scrolls into view.',
+      'Workout movements show Swap and a More actions menu instead of four small icons, and Start workout is the main button.',
+      'HYROX generators keep the Generate button pinned to the bottom of the screen.',
+      'ATHX pace is entered as minutes and seconds, and your scores sit beside your inputs on desktop.',
+      'Selected options and focus outlines are readable in light and dark mode.',
+      'Every setting in the workout generator is a tap-to-pick chip, with advanced options folded away.',
+      'Deck of Cards asks before ending and shows a summary of your reps. Aces now count as 11 reps, as the guide always said.',
+      'Help icons open with a tap on phones and stay on screen.',
+      'ATHX keeps your live scores in view at the bottom of the screen while you fill in the form.',
+      'Shared workout links now include any movements you swapped.',
+      'HYROX transition and generic workouts have a Start workout timer.',
+      'HYROX transition workouts follow real race order, with a run before each station.',
+      'Core Activation tells you how many reps or breaths to do.',
+      'New pages: this one, and a list of the open source software Iron Volume uses.',
+    ],
+    links: [
+      { label: 'Kettlebell Complex Generator', href: '/kettlebell-complex-generator' },
+      { label: 'Open source', href: '/open-source' },
+    ],
+  },
+  {
+    date: '2026-11-09',
+    title: 'Kettlebell lifts from the floor and grouped navigation',
+    summary:
+      'Cleans and snatches can start from the ground, and the header groups pages under Generate, Track and Learn.',
+    changes: [
+      'Dead cleans and dead snatches can open a complex.',
+      'A "Main lifts" option keeps movement names to the core lifts.',
+      'Generated names are shorter and use singular movement names.',
+    ],
+    links: [{ label: 'Kettlebell Complex Generator', href: '/kettlebell-complex-generator' }],
+  },
+  {
+    date: '2026-10-08',
+    title: 'Kettlebell complexes: more squats, no carries',
+    summary: 'Complexes are now strictly movement chains you can do on the spot.',
+    changes: [
+      'More squat variants in the movement library.',
+      'Carries and holds are no longer included.',
+    ],
+  },
+  {
+    date: '2026-10-05',
+    title: 'Kettlebell complex of the day',
+    summary: 'A new shared kettlebell complex every day, the same for everyone.',
+    changes: [
+      'Daily complex page with an archive of the last week.',
+      'Swing and hang lifts, and two-movement complexes.',
+    ],
+    links: [{ label: 'Kettlebell complex of the day', href: '/kettlebell-wod' }],
+  },
+  {
+    date: '2026-09-27',
+    title: 'Print or save a kettlebell complex',
+    summary: 'Any complex can be printed or saved as a PDF card to take to the gym.',
+    changes: [
+      'Printable card with the sequence and the bell path.',
+      'Every complex gets a unique name, and re-rolling never shows the same one twice.',
+    ],
+  },
+  {
+    date: '2026-09-26',
+    title: 'Reliability fixes across every tool',
+    summary: 'A large batch of fixes for links, history, timers and inputs.',
+    changes: [
+      'Shared links restore the exact setup and workout the sender had.',
+      'The workout timer stays accurate when your phone locks or you switch apps.',
+      'Pacing and ATHX inputs stay editable while you type.',
+      'History always saves new workouts and favourites, and counts sessions correctly.',
+      'Total-reps workouts add up exactly to the target.',
+    ],
+  },
+  {
+    date: '2026-09-06',
+    title: 'Faster pages',
+    summary: 'Pages now show their content 32–43% sooner on first load.',
+    changes: [
+      'Fonts are served from Iron Volume itself instead of a third party.',
+      'Each page only downloads the code it needs.',
+      'Kettlebell complexes gained the thruster and the halo.',
+    ],
+  },
+]

@@ -8,17 +8,17 @@ import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import type { HyroxWodFormat, HyroxWodWorkout } from '@/types/hyrox'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
-import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { FormErrorAlert } from '@/components/FormErrorAlert'
-import { BoundedNumberInput } from '@/components/hyrox/BoundedNumberInput'
+import { NumberField } from '@/components/ui/number-field'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
+import { StationPicker } from '@/components/hyrox/StationPicker'
+import { ChoiceChips } from '@/components/ui/choice-chips'
+import { HyroxModalActions, HyroxResult } from '@/components/hyrox/HyroxResult'
 import {
   useAutogenerateFromSeed,
   useHyroxSeedState,
 } from '@/components/hyrox/useHyroxSeedAutogenerate'
 import { WodOutput } from '@/components/hyrox/WodOutput'
-import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 
 interface HyroxWodModalProps {
   isOpen: boolean
@@ -279,43 +279,18 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-          <div>
-            <span id="wod-format-label" className="block text-sm font-medium text-fg">
-              Format
-            </span>
-            <div
-              role="radiogroup"
-              aria-labelledby="wod-format-label"
-              className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4"
-            >
-              {FORMAT_OPTIONS.map((opt) => {
-                const active = format === opt.value
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => handleFormatChange(opt.value)}
-                    className={`h-12 rounded-none border-2 border-ink px-2 text-sm font-semibold transition-colors dark:border-bone ${
-                      active
-                        ? 'bg-ink text-bone dark:bg-bone dark:text-ink'
-                        : 'bg-bone text-fg hover:bg-surface-2 dark:bg-ink-2'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                )
-              })}
-            </div>
-            <p className="mt-1 text-xs text-fg-muted">
-              {FORMAT_OPTIONS.find((o) => o.value === format)?.help}
-            </p>
-          </div>
+          <ChoiceChips
+            legend="Format"
+            options={FORMAT_OPTIONS.map((opt) => ({ value: opt.value, label: opt.label }))}
+            value={format}
+            onChange={handleFormatChange}
+            hint={FORMAT_OPTIONS.find((o) => o.value === format)?.help}
+          />
 
           <div className="grid min-h-[92px] grid-cols-1 items-start gap-4 sm:grid-cols-3">
             {(format === 'amrap' || format === 'emom') && (
-              <BoundedNumberInput
+              <NumberField
+                inputClassName="w-full"
                 id="wod-duration-minutes"
                 label="Total minutes"
                 min={1}
@@ -327,7 +302,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
             )}
 
             {format === 'emom' && (
-              <BoundedNumberInput
+              <NumberField
+                inputClassName="w-full"
                 id="wod-interval-seconds"
                 label="Interval (sec)"
                 min={30}
@@ -341,7 +317,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
 
             {format === 'intervals' && (
               <>
-                <BoundedNumberInput
+                <NumberField
+                  inputClassName="w-full"
                   id="wod-work-seconds"
                   label="Work (sec)"
                   min={15}
@@ -351,7 +328,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
                   onChange={setWorkSeconds}
                   onValidChange={(valid) => setFieldValid('workSeconds', valid)}
                 />
-                <BoundedNumberInput
+                <NumberField
+                  inputClassName="w-full"
                   id="wod-rest-seconds"
                   label="Rest (sec)"
                   min={0}
@@ -361,7 +339,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
                   onChange={setRestSeconds}
                   onValidChange={(valid) => setFieldValid('restSeconds', valid)}
                 />
-                <BoundedNumberInput
+                <NumberField
+                  inputClassName="w-full"
                   id="wod-total-rounds"
                   label="Rounds"
                   min={1}
@@ -374,88 +353,59 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
             )}
           </div>
 
-          <fieldset className="space-y-3">
-            <legend className="text-sm font-medium text-fg">
-              Stations ({limits.min}–{limits.max})
-            </legend>
-            <div className="grid grid-cols-1 gap-3 rounded-none bg-surface-2 p-4 dark:bg-ink-2 sm:grid-cols-2">
-              {HYROX_EXERCISES.map((ex) => {
-                const checked = selectedIds.includes(ex.id)
-                const disabled = atMax && !checked
-                return (
-                  <div key={ex.id} className="flex items-center space-x-3 py-1">
-                    <Checkbox
-                      id={`wod-ex-${ex.id}`}
-                      checked={checked}
-                      disabled={disabled}
-                      onCheckedChange={(state) => handleToggle(ex.id, state === true)}
-                      className="h-5 w-5"
-                    />
-                    <label
-                      htmlFor={`wod-ex-${ex.id}`}
-                      className={`flex min-h-[44px] flex-1 items-center text-sm font-medium ${
-                        disabled ? 'cursor-not-allowed text-fg-muted' : 'cursor-pointer text-fg'
-                      }`}
-                    >
-                      {ex.name}
-                    </label>
-                  </div>
-                )
-              })}
-            </div>
-            <p className="text-xs text-fg-muted" aria-live="polite">
-              {selectedIds.length} of {limits.max} selected
-              {atMax ? ' · maximum for this format' : ''}
-            </p>
-          </fieldset>
+          <StationPicker
+            legend={`Stations (${limits.min}–${limits.max})`}
+            idPrefix="wod-ex"
+            selectedIds={selectedIds}
+            onToggle={handleToggle}
+            isDisabled={(_, checked) => atMax && !checked}
+            footer={
+              <p className="text-xs text-fg-muted" aria-live="polite">
+                {selectedIds.length} of {limits.max} selected
+                {atMax ? ' · maximum for this format' : ''}
+              </p>
+            }
+          />
 
           <FormErrorAlert error={error} />
 
-          <Button
-            type="submit"
-            variant="solid"
-            disabled={isLoading || hasInvalidVisibleField}
-            className="h-12 w-full px-4 py-2"
-          >
-            {isLoading ? 'Generating...' : 'Generate WOD'}
-          </Button>
+          <HyroxModalActions>
+            <Button
+              type="submit"
+              disabled={isLoading || hasInvalidVisibleField}
+              className="h-12 flex-1 px-4 py-2"
+            >
+              {isLoading ? 'Generating…' : 'Generate WOD'}
+            </Button>
+          </HyroxModalActions>
         </form>
       )}
 
       {isLoading && !workout && <HyroxLoadingSkeleton />}
 
       {workout && (
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="mt-8 space-y-4 rounded-none bg-surface-2 p-4 dark:bg-ink-2"
-        >
-          {isLoading ? (
-            <HyroxLoadingSkeleton srLabel="Regenerating workout" />
-          ) : (
-            <>
-              <WodOutput workout={workout} />
+        <HyroxResult
+          revealKey={workout}
+          announcement={isLoading ? 'Regenerating workout' : 'WOD ready.'}
+          share={share}
+          feedbackKey={seed}
+          footer={
+            isSetupCollapsed && (
               <div className="border-t-2 border-ink pt-4 dark:border-bone">
-                <WorkoutShareMenu controller={share} variant="solid" />
+                <Button
+                  type="button"
+                  onClick={handleRegenerate}
+                  disabled={isLoading}
+                  className="h-12 w-full px-4 py-2"
+                >
+                  {isLoading ? 'Regenerating…' : 'Regenerate'}
+                </Button>
               </div>
-              <FeedbackWidget key={seed} />
-            </>
-          )}
-          {isSetupCollapsed && (
-            <div className="border-t-2 border-ink pt-4 dark:border-bone">
-              <Button
-                type="button"
-                variant="solid"
-                onClick={handleRegenerate}
-                disabled={isLoading}
-                className="h-12 px-4 py-2"
-              >
-                {isLoading ? 'Regenerating...' : 'Regenerate'}
-              </Button>
-            </div>
-          )}
-        </div>
+            )
+          }
+        >
+          {isLoading ? <HyroxLoadingSkeleton /> : <WodOutput workout={workout} />}
+        </HyroxResult>
       )}
     </HyroxModalShell>
   )

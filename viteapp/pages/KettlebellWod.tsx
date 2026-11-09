@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/ui/page-title'
+import { Button } from '@/components/ui/button'
 import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
@@ -58,45 +59,65 @@ export function KettlebellWod() {
         <Breadcrumbs
           items={[{ label: 'Kettlebell Complex of the Day', href: '/kettlebell-wod' }]}
         />
-        <PageTitle title="Kettlebell Complex of the Day" />
+        <PageTitle
+          eyebrow="Kettlebell · Daily"
+          title="Kettlebell Complex of the Day"
+          description="One shared complex a day, the same for everyone. Pick a bell you can manage for the hardest movement and go."
+        />
 
         {daily ? (
-          <section>
-            <h2>{daily.complex.name}</h2>
-            <p>
+          <div
+            data-testid="tool"
+            className="border-2 border-ink bg-surface-2 p-5 dark:border-bone dark:bg-ink-2"
+          >
+            <h2 className="mb-1 font-display text-3xl tracking-wide text-fg">
+              {daily.complex.name}
+            </h2>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
               {daily.complex.steps.length} movements ·{' '}
               {daily.setup.bells === 'double' ? 'two bells' : 'one bell'} · bell never touches down
             </p>
-            <KettlebellComplexResult complex={daily.complex} />
-            <p>
-              {hasDatedPage && (
-                <Link href={`/kettlebell-wod/${daily.dateKey}`}>Open &amp; share</Link>
-              )}
-              {hasDatedPage && !isStaleLink(daily.setup) && ' · '}
+            <KettlebellComplexResult complex={daily.complex} bells={daily.setup.bells} />
+            <div className="mt-5 flex flex-wrap gap-3">
               {!isStaleLink(daily.setup) && (
-                <Link href={`/kettlebell-complex-generator?${encodeComplexSetup(daily.setup)}`}>
-                  Open in the generator
-                </Link>
+                <Button asChild>
+                  <Link
+                    href={`/kettlebell-complex-generator?${encodeComplexSetup(daily.setup)}`}
+                    className="no-underline"
+                  >
+                    Open in the generator
+                  </Link>
+                </Button>
               )}
-            </p>
-          </section>
+              {hasDatedPage && (
+                <Button asChild variant="outline">
+                  <Link href={`/kettlebell-wod/${daily.dateKey}`} className="no-underline">
+                    Open &amp; share
+                  </Link>
+                </Button>
+              )}
+            </div>
+          </div>
         ) : (
           <p>No complex available for today.</p>
         )}
 
         {previousDates.length > 0 && (
-          <section>
-            <h2>Previous complexes</h2>
-            <ul>
+          <nav aria-labelledby="kettlebell-previous-heading">
+            <h2 id="kettlebell-previous-heading">Previous complexes</h2>
+            <ul className="!ml-0 flex !list-none flex-wrap gap-2">
               {previousDates.map((dateKey) => (
                 <li key={dateKey}>
-                  <Link href={`/kettlebell-wod/${dateKey}`}>
+                  <Link
+                    href={`/kettlebell-wod/${dateKey}`}
+                    className="inline-flex min-h-[44px] items-center border-2 border-ink px-3 font-mono text-[11px] font-bold uppercase tracking-widest !no-underline hover:bg-ink hover:text-bone dark:border-bone dark:hover:bg-lime dark:hover:text-ink"
+                  >
                     {DATE_FORMAT.format(new Date(`${dateKey}T00:00:00Z`))}
                   </Link>
                 </li>
               ))}
             </ul>
-          </section>
+          </nav>
         )}
 
         <section>

@@ -4,6 +4,10 @@ import React, { useCallback, useId, useState } from 'react'
 
 import { Printer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { ToolPanel, FIELD_LABEL, OPTION_CARD, OPTION_CHECKBOX } from '@/components/ui/tool-panel'
+import { ChoiceChips } from '@/components/ui/choice-chips'
+import { NumberField } from '@/components/ui/number-field'
+import { MoreOptions } from '@/components/ui/more-options'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
@@ -17,6 +21,7 @@ import {
 import { makeSeed, rngFromSeed } from '@/lib/seededRng'
 import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
+import { useRevealResult } from '@/lib/useRevealResult'
 import type { BellCount, GeneratedComplex, MovementTag, RepScheme } from '@/types/kettlebellComplex'
 
 interface KettlebellComplexGeneratorProps {
@@ -39,12 +44,12 @@ const BELL_OPTIONS: { value: BellCount; label: string }[] = [
   { value: 'double', label: 'Two bells' },
 ]
 
-const LENGTH_OPTIONS = [2, 3, 4, 5]
+const LENGTH_OPTIONS = [2, 3, 4, 5].map((n) => ({ value: n, label: String(n) }))
 
-const VARIATION_OPTIONS: { value: boolean; label: string }[] = [
-  { value: false, label: 'Main lifts' },
-  { value: true, label: 'Include variations' },
-]
+const VARIATION_OPTIONS = [
+  { value: 'main', label: 'Main lifts' },
+  { value: 'variations', label: 'Include variations' },
+] as const
 
 const SCHEME_OPTIONS: { value: RepScheme; label: string }[] = [
   { value: 'descending', label: 'Descending' },
@@ -68,11 +73,6 @@ const EXCLUSION_OPTIONS: { value: MovementTag; label: string; hint: string }[] =
   { value: 'core', label: 'No windmills or get-ups', hint: 'Drops windmill and get-up stages' },
 ]
 
-const CHIP =
-  'inline-flex min-h-[44px] items-center justify-center border-2 border-ink px-3 font-mono text-[11px] font-bold uppercase tracking-widest text-fg transition-colors hover:bg-ink hover:text-bone has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-lime dark:border-bone dark:hover:bg-lime dark:hover:text-ink'
-const CHIP_SELECTED = 'bg-ink text-bone dark:bg-lime dark:text-ink'
-const LEGEND = 'mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted'
-
 function attempt(config: Omit<ComplexSetup, 'seed'>, seed: string): Outcome {
   try {
     return {
@@ -89,11 +89,7 @@ function attempt(config: Omit<ComplexSetup, 'seed'>, seed: string): Outcome {
 /** A fresh seed can land on the complex already on screen; retry rather than show it again. */
 const MAX_REROLLS = 8
 
-function parseBaseReps(raw: string): number | null {
-  if (!/^\d+$/.test(raw.trim())) return null
-  const value = Number(raw)
-  return value >= 1 && value <= 20 ? value : null
-}
+const DEFAULT_BASE_REPS = 5
 
 export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProps> = ({
   initialSeed,
@@ -103,7 +99,8 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
   const [bells, setBells] = useState<BellCount>(initialSetup?.bells ?? 'single')
   const [length, setLength] = useState<number>(initialSetup?.length ?? 4)
   const [repScheme, setRepScheme] = useState<RepScheme>(initialSetup?.repScheme ?? 'descending')
-  const [baseRepsInput, setBaseRepsInput] = useState<string>(String(initialSetup?.baseReps ?? 5))
+  const [baseReps, setBaseReps] = useState<number>(initialSetup?.baseReps ?? 5)
+  const [repsValid, setRepsValid] = useState(true)
   const [exclude, setExclude] = useState<MovementTag[]>(initialSetup?.exclude ?? [])
   const [variations, setVariations] = useState<boolean>(initialSetup?.variations ?? false)
   const [seed, setSeed] = useState<string>(initialSeed)
@@ -121,14 +118,30 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
     )
   )
   const { complex, error, setup } = outcome
-  const parsedBaseReps = parseBaseReps(baseRepsInput)
-  const repsInvalid = parsedBaseReps === null
+  const resultRef = useRevealResult<HTMLDivElement>(outcome)
+  const repsInvalid = !repsValid
+  const settingsChanged =
+    setup.bells !== bells ||
+    setup.length !== length ||
+    setup.repScheme !== repScheme ||
+    setup.baseReps !== baseReps ||
+    setup.variations !== variations ||
+    [...setup.exclude].sort().join() !== [...exclude].sort().join()
+  const changedOptions = [
+    ...(variations ? ['Include variations'] : []),
+    ...(baseReps !== DEFAULT_BASE_REPS ? [`Opening reps ${baseReps}`] : []),
+    ...EXCLUSION_OPTIONS.filter((o) => exclude.includes(o.value)).map((o) => o.label),
+  ]
+  const resetOptions = () => {
+    setVariations(false)
+    setBaseReps(DEFAULT_BASE_REPS)
+    setExclude([])
+  }
   const staleLink = seed === initialSeed && initialSetup !== undefined && isStaleLink(initialSetup)
 
   const regenerate = useCallback(() => {
-    const reps = parseBaseReps(baseRepsInput)
-    if (reps === null) return
-    const config = { bells, length, repScheme, baseReps: reps, exclude, variations }
+    if (!repsValid) return
+    const config = { bells, length, repScheme, baseReps, exclude, variations }
     let nextSeed = makeSeed()
     let next = attempt(config, nextSeed)
     for (let tries = 0; tries < MAX_REROLLS && next.complex?.name === complex?.name; tries++) {
@@ -137,7 +150,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
     }
     setOutcome(next)
     setSeed(nextSeed)
-  }, [bells, length, repScheme, baseRepsInput, exclude, variations, complex])
+  }, [bells, length, repScheme, baseReps, repsValid, exclude, variations, complex])
 
   const buildShareSpec = useCallback((): ShareSpec | null => {
     if (!complex || !seed) return null
@@ -174,157 +187,64 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
 
   return (
     <div className="space-y-6">
-      <section
-        aria-labelledby={`${groupId}-controls`}
-        className="border-2 border-ink bg-surface-2 p-5 dark:border-bone dark:bg-ink-2"
-      >
-        <h2
-          id={`${groupId}-controls`}
-          className="mb-4 font-mono text-xs font-bold uppercase tracking-widest text-fg"
-        >
-          Build the complex
-        </h2>
-
+      <ToolPanel title="Build the complex" id={`${groupId}-controls`}>
         <div className="grid gap-5 sm:grid-cols-2">
-          <fieldset>
-            <legend className={LEGEND}>Bells</legend>
-            <div className="flex flex-wrap gap-2">
-              {BELL_OPTIONS.map((option) => (
-                <label
-                  key={option.value}
-                  className={`${CHIP} ${bells === option.value ? CHIP_SELECTED : ''} cursor-pointer`}
-                >
-                  <input
-                    type="radio"
-                    name={`${groupId}-bells`}
-                    value={option.value}
-                    checked={bells === option.value}
-                    onChange={() => setBells(option.value)}
-                    className="sr-only"
-                  />
-                  {option.label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend className={LEGEND}>Movements</legend>
-            <div className="flex flex-wrap gap-2">
-              {LENGTH_OPTIONS.map((option) => (
-                <label
-                  key={option}
-                  className={`${CHIP} ${length === option ? CHIP_SELECTED : ''} w-[52px] cursor-pointer`}
-                >
-                  <input
-                    type="radio"
-                    name={`${groupId}-length`}
-                    value={option}
-                    checked={length === option}
-                    onChange={() => setLength(option)}
-                    className="sr-only"
-                  />
-                  {option}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend className={LEGEND}>Rep scheme</legend>
-            <div className="flex flex-wrap gap-2">
-              {SCHEME_OPTIONS.map((option) => (
-                <label
-                  key={option.value}
-                  className={`${CHIP} ${repScheme === option.value ? CHIP_SELECTED : ''} cursor-pointer`}
-                >
-                  <input
-                    type="radio"
-                    name={`${groupId}-scheme`}
-                    value={option.value}
-                    checked={repScheme === option.value}
-                    onChange={() => setRepScheme(option.value)}
-                    className="sr-only"
-                  />
-                  {option.label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend className={LEGEND}>Movement names</legend>
-            <div className="flex flex-wrap gap-2">
-              {VARIATION_OPTIONS.map((option) => (
-                <label
-                  key={option.label}
-                  className={`${CHIP} ${variations === option.value ? CHIP_SELECTED : ''} cursor-pointer`}
-                >
-                  <input
-                    type="radio"
-                    name={`${groupId}-variations`}
-                    value={String(option.value)}
-                    checked={variations === option.value}
-                    onChange={() => setVariations(option.value)}
-                    className="sr-only"
-                  />
-                  {option.label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <div>
-            <label htmlFor={`${groupId}-reps`} className={`${LEGEND} block`}>
-              Opening reps
-            </label>
-            <input
-              id={`${groupId}-reps`}
-              type="number"
-              min={1}
-              max={20}
-              value={baseRepsInput}
-              onChange={(event) => setBaseRepsInput(event.target.value)}
-              aria-invalid={repsInvalid}
-              aria-describedby={repsInvalid ? `${groupId}-reps-error` : undefined}
-              className="h-[44px] w-24 border-2 border-ink bg-bone px-3 font-mono text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime dark:border-bone dark:bg-ink dark:text-bone"
-            />
-            {repsInvalid && (
-              <p
-                id={`${groupId}-reps-error`}
-                role="alert"
-                className="mt-1 font-mono text-[10px] font-bold uppercase tracking-widest text-danger-text"
-              >
-                Reps must be between 1 and 20
-              </p>
-            )}
-          </div>
+          <ChoiceChips legend="Bells" options={BELL_OPTIONS} value={bells} onChange={setBells} />
+          <ChoiceChips
+            legend="Movements"
+            options={LENGTH_OPTIONS}
+            value={length}
+            onChange={setLength}
+          />
+          <ChoiceChips
+            legend="Rep scheme"
+            options={SCHEME_OPTIONS}
+            value={repScheme}
+            onChange={setRepScheme}
+          />
         </div>
 
-        <fieldset className="mt-5">
-          <legend className={LEGEND}>Leave out</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {EXCLUSION_OPTIONS.map((option) => (
-              <label
-                key={option.value}
-                className="flex min-h-[44px] cursor-pointer items-start gap-3 border border-ink/30 p-2 dark:border-bone/30"
-              >
-                <input
-                  type="checkbox"
-                  checked={exclude.includes(option.value)}
-                  onChange={() => toggleExclusion(option.value)}
-                  className="mt-1 h-4 w-4 accent-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
-                />
-                <span>
-                  <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-fg">
-                    {option.label}
-                  </span>
-                  <span className="block text-xs text-fg-muted">{option.hint}</span>
-                </span>
-              </label>
-            ))}
+        <MoreOptions className="mt-5" changed={changedOptions} onReset={resetOptions}>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <ChoiceChips
+              legend="Movement names"
+              options={VARIATION_OPTIONS}
+              value={variations ? 'variations' : 'main'}
+              onChange={(v) => setVariations(v === 'variations')}
+            />
+            <NumberField
+              label="Opening reps"
+              value={baseReps}
+              onChange={setBaseReps}
+              min={1}
+              max={20}
+              onValidChange={setRepsValid}
+              errorText="Reps must be between 1 and 20"
+            />
           </div>
-        </fieldset>
+
+          <fieldset className="mt-5">
+            <legend className={FIELD_LABEL}>Leave out</legend>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {EXCLUSION_OPTIONS.map((option) => (
+                <label key={option.value} className={OPTION_CARD}>
+                  <input
+                    type="checkbox"
+                    checked={exclude.includes(option.value)}
+                    onChange={() => toggleExclusion(option.value)}
+                    className={OPTION_CHECKBOX}
+                  />
+                  <span>
+                    <span className="block font-mono text-[11px] font-bold uppercase tracking-widest">
+                      {option.label}
+                    </span>
+                    <span className="block text-xs opacity-75">{option.hint}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </MoreOptions>
 
         <Button
           type="button"
@@ -334,7 +254,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
         >
           Generate complex
         </Button>
-      </section>
+      </ToolPanel>
 
       <div aria-live="polite" aria-atomic="true" className="sr-only">
         {complex
@@ -344,67 +264,83 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
           : error}
       </div>
 
-      {error && (
-        <section
-          role="alert"
-          className="border-2 border-danger-text bg-surface-2 p-5 dark:bg-ink-2"
-          aria-labelledby={`${groupId}-error`}
-        >
-          <h2
-            id={`${groupId}-error`}
-            className="mb-2 font-mono text-xs font-bold uppercase tracking-widest text-danger-text"
+      <div ref={resultRef} tabIndex={-1} className="scroll-mt-24 space-y-6 focus:outline-none">
+        {error && (
+          <section
+            role="alert"
+            className="border-2 border-danger-text bg-surface-2 p-5 dark:bg-ink-2"
+            aria-labelledby={`${groupId}-error`}
           >
-            No legal complex
-          </h2>
-          <p className="text-sm text-fg">{error}</p>
-        </section>
-      )}
-
-      {complex && (
-        <section
-          aria-labelledby={`${groupId}-result`}
-          className="border-2 border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2"
-        >
-          {staleLink && (
-            <p
-              role="status"
-              className="mb-4 border-l-4 border-lime bg-surface-2 p-3 text-sm text-fg dark:bg-ink"
+            <h2
+              id={`${groupId}-error`}
+              className="mb-2 font-mono text-xs font-bold uppercase tracking-widest text-danger-text"
             >
-              This link was made with an older movement list. The complex below is rebuilt from the
-              same seed and may differ from the one that was shared.
-            </p>
-          )}
-          <h2
-            id={`${groupId}-result`}
-            className="font-display text-2xl tracking-wide text-fg sm:text-3xl"
+              No legal complex
+            </h2>
+            <p className="text-sm text-fg">{error}</p>
+          </section>
+        )}
+
+        {complex && (
+          <section
+            aria-labelledby={`${groupId}-result`}
+            className="border-2 border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2"
           >
-            {complex.name}
-          </h2>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-            {complex.steps.length} movements · {setup.bells === 'double' ? 'two bells' : 'one bell'}{' '}
-            · seed {seed}
-          </p>
+            {settingsChanged && (
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-l-4 border-ink bg-surface-2 p-3 text-sm text-fg dark:border-lime dark:bg-ink">
+                <span>Settings changed — this complex is from your previous settings.</span>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={regenerate}
+                  disabled={repsInvalid}
+                  className="min-h-[44px]"
+                >
+                  Update
+                </Button>
+              </div>
+            )}
+            {staleLink && (
+              <p
+                role="status"
+                className="mb-4 border-l-4 border-ink bg-surface-2 p-3 text-sm text-fg dark:border-lime dark:bg-ink"
+              >
+                This link was made with an older movement list. The complex below is rebuilt from
+                the same seed and may differ from the one that was shared.
+              </p>
+            )}
+            <h2
+              id={`${groupId}-result`}
+              className="font-display text-2xl tracking-wide text-fg sm:text-3xl"
+            >
+              {complex.name}
+            </h2>
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-fg-muted">
+              {complex.steps.length} movements ·{' '}
+              {setup.bells === 'double' ? 'two bells' : 'one bell'} · seed {seed}
+            </p>
 
-          <KettlebellComplexResult complex={complex} />
+            <KettlebellComplexResult complex={complex} bells={setup.bells} />
 
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <WorkoutShareMenu controller={share} disabled={!complex} />
-            <Button type="button" variant="outline" size="lg" onClick={() => window.print()}>
-              <Printer className="h-4 w-4" aria-hidden="true" />
-              Print / save PDF
-            </Button>
-          </div>
-          <KettlebellComplexPrintCard
-            complex={complex}
-            bells={setup.bells}
-            shareQuery={seed ? encodeComplexSetup({ ...setup, seed }) : null}
-          />
-          <FeedbackWidget
-            sourceUrl="/kettlebell-complex-generator"
-            className="mt-5 flex flex-wrap items-center gap-3"
-          />
-        </section>
-      )}
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <WorkoutShareMenu controller={share} disabled={!complex} />
+              <Button type="button" variant="outline" size="lg" onClick={() => window.print()}>
+                <Printer className="h-4 w-4" aria-hidden="true" />
+                Print / save PDF
+              </Button>
+            </div>
+            <KettlebellComplexPrintCard
+              complex={complex}
+              bells={setup.bells}
+              shareQuery={seed ? encodeComplexSetup({ ...setup, seed }) : null}
+            />
+            <FeedbackWidget
+              sourceUrl="/kettlebell-complex-generator"
+              className="mt-5 flex flex-wrap items-center gap-3"
+            />
+          </section>
+        )}
+      </div>
     </div>
   )
 }

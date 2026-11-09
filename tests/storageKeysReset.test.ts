@@ -30,6 +30,7 @@ const REAL_KEYS = [
   'ironvolume.hyroxTemplates.v1',
   'athx-quick-start-dismissed',
   'hyrox-quick-start-dismissed',
+  'workout-quick-start-expanded',
   'workoutTutorialDismissed',
   'tutorialCompleted',
 ]

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
+import { Button } from '@/components/ui/button'
+import { ToolPanel } from '@/components/ui/tool-panel'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { DailyHyroxWod } from '../components/DailyHyroxWod'
 import { HyroxTransitionModal } from '@/components/HyroxTransitionModal'
@@ -52,7 +54,7 @@ const howToData = howToStructuredData({
     },
     {
       name: 'Set the race-distance percentage',
-      text: 'Scale the prescribed reps and run distance to a percentage of the full race (25%, 50%, 75%, 100%). Lower percentages are right for early-week sessions; full race-distance is for peak-week simulations.',
+      text: 'Scale the prescribed reps and run distance to a percentage of the full race, from 10% to 150%. Lower percentages are right for early-week sessions; full race-distance is for peak-week simulations.',
     },
     {
       name: 'Pick your equipment in Generic mode',
@@ -124,43 +126,61 @@ export function HyroxWorkoutGenerator() {
         <Breadcrumbs
           items={[{ label: 'HYROX Workout Generator', href: '/hyrox-workout-generator' }]}
         />
-        <PageTitle title="HYROX Workout Generator" />
+        <PageTitle
+          eyebrow="HYROX · Generator"
+          title="HYROX Workout Generator"
+          description="Race transitions, custom station mixes, or format-driven WODs — pick a mode and get a session in seconds."
+        />
 
-        <HyroxQuickStart />
+        <div data-testid="tool">
+          <ToolPanel title="Pick a mode">
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                {
+                  title: 'Transition Workouts',
+                  body: 'Drill a station with its race neighbours, with a run before each one.',
+                  cta: 'Create Transition Workout',
+                  ref: transitionTriggerRef,
+                  open: () => setTransitionModalOpen(true),
+                },
+                {
+                  title: 'Generic Workouts',
+                  body: 'Any combination of HYROX stations, scaled to your kit.',
+                  cta: 'Create Generic Workout',
+                  ref: genericTriggerRef,
+                  open: () => setGenericModalOpen(true),
+                },
+                {
+                  title: 'WOD Mode',
+                  body: 'Pair 2–4 stations with AMRAP, EMOM, 21-15-9 or intervals.',
+                  cta: 'Create WOD',
+                  ref: wodTriggerRef,
+                  open: () => setWodModalOpen(true),
+                },
+              ].map((mode) => (
+                <div
+                  key={mode.title}
+                  className="flex flex-col border-2 border-ink bg-bone p-4 dark:border-bone dark:bg-ink"
+                >
+                  <h3 className="mb-1 text-base">{mode.title}</h3>
+                  <p className="mb-4 flex-1 text-sm text-fg-muted">{mode.body}</p>
+                  <Button
+                    ref={mode.ref}
+                    type="button"
+                    onClick={mode.open}
+                    className="h-auto min-h-[44px] w-full whitespace-normal py-2 text-center"
+                  >
+                    {mode.cta}
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </ToolPanel>
+        </div>
 
         <DailyHyroxWod daily={daily} hasDatedPage={hasDatedPage} />
 
-        <section>
-          <h2>Transition Workouts</h2>
-          <p>
-            Focus on specific HYROX exercise transitions with adjacent movements for race
-            preparation.
-          </p>
-          <button ref={transitionTriggerRef} onClick={() => setTransitionModalOpen(true)}>
-            Create Transition Workout
-          </button>
-        </section>
-
-        <section>
-          <h2>Generic Workouts</h2>
-          <p>Customize your training with any combination of HYROX exercises and equipment.</p>
-          <button ref={genericTriggerRef} onClick={() => setGenericModalOpen(true)}>
-            Create Generic Workout
-          </button>
-        </section>
-
-        <section>
-          <h2>WOD Mode</h2>
-          <p>Pair 2–4 HYROX stations and pick a format — AMRAP, EMOM, 21-15-9, or intervals.</p>
-          <button ref={wodTriggerRef} onClick={() => setWodModalOpen(true)}>
-            Create WOD
-          </button>
-        </section>
-
-        <p>
-          Choose your training style: race transitions, custom combinations, or format-driven WODs
-          for discipline practice.
-        </p>
+        <HyroxQuickStart />
 
         <section>
           <p>
@@ -181,7 +201,7 @@ export function HyroxWorkoutGenerator() {
             discipline-specific conditioning.
           </p>
           <p>
-            The race-distance percentage slider scales all volumes to 25%, 50%, 75%, or 100% of race
+            The race-distance percentage slider scales all volumes from 10% to 150% of race
             distance, making it straightforward to periodize intensity across a training cycle
             without manually adjusting every rep count. Whether you&apos;re eight weeks out building
             base or in peak week, Iron Volume&apos;s HYROX WOD generator has a session ready.

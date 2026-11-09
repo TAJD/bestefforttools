@@ -57,14 +57,11 @@ export function DeckOfCards() {
       />
       <ToolPage>
         <Breadcrumbs items={[{ label: 'Deck of Cards Workout Generator', href: '/deckofcards' }]} />
-        <PageTitle title="Deck of Cards Workout Generator" />
-
-        <section>
-          <h2>How This Works</h2>
-          <p>Keep the defaults or hit Surprise me for a random combination.</p>
-          <p>Draw a card, do the assigned exercise for its rep count, repeat.</p>
-          <p>The workout ends when the last card is drawn.</p>
-        </section>
+        <PageTitle
+          eyebrow="Finisher · Generator"
+          title="Deck of Cards Workout Generator"
+          description="Assign an exercise to each suit, then draw cards. Face value is the rep count; the workout ends when the deck runs out."
+        />
 
         <div data-testid="tool">
           <DeckOfCardsWorkoutGenerator
@@ -86,12 +83,11 @@ export function DeckOfCards() {
           </p>
           <p>
             The format scales naturally to any context. Solo athletes use it as a finisher or
-            standalone metcon. Group classes draw from a shared sequence so everyone faces the same
-            card order at the same time — no programming overhead, instant accountability.
-            Travelling without gym access? Set all four suits to bodyweight movements and the deck
-            travels with you. Iron Volume saves your suit assignments and lets you share them as a
-            link, so you can bookmark a favourite setup or send the exact deck to a training partner
-            before the session starts.
+            standalone metcon. Group classes can share one setup so everyone works the same four
+            movements — no programming overhead, instant accountability. Travelling without gym
+            access? Set all four suits to bodyweight movements and the deck travels with you. Iron
+            Volume saves your suit assignments and lets you share them as a link, so you can
+            bookmark a favourite setup or send it to a training partner before the session starts.
           </p>
         </section>
 

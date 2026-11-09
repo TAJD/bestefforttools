@@ -125,12 +125,29 @@ describe('hyroxWorkoutGenerator', () => {
       expect(workout.exercises[0].name).toBe(validExercise.name)
     })
 
-    it('should include running when running is true', () => {
+    it('puts a run before every station when running is on, like the race', () => {
       const workout = generateHyroxTransitionWorkout(makeOpts({ running: true }))
 
-      // Primary + 2 transitions + running
-      expect(workout.exercises.length).toBe(4)
-      expect(workout.exercises.some((ex) => ex.name === 'Running')).toBe(true)
+      expect(workout.exercises.map((ex) => ex.name)).toEqual([
+        'Running',
+        'SkiErg',
+        'Running',
+        'Sled Push',
+        'Running',
+        'Sled Pull',
+      ])
+      const runs = workout.exercises.filter((ex) => ex.name === 'Running')
+      expect(new Set(runs.map((r) => r.amountPerRound)).size).toBe(1)
+      expect(runs[0].amountPerRound).toBe(500)
+    })
+
+    it('lists the three stations in race order with no wrap-around', () => {
+      const names = (id: number) =>
+        generateHyroxTransitionWorkout(
+          makeOpts({ selectedHyroxExercise: HYROX_EXERCISES.find((ex) => ex.id === id)! })
+        ).exercises.map((ex) => ex.name)
+      expect(names(7)).toEqual(['Farmers Carry', 'Sandbag Lunges', 'Wall Balls'])
+      expect(names(5)).toEqual(['Burpee Broad Jumps', 'Rowing', 'Farmers Carry'])
     })
 
     it('should return rest period information', () => {
@@ -147,10 +164,7 @@ describe('hyroxWorkoutGenerator', () => {
         const workout = generateHyroxTransitionWorkout(makeOpts({ selectedHyroxExercise: skiErg }))
 
         const exerciseNames = workout.exercises.map((ex) => ex.name)
-        // SkiErg (primary); prev wraps to Wall Balls (raceOrder 8); next is Sled Push (raceOrder 2)
-        expect(exerciseNames).toContain('SkiErg')
-        expect(exerciseNames).toContain('Wall Balls') // Last in race order, wraps to first
-        expect(exerciseNames).toContain('Sled Push') // Next in race order
+        expect(exerciseNames).toEqual(['SkiErg', 'Sled Push', 'Sled Pull'])
       })
 
       it('should use correct previous and next exercises for Farmers Carry (raceOrder 6)', () => {
@@ -290,8 +304,8 @@ describe('hyroxWorkoutGenerator', () => {
         const wb = generateHyroxTransitionWorkout(
           makeOpts({ selectedHyroxExercise: wallBalls, percentageRaceDistance: 1.1 })
         )
-        expect(sled.exercises[0].amountPerRound).toBe(27.5)
-        expect(wb.exercises[0].amountPerRound).toBe(110)
+        expect(sled.exercises.find((ex) => ex.name === 'Sled Push')!.amountPerRound).toBe(27.5)
+        expect(wb.exercises.find((ex) => ex.name === 'Wall Balls')!.amountPerRound).toBe(110)
       })
     })
   })

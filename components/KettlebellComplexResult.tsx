@@ -1,17 +1,26 @@
 import React, { useId } from 'react'
 
 import { KettlebellPositionTrail } from '@/components/KettlebellPositionTrail'
-import type { GeneratedComplex } from '@/types/kettlebellComplex'
+import type { BellCount, GeneratedComplex } from '@/types/kettlebellComplex'
 
 const GRIP_LABEL: Record<number, string> = { 1: 'Low grip', 2: 'Moderate grip', 3: 'High grip' }
 
+const HOW_TO_RUN: Record<BellCount, string> = {
+  single:
+    'work through every movement in order on one side without setting the bell down, then repeat on the other side. That is one round. Rest fully before the next.',
+  double:
+    'work through every movement in order with both bells, without setting them down. That is one round. Rest fully before the next.',
+}
+
 interface KettlebellComplexResultProps {
   complex: GeneratedComplex
+  bells: BellCount
   headingLevel?: 2 | 3
 }
 
 export const KettlebellComplexResult: React.FC<KettlebellComplexResultProps> = ({
   complex,
+  bells,
   headingLevel = 3,
 }) => {
   const sequenceId = useId()
@@ -19,8 +28,6 @@ export const KettlebellComplexResult: React.FC<KettlebellComplexResultProps> = (
 
   return (
     <>
-      <KettlebellPositionTrail trail={complex.trail} className="mt-5" />
-
       <Heading
         id={sequenceId}
         className="mt-6 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted"
@@ -49,8 +56,17 @@ export const KettlebellComplexResult: React.FC<KettlebellComplexResultProps> = (
         ))}
       </ol>
 
+      <p className="mt-3 border-l-4 border-ink bg-surface-2 p-3 text-sm text-fg dark:border-lime dark:bg-ink">
+        <strong>How to run it:</strong> {HOW_TO_RUN[bells]}
+      </p>
+
       <Heading className="mt-6 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
-        What it costs
+        Bell path
+      </Heading>
+      <KettlebellPositionTrail trail={complex.trail} className="mt-2" />
+
+      <Heading className="mt-6 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
+        Load summary
       </Heading>
       <dl className="mt-2 grid grid-cols-3 gap-3">
         <div>
@@ -72,18 +88,22 @@ export const KettlebellComplexResult: React.FC<KettlebellComplexResultProps> = (
           <dd className="font-mono text-lg font-bold text-fg">
             {complex.metrics.drivePatterns.length}
           </dd>
+          <dd className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
+            {complex.metrics.drivePatterns.join(' · ')}
+          </dd>
         </div>
       </dl>
       <p className="mt-2 text-xs text-fg-muted">
-        Relative load is a weighted rep sum for comparing complexes with each other. It is not a
-        difficulty rating.
+        Use these to compare complexes with each other. Relative load is a weighted rep total, grip
+        index is how hard the chain is on your hands, and drive patterns counts distinct movement
+        types. None of them is a difficulty rating.
       </p>
 
       <ul className="mt-5 space-y-2">
         {complex.warnings.map((warning) => (
           <li
             key={warning}
-            className="border-l-4 border-lime bg-surface-2 p-3 text-sm text-fg dark:bg-ink"
+            className="border-l-4 border-ink bg-surface-2 p-3 text-sm text-fg dark:border-lime dark:bg-ink"
           >
             {warning}
           </li>

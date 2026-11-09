@@ -8,6 +8,7 @@ import {
   listDailyKettlebellDates,
 } from '../lib/dailyKettlebellSnapshots'
 import { getDailyWodByDate, listDailyWodDates } from '../lib/dailyWodArchive'
+import { APP_UPDATES } from '../content/updates'
 
 const outDir = path.join(process.cwd(), 'dist')
 
@@ -75,6 +76,18 @@ function buildSitemapEntries(): SitemapEntry[] {
       lastModified: STATIC_CONTENT_DATE,
       changeFrequency: 'monthly',
       priority: 0.6,
+    },
+    {
+      url: `${config.appUrl}/updates`,
+      lastModified: new Date(`${APP_UPDATES[0].date}T00:00:00Z`),
+      changeFrequency: 'weekly',
+      priority: 0.5,
+    },
+    {
+      url: `${config.appUrl}/open-source`,
+      lastModified: STATIC_CONTENT_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.3,
     },
     {
       url: `${config.appUrl}/deckofcards`,

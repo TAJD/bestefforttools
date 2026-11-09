@@ -54,6 +54,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { ActiveSettingsChips } from '@/components/ActiveSettingsChips'
 import { HistoryPanel } from '@/components/HistoryPanel'
 import { WorkoutDisplay } from '@/components/WorkoutDisplay'
+import { useRevealResult } from '@/lib/useRevealResult'
 
 const ActiveWorkoutRunner = lazy(() => import('@/components/ActiveWorkoutRunner'))
 const CustomizeDrawer = lazy(() =>
@@ -207,7 +208,9 @@ const WorkoutGenerator: React.FC = () => {
   const [currentEntryId, setCurrentEntryId] = useState<string | null>(null)
   const [rpeValues, setRpeValues] = useState<(number | undefined)[]>([])
   const [rpeStatus, setRpeStatus] = useState<string | null>(null)
-  const resultRef = useRef<HTMLDivElement | null>(null)
+  const [generation, setGeneration] = useState(0)
+  const [completion, setCompletion] = useState<string | null>(null)
+  const [workoutEdited, setWorkoutEdited] = useState(false)
   const {
     lockedIndices,
     togglePin,
@@ -234,6 +237,7 @@ const WorkoutGenerator: React.FC = () => {
         targetTime: fullWorkout.targetTime,
       }))
       setWorkout(fullWorkout.workout)
+      setWorkoutEdited(true)
     } else if (hydratedSeed && Object.keys(setupPatch).length > 0) {
       // Seed + full setup means the sender wanted to share THIS workout.
       // Auto-generate so the recipient lands on the workout, not the form.
@@ -268,9 +272,21 @@ const WorkoutGenerator: React.FC = () => {
             emomInterval,
             emomTotal,
             seed,
+            edited: workoutEdited,
           })
         : null,
-    [workout, type, focus, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal, seed]
+    [
+      workout,
+      type,
+      focus,
+      targetTime,
+      selectedEquipment,
+      emomMode,
+      emomInterval,
+      emomTotal,
+      seed,
+      workoutEdited,
+    ]
   )
 
   const share = useWorkoutShare(buildShareSpec)
@@ -283,6 +299,9 @@ const WorkoutGenerator: React.FC = () => {
       e?.preventDefault()
       setIsLoading(true)
       setError(null)
+      setShowCustomize(false)
+      setGeneration((g) => g + 1)
+      setCompletion(null)
 
       // Build sparse lockedMovements array — only for types the engine
       // supports (couplet/triplet/21-15-9). For others the API simply
@@ -323,6 +342,7 @@ const WorkoutGenerator: React.FC = () => {
           return
         }
         setWorkout(data)
+        setWorkoutEdited(false)
         if (data.seed) setSeed(data.seed)
         setPendingSeed(null) // consumed (or wasn't set) — re-roll will be fresh
         const saved = saveHistoryEntry({ type, focus, targetTime, workout: data })
@@ -418,6 +438,7 @@ const WorkoutGenerator: React.FC = () => {
             ? perRound
             : perRound * workout.rounds
       setWorkout({ ...workout, movements: newMovements, estimatedTime })
+      setWorkoutEdited(true)
       syncEntryAfterSwap(newMovements, estimatedTime)
       // Replacing a pinned movement implicitly unpins it — user clearly
       // wanted a different exercise at that slot.
@@ -461,6 +482,7 @@ const WorkoutGenerator: React.FC = () => {
     if (type === 'hyrox-wod') return
     setPrefs((p) => ({ ...p, type, focus: entry.focus, targetTime: entry.targetTime }))
     setWorkout(entry.workout)
+    setWorkoutEdited(true)
     setCurrentEntryId(entry.id)
     setRpeValues(entry.rpePerMovement ?? new Array(entry.workout.movements.length).fill(undefined))
     setRpeStatus(null)
@@ -509,6 +531,7 @@ const WorkoutGenerator: React.FC = () => {
           ? perRound
           : perRound * workout.rounds
     setWorkout({ ...workout, movements: newMovements, estimatedTime })
+    setWorkoutEdited(true)
     syncEntryAfterSwap(newMovements, estimatedTime)
     return true
   }
@@ -571,13 +594,16 @@ const WorkoutGenerator: React.FC = () => {
     }
   }
 
+  const resultRef = useRevealResult<HTMLDivElement>(isLoading ? null : generation)
+
   const headerButtonClassName =
-    'text-ink focus:ring-ink inline-flex min-h-[44px] items-center gap-1 rounded-none ' +
-    'border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none ' +
-    'focus:ring-2 focus:ring-offset-2 dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-ink-3'
+    'inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-none sm:flex-none ' +
+    'border-2 border-ink bg-bone px-3 py-2 text-sm font-medium text-ink hover:bg-bone-2 ' +
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 ' +
+    'dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-ink-3 dark:focus-visible:ring-lime'
 
   return (
-    <div className="rounded-none bg-bone p-4 shadow-brutal dark:bg-ink-2 sm:p-6">
+    <div className="rounded-none border-2 border-ink bg-bone p-4 shadow-brutal dark:border-bone dark:bg-ink-2 sm:p-6">
       {/* Hero CTA */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -590,7 +616,7 @@ const WorkoutGenerator: React.FC = () => {
             {type !== '21-15-9' && type !== 'emom' && ` · ${targetTime} min`}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="mt-2 flex gap-2 sm:mt-0">
           <button
             type="button"
             onClick={() => setShowHistory((v) => !v)}
@@ -599,7 +625,7 @@ const WorkoutGenerator: React.FC = () => {
             className={headerButtonClassName}
           >
             <History className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">History</span>
+            <span>History</span>
           </button>
           <button
             type="button"
@@ -609,7 +635,7 @@ const WorkoutGenerator: React.FC = () => {
             className={headerButtonClassName}
           >
             <Settings2 className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Customize</span>
+            <span>Customize</span>
           </button>
         </div>
       </div>
@@ -701,10 +727,19 @@ const WorkoutGenerator: React.FC = () => {
       {!isLoading && workout && seed !== null && seed === staleLinkSeed && (
         <p
           role="status"
-          className="mt-4 border-l-4 border-lime bg-surface-2 p-3 text-sm text-fg dark:bg-ink"
+          className="mt-4 border-l-4 border-ink bg-surface-2 p-3 text-sm text-fg dark:border-lime dark:bg-ink"
         >
           This link was made with an older exercise list. The workout below is rebuilt from the same
           seed and may differ from the one that was shared.
+        </p>
+      )}
+
+      {completion && (
+        <p
+          role="status"
+          className="mt-4 border-l-4 border-ink bg-surface-2 p-3 text-sm font-medium text-fg dark:border-lime dark:bg-ink"
+        >
+          {completion} How hard did it feel? Log it below.
         </p>
       )}
 
@@ -725,6 +760,7 @@ const WorkoutGenerator: React.FC = () => {
           shareUrl={feedbackSourceUrl}
           share={share}
           containerRef={resultRef}
+
           onToggleFavoriteExercise={handleToggleFavoriteExercise}
           onToggleBannedExercise={handleToggleBannedExercise}
           onTogglePin={togglePin}
@@ -741,8 +777,11 @@ const WorkoutGenerator: React.FC = () => {
           <ActiveWorkoutRunner
             isOpen={runnerOpen}
             onClose={() => setRunnerOpen(false)}
-            onComplete={() => {
+            onComplete={(elapsedSeconds) => {
               if (currentEntryId && markEntryCompleted(currentEntryId)) setHistory(loadHistory())
+              const m = Math.floor(elapsedSeconds / 60)
+              const sec = String(elapsedSeconds % 60).padStart(2, '0')
+              setCompletion(`Workout complete in ${m}:${sec}. Saved to your history.`)
             }}
             workout={workout}
             type={type}

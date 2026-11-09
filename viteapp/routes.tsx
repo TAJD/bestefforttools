@@ -250,6 +250,32 @@ export const routeDefs: RouteDef[] = [
     },
   },
   {
+    pattern: '/updates',
+    load: loaders.Updates,
+    getHead: () =>
+      renderHeadTags(
+        getSEOTags({
+          title: "What's New | Iron Volume",
+          description:
+            'Release notes for Iron Volume: new workout tools, features and fixes, newest first.',
+          canonicalUrlRelative: '/updates',
+        })
+      ),
+  },
+  {
+    pattern: '/open-source',
+    load: loaders.OpenSource,
+    getHead: () =>
+      renderHeadTags(
+        getSEOTags({
+          title: 'Open Source Credits | Iron Volume',
+          description:
+            'The open source software, fonts and build tools behind Iron Volume, with their licenses.',
+          canonicalUrlRelative: '/open-source',
+        })
+      ),
+  },
+  {
     pattern: '/blog',
     load: loaders.Blog,
     getHead: () => {

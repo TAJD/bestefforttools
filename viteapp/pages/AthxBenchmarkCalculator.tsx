@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
+import { ToolPanel } from '@/components/ui/tool-panel'
+import { MoreOptions } from '@/components/ui/more-options'
 import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
@@ -22,9 +24,9 @@ import { StrengthInputs } from './athx/StrengthInputs'
 import { EnduranceInputs } from './athx/EnduranceInputs'
 import { MetconInputs } from './athx/MetconInputs'
 import { ResultPanel } from './athx/ResultPanel'
-import { ProfileRadar } from './athx/ProfileRadar'
-import { PlacingPanel } from './athx/PlacingPanel'
-import { ShareBar } from './athx/ShareBar'
+import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
+import { useWorkoutShare } from '@/lib/useWorkoutShare'
+import { buildAthxShareSpec } from '@/lib/athxSharePayload'
 import {
   softwareApplicationStructuredData,
   breadcrumbStructuredData,
@@ -136,6 +138,21 @@ export function AthxBenchmarkCalculator() {
   const hasAnyScore =
     scores.strength != null || scores.enduranceMetres != null || scores.metcon != null
 
+  const buildShareSpec = useCallback(
+    () =>
+      buildAthxShareSpec({
+        strengthTotal: scores.strength?.total ?? null,
+        enduranceMetres: scores.enduranceMetres ?? null,
+        metconSeconds: scores.metcon?.seconds ?? null,
+        metconCapped: scores.metcon?.capped ?? false,
+        division: inputs.division,
+        gender: inputs.gender,
+        buildLink,
+      }),
+    [scores, inputs.division, inputs.gender, buildLink]
+  )
+  const share = useWorkoutShare(buildShareSpec)
+
   return (
     <>
       <script
@@ -154,81 +171,110 @@ export function AthxBenchmarkCalculator() {
         <Breadcrumbs
           items={[{ label: 'ATHX Benchmark Calculator', href: '/athx-benchmark-calculator' }]}
         />
-        <PageTitle title="ATHX Benchmark Calculator" />
+        <PageTitle
+          eyebrow="ATHX · Calculator"
+          title="ATHX Benchmark Calculator"
+          description="Enter what you know — strength, endurance, and MetCon (optional) — for live scores."
+        />
 
         <AthxQuickStart />
 
-        <section>
-          <p>Enter what you know — strength, endurance, and MetCon (optional) — for live scores.</p>
-        </section>
-
-        <div data-testid="tool" className="space-y-8">
-          <DivisionToggle
-            division={inputs.division}
-            gender={inputs.gender}
-            onDivisionChange={(d) => updateInputs((prev) => ({ ...prev, division: d }))}
-            onGenderChange={(g) => updateInputs((prev) => ({ ...prev, gender: g }))}
-          />
-
-          <div className="space-y-8 divide-y divide-ink/10 dark:divide-bone/10">
-            <StrengthInputs
-              lifts={inputs.lifts}
-              onChange={(lifts) => updateInputs((prev) => ({ ...prev, lifts }))}
-            />
-
-            <div className="pt-6">
-              <EnduranceInputs
-                endurance={inputs.endurance}
-                onChange={(endurance) => {
-                  setTouched((t) => ({ ...t, endurance: true }))
-                  updateInputs((prev) => ({ ...prev, endurance }))
-                }}
+        <div
+          data-testid="tool"
+          className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start"
+        >
+          <ToolPanel title="Your numbers">
+            <div className="space-y-6">
+              <DivisionToggle
+                division={inputs.division}
+                gender={inputs.gender}
+                onDivisionChange={(d) => updateInputs((prev) => ({ ...prev, division: d }))}
+                onGenderChange={(g) => updateInputs((prev) => ({ ...prev, gender: g }))}
               />
-            </div>
-
-            <div className="pt-6">
-              <button
-                type="button"
-                onClick={() => setShowMetcon((v) => !v)}
-                aria-expanded={showMetcon}
-                aria-controls="metcon-section"
-                className="flex items-center gap-2 text-sm font-medium text-fg hover:underline dark:text-bone"
+              <div className="border-t-2 border-ink pt-5 dark:border-bone">
+                <StrengthInputs
+                  lifts={inputs.lifts}
+                  onChange={(lifts) => updateInputs((prev) => ({ ...prev, lifts }))}
+                />
+              </div>
+              <div className="border-t-2 border-ink pt-5 dark:border-bone">
+                <EnduranceInputs
+                  endurance={inputs.endurance}
+                  onChange={(endurance) => {
+                    setTouched((t) => ({ ...t, endurance: true }))
+                    updateInputs((prev) => ({ ...prev, endurance }))
+                  }}
+                />
+              </div>
+              <MoreOptions
+                key={showMetcon ? 'metcon-open' : 'metcon-closed'}
+                label="Add MetCon scores (optional)"
+                defaultOpen={showMetcon}
+                changed={touched.metcon ? ['MetCon entered'] : []}
               >
-                <span aria-hidden="true">{showMetcon ? '▾' : '▸'}</span>
-                Add MetCon scores (optional — refines your estimate)
-              </button>
-              {showMetcon && (
-                <div id="metcon-section" className="mt-4">
-                  <MetconInputs
-                    metcon={inputs.metcon}
-                    onChange={(metcon) => {
-                      setTouched((t) => ({ ...t, metcon: true }))
-                      updateInputs((prev) => ({ ...prev, metcon }))
-                    }}
-                  />
-                </div>
-              )}
+                <MetconInputs
+                  metcon={inputs.metcon}
+                  onChange={(metcon) => {
+                    setTouched((t) => ({ ...t, metcon: true }))
+                    updateInputs((prev) => ({ ...prev, metcon }))
+                  }}
+                />
+              </MoreOptions>
             </div>
-          </div>
-
-          <ResultPanel
-            strength={scores.strength}
-            enduranceMetres={scores.enduranceMetres}
-            metcon={scores.metcon}
-            division={inputs.division}
-            gender={inputs.gender}
-          />
-
-          <div className="space-y-4">
-            <ProfileRadar />
-            <PlacingPanel />
-          </div>
+          </ToolPanel>
 
           {hasAnyScore && (
-            <div className="space-y-1">
-              <ShareBar buildLink={buildLink} />
+            <div className="sticky bottom-0 z-30 border-2 border-ink bg-bone px-3 py-2 dark:border-bone dark:bg-ink lg:hidden">
+              <div className="mx-auto flex max-w-4xl items-center gap-3">
+                <dl className="flex min-w-0 flex-1 flex-wrap gap-x-4 gap-y-0.5 font-mono text-xs">
+                  {scores.strength != null && (
+                    <div className="flex gap-1">
+                      <dt className="text-fg-muted">Strength</dt>
+                      <dd className="font-bold text-fg">{scores.strength.total.toFixed(1)} kg</dd>
+                    </div>
+                  )}
+                  {scores.enduranceMetres != null && (
+                    <div className="flex gap-1">
+                      <dt className="text-fg-muted">Endurance</dt>
+                      <dd className="font-bold text-fg">
+                        {(scores.enduranceMetres / 1000).toFixed(2)} km
+                      </dd>
+                    </div>
+                  )}
+                  {scores.metcon != null && (
+                    <div className="flex gap-1">
+                      <dt className="text-fg-muted">MetCon</dt>
+                      <dd className="font-bold text-fg">
+                        {Math.floor(scores.metcon.seconds / 60)}:
+                        {String(Math.round(scores.metcon.seconds % 60)).padStart(2, '0')}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+                <a
+                  href="#athx-scores"
+                  className="inline-flex min-h-[44px] shrink-0 items-center border-2 border-ink px-3 font-mono text-[10px] font-bold uppercase tracking-widest !no-underline dark:border-bone"
+                >
+                  Details
+                </a>
+              </div>
             </div>
           )}
+
+          <div id="athx-scores" className="scroll-mt-24 space-y-4 lg:sticky lg:top-24">
+            <ResultPanel
+              strength={scores.strength}
+              enduranceMetres={scores.enduranceMetres}
+              metcon={scores.metcon}
+              division={inputs.division}
+              gender={inputs.gender}
+            />
+            {hasAnyScore && (
+              <div className="border-t-2 border-ink pt-4 dark:border-bone">
+                <WorkoutShareMenu controller={share} />
+              </div>
+            )}
+          </div>
         </div>
 
         <section aria-labelledby="how-we-calculate-heading">

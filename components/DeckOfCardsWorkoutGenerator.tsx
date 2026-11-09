@@ -4,7 +4,9 @@ import React, { useCallback, useId, useState } from 'react'
 import { encodeDeckSetup } from '@/lib/deckShareLink'
 import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
+import { useRevealResult } from '@/lib/useRevealResult'
 import { EXERCISES } from '@/lib/workoutConstants'
+import { Shuffle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import {
@@ -46,6 +48,9 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
   const [currentCardIndex, setCurrentCardIndex] = useState(0)
   const [deck, setDeck] = useState<PlayingCard[]>([])
   const [workoutId, setWorkoutId] = useState(0)
+  const [startedAt, setStartedAt] = useState<number | null>(null)
+  const [finishedAt, setFinishedAt] = useState<number | null>(null)
+  const [confirmEnd, setConfirmEnd] = useState(false)
 
   // Create and shuffle deck
   const initializeDeck = (): PlayingCard[] => {
@@ -86,11 +91,14 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
     setDeck(initializeDeck())
     setIsWorkoutStarted(true)
     setCurrentCardIndex(0)
+    setStartedAt(Date.now())
+    setFinishedAt(null)
+    setConfirmEnd(false)
     setWorkoutId((id) => id + 1)
   }
 
   const getRepCount = (value: string) => {
-    if (value === 'A') return 15
+    if (value === 'A') return 11
     if (['K', 'Q', 'J'].includes(value)) return 10
     return parseInt(value)
   }
@@ -114,6 +122,13 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
     setIsWorkoutStarted(false)
     setCurrentCardIndex(0)
     setDeck([])
+    setFinishedAt(null)
+    setConfirmEnd(false)
+  }
+
+  const finishWorkout = () => {
+    setFinishedAt(Date.now())
+    setConfirmEnd(false)
   }
 
   const buildShareSpec = useCallback((): ShareSpec | null => {
@@ -129,27 +144,43 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
     return {
       card: {
         badge: 'DECK',
-        eyebrow: '52 cards · 2-10 = face value · J/Q/K = 10 · A = 15',
+        eyebrow: '52 cards · 2-10 = face value · J/Q/K = 10 · A = 11',
         headline: 'Deck of Cards Workout',
         rows,
         footnote: 'Shuffle a deck — every card = exercise + reps',
         footerUrl: 'ironvolume.com/deckofcards',
       },
       textHeader: 'Deck of Cards Workout',
-      textFooter: '2-10 = face value reps · J/Q/K = 10 reps · A = 15 reps · do 52 cards',
+      textFooter: '2-10 = face value reps · J/Q/K = 10 reps · A = 11 reps · do 52 cards',
       buildLink: () => `${window.location.origin}/deckofcards?${setupQs}`,
       fileStem: `ironvolume-deck-${Date.now()}`,
     }
   }, [exercises])
 
   const share = useWorkoutShare(buildShareSpec)
+  const runningRef = useRevealResult<HTMLDivElement>(
+    isWorkoutStarted ? (finishedAt !== null ? 'done' : 'running') : null
+  )
 
   if (!isWorkoutStarted) {
     return (
       <Card className="mx-auto w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Deck of Cards Workout</CardTitle>
-          <CardDescription>Assign exercises to suits to begin your workout</CardDescription>
+        <CardHeader className="flex-row items-start justify-between gap-4 space-y-0">
+          <div className="space-y-1.5">
+            <CardTitle>Your deck</CardTitle>
+            <CardDescription>One exercise per suit</CardDescription>
+          </div>
+          <Button
+            type="button"
+            onClick={surpriseMe}
+            variant="outline"
+            size="sm"
+            className="shrink-0"
+            aria-label="Fill exercises with a random selection"
+          >
+            <Shuffle aria-hidden="true" />
+            Surprise me
+          </Button>
         </CardHeader>
         <CardContent className="space-y-4">
           <datalist id={exerciseListId}>
@@ -157,27 +188,23 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
               <option key={name} value={name} />
             ))}
           </datalist>
-          <Button
-            type="button"
-            onClick={surpriseMe}
-            variant="outline"
-            className="w-full"
-            aria-label="Fill exercises with a random selection"
-          >
-            Surprise me
+          <div className="grid gap-4 sm:grid-cols-2">
+            {['Spades ♠', 'Hearts ♥', 'Clubs ♣', 'Diamonds ♦'].map((suit, index) => (
+              <div key={suit} className="space-y-2">
+                <Label htmlFor={`exercise-${index}`}>{suit}</Label>
+                <Input
+                  id={`exercise-${index}`}
+                  list={exerciseListId}
+                  placeholder="Enter exercise"
+                  value={exercises[index]}
+                  onChange={(e) => handleExerciseChange(index, e.target.value)}
+                />
+              </div>
+            ))}
+          </div>
+          <Button onClick={startWorkout} size="lg" className="w-full">
+            Start Workout
           </Button>
-          {['Spades ♠', 'Hearts ♥', 'Clubs ♣', 'Diamonds ♦'].map((suit, index) => (
-            <div key={suit} className="space-y-2">
-              <Label htmlFor={`exercise-${index}`}>{suit}</Label>
-              <Input
-                id={`exercise-${index}`}
-                list={exerciseListId}
-                placeholder="Enter exercise"
-                value={exercises[index]}
-                onChange={(e) => handleExerciseChange(index, e.target.value)}
-              />
-            </div>
-          ))}
           <div className="border-t-2 border-ink pt-4 dark:border-bone">
             <WorkoutShareMenu
               controller={share}
@@ -186,11 +213,50 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
             />
           </div>
         </CardContent>
+      </Card>
+    )
+  }
+
+  if (finishedAt !== null) {
+    const done = deck.slice(0, currentCardIndex + 1)
+    const minutes = Math.max(1, Math.round((finishedAt - (startedAt ?? finishedAt)) / 60000))
+    const totals = ['♠', '♥', '♣', '♦'].map((suit) => ({
+      exercise: getExerciseForSuit(suit),
+      reps: done.filter((c) => c.suit === suit).reduce((sum, c) => sum + getRepCount(c.value), 0),
+    }))
+    return (
+      <Card
+        ref={runningRef}
+        tabIndex={-1}
+        className="mx-auto w-full max-w-md scroll-mt-24 focus:outline-none"
+      >
+        <CardHeader>
+          <CardTitle>{done.length === deck.length ? 'Deck complete' : 'Workout ended'}</CardTitle>
+          <CardDescription>
+            {done.length} of {deck.length} cards · about {minutes} min
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="sr-only" role="status">
+            Workout finished: {done.length} cards in about {minutes} minutes.
+          </p>
+          <ul className="divide-y divide-ink/20 dark:divide-bone/20">
+            {totals.map((t) => (
+              <li key={t.exercise} className="flex items-baseline justify-between gap-3 py-2">
+                <span className="text-fg">{t.exercise}</span>
+                <span className="font-mono font-bold text-fg">{t.reps} reps</span>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
         <CardFooter>
-          <Button onClick={startWorkout} className="w-full">
-            Start Workout
+          <Button onClick={resetWorkout} className="min-h-[44px] w-full">
+            Done
           </Button>
         </CardFooter>
+        <div className="px-6 pb-6">
+          <FeedbackWidget key={workoutId} sourceUrl={buildShareSpec()?.buildLink()} />
+        </div>
       </Card>
     )
   }
@@ -199,37 +265,86 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
   const isLastCard = currentCardIndex === deck.length - 1
 
   return (
-    <Card className="mx-auto w-full max-w-md">
-      <CardHeader>
-        {/* <CardTitle>Current Exercise</CardTitle> */}
-        {/* <CardDescription>
-          Card {currentCardIndex + 1} of {deck.length}
-        </CardDescription> */}
+    <Card
+      ref={runningRef}
+      tabIndex={-1}
+      className="mx-auto w-full max-w-md scroll-mt-24 focus:outline-none"
+    >
+      <CardHeader className="space-y-2">
+        <div className="flex justify-between font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
+          <span>
+            Card {currentCardIndex + 1} of {deck.length}
+          </span>
+          <span>{deck.length - currentCardIndex - 1} left</span>
+        </div>
+        <div
+          className="h-2 w-full border border-ink dark:border-bone"
+          role="progressbar"
+          aria-label="Deck progress"
+          aria-valuemin={0}
+          aria-valuemax={deck.length}
+          aria-valuenow={currentCardIndex + 1}
+        >
+          <div
+            className="h-full bg-ink transition-[width] dark:bg-lime"
+            style={{ width: `${((currentCardIndex + 1) / deck.length) * 100}%` }}
+          />
+        </div>
       </CardHeader>
       <CardContent className="space-y-6 text-center">
-        <div className="text-6xl font-bold">
-          <span className={getSuitColor(currentCard.suit)}>
-            {currentCard.value}
-            {currentCard.suit}
-          </span>
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          Card {currentCardIndex + 1} of {deck.length}: {currentCard.value}
+          {currentCard.suit}, {getRepCount(currentCard.value)} reps{' '}
+          {getExerciseForSuit(currentCard.suit)}
+        </p>
+        <div
+          aria-hidden="true"
+          className={`mx-auto flex h-28 w-20 items-center justify-center border-2 border-ink bg-bone font-display text-4xl dark:border-bone dark:bg-ink ${getSuitColor(currentCard.suit)}`}
+        >
+          {currentCard.value}
+          {currentCard.suit}
         </div>
-        <div className="space-y-2">
-          <div className="text-2xl font-semibold">{getExerciseForSuit(currentCard.suit)}</div>
-          <div className="text-xl">{getRepCount(currentCard.value)} reps</div>
+        <div>
+          <div className="font-display text-6xl leading-none tracking-wide text-fg">
+            {getRepCount(currentCard.value)} reps
+          </div>
+          <div className="mt-2 text-2xl font-semibold text-fg">
+            {getExerciseForSuit(currentCard.suit)}
+          </div>
         </div>
       </CardContent>
-      <CardFooter className="flex gap-2">
-        <Button onClick={resetWorkout} variant="outline" className="w-1/2">
-          Reset
-        </Button>
-        {!isLastCard ? (
-          <Button onClick={nextCard} className="w-1/2">
-            Next Card
-          </Button>
+      <CardFooter className="flex flex-wrap gap-2">
+        {confirmEnd ? (
+          <>
+            <p className="w-full text-sm text-fg">
+              End now? You&apos;ve done {currentCardIndex + 1} of {deck.length} cards.
+            </p>
+            <Button onClick={finishWorkout} variant="outline" className="min-h-[44px] flex-1">
+              Yes, end
+            </Button>
+            <Button onClick={() => setConfirmEnd(false)} className="min-h-[44px] flex-1">
+              Keep going
+            </Button>
+          </>
         ) : (
-          <Button onClick={resetWorkout} className="w-1/2">
-            Finish Workout
-          </Button>
+          <>
+            <Button
+              onClick={() => setConfirmEnd(true)}
+              variant="ghost"
+              className="min-h-[44px] px-3"
+            >
+              End
+            </Button>
+            {!isLastCard ? (
+              <Button onClick={nextCard} className="min-h-[44px] flex-1">
+                Next Card
+              </Button>
+            ) : (
+              <Button onClick={finishWorkout} className="min-h-[44px] flex-1">
+                Finish Workout
+              </Button>
+            )}
+          </>
         )}
       </CardFooter>
       <div className="px-6 pb-6">

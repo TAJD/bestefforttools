@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HyroxTransitionModal } from '@/components/HyroxTransitionModal'
 import { generateHyroxTransitionWorkout } from '@/lib/hyroxWorkoutGenerator'
@@ -34,7 +34,7 @@ describe('HyroxTransitionModal', () => {
     render(<HyroxTransitionModal isOpen={true} onClose={() => {}} />)
 
     expect(screen.getByText('HYROX Transition Workout Generator')).toBeInTheDocument()
-    expect(screen.getByText('Select HYROX Exercise')).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Station to drill' })).toBeInTheDocument()
     expect(screen.getByText('Target Duration')).toBeInTheDocument()
   })
 
@@ -78,9 +78,17 @@ describe('HyroxTransitionModal', () => {
     await user.click(generateButton)
 
     await waitFor(() => {
-      expect(screen.getByText('3 rounds, do:')).toBeInTheDocument()
-      expect(screen.getByText('SkiErg: 100 m')).toBeInTheDocument()
-      expect(screen.getByText('Sled Push: 50 m')).toBeInTheDocument()
+      expect(screen.getByText('3 rounds')).toBeInTheDocument()
+      expect(
+        within(screen.getByRole('region', { name: 'Your workout' }))
+          .getByText('SkiErg')
+          .closest('li')
+      ).toHaveTextContent('100 m')
+      expect(
+        within(screen.getByRole('region', { name: 'Your workout' }))
+          .getByText('Sled Push')
+          .closest('li')
+      ).toHaveTextContent('50 m')
     })
   })
 
@@ -89,7 +97,7 @@ describe('HyroxTransitionModal', () => {
 
     // Check that the slider and percentage display are present
     expect(screen.getByRole('slider')).toBeInTheDocument()
-    expect(screen.getByText('Race Distance Percentage (50%)')).toBeInTheDocument()
+    expect(screen.getByLabelText(/Race distance/)).toHaveValue('50')
   })
 
   it('should toggle running inclusion', async () => {
@@ -108,14 +116,14 @@ describe('HyroxTransitionModal', () => {
     await user.click(generateButton)
 
     await waitFor(() => {
-      expect(screen.getByText('3 rounds, do:')).toBeInTheDocument()
+      expect(screen.getByText('3 rounds')).toBeInTheDocument()
     })
 
     // Reset
     const resetButton = screen.getByRole('button', { name: /reset/i })
     await user.click(resetButton)
 
-    expect(screen.queryByText('3 rounds, do:')).not.toBeInTheDocument()
+    expect(screen.queryByText('3 rounds')).not.toBeInTheDocument()
   })
 
   it('should handle API errors gracefully', async () => {
@@ -141,9 +149,9 @@ describe('HyroxTransitionModal', () => {
   it('should have proper form fields and labels', () => {
     render(<HyroxTransitionModal isOpen={true} onClose={() => {}} />)
 
-    expect(screen.getByText('Select HYROX Exercise')).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Station to drill' })).toBeInTheDocument()
     expect(screen.getByText('Target Duration')).toBeInTheDocument()
-    expect(screen.getByText('Race Distance Percentage (50%)')).toBeInTheDocument()
+    expect(screen.getByLabelText(/Race distance/)).toHaveValue('50')
     expect(screen.getByText('Include Running')).toBeInTheDocument()
   })
 })

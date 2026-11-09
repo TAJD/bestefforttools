@@ -13,7 +13,7 @@ vi.mock('@/lib/workoutGenerator', () => ({
 
 const openCustomize = async () => {
   fireEvent.click(screen.getByRole('button', { name: /customize workout/i }))
-  await screen.findByText('Couplet (2 movements)')
+  await screen.findByRole('radio', { name: 'Couplet' })
 }
 
 describe('21-15-9 UI Behavior', () => {
@@ -50,21 +50,15 @@ describe('21-15-9 UI Behavior', () => {
     vi.mocked(generateWorkout).mockReturnValue(mockWorkout)
   })
 
-  it('should disable time dropdown when 21-15-9 is selected', async () => {
+  it('replaces the time choice with a fixed-scheme note when 21-15-9 is selected', async () => {
     render(<WorkoutGenerator />)
     await openCustomize()
 
-    const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
-    expect(typeSelectButton).toBeTruthy()
-    fireEvent.click(typeSelectButton!)
-
-    const option = screen.getByText('21-15-9 (Descending reps)')
-    fireEvent.click(option)
+    fireEvent.click(screen.getByRole('radio', { name: '21-15-9' }))
 
     await waitFor(() => {
-      const timeDropdown = screen.getByText('5 minutes').closest('button')
-      expect(timeDropdown).toHaveAttribute('disabled')
-      expect(timeDropdown).toHaveClass('cursor-not-allowed', 'opacity-50')
+      expect(screen.queryByRole('group', { name: 'Time' })).not.toBeInTheDocument()
+      expect(screen.getByText(/the rep scheme is fixed/i)).toBeInTheDocument()
     })
   })
 
@@ -72,11 +66,7 @@ describe('21-15-9 UI Behavior', () => {
     render(<WorkoutGenerator />)
     await openCustomize()
 
-    const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
-    fireEvent.click(typeSelectButton!)
-
-    const option = screen.getByText('21-15-9 (Descending reps)')
-    fireEvent.click(option)
+    fireEvent.click(screen.getByRole('radio', { name: '21-15-9' }))
 
     // Generate workout
     const generateButton = screen.getByRole('button', { name: /generate/i })
@@ -91,11 +81,7 @@ describe('21-15-9 UI Behavior', () => {
     render(<WorkoutGenerator />)
     await openCustomize()
 
-    const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
-    fireEvent.click(typeSelectButton!)
-
-    const option = screen.getByText('21-15-9 (Descending reps)')
-    fireEvent.click(option)
+    fireEvent.click(screen.getByRole('radio', { name: '21-15-9' }))
 
     // Generate workout
     const generateButton = screen.getByRole('button', { name: /generate/i })
@@ -112,22 +98,17 @@ describe('21-15-9 UI Behavior', () => {
     render(<WorkoutGenerator />)
     await openCustomize()
 
-    const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
-    fireEvent.click(typeSelectButton!)
-
-    const option = screen.getByText('21-15-9 (Descending reps)')
-    fireEvent.click(option)
+    fireEvent.click(screen.getByRole('radio', { name: '21-15-9' }))
 
     // Generate workout
     const generateButton = screen.getByRole('button', { name: /generate/i })
     fireEvent.click(generateButton)
 
     await waitFor(() => {
-      // 3 occurrences in rounds + 1 in the (collapsed) RPE log section.
       const thrusterElements = screen.getAllByText('Thruster')
       const burpeeElements = screen.getAllByText('Burpee')
-      expect(thrusterElements).toHaveLength(4)
-      expect(burpeeElements).toHaveLength(4)
+      expect(thrusterElements).toHaveLength(3)
+      expect(burpeeElements).toHaveLength(3)
 
       expect(screen.queryByText('21 reps Thrusters')).not.toBeInTheDocument()
       expect(screen.queryByText('15 reps Thrusters')).not.toBeInTheDocument()
@@ -139,11 +120,7 @@ describe('21-15-9 UI Behavior', () => {
     render(<WorkoutGenerator />)
     await openCustomize()
 
-    const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
-    fireEvent.click(typeSelectButton!)
-
-    const option = screen.getByText('21-15-9 (Descending reps)')
-    fireEvent.click(option)
+    fireEvent.click(screen.getByRole('radio', { name: '21-15-9' }))
 
     const generateButton = screen.getByRole('button', { name: /generate/i })
     fireEvent.click(generateButton)
@@ -152,11 +129,8 @@ describe('21-15-9 UI Behavior', () => {
       expect(screen.getByText('21-15-9 For Time:')).toBeInTheDocument()
     })
 
-    const currentTypeButton = screen.getByText('21-15-9 (Descending reps)').closest('button')
-    fireEvent.click(currentTypeButton!)
-
-    const coupletOption = screen.getByText('Couplet (2 movements)')
-    fireEvent.click(coupletOption)
+    fireEvent.click(screen.getByRole('button', { name: /customize workout/i }))
+    fireEvent.click(await screen.findByRole('radio', { name: 'Couplet' }))
 
     await waitFor(() => {
       expect(screen.queryByText('21-15-9 For Time:')).not.toBeInTheDocument()

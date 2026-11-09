@@ -23,17 +23,20 @@ export function ResultPanel({ strength, enduranceMetres, metcon, division, gende
 
   if (!hasAny) {
     return (
-      <div className="rounded-none border border-ink/20 bg-bone p-5 text-sm text-fg-muted dark:border-bone/20 dark:bg-ink-2/30">
-        Enter values above to see your scores.
+      <div className="border-2 border-dashed border-ink p-5 text-sm text-fg-muted dark:border-bone">
+        <p className="mb-1 font-mono text-xs font-bold uppercase tracking-widest text-fg">Scores</p>
+        Enter your numbers to see your scores.
       </div>
     )
   }
 
   return (
     <section aria-label="Benchmark scores" className="space-y-5">
-      <h2 className="text-lg font-semibold text-fg dark:text-bone">Your scores</h2>
+      <h2 className="mb-0 font-mono text-xs font-bold uppercase tracking-widest text-fg">
+        Your scores
+      </h2>
 
-      <div className="rounded-none border border-ink dark:border-bone">
+      <div className="rounded-none border-2 border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
         <div className="border-b border-ink/20 px-4 py-3 dark:border-bone/20">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-medium text-fg dark:text-bone">Strength zone</h3>
@@ -62,7 +65,7 @@ export function ResultPanel({ strength, enduranceMetres, metcon, division, gende
         </div>
       </div>
 
-      <div className="rounded-none border border-ink dark:border-bone">
+      <div className="rounded-none border-2 border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
         <div className="px-4 py-3">
           <div className="flex items-center justify-between">
             <div>
@@ -80,7 +83,7 @@ export function ResultPanel({ strength, enduranceMetres, metcon, division, gende
         </div>
       </div>
 
-      <div className="rounded-none border border-ink dark:border-bone">
+      <div className="rounded-none border-2 border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
         <div className="px-4 py-3">
           <div className="flex items-center justify-between">
             <div>
@@ -134,7 +137,9 @@ function LiftRow({ label, load, reps }: { label: string; load: number; reps: num
           ({reps} rep{reps > 1 ? 's' : ''})
         </span>
       </span>
-      <span className="font-mono text-sm text-fg dark:text-bone">{load.toFixed(1)} kg</span>
+      <span className="font-mono text-sm text-fg dark:text-bone">
+        {load > 0 ? `${load.toFixed(1)} kg` : <span className="text-fg-muted">Not entered</span>}
+      </span>
     </div>
   )
 }

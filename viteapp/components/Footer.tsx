@@ -21,6 +21,8 @@ export function Footer() {
       links: [
         { label: 'Blog', href: '/blog' },
         { label: 'About', href: '/about' },
+        { label: "What's new", href: '/updates' },
+        { label: 'Open source', href: '/open-source' },
       ],
     },
     {
@@ -61,7 +63,7 @@ export function Footer() {
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="text-sm text-fg no-underline transition-colors hover:text-lime"
+                        className="text-sm text-fg no-underline transition-colors hover:underline dark:hover:text-lime"
                       >
                         {link.label}
                       </a>
@@ -72,7 +74,7 @@ export function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-fg no-underline transition-colors hover:text-lime"
+                        className="text-sm text-fg no-underline transition-colors hover:underline dark:hover:text-lime"
                       >
                         {link.label} <span aria-hidden="true">↗</span>
                       </a>
@@ -81,7 +83,7 @@ export function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-sm text-fg no-underline transition-colors hover:text-lime"
+                        className="text-sm text-fg no-underline transition-colors hover:underline dark:hover:text-lime"
                       >
                         {link.label}
                       </Link>
@@ -102,7 +104,7 @@ export function Footer() {
                 href="https://verdient.co.uk/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-fg no-underline transition-colors hover:text-lime"
+                className="text-fg no-underline transition-colors hover:underline dark:hover:text-lime"
               >
                 Verdient <span aria-hidden="true">↗</span>
               </a>

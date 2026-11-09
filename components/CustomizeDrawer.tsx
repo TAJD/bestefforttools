@@ -1,7 +1,7 @@
 'use client'
 
-import React, { useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import React from 'react'
+import { MoreOptions } from '@/components/ui/more-options'
 
 import { type EquipmentPresetId } from '@/lib/equipmentPresets'
 import { type UserPrefs } from '@/lib/userPrefs'
@@ -70,11 +70,6 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
   onChangeBookend,
   onCopySetupLink,
 }) => {
-  // Advanced starts open when EMOM is already selected — its interval/total
-  // config lives in Advanced but is required to generate a sensible workout,
-  // so don't hide it behind an extra click for someone who already opted in.
-  const [showAdvanced, setShowAdvanced] = useState(type === 'emom')
-
   return (
     <div className="mt-4 space-y-4 rounded-none border border-ink bg-bone-2 p-4 dark:border-bone dark:bg-ink-2/50">
       <CustomizeDrawerBasics
@@ -92,24 +87,18 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
         onToggleEquipment={onToggleEquipment}
       />
 
-      <button
-        type="button"
-        onClick={() => setShowAdvanced((v) => !v)}
-        aria-expanded={showAdvanced}
-        className={
-          'mt-2 inline-flex items-center gap-1 border-t-2 border-ink pt-4 hover:text-ink ' +
-          'text-sm font-medium text-ink dark:border-bone dark:text-bone'
-        }
+      <MoreOptions
+        label="Advanced settings"
+        defaultOpen={type === 'emom'}
+        changed={[
+          ...(overloadOn ? ['Progressive overload'] : []),
+          ...(bookendOn ? ['Warm-up & cool-down'] : []),
+        ]}
+        onReset={() => {
+          onChangeOverload(false)
+          onChangeBookend(false)
+        }}
       >
-        {showAdvanced ? (
-          <ChevronUp className="h-4 w-4" aria-hidden="true" />
-        ) : (
-          <ChevronDown className="h-4 w-4" aria-hidden="true" />
-        )}
-        Advanced settings
-      </button>
-
-      {showAdvanced && (
         <CustomizeDrawerAdvanced
           type={type}
           emomMode={emomMode}
@@ -128,7 +117,7 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
           onChangeBookend={onChangeBookend}
           onCopySetupLink={onCopySetupLink}
         />
-      )}
+      </MoreOptions>
     </div>
   )
 }

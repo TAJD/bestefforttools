@@ -199,6 +199,7 @@ describe('KettlebellComplexGenerator', () => {
   it('rejects reps outside 1-20 with a field-level message instead of generating anyway', async () => {
     const user = userEvent.setup()
     renderGenerator()
+    await user.click(screen.getByRole('button', { name: /more options/i }))
     const repsInput = screen.getByLabelText(/opening reps/i)
 
     await user.clear(repsInput)
@@ -212,6 +213,7 @@ describe('KettlebellComplexGenerator', () => {
   it('lets the reps field be cleared and retyped instead of snapping to 0', async () => {
     const user = userEvent.setup()
     renderGenerator()
+    await user.click(screen.getByRole('button', { name: /more options/i }))
     const repsInput = screen.getByLabelText(/opening reps/i) as HTMLInputElement
 
     await user.clear(repsInput)
@@ -226,6 +228,7 @@ describe('KettlebellComplexGenerator', () => {
     renderGenerator({ initialSetup: { exclude: ['ballistic'] } })
     expect(screen.getByRole('heading', { name: /no legal complex/i })).toBeInTheDocument()
 
+    await user.click(screen.getByRole('button', { name: /more options/i }))
     const repsInput = screen.getByLabelText(/opening reps/i)
     await user.clear(repsInput)
     await user.type(repsInput, '0')

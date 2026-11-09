@@ -21,7 +21,7 @@ describe('AthxBenchmarkCalculator', () => {
   it('shows the empty state until the user enters values', () => {
     render(<AthxBenchmarkCalculator />)
 
-    expect(screen.getByText('Enter values above to see your scores.')).toBeInTheDocument()
+    expect(screen.getByText('Enter your numbers to see your scores.')).toBeInTheDocument()
   })
 
   it('renders the FAQ section', () => {

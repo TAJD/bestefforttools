@@ -123,7 +123,7 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({ isOpen
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <Play className="h-5 w-5 text-lime" aria-hidden="true" />
+            <Play className="h-5 w-5 text-ink dark:text-lime" aria-hidden="true" />
             <DialogTitle className="text-fg dark:text-bone">{currentStepData.title}</DialogTitle>
           </div>
           <DialogDescription className="text-fg dark:text-fg-muted">

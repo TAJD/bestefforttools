@@ -42,7 +42,7 @@ export const TutorialLauncher: React.FC = () => {
 
   return (
     <>
-      <div className="mb-4 flex justify-end">
+      <div className="flex justify-start">
         <Button
           type="button"
           variant="outline"
@@ -51,7 +51,7 @@ export const TutorialLauncher: React.FC = () => {
           className="border-ink text-brand hover:bg-surface-2 dark:border-bone dark:text-lime dark:hover:bg-ink-2"
         >
           <Play className="mr-2 h-4 w-4" aria-hidden="true" />
-          Tutorial
+          Interactive tutorial
         </Button>
       </div>
 

@@ -14,7 +14,7 @@ export const HYROX_GENERATOR_FAQS: Faq[] = [
   {
     question: 'How does the race-distance percentage slider work?',
     answer:
-      "The slider scales all rep counts and run distances to a fraction of official race volumes — 25%, 50%, 75%, or 100%. Use 25–50% for mid-week accessory sessions and early-cycle training; 75–100% for specific prep weeks or peak testing. This makes periodizing across a full HYROX training cycle straightforward without manually recalculating every station's volume.",
+      "The slider scales all rep counts and run distances to a share of official race volumes, from 10% to 150% in 5% steps. Use 25–50% for mid-week accessory sessions and early-cycle training; 75–100% for specific prep weeks or peak testing. This makes periodizing across a full HYROX training cycle straightforward without manually recalculating every station's volume.",
   },
   {
     question: 'What equipment do I need for HYROX training?',
