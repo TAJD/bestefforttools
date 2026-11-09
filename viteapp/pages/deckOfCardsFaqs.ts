@@ -19,7 +19,7 @@ export const DECK_FAQS: Faq[] = [
   {
     question: "How does Iron Volume's deck of cards generator work?",
     answer:
-      'Enter an exercise for each of the four suits, then tap Generate. The tool shuffles a virtual 52-card deck and displays the full draw sequence. Work through the cards in order — each card tells you the movement and rep count. You can share your setup as a link so a training partner or class gets the same deck in the same order.',
+      'Enter an exercise for each of the four suits (or tap Surprise me), then tap Start workout. The tool shuffles a virtual 52-card deck and shows one card at a time with its movement and rep count, plus how many cards are left. Share your setup as a link so a training partner or class uses the same four exercises; each person gets their own shuffle.',
   },
   {
     question: 'Is the deck of cards workout good for groups?',

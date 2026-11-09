@@ -54,7 +54,7 @@ const howToData = howToStructuredData({
     },
     {
       name: 'Set the race-distance percentage',
-      text: 'Scale the prescribed reps and run distance to a percentage of the full race (25%, 50%, 75%, 100%). Lower percentages are right for early-week sessions; full race-distance is for peak-week simulations.',
+      text: 'Scale the prescribed reps and run distance to a percentage of the full race, from 10% to 150%. Lower percentages are right for early-week sessions; full race-distance is for peak-week simulations.',
     },
     {
       name: 'Pick your equipment in Generic mode',
@@ -138,7 +138,7 @@ export function HyroxWorkoutGenerator() {
               {[
                 {
                   title: 'Transition Workouts',
-                  body: 'Drill a station with its race neighbours and the run in between.',
+                  body: 'Drill one station with the stations either side of it, with optional running.',
                   cta: 'Create Transition Workout',
                   ref: transitionTriggerRef,
                   open: () => setTransitionModalOpen(true),
@@ -201,7 +201,7 @@ export function HyroxWorkoutGenerator() {
             discipline-specific conditioning.
           </p>
           <p>
-            The race-distance percentage slider scales all volumes to 25%, 50%, 75%, or 100% of race
+            The race-distance percentage slider scales all volumes from 10% to 150% of race
             distance, making it straightforward to periodize intensity across a training cycle
             without manually adjusting every rep count. Whether you&apos;re eight weeks out building
             base or in peak week, Iron Volume&apos;s HYROX WOD generator has a session ready.

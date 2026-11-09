@@ -9,7 +9,7 @@ import type { GeneratedWorkout, WorkoutType } from '@/types/workouts'
 interface Props {
   isOpen: boolean
   onClose: () => void
-  onComplete?: () => void
+  onComplete?: (elapsedSeconds: number) => void
   workout: GeneratedWorkout
   type: WorkoutType
   targetTime: number
@@ -299,7 +299,7 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
             onClick={
               isLast
                 ? () => {
-                    onComplete?.()
+                    onComplete?.(elapsed)
                     onClose()
                   }
                 : next

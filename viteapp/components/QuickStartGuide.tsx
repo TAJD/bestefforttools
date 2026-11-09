@@ -13,27 +13,27 @@ export interface QuickStartStep {
 const quickStartSteps: QuickStartStep[] = [
   {
     icon: Target,
-    title: 'Choose Focus',
-    description: 'Select muscle groups or training style',
-    example: 'Full Body for compound movements',
+    title: 'Choose a focus',
+    description: 'Total body, upper body or lower body.',
+    example: 'Total body for a balanced session',
   },
   {
     icon: Play,
-    title: 'Pick Type',
-    description: 'WOD, Warm-up, Finisher, or Strength',
-    example: 'WOD for high-intensity training',
+    title: 'Pick a type',
+    description: 'Couplet, triplet, rep goal, 21-15-9 or EMOM.',
+    example: 'Couplet: two movements, alternated',
   },
   {
     icon: Timer,
-    title: 'Set Time',
-    description: 'Choose workout duration',
-    example: '20 minutes for a quick session',
+    title: 'Set the time',
+    description: 'From 4 to 20 minutes, or a rep target.',
+    example: '10 minutes for a finisher',
   },
   {
     icon: Dumbbell,
-    title: 'Select Equipment',
-    description: 'Check what you have available',
-    example: 'Bodyweight only or full gym',
+    title: 'Pick your kit',
+    description: 'Bodyweight, travel, home, gym or everything.',
+    example: 'Home: dumbbells, kettlebells, bands',
   },
 ]
 

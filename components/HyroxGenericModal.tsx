@@ -14,9 +14,9 @@ import { TimeBox, HyroxWorkout, DimensionedExercise } from '../types/hyrox'
 import { ChoiceChips } from '@/components/ui/choice-chips'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
 import { FormErrorAlert } from '@/components/FormErrorAlert'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
+import { StationPicker } from '@/components/hyrox/StationPicker'
 import {
   HyroxModalActions,
   HyroxResult,
@@ -179,12 +179,12 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
         headline,
         rows,
         // Headline already mentions rounds — footnote adds non-redundant rest info.
-        footnote: 'Rest 30–120s between rounds',
+        footnote: 'Rest 1–2 min between rounds',
         footerUrl,
         footerPill: seed ? `Seed ${seed}` : undefined,
       },
       textHeader: `HYROX Generic · ${eyebrow}`,
-      textFooter: 'Rest 30–120s between rounds',
+      textFooter: 'Rest 1–2 min between rounds',
       buildLink: () => `${window.location.origin}/hyrox-workout-generator?${setupQs}`,
       fileStem: `ironvolume-hyrox-generic-${seed ?? Date.now()}`,
     }
@@ -230,63 +230,56 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
             >
               Include Running
             </label>
-            <Switch
-              id="hyrox-generic-include-running"
-              checked={includeRunning}
-              onCheckedChange={setIncludeRunning}
-            />
+            <span className="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="w-7 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted"
+              >
+                {includeRunning ? 'On' : 'Off'}
+              </span>
+              <Switch
+                id="hyrox-generic-include-running"
+                checked={includeRunning}
+                onCheckedChange={setIncludeRunning}
+              />
+            </span>
           </div>
         </div>
 
-        <fieldset className="space-y-4">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <legend className="text-sm font-medium text-fg">Available Equipment</legend>
-            <div className="flex w-full gap-2 sm:w-auto">
+        <StationPicker
+          legend="Stations"
+          idPrefix="exercise"
+          selectedIds={selectedExercises}
+          onToggle={handleExerciseToggle}
+          actions={
+            <div className="flex gap-2">
               <Button
                 type="button"
-                variant="outline"
+                variant="ghost"
                 size="sm"
                 onClick={handleSelectAll}
-                className="h-10 flex-1 sm:flex-none"
+                className="min-h-[44px]"
               >
-                Select All
+                Select all
               </Button>
               <Button
                 type="button"
-                variant="outline"
+                variant="ghost"
                 size="sm"
                 onClick={handleSelectNone}
-                className="h-10 flex-1 sm:flex-none"
+                className="min-h-[44px]"
               >
-                Select None
+                Select none
               </Button>
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 rounded-none bg-surface-2 p-4 dark:bg-ink-2 sm:grid-cols-2">
-            {HYROX_EXERCISES.map((exercise) => (
-              <div key={exercise.id} className="flex items-center space-x-3 py-1">
-                <Checkbox
-                  id={`exercise-${exercise.id}`}
-                  checked={selectedExercises.includes(exercise.id)}
-                  onCheckedChange={(checked) => handleExerciseToggle(exercise.id, checked === true)}
-                  className="h-5 w-5"
-                />
-                <label
-                  htmlFor={`exercise-${exercise.id}`}
-                  className="flex min-h-[44px] flex-1 cursor-pointer items-center text-sm font-medium text-fg"
-                >
-                  {exercise.name}
-                </label>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-xs text-fg-muted">Selected: {selectedExercises.length} exercises</p>
-          <p className="text-xs text-fg-muted">
-            Will use: {Math.min(exerciseCount, selectedExercises.length)} exercises
-          </p>
-        </fieldset>
+          }
+          footer={
+            <p className="text-xs text-fg-muted">
+              Selected: {selectedExercises.length} exercises · Will use:{' '}
+              {Math.min(exerciseCount, selectedExercises.length)} exercises
+            </p>
+          }
+        />
 
         <FormErrorAlert error={error} />
 
@@ -317,7 +310,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
         >
           <HyroxRounds rounds={workout.rounds} exercises={workout.exercises} />
           <p className="text-sm text-fg-muted">
-            Rest 30–120 seconds between rounds, varied at random.
+            Rest 1–2 minutes between rounds. Cut it shorter as you get fitter.
           </p>
         </HyroxResult>
       )}

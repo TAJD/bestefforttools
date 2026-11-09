@@ -28,7 +28,7 @@ import { ToolPage } from '../components/ToolPage'
 const structuredData = softwareApplicationStructuredData({
   name: 'HYROX Pacing Calculator',
   description:
-    'Calculate race-day per-segment split targets for HYROX. Enter your goal time and division to get a full 16-segment pacing plan with pace targets.',
+    'Calculate race-day per-segment split targets for HYROX. Enter your goal time and division to get a full pacing plan for every run, station and transition.',
   url: `${config.appUrl}/hyrox-pacing-calculator`,
   category: 'HYROX Training',
 })
@@ -205,7 +205,7 @@ export function HyroxPacingCalculator() {
                 step={1}
                 value={biasPercent}
                 onChange={(e) => setBiasPercent(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer accent-ink dark:accent-lime"
+                className="h-11 w-full cursor-pointer accent-ink dark:accent-lime"
                 aria-label="Run station bias"
                 aria-valuetext={biasLabel}
               />
@@ -238,8 +238,14 @@ export function HyroxPacingCalculator() {
               ref={resultRef}
               tabIndex={-1}
               aria-label="Pacing split targets"
-              className="scroll-mt-24 focus:outline-none"
+              className="scroll-mt-24 border-2 border-ink bg-surface-2 p-4 focus:outline-none dark:border-bone dark:bg-ink-2 sm:p-5"
             >
+              {calculatedWith && (
+                <h2 className="mb-3 font-display text-3xl tracking-wide text-fg">
+                  {formatDuration(calculatedWith.goalSeconds)} ·{' '}
+                  {DIVISION_LABELS[calculatedWith.division]}
+                </h2>
+              )}
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-sm">
                   <caption className="sr-only">Pacing split targets by segment</caption>
@@ -317,7 +323,12 @@ export function HyroxPacingCalculator() {
                 </table>
               </div>
 
-              <div className="mt-4">
+              <p className="mt-3 text-xs text-fg-muted">
+                RoxZone is the time spent moving between the runs and the stations. It counts toward
+                your finish time.
+              </p>
+
+              <div className="mt-4 border-t-2 border-ink pt-4 dark:border-bone">
                 <WorkoutShareMenu controller={share} variant="solid" />
               </div>
 
@@ -330,8 +341,8 @@ export function HyroxPacingCalculator() {
 
         <section>
           <p>
-            Iron Volume&apos;s HYROX pacing calculator turns a goal finish time into a full
-            16-segment race plan — eight runs and eight stations — with per-segment splits that sum
+            Iron Volume&apos;s HYROX pacing calculator turns a goal finish time into a full race
+            plan — eight runs, eight stations and the RoxZone transitions — with splits that sum
             exactly to your target. Enter your goal time, select your division (Open, Pro, Doubles,
             or Adaptive), and hit Calculate. You get a table of splits and kilometre paces for every
             run leg, plus station time targets calibrated to historical results data for your

@@ -263,7 +263,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
               step="5"
               value={percentageRaceDistance}
               onChange={(e) => setPercentageRaceDistance(Number(e.target.value))}
-              className="h-2 w-full cursor-pointer accent-ink dark:accent-lime"
+              className="h-11 w-full cursor-pointer accent-ink dark:accent-lime"
             />
           </div>
 
@@ -274,11 +274,19 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
             >
               Include Running
             </label>
-            <Switch
-              id="hyrox-transition-include-running"
-              checked={includeRunning}
-              onCheckedChange={setIncludeRunning}
-            />
+            <span className="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="w-7 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted"
+              >
+                {includeRunning ? 'On' : 'Off'}
+              </span>
+              <Switch
+                id="hyrox-transition-include-running"
+                checked={includeRunning}
+                onCheckedChange={setIncludeRunning}
+              />
+            </span>
           </div>
         </div>
 

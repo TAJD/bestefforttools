@@ -223,7 +223,45 @@ export function AthxBenchmarkCalculator() {
             </div>
           </ToolPanel>
 
-          <div className="space-y-4 lg:sticky lg:top-24">
+          {hasAnyScore && (
+            <div className="sticky bottom-0 z-30 border-2 border-ink bg-bone px-3 py-2 dark:border-bone dark:bg-ink lg:hidden">
+              <div className="mx-auto flex max-w-4xl items-center gap-3">
+                <dl className="flex min-w-0 flex-1 flex-wrap gap-x-4 gap-y-0.5 font-mono text-xs">
+                  {scores.strength != null && (
+                    <div className="flex gap-1">
+                      <dt className="text-fg-muted">Strength</dt>
+                      <dd className="font-bold text-fg">{scores.strength.total.toFixed(1)} kg</dd>
+                    </div>
+                  )}
+                  {scores.enduranceMetres != null && (
+                    <div className="flex gap-1">
+                      <dt className="text-fg-muted">Endurance</dt>
+                      <dd className="font-bold text-fg">
+                        {(scores.enduranceMetres / 1000).toFixed(2)} km
+                      </dd>
+                    </div>
+                  )}
+                  {scores.metcon != null && (
+                    <div className="flex gap-1">
+                      <dt className="text-fg-muted">MetCon</dt>
+                      <dd className="font-bold text-fg">
+                        {Math.floor(scores.metcon.seconds / 60)}:
+                        {String(Math.round(scores.metcon.seconds % 60)).padStart(2, '0')}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+                <a
+                  href="#athx-scores"
+                  className="inline-flex min-h-[44px] shrink-0 items-center border-2 border-ink px-3 font-mono text-[10px] font-bold uppercase tracking-widest !no-underline dark:border-bone"
+                >
+                  Details
+                </a>
+              </div>
+            </div>
+          )}
+
+          <div id="athx-scores" className="scroll-mt-24 space-y-4 lg:sticky lg:top-24">
             <ResultPanel
               strength={scores.strength}
               enduranceMetres={scores.enduranceMetres}

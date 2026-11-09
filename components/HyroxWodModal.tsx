@@ -8,10 +8,11 @@ import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import type { HyroxWodFormat, HyroxWodWorkout } from '@/types/hyrox'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
 import { FormErrorAlert } from '@/components/FormErrorAlert'
 import { NumberField } from '@/components/ui/number-field'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
+import { StationPicker } from '@/components/hyrox/StationPicker'
+import { ChoiceChips } from '@/components/ui/choice-chips'
 import { HyroxModalActions, HyroxResult } from '@/components/hyrox/HyroxResult'
 import {
   useAutogenerateFromSeed,
@@ -278,39 +279,13 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-          <div>
-            <span id="wod-format-label" className="block text-sm font-medium text-fg">
-              Format
-            </span>
-            <div
-              role="radiogroup"
-              aria-labelledby="wod-format-label"
-              className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4"
-            >
-              {FORMAT_OPTIONS.map((opt) => {
-                const active = format === opt.value
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => handleFormatChange(opt.value)}
-                    className={`h-12 rounded-none border-2 border-ink px-2 text-sm font-semibold transition-colors dark:border-bone ${
-                      active
-                        ? 'bg-ink text-bone dark:bg-bone dark:text-ink'
-                        : 'bg-bone text-fg hover:bg-surface-2 dark:bg-ink-2'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                )
-              })}
-            </div>
-            <p className="mt-1 text-xs text-fg-muted">
-              {FORMAT_OPTIONS.find((o) => o.value === format)?.help}
-            </p>
-          </div>
+          <ChoiceChips
+            legend="Format"
+            options={FORMAT_OPTIONS.map((opt) => ({ value: opt.value, label: opt.label }))}
+            value={format}
+            onChange={handleFormatChange}
+            hint={FORMAT_OPTIONS.find((o) => o.value === format)?.help}
+          />
 
           <div className="grid min-h-[92px] grid-cols-1 items-start gap-4 sm:grid-cols-3">
             {(format === 'amrap' || format === 'emom') && (
@@ -378,40 +353,19 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
             )}
           </div>
 
-          <fieldset className="space-y-3">
-            <legend className="text-sm font-medium text-fg">
-              Stations ({limits.min}–{limits.max})
-            </legend>
-            <div className="grid grid-cols-1 gap-3 rounded-none bg-surface-2 p-4 dark:bg-ink-2 sm:grid-cols-2">
-              {HYROX_EXERCISES.map((ex) => {
-                const checked = selectedIds.includes(ex.id)
-                const disabled = atMax && !checked
-                return (
-                  <div key={ex.id} className="flex items-center space-x-3 py-1">
-                    <Checkbox
-                      id={`wod-ex-${ex.id}`}
-                      checked={checked}
-                      disabled={disabled}
-                      onCheckedChange={(state) => handleToggle(ex.id, state === true)}
-                      className="h-5 w-5"
-                    />
-                    <label
-                      htmlFor={`wod-ex-${ex.id}`}
-                      className={`flex min-h-[44px] flex-1 items-center text-sm font-medium ${
-                        disabled ? 'cursor-not-allowed text-fg-muted' : 'cursor-pointer text-fg'
-                      }`}
-                    >
-                      {ex.name}
-                    </label>
-                  </div>
-                )
-              })}
-            </div>
-            <p className="text-xs text-fg-muted" aria-live="polite">
-              {selectedIds.length} of {limits.max} selected
-              {atMax ? ' · maximum for this format' : ''}
-            </p>
-          </fieldset>
+          <StationPicker
+            legend={`Stations (${limits.min}–${limits.max})`}
+            idPrefix="wod-ex"
+            selectedIds={selectedIds}
+            onToggle={handleToggle}
+            isDisabled={(_, checked) => atMax && !checked}
+            footer={
+              <p className="text-xs text-fg-muted" aria-live="polite">
+                {selectedIds.length} of {limits.max} selected
+                {atMax ? ' · maximum for this format' : ''}
+              </p>
+            }
+          />
 
           <FormErrorAlert error={error} />
 

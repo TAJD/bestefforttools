@@ -209,6 +209,7 @@ const WorkoutGenerator: React.FC = () => {
   const [rpeValues, setRpeValues] = useState<(number | undefined)[]>([])
   const [rpeStatus, setRpeStatus] = useState<string | null>(null)
   const [generation, setGeneration] = useState(0)
+  const [completion, setCompletion] = useState<string | null>(null)
   const {
     lockedIndices,
     togglePin,
@@ -286,6 +287,7 @@ const WorkoutGenerator: React.FC = () => {
       setError(null)
       setShowCustomize(false)
       setGeneration((g) => g + 1)
+      setCompletion(null)
 
       // Build sparse lockedMovements array — only for types the engine
       // supports (couplet/triplet/21-15-9). For others the API simply
@@ -714,6 +716,15 @@ const WorkoutGenerator: React.FC = () => {
         </p>
       )}
 
+      {completion && (
+        <p
+          role="status"
+          className="mt-4 border-l-4 border-ink bg-surface-2 p-3 text-sm font-medium text-fg dark:border-lime dark:bg-ink"
+        >
+          {completion} How hard did it feel? Log it below.
+        </p>
+      )}
+
       {!isLoading && workout && (
         <WorkoutDisplay
           workout={workout}
@@ -748,8 +759,11 @@ const WorkoutGenerator: React.FC = () => {
           <ActiveWorkoutRunner
             isOpen={runnerOpen}
             onClose={() => setRunnerOpen(false)}
-            onComplete={() => {
+            onComplete={(elapsedSeconds) => {
               if (currentEntryId && markEntryCompleted(currentEntryId)) setHistory(loadHistory())
+              const m = Math.floor(elapsedSeconds / 60)
+              const sec = String(elapsedSeconds % 60).padStart(2, '0')
+              setCompletion(`Workout complete in ${m}:${sec}. Saved to your history.`)
             }}
             workout={workout}
             type={type}

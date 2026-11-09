@@ -42,7 +42,7 @@ describe('HyroxGenericModal', () => {
     expect(screen.getByText('HYROX Generic Workout Generator')).toBeInTheDocument()
     expect(screen.getByText('Target Duration')).toBeInTheDocument()
     expect(screen.getByText('Number of Exercises')).toBeInTheDocument()
-    expect(screen.getByText('Available Equipment')).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Stations' })).toBeInTheDocument()
   })
 
   it('should not render when closed', () => {

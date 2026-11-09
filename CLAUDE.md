@@ -75,7 +75,7 @@ Non-obvious wiring (everything else is discoverable from the tree):
 
 - **Rule of three**: extract shared logic at 3+ call sites, not the first repeat. Don't abstract speculatively; when in doubt leave a `TODO(dry):` and file a projektor issue.
 - Before writing, search for a nearby file solving the same problem (another modal, share-link encoder, generator page) and extend it instead of copying.
-- Hyrox modal scaffolding lives in `components/hyrox/` (`HyroxModalShell`, `WodOutput`, `useHyroxSeedAutogenerate`) — build a new modal on those. Only the exercise-checkbox grid is still copied (in two modals); a third copy is the trigger to extract it.
+- Hyrox modal scaffolding lives in `components/hyrox/` (`HyroxModalShell`, `HyroxResult`/`HyroxModalActions`, `StationPicker`, `WodOutput`, `useHyroxSeedAutogenerate`) — build a new modal on those.
 
 ## Gotchas
 

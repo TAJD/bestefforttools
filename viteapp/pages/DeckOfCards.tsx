@@ -83,12 +83,11 @@ export function DeckOfCards() {
           </p>
           <p>
             The format scales naturally to any context. Solo athletes use it as a finisher or
-            standalone metcon. Group classes draw from a shared sequence so everyone faces the same
-            card order at the same time — no programming overhead, instant accountability.
-            Travelling without gym access? Set all four suits to bodyweight movements and the deck
-            travels with you. Iron Volume saves your suit assignments and lets you share them as a
-            link, so you can bookmark a favourite setup or send the exact deck to a training partner
-            before the session starts.
+            standalone metcon. Group classes can share one setup so everyone works the same four
+            movements — no programming overhead, instant accountability. Travelling without gym
+            access? Set all four suits to bodyweight movements and the deck travels with you. Iron
+            Volume saves your suit assignments and lets you share them as a link, so you can
+            bookmark a favourite setup or send it to a training partner before the session starts.
           </p>
         </section>
 
