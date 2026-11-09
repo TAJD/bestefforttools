@@ -57,6 +57,13 @@ const CoreActivation: React.FC = () => {
         onChange={setExerciseType}
       />
 
+      <p className="mt-4 border-l-4 border-ink bg-bone p-3 text-sm text-fg dark:border-lime dark:bg-ink">
+        <strong>How to run it:</strong>{' '}
+        {exerciseType === 'yoga'
+          ? 'Move through the three poses twice, breathing slowly. About five minutes.'
+          : 'Two rounds of all three, resting 20 s between exercises. About five minutes.'}
+      </p>
+
       <ol className="my-5 grid gap-3 sm:grid-cols-3" aria-busy={!exercises}>
         {!exercises &&
           [0, 1, 2].map((index) => (
@@ -78,6 +85,11 @@ const CoreActivation: React.FC = () => {
               {index + 1} · {exercise.modality}
             </span>
             <h3 className="mb-0 mt-1 text-lg font-semibold text-fg">{exercise.name}</h3>
+            <p className="mt-1 font-mono text-xs font-bold text-fg">
+              {exercise.type === 'yoga'
+                ? 'Hold for 5 slow breaths'
+                : '8–10 slow reps or a 30 s hold'}
+            </p>
             {exercise.type === 'yoga' && exercise.yogaLink && (
               <a
                 href={exercise.yogaLink}

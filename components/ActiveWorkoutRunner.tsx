@@ -10,17 +10,22 @@ interface Props {
   isOpen: boolean
   onClose: () => void
   onComplete?: (elapsedSeconds: number) => void
-  workout: GeneratedWorkout
-  type: WorkoutType
-  targetTime: number
+  workout?: GeneratedWorkout
+  type?: WorkoutType
+  targetTime?: number
+  steps?: RunnerStep[]
 }
 
-interface Step {
+export interface RunnerStep {
   label: string
   detail?: string
 }
 
-function buildSteps(workout: GeneratedWorkout, type: WorkoutType, targetTime: number): Step[] {
+function buildSteps(
+  workout: GeneratedWorkout,
+  type: WorkoutType,
+  targetTime: number
+): RunnerStep[] {
   if (type === 'emom' && workout.emom) {
     if (workout.emom.mode === 'alternating') {
       return workout.emom.schedule.map((round, i) => ({
@@ -56,7 +61,7 @@ function buildSteps(workout: GeneratedWorkout, type: WorkoutType, targetTime: nu
 
   // couplet/triplet: N rounds × movements
   const rounds = workout.rounds ?? 1
-  const steps: Step[] = []
+  const steps: RunnerStep[] = []
   for (let r = 0; r < rounds; r++) {
     for (const m of workout.movements) {
       steps.push({
@@ -70,7 +75,7 @@ function buildSteps(workout: GeneratedWorkout, type: WorkoutType, targetTime: nu
   return steps
 }
 
-function stepAnnouncement(steps: Step[], index: number): string {
+function stepAnnouncement(steps: RunnerStep[], index: number): string {
   const s = steps[index]
   if (!s) return ''
   return s.detail ? `${s.label}: ${s.detail}` : s.label
@@ -98,8 +103,14 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
   workout,
   type,
   targetTime,
+  steps: givenSteps,
 }) => {
-  const steps = useMemo(() => buildSteps(workout, type, targetTime), [workout, type, targetTime])
+  const steps = useMemo(
+    () =>
+      givenSteps ??
+      (workout && type ? buildSteps(workout, type, targetTime ?? 0) : ([] as RunnerStep[])),
+    [givenSteps, workout, type, targetTime]
+  )
   const [index, setIndex] = useState(0)
   const [elapsed, setElapsed] = useState(0)
   const [running, setRunning] = useState(true)
@@ -121,7 +132,7 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
       setRunning(true)
       /* eslint-enable react-hooks/set-state-in-effect */
     }
-  }, [isOpen, workout])
+  }, [isOpen, workout, givenSteps])
 
   // Timer
   useEffect(() => {

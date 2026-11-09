@@ -1,11 +1,17 @@
-import type { ReactNode } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
+import { Play } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import type { RunnerStep } from '@/components/ActiveWorkoutRunner'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import type { UseWorkoutShareResult } from '@/lib/useWorkoutShare'
 import { useRevealResult } from '@/lib/useRevealResult'
 import type { DimensionedExercise } from '@/types/hyrox'
 
+const ActiveWorkoutRunner = lazy(() => import('@/components/ActiveWorkoutRunner'))
+
 interface HyroxResultProps {
+  runnerSteps?: RunnerStep[]
   revealKey: unknown
   announcement: string
   share: UseWorkoutShareResult
@@ -21,8 +27,11 @@ export function HyroxResult({
   feedbackKey,
   children,
   footer,
+  runnerSteps,
 }: HyroxResultProps) {
   const ref = useRevealResult<HTMLElement>(revealKey, { onMount: true })
+  const [runnerOpen, setRunnerOpen] = useState(false)
+  const [finished, setFinished] = useState<string | null>(null)
   return (
     <section
       ref={ref}
@@ -37,6 +46,39 @@ export function HyroxResult({
         Your workout
       </h3>
       {children}
+      {runnerSteps && runnerSteps.length > 0 && (
+        <Button
+          type="button"
+          size="lg"
+          onClick={() => {
+            setFinished(null)
+            setRunnerOpen(true)
+          }}
+          className="min-h-[52px] w-full"
+        >
+          <Play aria-hidden="true" />
+          Start workout
+        </Button>
+      )}
+      {finished && (
+        <p role="status" className="text-sm font-medium text-fg">
+          {finished}
+        </p>
+      )}
+      {runnerOpen && runnerSteps && (
+        <Suspense fallback={null}>
+          <ActiveWorkoutRunner
+            isOpen={runnerOpen}
+            onClose={() => setRunnerOpen(false)}
+            onComplete={(seconds) =>
+              setFinished(
+                `Workout complete in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}.`
+              )
+            }
+            steps={runnerSteps}
+          />
+        </Suspense>
+      )}
       <div className="border-t-2 border-ink pt-4 dark:border-bone">
         <WorkoutShareMenu controller={share} variant="solid" />
       </div>
@@ -68,6 +110,15 @@ export function HyroxRounds({
       </ol>
     </div>
   )
+}
+
+export function hyroxRoundsSteps(rounds: number, exercises: DimensionedExercise[]): RunnerStep[] {
+  return Array.from({ length: rounds }, (_, r) =>
+    exercises.map((exercise) => ({
+      label: `Round ${r + 1} of ${rounds}`,
+      detail: `${exercise.amountPerRound} ${exercise.unit === 'distance' ? 'm' : 'reps'} ${exercise.name}`,
+    }))
+  ).flat()
 }
 
 export function hyroxRoundsAnnouncement(rounds: number, exercises: DimensionedExercise[]) {

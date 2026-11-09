@@ -27,6 +27,9 @@ export const APP_UPDATES: AppUpdate[] = [
       'Deck of Cards asks before ending and shows a summary of your reps. Aces now count as 11 reps, as the guide always said.',
       'Help icons open with a tap on phones and stay on screen.',
       'ATHX keeps your live scores in view at the bottom of the screen while you fill in the form.',
+      'Shared workout links now include any movements you swapped.',
+      'HYROX transition and generic workouts have a Start workout timer.',
+      'Core Activation tells you how many reps or breaths to do.',
       'New pages: this one, and a list of the open source software Iron Volume uses.',
     ],
     links: [

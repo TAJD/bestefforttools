@@ -28,6 +28,7 @@ import {
   HyroxResult,
   HyroxRounds,
   hyroxRoundsAnnouncement,
+  hyroxRoundsSteps,
 } from '@/components/hyrox/HyroxResult'
 import {
   useAutogenerateFromSeed,
@@ -372,6 +373,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
         <HyroxResult
           revealKey={workout}
           announcement={hyroxRoundsAnnouncement(workout.rounds, workout.exercises)}
+          runnerSteps={hyroxRoundsSteps(workout.rounds, workout.exercises)}
           share={share}
           feedbackKey={seed}
         >
