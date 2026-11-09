@@ -10,6 +10,17 @@ export interface AppUpdate {
 export const APP_UPDATES: AppUpdate[] = [
   {
     date: '2026-11-09',
+    title: 'Timers for HYROX WODs',
+    summary: 'Every HYROX WOD format now has a Start workout timer.',
+    changes: [
+      'AMRAP runs as one countdown block.',
+      'EMOM and intervals count down each interval and move on automatically.',
+      '21-15-9 steps through each round at your own pace, for time.',
+    ],
+    links: [{ label: 'HYROX Workout Generator', href: '/hyrox-workout-generator' }],
+  },
+  {
+    date: '2026-11-09',
     title: 'Simpler, consistent tool pages',
     summary:
       'Every tool now opens with a short description, groups its settings in one panel, and puts the main button first.',

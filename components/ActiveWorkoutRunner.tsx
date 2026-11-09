@@ -19,6 +19,7 @@ interface Props {
 export interface RunnerStep {
   label: string
   detail?: string
+  durationSeconds?: number
 }
 
 function buildSteps(
@@ -113,6 +114,8 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
   )
   const [index, setIndex] = useState(0)
   const [elapsed, setElapsed] = useState(0)
+  const [stepStart, setStepStart] = useState(0)
+  const tickRef = useRef<(sec: number) => void>(() => {})
   const [running, setRunning] = useState(true)
   const [liveAnnouncement, setLiveAnnouncement] = useState('')
   const wakeLockRef = useRef<WakeLockSentinel | null>(null)
@@ -129,6 +132,7 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
       /* eslint-disable react-hooks/set-state-in-effect */
       setIndex(0)
       setElapsed(0)
+      setStepStart(0)
       setRunning(true)
       /* eslint-enable react-hooks/set-state-in-effect */
     }
@@ -139,7 +143,11 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
     if (!isOpen || !running) return
     segmentStartRef.current = Date.now()
     const readElapsedMs = () => accumulatedMsRef.current + (Date.now() - segmentStartRef.current)
-    const id = window.setInterval(() => setElapsed(Math.floor(readElapsedMs() / 1000)), 1000)
+    const id = window.setInterval(() => {
+      const sec = Math.floor(readElapsedMs() / 1000)
+      setElapsed(sec)
+      tickRef.current(sec)
+    }, 1000)
     return () => {
       window.clearInterval(id)
       accumulatedMsRef.current = readElapsedMs()
@@ -185,21 +193,39 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
     }
   }, [])
 
-  const next = useCallback(() => {
-    withStepTransition(() => {
-      setIndex((i) => {
-        const n = Math.min(i + 1, steps.length - 1)
-        if (n !== i) vibrate(30)
-        return n
+  const next = useCallback(
+    (at?: number) => {
+      setStepStart(at ?? elapsed)
+      withStepTransition(() => {
+        setIndex((i) => {
+          const n = Math.min(i + 1, steps.length - 1)
+          if (n !== i) vibrate(30)
+          return n
+        })
       })
-    })
-  }, [steps.length, vibrate])
+    },
+    [steps.length, vibrate, elapsed]
+  )
 
   const prev = useCallback(() => {
+    setStepStart(elapsed)
     withStepTransition(() => {
       setIndex((i) => Math.max(i - 1, 0))
     })
-  }, [])
+  }, [elapsed])
+
+  const stepDuration = steps[index]?.durationSeconds
+  const remaining =
+    stepDuration !== undefined ? Math.max(0, stepDuration - (elapsed - stepStart)) : null
+
+  useEffect(() => {
+    tickRef.current = (sec: number) => {
+      const duration = steps[index]?.durationSeconds
+      if (duration !== undefined && sec - stepStart >= duration && index < steps.length - 1) {
+        next(sec)
+      }
+    }
+  }, [steps, index, stepStart, next])
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -279,6 +305,14 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
           <div className="font-mono text-xs font-bold uppercase tracking-widest text-lime">
             {step?.label}
           </div>
+          {remaining !== null && (
+            <div
+              className="font-display text-7xl tabular-nums leading-none tracking-wide text-lime"
+              aria-label={`${remaining} seconds left`}
+            >
+              {Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, '0')}
+            </div>
+          )}
           <div className="font-display text-5xl leading-tight tracking-wide sm:text-6xl">
             {step?.detail ?? '—'}
           </div>
@@ -313,7 +347,7 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
                     onComplete?.(elapsed)
                     onClose()
                   }
-                : next
+                : () => next()
             }
             aria-label={isLast ? 'Finish workout' : 'Next step'}
             className="flex h-14 min-w-[8rem] flex-1 items-center justify-center gap-2 border-2 border-lime bg-lime px-6 font-mono text-sm font-bold uppercase tracking-widest text-ink transition hover:bg-lime-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
