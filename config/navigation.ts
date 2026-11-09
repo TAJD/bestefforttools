@@ -13,7 +13,7 @@ export const navigationItems: NavigationItem[] = [
   },
   {
     href: '/hyrox-workout-generator',
-    label: 'Hyrox Workout Generator',
+    label: 'HYROX Workout Generator',
     description: 'Transition drills, station mixes and HYROX-format WODs.',
   },
   {
@@ -23,7 +23,7 @@ export const navigationItems: NavigationItem[] = [
   },
   {
     href: '/hyrox-pacing-calculator',
-    label: 'Hyrox Pacing Calculator',
+    label: 'HYROX Pacing Calculator',
     description: 'Turn a goal time into splits for all 8 runs and 8 stations.',
   },
   {

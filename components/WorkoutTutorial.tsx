@@ -92,7 +92,7 @@ const tutorialSteps: TutorialStep[] = [
   },
 ]
 
-export const WorkoutTutorial: React.FC = () => {
+export const WorkoutTutorial: React.FC<{ action?: React.ReactNode }> = ({ action }) => {
   const [isExpanded, setIsExpanded] = useState(false)
   const persistedDismissed = useSyncExternalStore(
     subscribeToDismissed,
@@ -120,7 +120,7 @@ export const WorkoutTutorial: React.FC = () => {
 
   if (isDismissed) {
     return (
-      <div className="mb-4">
+      <div className="flex flex-wrap gap-3">
         <Button
           type="button"
           variant="outline"
@@ -131,12 +131,13 @@ export const WorkoutTutorial: React.FC = () => {
           <HelpCircle className="mr-2 h-4 w-4" aria-hidden="true" />
           Show Tutorial
         </Button>
+        {action}
       </div>
     )
   }
 
   return (
-    <Card className="mb-6 border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
+    <Card className="border-ink bg-surface-2 dark:border-bone dark:bg-ink-2">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -175,6 +176,7 @@ export const WorkoutTutorial: React.FC = () => {
         <CardDescription className="text-fg dark:text-fg-muted">
           New to workout generation? Follow this guide to create your perfect workout.
         </CardDescription>
+        {action && <div className="pt-2">{action}</div>}
       </CardHeader>
       {isExpanded && (
         <CardContent className="pt-0">

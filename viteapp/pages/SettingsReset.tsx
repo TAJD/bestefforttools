@@ -67,7 +67,7 @@ export function SettingsReset() {
               <li>Favorite + banned exercises</li>
               <li>Local profile (height, weight, age, sex)</li>
               <li>Goals (sessions per week, monthly volume, streak target)</li>
-              <li>Saved Hyrox templates</li>
+              <li>Saved HYROX templates</li>
               <li>Workout tutorial and walkthrough dismissals</li>
               <li>ATHX and HYROX quick-start guide expansion</li>
             </ul>

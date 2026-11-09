@@ -90,10 +90,7 @@ export function WorkoutGeneratorPage() {
           <WorkoutGenerator />
         </div>
 
-        <div className="space-y-3">
-          <WorkoutTutorial />
-          <TutorialLauncher />
-        </div>
+        <WorkoutTutorial action={<TutorialLauncher />} />
 
         <section data-testid="seo-copy">
           <p>

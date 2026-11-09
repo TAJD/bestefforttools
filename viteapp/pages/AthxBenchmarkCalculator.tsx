@@ -22,8 +22,6 @@ import { StrengthInputs } from './athx/StrengthInputs'
 import { EnduranceInputs } from './athx/EnduranceInputs'
 import { MetconInputs } from './athx/MetconInputs'
 import { ResultPanel } from './athx/ResultPanel'
-import { ProfileRadar } from './athx/ProfileRadar'
-import { PlacingPanel } from './athx/PlacingPanel'
 import { ShareBar } from './athx/ShareBar'
 import {
   softwareApplicationStructuredData,
@@ -218,11 +216,6 @@ export function AthxBenchmarkCalculator() {
             division={inputs.division}
             gender={inputs.gender}
           />
-
-          <div className="space-y-4">
-            <ProfileRadar />
-            <PlacingPanel />
-          </div>
 
           {hasAnyScore && (
             <div className="space-y-1">

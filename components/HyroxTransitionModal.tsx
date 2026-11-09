@@ -319,7 +319,6 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
               id="hyrox-transition-include-running"
               checked={includeRunning}
               onCheckedChange={setIncludeRunning}
-              className="h-8 w-20 rounded border bg-ink p-2 text-sm text-bone dark:border-bone dark:bg-ink-2 dark:text-bone"
             />
           </div>
         </div>

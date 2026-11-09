@@ -234,13 +234,14 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
     <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
       <DialogContent
         aria-label="Active workout"
-        className="flex h-[100dvh] max-h-[100dvh] w-full max-w-none flex-col justify-between gap-6 rounded-none bg-gradient-to-b from-ink to-ink/90 p-6 text-bone sm:h-[80vh] sm:max-h-[80vh] sm:rounded-2xl"
+        showClose={false}
+        className="flex h-[100dvh] max-h-[100dvh] w-full max-w-none flex-col justify-between gap-6 border-bone bg-ink p-6 text-bone dark:bg-ink sm:h-[80vh] sm:max-h-[80vh]"
       >
         <div className="flex items-center justify-between text-sm">
           <button
             onClick={onClose}
             aria-label="Exit workout"
-            className="flex items-center gap-1 rounded-md px-2 py-1 text-bone/80 hover:bg-white/10 hover:text-bone focus:outline-none focus:ring-2 focus:ring-bone"
+            className="inline-flex min-h-[44px] items-center gap-1 border-2 border-bone/40 px-3 font-mono text-xs font-bold uppercase tracking-widest text-bone hover:border-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
             <X className="h-4 w-4" aria-hidden="true" />
             Exit
@@ -253,7 +254,7 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
           </span>
         </div>
 
-        <div aria-hidden="true" className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+        <div aria-hidden="true" className="h-2 w-full overflow-hidden border border-bone/40">
           <div
             className="h-full bg-lime transition-[width] duration-300"
             style={{ width: `${progress}%` }}
@@ -264,8 +265,12 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
           style={{ viewTransitionName: 'workout-step' } as React.CSSProperties}
           className="flex flex-1 flex-col items-center justify-center gap-4 text-center"
         >
-          <div className="text-sm uppercase tracking-widest text-lime">{step?.label}</div>
-          <div className="text-4xl font-bold leading-tight sm:text-5xl">{step?.detail ?? '—'}</div>
+          <div className="font-mono text-xs font-bold uppercase tracking-widest text-lime">
+            {step?.label}
+          </div>
+          <div className="font-display text-5xl leading-tight tracking-wide sm:text-6xl">
+            {step?.detail ?? '—'}
+          </div>
         </div>
 
         <div className="flex items-center justify-between gap-2">
@@ -273,7 +278,7 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
             onClick={prev}
             disabled={index === 0}
             aria-label="Previous step"
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-bone transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-bone disabled:opacity-30"
+            className="flex h-14 w-14 items-center justify-center border-2 border-bone text-bone transition hover:bg-bone hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:opacity-30"
           >
             <ChevronLeft className="h-6 w-6" aria-hidden="true" />
           </button>
@@ -281,7 +286,7 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
           <button
             onClick={() => setRunning((r) => !r)}
             aria-label={running ? 'Pause timer' : 'Resume timer'}
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-bone transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-bone"
+            className="flex h-14 w-14 items-center justify-center border-2 border-bone text-bone transition hover:bg-bone hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
             {running ? (
               <Pause className="h-5 w-5" aria-hidden="true" />
@@ -300,7 +305,7 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
                 : next
             }
             aria-label={isLast ? 'Finish workout' : 'Next step'}
-            className="flex h-14 min-w-[8rem] items-center justify-center gap-2 rounded-full bg-lime px-6 font-semibold text-ink transition hover:bg-lime-2 focus:outline-none focus:ring-2 focus:ring-bone"
+            className="flex h-14 min-w-[8rem] flex-1 items-center justify-center gap-2 border-2 border-lime bg-lime px-6 font-mono text-sm font-bold uppercase tracking-widest text-ink transition hover:bg-lime-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
             {isLast ? 'Done' : 'Next'}
             {!isLast && <ChevronRight className="h-5 w-5" aria-hidden="true" />}

@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/select'
 import { HelpTooltip } from '@/components/HelpTooltip'
 import type { WorkoutFocus, WorkoutType } from '@/types/workouts'
+import { FIELD_LABEL } from '@/components/ui/tool-panel'
 
 const WORKOUT_TYPE_HELP =
   'Couplet = 2 movements alternated. Triplet = 3 movements alternated. Total Rep Goal = ' +
@@ -50,62 +51,77 @@ export const CustomizeDrawerBasics: React.FC<CustomizeDrawerBasicsProps> = ({
 
   return (
     <div className="grid gap-3 sm:grid-cols-3">
-      <Select value={focus} onValueChange={(val) => onChangeFocus(val as WorkoutFocus)}>
-        <SelectTrigger
-          aria-label="Workout focus"
-          className="min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
-        >
-          <SelectValue placeholder="Select Focus" />
-        </SelectTrigger>
-        <SelectContent className="rounded-none border border-ink bg-bone">
-          {WORKOUT_CONFIG.focusOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-
-      <div className="flex min-w-0 items-center gap-1">
-        <Select value={type} onValueChange={(val) => onChangeType(val as WorkoutType)}>
+      <div className="min-w-0">
+        <span className={FIELD_LABEL} aria-hidden="true">
+          Focus
+        </span>
+        <Select value={focus} onValueChange={(val) => onChangeFocus(val as WorkoutFocus)}>
           <SelectTrigger
-            aria-label="Workout type"
-            className="min-h-[44px] w-full min-w-0 rounded-none dark:border-bone dark:bg-ink-2"
+            aria-label="Workout focus"
+            className="min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
           >
-            <SelectValue placeholder="Select Workout Type" />
+            <SelectValue placeholder="Select Focus" />
           </SelectTrigger>
           <SelectContent className="rounded-none border border-ink bg-bone">
-            {WORKOUT_CONFIG.typeOptions.map((option) => (
+            {WORKOUT_CONFIG.focusOptions.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 {option.label}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
-        <HelpTooltip content={WORKOUT_TYPE_HELP} />
       </div>
 
-      <Select
-        value={targetTime.toString()}
-        onValueChange={(val) => onChangeTargetTime(Number(val))}
-        disabled={targetDisabled}
-      >
-        <SelectTrigger
-          aria-label="Target time or reps"
-          className={`min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2 ${
-            targetDisabled ? 'cursor-not-allowed opacity-50' : ''
-          }`}
+      <div className="min-w-0">
+        <span className={FIELD_LABEL} aria-hidden="true">
+          Type
+        </span>
+        <div className="flex min-w-0 items-center gap-1">
+          <Select value={type} onValueChange={(val) => onChangeType(val as WorkoutType)}>
+            <SelectTrigger
+              aria-label="Workout type"
+              className="min-h-[44px] w-full min-w-0 rounded-none dark:border-bone dark:bg-ink-2"
+            >
+              <SelectValue placeholder="Select Workout Type" />
+            </SelectTrigger>
+            <SelectContent className="rounded-none border border-ink bg-bone">
+              {WORKOUT_CONFIG.typeOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <HelpTooltip content={WORKOUT_TYPE_HELP} />
+        </div>
+      </div>
+
+      <div className="min-w-0">
+        <span className={FIELD_LABEL} aria-hidden="true">
+          {type === 'totalreps' ? 'Reps' : 'Time'}
+        </span>
+        <Select
+          value={targetTime.toString()}
+          onValueChange={(val) => onChangeTargetTime(Number(val))}
+          disabled={targetDisabled}
         >
-          <SelectValue placeholder={targetPlaceholder} />
-        </SelectTrigger>
-        <SelectContent className="rounded-none border border-ink bg-bone">
-          {targetOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value.toString()}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+          <SelectTrigger
+            aria-label="Target time or reps"
+            className={`min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2 ${
+              targetDisabled ? 'cursor-not-allowed opacity-50' : ''
+            }`}
+          >
+            <SelectValue placeholder={targetPlaceholder} />
+          </SelectTrigger>
+          <SelectContent className="rounded-none border border-ink bg-bone">
+            {targetOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value.toString()}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
     </div>
   )
 }
