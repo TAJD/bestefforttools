@@ -20,7 +20,22 @@ describe('generateWorkout output parity for the client-side call in WorkoutGener
       movements: [
         {
           exercise: {
-            name: 'Broad Jumps',
+            name: 'Push up, row, clean and press',
+            type: ['total', 'upper', 'lower'],
+            modality: 'reps',
+            timePerStandardMeasure: 15,
+            minUnits: 5,
+            maxUnits: 10,
+            icon: 'dumbbell',
+            equipment: ['Dumbbell', 'Kettlebell', 'Sandbag'],
+            intensityTier: 'heavy',
+            contraindications: ['back', 'shoulder', 'wrist'],
+          },
+          units: 8,
+        },
+        {
+          exercise: {
+            name: 'Broad Jump',
             type: ['total', 'lower'],
             modality: 'reps',
             timePerStandardMeasure: 4,
@@ -33,24 +48,9 @@ describe('generateWorkout output parity for the client-side call in WorkoutGener
           },
           units: 7,
         },
-        {
-          exercise: {
-            name: 'Mountain climbers',
-            type: ['total'],
-            modality: 'reps',
-            timePerStandardMeasure: 2,
-            minUnits: 10,
-            maxUnits: 25,
-            icon: 'arrow-down-up',
-            equipment: 'Body weight',
-            intensityTier: 'light',
-            contraindications: ['wrist'],
-          },
-          units: 16,
-        },
       ],
-      rounds: 10,
-      estimatedTime: 600,
+      rounds: 4,
+      estimatedTime: 592,
       seed: 'iv290f',
     })
   })

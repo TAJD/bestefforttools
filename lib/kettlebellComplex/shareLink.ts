@@ -10,6 +10,8 @@ export interface ComplexSetup {
   repScheme: RepScheme
   baseReps: number
   exclude: MovementTag[]
+  /** Every variant in the draw; false keeps figureheads only (the default). */
+  variations: boolean
   seed: string
   vocabVersion?: number
 }
@@ -39,6 +41,7 @@ export function encodeComplexSetup(setup: ComplexSetup): string {
   params.set('r', codeFor(SCHEMES, setup.repScheme))
   params.set('reps', String(setup.baseReps))
   if (setup.exclude.length > 0) params.set('x', setup.exclude.join(','))
+  params.set('var', setup.variations ? '1' : '0')
   params.set('seed', setup.seed)
   params.set('v', String(VOCAB_VERSION))
   return params.toString()
@@ -66,6 +69,9 @@ export function decodeComplexSetup(params: URLSearchParams): Partial<ComplexSetu
       .filter((tag): tag is MovementTag => TAGS.includes(tag as MovementTag))
     if (exclude.length > 0) setup.exclude = [...new Set(exclude)]
   }
+
+  const variations = params.get('var')
+  if (variations === '1' || variations === '0') setup.variations = variations === '1'
 
   const seed = params.get('seed')
   if (isValidSeed(seed)) setup.seed = seed

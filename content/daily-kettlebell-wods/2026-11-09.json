@@ -8,15 +8,17 @@
     "baseReps": 5,
     "exclude": [],
     "seed": "t5txax",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Eager Bronze Ridgepole",
     "steps": [
       {
         "movement": {
-          "id": "vertical-clean",
-          "name": "Vertical clean",
+          "id": "dead-clean",
+          "name": "Dead clean",
+          "group": "Clean",
           "from": "ground",
           "to": "rack",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 2,
           "relativeCostPerUnit": 1.4,
-          "doublesCompatible": true,
-          "family": "clean"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical clean",
+        "displayName": "Dead clean",
         "descendTo": null,
         "amount": 5
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "b-stance-squat",
           "name": "B-stance squat",
+          "group": "Squat",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
@@ -53,6 +55,7 @@
         "movement": {
           "id": "strict-press",
           "name": "Strict press",
+          "group": "Press",
           "from": "rack",
           "to": "overhead",
           "drive": "press",
@@ -60,7 +63,8 @@
           "gripCost": 1,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.5,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Strict press",
         "descendTo": null,

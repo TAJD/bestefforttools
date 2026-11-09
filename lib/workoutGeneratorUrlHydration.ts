@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { decodeSetup, hasSetupParams } from '@/lib/setupLink'
-import { EXERCISES, WORKOUT_CONFIG } from '@/lib/workoutConstants'
+import { canonicalExerciseName, EXERCISES, WORKOUT_CONFIG } from '@/lib/workoutConstants'
 import type {
   EmomMode,
   Equipment,
@@ -66,7 +66,7 @@ const movementSchema = z
     units: z.number().int().min(0).max(1000),
   })
   .transform((m, ctx) => {
-    const exercise = EXERCISE_BY_NAME.get(m.exercise.name)
+    const exercise = EXERCISE_BY_NAME.get(canonicalExerciseName(m.exercise.name))
     if (!exercise) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'unknown exercise' })
       return z.NEVER

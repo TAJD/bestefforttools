@@ -19,7 +19,7 @@ describe('21-15-9 UI Behavior', () => {
     movements: [
       {
         exercise: {
-          name: 'Thrusters',
+          name: 'Thruster',
           type: ['total'],
           modality: 'reps',
           icon: 'dumbbell',
@@ -29,7 +29,7 @@ describe('21-15-9 UI Behavior', () => {
       },
       {
         exercise: {
-          name: 'Burpees',
+          name: 'Burpee',
           type: ['total'],
           modality: 'reps',
           icon: 'arrow-down-up',
@@ -122,8 +122,8 @@ describe('21-15-9 UI Behavior', () => {
 
     await waitFor(() => {
       // 3 occurrences in rounds + 1 in the (collapsed) RPE log section.
-      const thrusterElements = screen.getAllByText('Thrusters')
-      const burpeeElements = screen.getAllByText('Burpees')
+      const thrusterElements = screen.getAllByText('Thruster')
+      const burpeeElements = screen.getAllByText('Burpee')
       expect(thrusterElements).toHaveLength(4)
       expect(burpeeElements).toHaveLength(4)
 

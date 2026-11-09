@@ -32,7 +32,16 @@ function pickSetup(dateKey: string, seed: string): ComplexSetup {
   const length = pick(LENGTHS, rng)
   const repScheme = pick(SCHEMES, rng)
   const baseReps = pick(BASE_REPS[repScheme], rng)
-  return { bells, length, repScheme, baseReps, exclude: [], seed, vocabVersion: VOCAB_VERSION }
+  return {
+    bells,
+    length,
+    repScheme,
+    baseReps,
+    exclude: [],
+    variations: false,
+    seed,
+    vocabVersion: VOCAB_VERSION,
+  }
 }
 
 /**
@@ -51,6 +60,7 @@ export function getDailyKettlebellComplex(
     repScheme: setup.repScheme,
     baseReps: setup.baseReps,
     exclude: setup.exclude,
+    variations: setup.variations,
     rng: rngFromSeed(seed),
   })
   return { dateKey, seed, setup, complex }

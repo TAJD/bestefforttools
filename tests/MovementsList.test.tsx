@@ -18,7 +18,7 @@ const makeMovement = (name: string): WorkoutMovement => ({
 })
 
 const workout: GeneratedWorkout = {
-  movements: [makeMovement('Thrusters'), makeMovement('Pull-ups')],
+  movements: [makeMovement('Thruster'), makeMovement('Pull-ups')],
   rounds: 3,
   estimatedTime: 600,
 }
@@ -45,8 +45,8 @@ describe('MovementsList locked-row highlight', () => {
   it('applies the border highlight classes to a locked row as discrete classes', () => {
     renderList(new Set([0]))
 
-    // The locked row contains "Thrusters"; walk up to the <li> row.
-    const lockedRow = screen.getByText(/Thrusters/).closest('li')
+    // The locked row contains "Thruster"; walk up to the <li> row.
+    const lockedRow = screen.getByText(/Thruster/).closest('li')
     expect(lockedRow).not.toBeNull()
     // Regression guard: the classes must be space-separated, not fused into
     // "text-boneborder-l-4" (the original missing-space bug), so each is a

@@ -56,11 +56,11 @@ describe('IV-329: hard constraints are never relaxed', () => {
           type,
           targetTime: 600,
           intensityTier: 'heavy',
-          bannedNames: ['Burpees'],
+          bannedNames: ['Burpee'],
           rng: rngFromSeed(seed),
         }
         const w = generateWorkout(config)
-        expect(names(w)).not.toContain('Burpees')
+        expect(names(w)).not.toContain('Burpee')
         for (const m of w.movements) {
           expect(equipmentOk(m.exercise, config.availableEquipment)).toBe(true)
         }
@@ -102,7 +102,7 @@ describe('IV-329: soft constraints relax in order (tier, then focus)', () => {
       (ex) =>
         ex.type.includes('upper') &&
         equipmentOk(ex, ['Body weight', 'Dumbbell']) &&
-        ex.name !== 'Burpees'
+        ex.name !== 'Burpee'
     )
     expect(upperBodyweight.length).toBeGreaterThanOrEqual(2)
     for (const seed of SEEDS) {
@@ -112,7 +112,7 @@ describe('IV-329: soft constraints relax in order (tier, then focus)', () => {
         type: 'couplet',
         targetTime: 600,
         intensityTier: 'light',
-        bannedNames: ['Burpees', 'Band pull aparts', 'Bicep Curls', 'Rows', 'Roll outs'],
+        bannedNames: ['Burpee', 'Band pull apart', 'Bicep Curl', 'Row', 'Roll out'],
         rng: rngFromSeed(seed),
       })
       expect(w.movements.length).toBe(2)
@@ -123,55 +123,60 @@ describe('IV-329: soft constraints relax in order (tier, then focus)', () => {
 
 const EXPECTED_CONTRAINDICATIONS: Record<InjuryFlag, string[]> = {
   knee: [
-    'Squats',
-    'Burpees',
-    'Box Jumps',
-    'Wall Balls',
-    'Lunges',
-    'Goblet Squats',
-    'Thrusters',
+    'Squat',
+    'Burpee',
+    'Box Jump',
+    'Wall Ball',
+    'Lunge',
+    'Goblet Squat',
+    'Thruster',
     '8 count Body Builder',
-    'Broad Jumps',
+    'Broad Jump',
     'Clean, Lunge and Press',
+    'Goblet Squat Curl',
+    'Goblet Squat Heartbeat',
+    'Somersault Squat',
   ],
   back: [
     'Rower',
-    'Kettlebell Swings',
+    'Kettlebell Swing',
     'Snatch',
-    'Cleans',
-    'Roll outs',
-    'Rows',
-    'Deadlifts',
-    'Thrusters',
+    'Clean',
+    'Roll out',
+    'Row',
+    'Deadlift',
+    'Thruster',
     'Clean, Lunge and Press',
-    'Medicine Ball Slams',
+    'Medicine Ball Slam',
     'Push up, row, clean and press',
-    '4 count flutter kicks',
+    '4 count flutter kick',
+    'Somersault Squat',
   ],
   shoulder: [
-    'Push-ups',
-    'Burpees',
+    'Push-up',
+    'Burpee',
     'Ski-erg',
-    'Wall Balls',
+    'Wall Ball',
     'Snatch',
-    'Roll outs',
+    'Roll out',
     'Push Press',
-    'Thrusters',
+    'Thruster',
     '8 count Body Builder',
     'Clean, Lunge and Press',
-    'Medicine Ball Slams',
+    'Medicine Ball Slam',
     'Push up, row, clean and press',
+    'Goblet Squat Heartbeat',
   ],
   wrist: [
-    'Push-ups',
-    'Burpees',
+    'Push-up',
+    'Burpee',
     'Snatch',
-    'Cleans',
-    'Roll outs',
-    'Mountain climbers',
+    'Clean',
+    'Roll out',
+    'Mountain climber',
     '8 count Body Builder',
     'Push up, row, clean and press',
-    'Kick throughs',
+    'Kick through',
   ],
 }
 
@@ -224,7 +229,7 @@ describe('IV-330: exercise data carries tier and contraindication tags', () => {
 
 describe('IV-336: pinned movements survive a 21-15-9 re-roll', () => {
   it('keeps a pin at index 2 across many seeds', () => {
-    const thrusters = EXERCISES.find((e) => e.name === 'Thrusters')!
+    const thrusters = EXERCISES.find((e) => e.name === 'Thruster')!
     const pinned = { exercise: thrusters, units: 21 }
     for (let i = 0; i < 200; i++) {
       const w = generateWorkout({
@@ -271,8 +276,8 @@ describe('IV-337: total-reps workouts sum exactly to the target', () => {
 describe('IV-347: generator off-by-ones', () => {
   it('replacement unit rolls can reach maxUnits', () => {
     const current = [
-      { exercise: EXERCISES.find((e) => e.name === 'Push-ups')!, units: 10 },
-      { exercise: EXERCISES.find((e) => e.name === 'Squats')!, units: 10 },
+      { exercise: EXERCISES.find((e) => e.name === 'Push-up')!, units: 10 },
+      { exercise: EXERCISES.find((e) => e.name === 'Squat')!, units: 10 },
     ]
     const next = replaceMovement(
       { focus: 'total', type: 'couplet', targetTime: 600, availableEquipment: HOME },

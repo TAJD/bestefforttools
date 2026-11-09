@@ -8,15 +8,17 @@
     "baseReps": 5,
     "exclude": [],
     "seed": "tsj8uf",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Austere Gorse Yoke",
     "steps": [
       {
         "movement": {
-          "id": "vertical-clean",
-          "name": "Vertical clean",
+          "id": "dead-clean",
+          "name": "Dead clean",
+          "group": "Clean",
           "from": "ground",
           "to": "rack",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 2,
           "relativeCostPerUnit": 1.4,
-          "doublesCompatible": true,
-          "family": "clean"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical clean",
+        "displayName": "Dead clean",
         "descendTo": null,
         "amount": 5
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "sldl",
           "name": "Stiff-leg deadlift",
+          "group": "Deadlift",
           "from": "hang",
           "to": "hang",
           "drive": "grind",
@@ -52,6 +54,7 @@
         "movement": {
           "id": "bent-row",
           "name": "Bent row",
+          "group": "Row",
           "from": "hang",
           "to": "hang",
           "drive": "grind",
@@ -59,7 +62,8 @@
           "gripCost": 3,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.2,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Bent row",
         "descendTo": null,
@@ -69,6 +73,7 @@
         "movement": {
           "id": "suitcase-lunge",
           "name": "Suitcase lunge",
+          "group": "Lunge",
           "from": "hang",
           "to": "hang",
           "drive": "squat",

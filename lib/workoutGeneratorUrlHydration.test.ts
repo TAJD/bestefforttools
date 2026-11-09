@@ -17,8 +17,8 @@ const DEFAULTS = {
   emomTotal: 10,
 }
 
-const pushUps = EXERCISES.find((e) => e.name === 'Push-ups')!
-const squats = EXERCISES.find((e) => e.name === 'Squats')!
+const pushUps = EXERCISES.find((e) => e.name === 'Push-up')!
+const squats = EXERCISES.find((e) => e.name === 'Squat')!
 
 const VALID = {
   type: 'couplet',

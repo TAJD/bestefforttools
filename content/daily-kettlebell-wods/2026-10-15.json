@@ -8,15 +8,17 @@
     "baseReps": 6,
     "exclude": [],
     "seed": "7t5ago",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Craggy Tide Ascent",
     "steps": [
       {
         "movement": {
-          "id": "vertical-snatch",
-          "name": "Vertical snatch",
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
           "from": "ground",
           "to": "overhead",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true,
-          "family": "snatch"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical snatch",
+        "displayName": "Dead snatch",
         "descendTo": null,
         "amount": 6
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "thruster",
           "name": "Thruster",
+          "group": "Thruster",
           "from": "rack",
           "to": "overhead",
           "drive": "squat",
@@ -42,7 +44,8 @@
           "gripCost": 1,
           "technicalDemand": 2,
           "relativeCostPerUnit": 1.7,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Thruster",
         "descendTo": "rack",
@@ -52,6 +55,7 @@
         "movement": {
           "id": "zercher-squat",
           "name": "Zercher squat",
+          "group": "Squat",
           "from": "rack",
           "to": "rack",
           "drive": "squat",

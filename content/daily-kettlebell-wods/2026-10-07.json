@@ -8,15 +8,17 @@
     "baseReps": 3,
     "exclude": [],
     "seed": "uqpa6p",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Proud Gust Mortar",
     "steps": [
       {
         "movement": {
-          "id": "vertical-clean",
-          "name": "Vertical clean",
+          "id": "dead-clean",
+          "name": "Dead clean",
+          "group": "Clean",
           "from": "ground",
           "to": "rack",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 2,
           "relativeCostPerUnit": 1.4,
-          "doublesCompatible": true,
-          "family": "clean"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical clean",
+        "displayName": "Dead clean",
         "descendTo": null,
         "amount": 3
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "single-leg-abductor-box-squat",
           "name": "Single-leg abductor box squat",
+          "group": "Squat",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
@@ -53,6 +55,7 @@
         "movement": {
           "id": "suitcase-lunge",
           "name": "Suitcase lunge",
+          "group": "Lunge",
           "from": "hang",
           "to": "hang",
           "drive": "squat",

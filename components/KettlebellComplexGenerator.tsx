@@ -41,6 +41,11 @@ const BELL_OPTIONS: { value: BellCount; label: string }[] = [
 
 const LENGTH_OPTIONS = [2, 3, 4, 5]
 
+const VARIATION_OPTIONS: { value: boolean; label: string }[] = [
+  { value: false, label: 'Main lifts' },
+  { value: true, label: 'Include variations' },
+]
+
 const SCHEME_OPTIONS: { value: RepScheme; label: string }[] = [
   { value: 'descending', label: 'Descending' },
   { value: 'flat', label: 'Flat' },
@@ -100,6 +105,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
   const [repScheme, setRepScheme] = useState<RepScheme>(initialSetup?.repScheme ?? 'descending')
   const [baseRepsInput, setBaseRepsInput] = useState<string>(String(initialSetup?.baseReps ?? 5))
   const [exclude, setExclude] = useState<MovementTag[]>(initialSetup?.exclude ?? [])
+  const [variations, setVariations] = useState<boolean>(initialSetup?.variations ?? false)
   const [seed, setSeed] = useState<string>(initialSeed)
   const [outcome, setOutcome] = useState<Outcome>(() =>
     attempt(
@@ -109,6 +115,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
         repScheme: initialSetup?.repScheme ?? 'descending',
         baseReps: initialSetup?.baseReps ?? 5,
         exclude: initialSetup?.exclude ?? [],
+        variations: initialSetup?.variations ?? false,
       },
       initialSeed
     )
@@ -121,7 +128,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
   const regenerate = useCallback(() => {
     const reps = parseBaseReps(baseRepsInput)
     if (reps === null) return
-    const config = { bells, length, repScheme, baseReps: reps, exclude }
+    const config = { bells, length, repScheme, baseReps: reps, exclude, variations }
     let nextSeed = makeSeed()
     let next = attempt(config, nextSeed)
     for (let tries = 0; tries < MAX_REROLLS && next.complex?.name === complex?.name; tries++) {
@@ -130,7 +137,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
     }
     setOutcome(next)
     setSeed(nextSeed)
-  }, [bells, length, repScheme, baseRepsInput, exclude, complex])
+  }, [bells, length, repScheme, baseRepsInput, exclude, variations, complex])
 
   const buildShareSpec = useCallback((): ShareSpec | null => {
     if (!complex || !seed) return null
@@ -237,6 +244,28 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
                     value={option.value}
                     checked={repScheme === option.value}
                     onChange={() => setRepScheme(option.value)}
+                    className="sr-only"
+                  />
+                  {option.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend className={LEGEND}>Movement names</legend>
+            <div className="flex flex-wrap gap-2">
+              {VARIATION_OPTIONS.map((option) => (
+                <label
+                  key={option.label}
+                  className={`${CHIP} ${variations === option.value ? CHIP_SELECTED : ''} cursor-pointer`}
+                >
+                  <input
+                    type="radio"
+                    name={`${groupId}-variations`}
+                    value={String(option.value)}
+                    checked={variations === option.value}
+                    onChange={() => setVariations(option.value)}
                     className="sr-only"
                   />
                   {option.label}

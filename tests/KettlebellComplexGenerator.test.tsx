@@ -48,7 +48,7 @@ describe('KettlebellComplexGenerator', () => {
       baseReps: 5,
       repScheme: 'descending' as const,
     }
-    const seed = ['abc123', 'seed1', 'seed2', 'seed3', 'seed4'].find((candidate) =>
+    const seed = ['abc123', 'seed01', 'seed02', 'seed03', 'seed04', 'seed05'].find((candidate) =>
       generateComplex({ ...setup, rng: rngFromSeed(candidate) }).steps.some(
         (step) => step.descendTo !== null
       )
@@ -100,7 +100,12 @@ describe('KettlebellComplexGenerator', () => {
       baseReps: 5,
       repScheme: 'descending' as const,
     }
-    const seed = 'bbbbbb'
+    const seed = Array.from({ length: 100 }, (_, i) => `t${String(i).padStart(5, '0')}`).find(
+      (candidate) =>
+        generateComplex({ ...setup, rng: rngFromSeed(candidate) }).steps.some(
+          (step) => step.descendTo !== null
+        )
+    )!
     const complex = generateComplex({ ...setup, rng: rngFromSeed(seed) })
     const lowerings = complex.steps.filter((step) => step.descendTo !== null).length
     expect(lowerings).toBeGreaterThan(0)

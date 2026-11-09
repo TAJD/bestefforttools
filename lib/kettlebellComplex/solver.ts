@@ -69,6 +69,7 @@ function eligibleMovements(config: ComplexGenConfig): ComplexMovement[] {
   const banned = new Set(config.bannedIds ?? [])
   return COMPLEX_MOVEMENTS.filter((movement) => {
     if (banned.has(movement.id)) return false
+    if (!config.variations && !movement.figurehead) return false
     if (config.bells === 'double' && !movement.doublesCompatible) return false
     if (config.bells === 'single' && movement.doublesOnly) return false
     return tagsFor(movement).every((tag) => !excluded.has(tag))
@@ -92,7 +93,7 @@ function prescribe(
 ): PrescribedMovement[] {
   return sequence.map((movement, index) => {
     const reps = repsAt(index, config)
-    const name = displayName(movement, config.bells)
+    const name = displayName(movement, config.bells, config.variations ?? false)
     const previous = index === 0 ? 'ground' : sequence[index - 1].to
     const descendTo = movement.from === previous ? null : movement.from
     return { movement, displayName: name, descendTo, amount: reps }

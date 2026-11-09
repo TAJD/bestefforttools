@@ -17,6 +17,7 @@ const base: ComplexGenConfig = {
   length: 4,
   baseReps: 5,
   repScheme: 'descending',
+  variations: true,
 }
 
 const positionsOf = (c: GeneratedComplex) => c.trail.map((point) => point.position)
@@ -103,11 +104,11 @@ describe('generateComplex', () => {
       })
     })
 
-    it('never puts the bell back on the ground mid-complex', () => {
+    it('only touches the bell down mid-complex while it has never left the ground', () => {
       complexes.forEach((c) => {
-        positionsOf(c)
-          .slice(1, -1)
-          .forEach((position) => expect(position).not.toBe('ground'))
+        const positions = positionsOf(c).slice(1, -1)
+        const lifted = positions.findIndex((position) => position !== 'ground')
+        positions.slice(lifted).forEach((position) => expect(position).not.toBe('ground'))
       })
     })
 
@@ -174,7 +175,7 @@ describe('generateComplex', () => {
 
     it('rejects a third consecutive ballistic even where the first half allows it', () => {
       const sequence = [
-        byId('vertical-clean'),
+        byId('dead-clean'),
         byId('swing'),
         byId('high-pull'),
         byId('sldl'),
@@ -185,21 +186,17 @@ describe('generateComplex', () => {
       expect(isLegalSequence([sequence[0], sequence[1], byId('sldl'), byId('bent-row')])).toBe(true)
     })
 
-    it('rejects a press ladder: strict press > push press > jerk is one shoulder drive three times', () => {
-      const ladder = [
-        byId('vertical-clean'),
-        byId('strict-press'),
-        byId('push-press'),
-        byId('jerk'),
-      ]
+    it('rejects a press ladder: strict press, push press and jerk are one press group', () => {
+      const ladder = [byId('dead-clean'), byId('strict-press'), byId('push-press'), byId('jerk')]
       expect(ladder.slice(1).every((m) => m.drive === 'press')).toBe(true)
       expect(isLegalSequence(ladder)).toBe(false)
-      expect(isLegalSequence(ladder.slice(0, 3))).toBe(true)
+      expect(isLegalSequence(ladder.slice(0, 3))).toBe(false)
+      expect(isLegalSequence(ladder.slice(0, 2))).toBe(true)
     })
 
     it('rejects three squat-drive movements in a row', () => {
       const squats = [
-        byId('vertical-clean'),
+        byId('dead-clean'),
         byId('front-squat'),
         byId('thruster'),
         byId('overhead-squat'),
@@ -210,7 +207,7 @@ describe('generateComplex', () => {
 
     it('accepts a complex that spreads the load across drive patterns', () => {
       const sequence = [
-        byId('vertical-clean'),
+        byId('dead-clean'),
         byId('front-squat'),
         byId('strict-press'),
         byId('overhead-lunge'),
@@ -227,6 +224,49 @@ describe('generateComplex', () => {
       })
       const distinct = new Set(complex.steps.map((s) => s.movement.drive))
       expect(complex.metrics.drivePatterns).toEqual([...distinct])
+    })
+  })
+
+  describe('figurehead mode', () => {
+    const figureheads = [
+      ...generateAcross({ variations: false }),
+      ...generateAcross({ variations: false, bells: 'double', length: 5 }),
+    ]
+
+    it('is the default', () => {
+      const { variations: _ignored, ...config } = base
+      void _ignored
+      const complex = generateComplex({ ...config, rng: rngFromSeed('fh1') })
+      complex.steps.forEach((step) => expect(step.movement.figurehead).toBe(true))
+    })
+
+    it('draws only figurehead movements and shows them by group name', () => {
+      figureheads.forEach((c) =>
+        c.steps.forEach((step) => {
+          expect(step.movement.figurehead).toBe(true)
+          expect(step.displayName).toBe(step.movement.group)
+        })
+      )
+    })
+
+    it('still builds five-movement complexes for one and two bells', () => {
+      expect(figureheads.every((c) => c.steps.length > 0)).toBe(true)
+    })
+  })
+
+  describe('groups', () => {
+    it('never puts two movements from the same group in one complex', () => {
+      generateAcross({ length: 5 }).forEach((c) => {
+        const groups = c.steps.map((s) => s.movement.group)
+        expect(new Set(groups).size).toBe(groups.length)
+      })
+    })
+
+    it('lets a hip thrust open the complex before the bell leaves the ground', () => {
+      expect(isLegalSequence([byId('hip-thrust'), byId('dead-clean'), byId('strict-press')])).toBe(
+        true
+      )
+      expect(isLegalSequence([byId('deadlift'), byId('hip-thrust')])).toBe(false)
     })
   })
 

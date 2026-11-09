@@ -8,7 +8,8 @@
     "baseReps": 5,
     "exclude": [],
     "seed": "abr1ul",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Grim Barley Wharf",
@@ -17,6 +18,7 @@
         "movement": {
           "id": "deadlift",
           "name": "Deadlift",
+          "group": "Deadlift",
           "from": "ground",
           "to": "hang",
           "drive": "grind",
@@ -24,7 +26,8 @@
           "gripCost": 2,
           "technicalDemand": 0,
           "relativeCostPerUnit": 1,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Deadlift",
         "descendTo": null,
@@ -34,6 +37,7 @@
         "movement": {
           "id": "swing-clean",
           "name": "Swing clean",
+          "group": "Clean",
           "from": "hang",
           "to": "rack",
           "drive": "ballistic",
@@ -42,7 +46,7 @@
           "technicalDemand": 2,
           "relativeCostPerUnit": 1.3,
           "doublesCompatible": true,
-          "family": "clean"
+          "figurehead": true
         },
         "displayName": "Swing clean",
         "descendTo": null,
@@ -52,6 +56,7 @@
         "movement": {
           "id": "lateral-lunge",
           "name": "Lateral lunge",
+          "group": "Lunge",
           "from": "rack",
           "to": "rack",
           "drive": "squat",

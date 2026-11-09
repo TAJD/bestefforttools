@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { COMPLEX_MOVEMENTS, displayName, tagsFor } from './movements'
+import { COMPLEX_MOVEMENTS, MOVEMENT_GROUPS, displayName, tagsFor } from './movements'
 import { isLegalSequence } from './solver'
 import { legalSequences, vocabularyFor } from './space'
 import type { ComplexMovement } from '@/types/kettlebellComplex'
@@ -19,22 +19,44 @@ describe('movement vocabulary', () => {
     expect(displayName(byId('suitcase-lunge'), 'double')).toBe('Double suitcase lunge')
   })
 
-  it.each(['clean', 'snatch'] as const)(
-    'offers vertical, swing and hang variants of the %s',
-    (family) => {
-      const variants = COMPLEX_MOVEMENTS.filter((m) => m.family === family)
+  it.each(['Clean', 'Snatch'] as const)(
+    'offers dead, swing and hang variants of the %s',
+    (group) => {
+      const variants = COMPLEX_MOVEMENTS.filter((m) => m.group === group)
+      const lower = group.toLowerCase()
       expect(variants.map((m) => m.name)).toEqual([
-        `Vertical ${family}`,
-        `Swing ${family}`,
-        `Hang ${family}`,
+        `Dead ${lower}`,
+        `Swing ${lower}`,
+        `Hang ${lower}`,
       ])
     }
   )
 
-  it('starts vertical variants from the ground and swing and hang variants from the hang', () => {
-    COMPLEX_MOVEMENTS.filter((m) => m.family).forEach((m) => {
-      expect(m.from).toBe(m.name.startsWith('Vertical') ? 'ground' : 'hang')
+  it('starts dead variants from the ground and swing and hang variants from the hang', () => {
+    COMPLEX_MOVEMENTS.filter((m) => m.group === 'Clean' || m.group === 'Snatch').forEach((m) => {
+      expect(m.from).toBe(m.name.startsWith('Dead') ? 'ground' : 'hang')
     })
+  })
+
+  it.each(['single', 'double'] as const)(
+    'gives every group exactly one figurehead for %s bells',
+    (bells) => {
+      const vocabulary = vocabularyFor(bells)
+      MOVEMENT_GROUPS.forEach((group) => {
+        const members = vocabulary.filter((m) => m.group === group)
+        if (members.length === 0) return
+        expect(
+          members.filter((m) => m.figurehead).map((m) => m.id),
+          group
+        ).toHaveLength(1)
+      })
+    }
+  )
+
+  it('shows the group name instead of the variant name when variations are off', () => {
+    expect(displayName(byId('hang-clean'), 'single', false)).toBe('Clean')
+    expect(displayName(byId('suitcase-lunge'), 'double', false)).toBe('Lunge')
+    expect(displayName(byId('hang-clean'), 'single')).toBe('Hang clean')
   })
 
   it.each([
@@ -62,6 +84,10 @@ describe('movement vocabulary', () => {
     'cossack-squat',
     'goblet-single-leg-box-squat',
     'single-leg-abductor-box-squat',
+    'goblet-squat-curl',
+    'goblet-squat-heartbeat',
+    'somersault-squat',
+    'hip-thrust',
   ])('includes %s', (id) => {
     expect(byId(id).id).toBe(id)
   })
@@ -89,29 +115,29 @@ describe('movement vocabulary', () => {
     )
   })
 
-  it('no longer lists the dead variants', () => {
-    expect(COMPLEX_MOVEMENTS.some((m) => /dead-(clean|snatch)/.test(m.id))).toBe(false)
+  it('no longer lists the vertical variants', () => {
+    expect(COMPLEX_MOVEMENTS.some((m) => /vertical/i.test(m.id + m.name))).toBe(false)
   })
 
   it('refuses two variants of the same lift in one complex', () => {
-    expect(
-      isLegalSequence([byId('vertical-clean'), byId('swing-clean'), byId('strict-press')])
-    ).toBe(false)
-    expect(
-      isLegalSequence([byId('vertical-clean'), byId('front-squat'), byId('strict-press')])
-    ).toBe(true)
+    expect(isLegalSequence([byId('dead-clean'), byId('swing-clean'), byId('strict-press')])).toBe(
+      false
+    )
+    expect(isLegalSequence([byId('dead-clean'), byId('front-squat'), byId('strict-press')])).toBe(
+      true
+    )
   })
 
   it('allows a clean and a snatch in the same complex', () => {
     expect(
-      isLegalSequence([byId('vertical-clean'), byId('swing-snatch'), byId('overhead-squat')])
+      isLegalSequence([byId('dead-clean'), byId('swing-snatch'), byId('overhead-squat')])
     ).toBe(true)
   })
 })
 
 describe('two-movement complexes', () => {
   it('are legal even when both movements finish at the same height', () => {
-    expect(isLegalSequence([byId('vertical-clean'), byId('front-squat')])).toBe(true)
+    expect(isLegalSequence([byId('dead-clean'), byId('front-squat')])).toBe(true)
   })
 
   it('still keep ballistics to the first half', () => {
@@ -123,12 +149,12 @@ describe('two-movement complexes', () => {
     expect(legalSequences('double', 2).length).toBeGreaterThan(0)
   })
 
-  it('never carry more than one lift from the same family', () => {
+  it('never carry more than one movement from the same group', () => {
     ;(['single', 'double'] as const).forEach((bells) =>
       [2, 3, 4, 5].forEach((length) =>
         legalSequences(bells, length).forEach((sequence) => {
-          const families = sequence.map((m) => m.family).filter(Boolean)
-          expect(new Set(families).size).toBe(families.length)
+          const groups = sequence.map((m) => m.group)
+          expect(new Set(groups).size).toBe(groups.length)
         })
       )
     )

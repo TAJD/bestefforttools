@@ -8,15 +8,17 @@
     "baseReps": 5,
     "exclude": [],
     "seed": "uys5hg",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Lean Fern Cloudline",
     "steps": [
       {
         "movement": {
-          "id": "vertical-clean",
-          "name": "Vertical clean",
+          "id": "dead-clean",
+          "name": "Dead clean",
+          "group": "Clean",
           "from": "ground",
           "to": "rack",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 2,
           "relativeCostPerUnit": 1.4,
-          "doublesCompatible": true,
-          "family": "clean"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical clean",
+        "displayName": "Dead clean",
         "descendTo": null,
         "amount": 5
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "front-squat",
           "name": "Front squat",
+          "group": "Squat",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
@@ -42,7 +44,8 @@
           "gripCost": 1,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.5,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Front squat",
         "descendTo": null,
@@ -52,6 +55,7 @@
         "movement": {
           "id": "reverse-lunge",
           "name": "Reverse lunge",
+          "group": "Lunge",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
@@ -59,7 +63,8 @@
           "gripCost": 1,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.4,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Reverse lunge",
         "descendTo": null,
@@ -69,6 +74,7 @@
         "movement": {
           "id": "jerk",
           "name": "Jerk",
+          "group": "Press",
           "from": "rack",
           "to": "overhead",
           "drive": "press",
@@ -86,6 +92,7 @@
         "movement": {
           "id": "suitcase-lunge",
           "name": "Suitcase lunge",
+          "group": "Lunge",
           "from": "hang",
           "to": "hang",
           "drive": "squat",

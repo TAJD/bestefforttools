@@ -8,15 +8,17 @@
     "baseReps": 3,
     "exclude": [],
     "seed": "caqd7p",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Resolute Indigo Bluff",
     "steps": [
       {
         "movement": {
-          "id": "vertical-snatch",
-          "name": "Vertical snatch",
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
           "from": "ground",
           "to": "overhead",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true,
-          "family": "snatch"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical snatch",
+        "displayName": "Dead snatch",
         "descendTo": null,
         "amount": 3
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "double-windmill",
           "name": "Double windmill",
+          "group": "Windmill",
           "from": "overhead",
           "to": "overhead",
           "drive": "grind",
@@ -43,6 +45,7 @@
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
           "doublesCompatible": true,
+          "figurehead": true,
           "doublesOnly": true
         },
         "displayName": "Double windmill",
@@ -53,6 +56,7 @@
         "movement": {
           "id": "front-squat",
           "name": "Front squat",
+          "group": "Squat",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
@@ -60,7 +64,8 @@
           "gripCost": 1,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.5,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Front squat",
         "descendTo": "rack",
@@ -70,6 +75,7 @@
         "movement": {
           "id": "reverse-lunge",
           "name": "Reverse lunge",
+          "group": "Lunge",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
@@ -77,7 +83,8 @@
           "gripCost": 1,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.4,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Reverse lunge",
         "descendTo": null,

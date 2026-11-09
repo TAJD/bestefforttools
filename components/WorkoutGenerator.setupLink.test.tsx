@@ -25,7 +25,7 @@ const fakeWorkout: GeneratedWorkout = {
   movements: [
     {
       exercise: {
-        name: 'Goblet Squats',
+        name: 'Goblet Squat',
         type: ['lower'],
         modality: 'reps',
         timePerStandardMeasure: 3,
@@ -36,7 +36,7 @@ const fakeWorkout: GeneratedWorkout = {
     },
     {
       exercise: {
-        name: 'Push-ups',
+        name: 'Push-up',
         type: ['upper'],
         modality: 'reps',
         timePerStandardMeasure: 2,
