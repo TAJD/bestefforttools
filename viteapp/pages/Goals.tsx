@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { PageTitle } from '@/components/ui/page-title'
+import { FIELD_LABEL } from '@/components/ui/tool-panel'
 import { Link } from '@/components/Link'
 import { loadPrefs, setGoals, type UserGoals } from '@/lib/userPrefs'
 import {
@@ -98,7 +99,11 @@ export function Goals() {
 
   return (
     <div className="container mx-auto max-w-2xl px-4 py-8">
-      <PageTitle eyebrow="Personalization" title="Goals" />
+      <PageTitle
+        eyebrow="Personalization"
+        title="Goals"
+        description="Set weekly, monthly and streak targets. Progress comes from workouts saved on this device."
+      />
 
       {!hydrated ? (
         <div className="border-2 border-ink bg-surface-2 p-8 text-center text-sm text-fg-muted dark:border-bone dark:bg-ink-2">
@@ -136,7 +141,7 @@ export function Goals() {
           >
             <h2 className="mb-2 font-display text-lg text-fg">Targets</h2>
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-fg">Sessions per week</span>
+              <span className={FIELD_LABEL}>Sessions per week</span>
               <OptionalNumberInput
                 min={1}
                 max={14}
@@ -147,7 +152,7 @@ export function Goals() {
               />
             </label>
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-fg">Monthly volume (minutes)</span>
+              <span className={FIELD_LABEL}>Monthly volume (minutes)</span>
               <OptionalNumberInput
                 min={30}
                 max={3000}
@@ -159,7 +164,7 @@ export function Goals() {
               />
             </label>
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-fg">Streak target (days)</span>
+              <span className={FIELD_LABEL}>Streak target (days)</span>
               <OptionalNumberInput
                 min={1}
                 max={365}

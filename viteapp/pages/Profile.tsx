@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { PageTitle } from '@/components/ui/page-title'
+import { ChoiceChips } from '@/components/ui/choice-chips'
+import { FIELD_LABEL } from '@/components/ui/tool-panel'
 import { Link } from '@/components/Link'
 import { loadPrefs, setProfile, type UserProfile } from '@/lib/userPrefs'
 import { OptionalNumberInput } from '@/components/OptionalNumberInput'
@@ -53,11 +55,11 @@ export function Profile() {
 
   return (
     <div className="container mx-auto max-w-2xl px-4 py-8">
-      <PageTitle eyebrow="Personalization" title="Profile" />
-
-      <p className="mb-6 text-sm text-fg-muted">
-        Optional. Used locally to estimate kcal burn and load — never sent to a server.
-      </p>
+      <PageTitle
+        eyebrow="Personalization"
+        title="Profile"
+        description="Optional. Used on this device to estimate calories and load. Never sent to a server."
+      />
 
       {!hydrated ? (
         <div className="border-2 border-ink bg-surface-2 p-8 text-center text-sm text-fg-muted dark:border-bone dark:bg-ink-2">
@@ -67,7 +69,7 @@ export function Profile() {
         <div className="space-y-6">
           <section className="grid gap-4 border-2 border-ink bg-surface-2 p-6 dark:border-bone dark:bg-ink-2 sm:grid-cols-2">
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-fg">Height (cm)</span>
+              <span className={FIELD_LABEL}>Height (cm)</span>
               <OptionalNumberInput
                 min={50}
                 max={250}
@@ -79,7 +81,7 @@ export function Profile() {
             </label>
 
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-fg">Weight (kg)</span>
+              <span className={FIELD_LABEL}>Weight (kg)</span>
               <OptionalNumberInput
                 min={20}
                 max={300}
@@ -92,7 +94,7 @@ export function Profile() {
             </label>
 
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-fg">Age (years)</span>
+              <span className={FIELD_LABEL}>Age (years)</span>
               <OptionalNumberInput
                 min={10}
                 max={120}
@@ -103,23 +105,14 @@ export function Profile() {
               />
             </label>
 
-            <label className="block text-sm">
-              <span className="mb-1 block font-medium text-fg">Sex</span>
-              <select
-                value={profile.sex ?? ''}
-                onChange={(e) =>
-                  update('sex', e.target.value ? (e.target.value as UserProfile['sex']) : undefined)
-                }
-                className="h-10 w-full border-2 border-ink bg-bone px-2 text-fg dark:border-bone dark:bg-ink"
-              >
-                <option value="">—</option>
-                {SEX_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <ChoiceChips
+              legend="Sex"
+              size="sm"
+              className="sm:col-span-2"
+              options={[{ value: '', label: 'Not set' }, ...SEX_OPTIONS]}
+              value={profile.sex ?? ''}
+              onChange={(v) => update('sex', v ? (v as UserProfile['sex']) : undefined)}
+            />
           </section>
 
           <section

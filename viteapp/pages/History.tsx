@@ -56,7 +56,11 @@ export function History() {
   if (!hydrated) {
     return (
       <div className="mx-auto max-w-[95%] py-8 sm:max-w-4xl">
-        <PageTitle title="History" />
+        <PageTitle
+          eyebrow="Track"
+          title="History"
+          description="Your saved workouts and streaks. Everything stays on this device."
+        />
       </div>
     )
   }
@@ -127,7 +131,11 @@ export function History() {
 
   return (
     <div className="mx-auto max-w-[95%] space-y-8 py-8 sm:max-w-4xl">
-      <PageTitle title="History" />
+      <PageTitle
+        eyebrow="Track"
+        title="History"
+        description="Your saved workouts and streaks. Everything stays on this device."
+      />
       <p className="text-sm text-fg">
         <Link href="/goals">Set weekly and monthly goals →</Link>
       </p>

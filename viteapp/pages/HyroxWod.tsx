@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/ui/page-title'
+import { Button } from '@/components/ui/button'
 import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
@@ -69,35 +70,54 @@ export function HyroxWod() {
       />
       <ToolPage>
         <Breadcrumbs items={[{ label: 'HYROX Workout of the Day', href: '/hyrox-wod' }]} />
-        <PageTitle title="HYROX Workout of the Day" />
+        <PageTitle
+          eyebrow="HYROX · Daily"
+          title="HYROX Workout of the Day"
+          description="One shared HYROX session a day, the same for everyone. The format rotates through AMRAP, EMOM, 21-15-9 and intervals."
+        />
 
         {daily ? (
-          <section>
-            <h2>{badge}</h2>
+          <div
+            data-testid="tool"
+            className="border-2 border-ink bg-surface-2 p-5 dark:border-bone dark:bg-ink-2"
+          >
+            <h2 className="mb-3 font-display text-3xl tracking-wide text-fg">{badge}</h2>
             <WodOutput workout={daily.workout} />
-            {hasDatedPage && (
-              <p>
-                <Link href={`/hyrox-wod/${daily.dateKey}`}>Open &amp; share</Link>
-              </p>
-            )}
-          </section>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Button asChild>
+                <Link href="/hyrox-workout-generator" className="no-underline">
+                  Build your own
+                </Link>
+              </Button>
+              {hasDatedPage && (
+                <Button asChild variant="outline">
+                  <Link href={`/hyrox-wod/${daily.dateKey}`} className="no-underline">
+                    Open &amp; share
+                  </Link>
+                </Button>
+              )}
+            </div>
+          </div>
         ) : (
           <p>No WOD available for today.</p>
         )}
 
         {previousDates.length > 0 && (
-          <section>
-            <h2>Previous WODs</h2>
-            <ul>
+          <nav aria-labelledby="hyrox-previous-heading">
+            <h2 id="hyrox-previous-heading">Previous WODs</h2>
+            <ul className="!ml-0 flex !list-none flex-wrap gap-2">
               {previousDates.map((dateKey) => (
                 <li key={dateKey}>
-                  <Link href={`/hyrox-wod/${dateKey}`}>
+                  <Link
+                    href={`/hyrox-wod/${dateKey}`}
+                    className="inline-flex min-h-[44px] items-center border-2 border-ink px-3 font-mono text-[11px] font-bold uppercase tracking-widest !no-underline hover:bg-ink hover:text-bone dark:border-bone dark:hover:bg-lime dark:hover:text-ink"
+                  >
                     {DATE_FORMAT.format(new Date(`${dateKey}T00:00:00Z`))}
                   </Link>
                 </li>
               ))}
             </ul>
-          </section>
+          </nav>
         )}
 
         <section>
