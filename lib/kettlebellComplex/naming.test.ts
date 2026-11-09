@@ -51,10 +51,10 @@ describe('nameComplex', () => {
   })
 
   it.each([
-    ['single', 4, false, 'golden1', 'The Obstinate Reed Canopy'],
+    ['single', 4, false, 'golden1', 'The Grey Steel Skylight'],
     ['single', 5, true, 'golden2', 'The Loyal Coal Eyrie'],
     ['double', 3, true, 'golden3', 'The White North Arch'],
-    ['double', 4, false, 'golden4', 'The Swift Jasper Peak'],
+    ['double', 4, false, 'golden4', 'The Petty Tallow Shield'],
   ] as const)(
     'pins %s-bell length-%i (variations %s) seed %s to %s — bump VOCAB_VERSION if this changes',
     (bells, length, variations, seed, name) => {

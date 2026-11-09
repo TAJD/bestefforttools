@@ -39,19 +39,28 @@ describe('movement vocabulary', () => {
   })
 
   it.each(['single', 'double'] as const)(
-    'gives every group exactly one figurehead for %s bells',
+    'gives every group exactly one figurehead per starting position for %s bells',
     (bells) => {
       const vocabulary = vocabularyFor(bells)
       MOVEMENT_GROUPS.forEach((group) => {
-        const members = vocabulary.filter((m) => m.group === group)
-        if (members.length === 0) return
-        expect(
-          members.filter((m) => m.figurehead).map((m) => m.id),
-          group
-        ).toHaveLength(1)
+        const heads = vocabulary.filter((m) => m.group === group && m.figurehead)
+        if (vocabulary.some((m) => m.group === group))
+          expect(heads.length, group).toBeGreaterThan(0)
+        const starts = heads.map((m) => m.from)
+        expect(new Set(starts).size, group).toBe(starts.length)
       })
     }
   )
+
+  it('lets main-lifts complexes clean or snatch straight from the floor', () => {
+    const fromFloor = COMPLEX_MOVEMENTS.filter((m) => m.figurehead && m.from === 'ground')
+    expect(fromFloor.map((m) => m.group).sort()).toEqual([
+      'Clean',
+      'Deadlift',
+      'Hip thrust',
+      'Snatch',
+    ])
+  })
 
   it('shows the group name instead of the variant name when variations are off', () => {
     expect(displayName(byId('hang-clean'), 'single', false)).toBe('Clean')

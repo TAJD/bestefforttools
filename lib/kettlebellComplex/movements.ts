@@ -15,7 +15,7 @@ import type {
  * showing a different complex. naming.test.ts pins fixed seeds to names, so a
  * behavioural change that forgets the bump fails there.
  */
-export const VOCAB_VERSION = 9
+export const VOCAB_VERSION = 10
 
 /**
  * The movement vocabulary from the grammar spec, as graph edges.
@@ -97,7 +97,19 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     cue: 'Upper back on a bench, bell held across the hips with both hands. Drive the hips to full lockout, then set the bell down.',
   }),
 
-  move('dead-clean', 'Dead clean', 'Clean', 'ground', 'rack', 'ballistic', 'transition', 2, 2, 1.4),
+  move(
+    'dead-clean',
+    'Dead clean',
+    'Clean',
+    'ground',
+    'rack',
+    'ballistic',
+    'transition',
+    2,
+    2,
+    1.4,
+    FIGUREHEAD
+  ),
   move(
     'dead-snatch',
     'Dead snatch',
@@ -108,7 +120,8 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     'transition',
     2,
     3,
-    1.8
+    1.8,
+    FIGUREHEAD
   ),
   move(
     'swing-clean',
