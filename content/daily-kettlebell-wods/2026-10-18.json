@@ -8,7 +8,8 @@
     "baseReps": 5,
     "exclude": [],
     "seed": "b3umxp",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Long Iron Undertow",
@@ -17,6 +18,7 @@
         "movement": {
           "id": "deadlift",
           "name": "Deadlift",
+          "group": "Deadlift",
           "from": "ground",
           "to": "hang",
           "drive": "grind",
@@ -24,7 +26,8 @@
           "gripCost": 2,
           "technicalDemand": 0,
           "relativeCostPerUnit": 1,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Deadlift",
         "descendTo": null,
@@ -34,6 +37,7 @@
         "movement": {
           "id": "sldl",
           "name": "Stiff-leg deadlift",
+          "group": "Deadlift",
           "from": "hang",
           "to": "hang",
           "drive": "grind",

@@ -8,15 +8,17 @@
     "baseReps": 6,
     "exclude": [],
     "seed": "4o02z0",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Young Alder Halyard",
     "steps": [
       {
         "movement": {
-          "id": "vertical-snatch",
-          "name": "Vertical snatch",
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
           "from": "ground",
           "to": "overhead",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true,
-          "family": "snatch"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical snatch",
+        "displayName": "Dead snatch",
         "descendTo": null,
         "amount": 6
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "overhead-lunge",
           "name": "Overhead lunge",
+          "group": "Overhead lunge",
           "from": "overhead",
           "to": "overhead",
           "drive": "squat",
@@ -42,7 +44,8 @@
           "gripCost": 2,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Overhead lunge",
         "descendTo": null,
@@ -52,6 +55,7 @@
         "movement": {
           "id": "zercher-squat",
           "name": "Zercher squat",
+          "group": "Squat",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
@@ -69,6 +73,7 @@
         "movement": {
           "id": "sldl",
           "name": "Stiff-leg deadlift",
+          "group": "Deadlift",
           "from": "hang",
           "to": "hang",
           "drive": "grind",

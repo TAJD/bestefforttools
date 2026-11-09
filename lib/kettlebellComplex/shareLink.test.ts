@@ -8,6 +8,7 @@ const setup: ComplexSetup = {
   repScheme: 'ascending',
   baseReps: 3,
   exclude: ['overhead', 'lunge'],
+  variations: true,
   seed: 'abc123',
 }
 

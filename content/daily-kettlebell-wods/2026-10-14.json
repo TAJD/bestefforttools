@@ -8,7 +8,8 @@
     "baseReps": 6,
     "exclude": [],
     "seed": "hb7ssg",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Hardy Heath Battlement",
@@ -17,6 +18,7 @@
         "movement": {
           "id": "b-stance-deadlift",
           "name": "B-stance deadlift",
+          "group": "Deadlift",
           "from": "ground",
           "to": "hang",
           "drive": "grind",
@@ -35,6 +37,7 @@
         "movement": {
           "id": "swing-snatch",
           "name": "Swing snatch",
+          "group": "Snatch",
           "from": "hang",
           "to": "overhead",
           "drive": "ballistic",
@@ -43,7 +46,7 @@
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.7,
           "doublesCompatible": true,
-          "family": "snatch"
+          "figurehead": true
         },
         "displayName": "Swing snatch",
         "descendTo": null,
@@ -53,6 +56,7 @@
         "movement": {
           "id": "bent-row",
           "name": "Bent row",
+          "group": "Row",
           "from": "hang",
           "to": "hang",
           "drive": "grind",
@@ -60,7 +64,8 @@
           "gripCost": 3,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.2,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Bent row",
         "descendTo": "hang",

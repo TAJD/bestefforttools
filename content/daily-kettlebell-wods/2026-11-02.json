@@ -8,15 +8,17 @@
     "baseReps": 4,
     "exclude": [],
     "seed": "r2ufjj",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Fresh Beech Heron",
     "steps": [
       {
         "movement": {
-          "id": "vertical-snatch",
-          "name": "Vertical snatch",
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
           "from": "ground",
           "to": "overhead",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true,
-          "family": "snatch"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical snatch",
+        "displayName": "Dead snatch",
         "descendTo": null,
         "amount": 4
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "suitcase-lunge",
           "name": "Suitcase lunge",
+          "group": "Lunge",
           "from": "hang",
           "to": "hang",
           "drive": "squat",

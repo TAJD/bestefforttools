@@ -30,7 +30,8 @@ export function requiredPositions(length: number): number {
 }
 
 export function hasEnoughPositions(sequence: readonly ComplexMovement[]): boolean {
-  return new Set(sequence.map((movement) => movement.to)).size >= requiredPositions(sequence.length)
+  const lifted = sequence.map((movement) => movement.to).filter((position) => position !== 'ground')
+  return new Set(lifted).size >= requiredPositions(sequence.length)
 }
 
 export function canAppend(
@@ -39,16 +40,9 @@ export function canAppend(
   length: number
 ): boolean {
   const position = prefix.length === 0 ? 'ground' : prefix[prefix.length - 1].to
-  if (prefix.length === 0) {
-    if (candidate.from !== 'ground') return false
-  } else {
-    if (candidate.from === 'ground') return false
-    if (POSITION_HEIGHT[candidate.from] > POSITION_HEIGHT[position]) return false
-  }
-  if (prefix.some((movement) => movement.id === candidate.id)) return false
-  if (candidate.family && prefix.some((movement) => movement.family === candidate.family)) {
-    return false
-  }
+  if (POSITION_HEIGHT[candidate.from] > POSITION_HEIGHT[position]) return false
+  if (candidate.from === 'ground' && position !== 'ground') return false
+  if (prefix.some((movement) => movement.group === candidate.group)) return false
 
   if (isBallistic(candidate) && prefix.length >= Math.ceil(length / 2)) return false
   if (

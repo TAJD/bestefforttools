@@ -8,15 +8,17 @@
     "baseReps": 5,
     "exclude": [],
     "seed": "i36ucb",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Cold Jasper Brow",
     "steps": [
       {
         "movement": {
-          "id": "vertical-snatch",
-          "name": "Vertical snatch",
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
           "from": "ground",
           "to": "overhead",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true,
-          "family": "snatch"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical snatch",
+        "displayName": "Dead snatch",
         "descendTo": null,
         "amount": 5
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "bent-row",
           "name": "Bent row",
+          "group": "Row",
           "from": "hang",
           "to": "hang",
           "drive": "grind",
@@ -42,7 +44,8 @@
           "gripCost": 3,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.2,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Bent row",
         "descendTo": "hang",
@@ -52,6 +55,7 @@
         "movement": {
           "id": "swing-clean",
           "name": "Swing clean",
+          "group": "Clean",
           "from": "hang",
           "to": "rack",
           "drive": "ballistic",
@@ -60,7 +64,7 @@
           "technicalDemand": 2,
           "relativeCostPerUnit": 1.3,
           "doublesCompatible": true,
-          "family": "clean"
+          "figurehead": true
         },
         "displayName": "Swing clean",
         "descendTo": null,
@@ -70,6 +74,7 @@
         "movement": {
           "id": "b-stance-squat",
           "name": "B-stance squat",
+          "group": "Squat",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
@@ -88,6 +93,7 @@
         "movement": {
           "id": "strict-press",
           "name": "Strict press",
+          "group": "Press",
           "from": "rack",
           "to": "overhead",
           "drive": "press",
@@ -95,7 +101,8 @@
           "gripCost": 1,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.5,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Strict press",
         "descendTo": null,

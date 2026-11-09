@@ -8,7 +8,8 @@
     "baseReps": 6,
     "exclude": [],
     "seed": "v4w5hg",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Humble Walnut Stack",
@@ -17,6 +18,7 @@
         "movement": {
           "id": "deadlift",
           "name": "Deadlift",
+          "group": "Deadlift",
           "from": "ground",
           "to": "hang",
           "drive": "grind",
@@ -24,7 +26,8 @@
           "gripCost": 2,
           "technicalDemand": 0,
           "relativeCostPerUnit": 1,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Deadlift",
         "descendTo": null,
@@ -34,6 +37,7 @@
         "movement": {
           "id": "suitcase-lunge",
           "name": "Suitcase lunge",
+          "group": "Lunge",
           "from": "hang",
           "to": "hang",
           "drive": "squat",
@@ -52,6 +56,7 @@
         "movement": {
           "id": "hang-snatch",
           "name": "Hang snatch",
+          "group": "Snatch",
           "from": "hang",
           "to": "overhead",
           "drive": "ballistic",
@@ -59,8 +64,7 @@
           "gripCost": 3,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true,
-          "family": "snatch"
+          "doublesCompatible": true
         },
         "displayName": "Hang snatch",
         "descendTo": null,
@@ -70,6 +74,7 @@
         "movement": {
           "id": "thruster",
           "name": "Thruster",
+          "group": "Thruster",
           "from": "rack",
           "to": "overhead",
           "drive": "squat",
@@ -77,7 +82,8 @@
           "gripCost": 1,
           "technicalDemand": 2,
           "relativeCostPerUnit": 1.7,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Thruster",
         "descendTo": "rack",
@@ -87,6 +93,7 @@
         "movement": {
           "id": "palm-assisted-squat",
           "name": "Palm-assisted squat",
+          "group": "Squat",
           "from": "rack",
           "to": "rack",
           "drive": "squat",

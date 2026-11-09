@@ -8,15 +8,17 @@
     "baseReps": 4,
     "exclude": [],
     "seed": "48plp0",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Hale Rain Rivet",
     "steps": [
       {
         "movement": {
-          "id": "vertical-clean",
-          "name": "Vertical clean",
+          "id": "dead-clean",
+          "name": "Dead clean",
+          "group": "Clean",
           "from": "ground",
           "to": "rack",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 2,
           "relativeCostPerUnit": 1.4,
-          "doublesCompatible": true,
-          "family": "clean"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical clean",
+        "displayName": "Dead clean",
         "descendTo": null,
         "amount": 4
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "goblet-squat",
           "name": "Goblet squat",
+          "group": "Squat",
           "from": "rack",
           "to": "rack",
           "drive": "squat",

@@ -41,6 +41,33 @@ describe('nameComplex', () => {
     }
   })
 
+  it('keeps every name pool at most 80% full so new movements have room', () => {
+    const demand = complexesPerPeak()
+    for (const peak of Object.keys(demand) as (keyof typeof demand)[]) {
+      expect(demand[peak] / nameCapacity(peak), peak).toBeLessThanOrEqual(0.8)
+    }
+  })
+
+  it.each([
+    ['single', 4, false, 'golden1', 'The Obstinate Reed Canopy'],
+    ['single', 5, true, 'golden2', 'The Loyal Coal Eyrie'],
+    ['double', 3, true, 'golden3', 'The White North Arch'],
+    ['double', 4, false, 'golden4', 'The Swift Jasper Peak'],
+  ] as const)(
+    'pins %s-bell length-%i (variations %s) seed %s to %s — bump VOCAB_VERSION if this changes',
+    (bells, length, variations, seed, name) => {
+      const complex = generateComplex({
+        bells,
+        length,
+        variations,
+        baseReps: 5,
+        repScheme: 'flat',
+        rng: rngFromSeed(seed),
+      })
+      expect(complex.name).toBe(name)
+    }
+  )
+
   it('uses each word once across all lists, as a single capitalised word', () => {
     const words = [...ADJECTIVES, ...MODIFIERS, ...Object.values(NOUNS).flat()]
     expect(new Set(words).size).toBe(words.length)

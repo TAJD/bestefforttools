@@ -8,7 +8,8 @@
     "baseReps": 6,
     "exclude": [],
     "seed": "f7hr61",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Taut Juniper Foundry",
@@ -17,6 +18,7 @@
         "movement": {
           "id": "b-stance-deadlift",
           "name": "B-stance deadlift",
+          "group": "Deadlift",
           "from": "ground",
           "to": "hang",
           "drive": "grind",
@@ -35,6 +37,7 @@
         "movement": {
           "id": "sldl",
           "name": "Stiff-leg deadlift",
+          "group": "Deadlift",
           "from": "hang",
           "to": "hang",
           "drive": "grind",
@@ -52,6 +55,7 @@
         "movement": {
           "id": "hang-clean",
           "name": "Hang clean",
+          "group": "Clean",
           "from": "hang",
           "to": "rack",
           "drive": "ballistic",
@@ -59,8 +63,7 @@
           "gripCost": 2,
           "technicalDemand": 2,
           "relativeCostPerUnit": 1.4,
-          "doublesCompatible": true,
-          "family": "clean"
+          "doublesCompatible": true
         },
         "displayName": "Hang clean",
         "descendTo": null,
@@ -70,6 +73,7 @@
         "movement": {
           "id": "good-morning",
           "name": "Good morning",
+          "group": "Good morning",
           "from": "rack",
           "to": "rack",
           "drive": "grind",
@@ -77,7 +81,8 @@
           "gripCost": 1,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.1,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Good morning",
         "descendTo": null,
@@ -87,6 +92,7 @@
         "movement": {
           "id": "front-squat",
           "name": "Front squat",
+          "group": "Squat",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
@@ -94,7 +100,8 @@
           "gripCost": 1,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.5,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Front squat",
         "descendTo": null,

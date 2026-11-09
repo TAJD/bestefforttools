@@ -8,7 +8,8 @@
     "baseReps": 4,
     "exclude": [],
     "seed": "nwxzw9",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Lone Jasper Skywalk",
@@ -17,6 +18,7 @@
         "movement": {
           "id": "b-stance-deadlift",
           "name": "B-stance deadlift",
+          "group": "Deadlift",
           "from": "ground",
           "to": "hang",
           "drive": "grind",
@@ -35,6 +37,7 @@
         "movement": {
           "id": "hang-snatch",
           "name": "Hang snatch",
+          "group": "Snatch",
           "from": "hang",
           "to": "overhead",
           "drive": "ballistic",
@@ -42,8 +45,7 @@
           "gripCost": 3,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true,
-          "family": "snatch"
+          "doublesCompatible": true
         },
         "displayName": "Hang snatch",
         "descendTo": null,
@@ -53,6 +55,7 @@
         "movement": {
           "id": "get-up-lunge",
           "name": "Get-up lunge",
+          "group": "Get-up",
           "from": "overhead",
           "to": "overhead",
           "drive": "grind",

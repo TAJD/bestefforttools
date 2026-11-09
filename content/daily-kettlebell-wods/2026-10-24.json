@@ -8,15 +8,17 @@
     "baseReps": 3,
     "exclude": [],
     "seed": "zb0uij",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Frank Zinc Vault",
     "steps": [
       {
         "movement": {
-          "id": "vertical-snatch",
-          "name": "Vertical snatch",
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
           "from": "ground",
           "to": "overhead",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true,
-          "family": "snatch"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical snatch",
+        "displayName": "Dead snatch",
         "descendTo": null,
         "amount": 3
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "swing",
           "name": "Swing",
+          "group": "Swing",
           "from": "hang",
           "to": "hang",
           "drive": "ballistic",
@@ -42,7 +44,8 @@
           "gripCost": 2,
           "technicalDemand": 1,
           "relativeCostPerUnit": 0.9,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Swing",
         "descendTo": "hang",
@@ -52,6 +55,7 @@
         "movement": {
           "id": "sldl",
           "name": "Stiff-leg deadlift",
+          "group": "Deadlift",
           "from": "hang",
           "to": "hang",
           "drive": "grind",

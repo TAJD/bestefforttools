@@ -8,15 +8,17 @@
     "baseReps": 5,
     "exclude": [],
     "seed": "og8stn",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Silent Birch Lookout",
     "steps": [
       {
         "movement": {
-          "id": "vertical-snatch",
-          "name": "Vertical snatch",
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
           "from": "ground",
           "to": "overhead",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true,
-          "family": "snatch"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical snatch",
+        "displayName": "Dead snatch",
         "descendTo": null,
         "amount": 5
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "good-morning",
           "name": "Good morning",
+          "group": "Good morning",
           "from": "rack",
           "to": "rack",
           "drive": "grind",
@@ -42,7 +44,8 @@
           "gripCost": 1,
           "technicalDemand": 1,
           "relativeCostPerUnit": 1.1,
-          "doublesCompatible": true
+          "doublesCompatible": true,
+          "figurehead": true
         },
         "displayName": "Good morning",
         "descendTo": "rack",

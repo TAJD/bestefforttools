@@ -1,5 +1,5 @@
 import type { BellCount, ComplexMovement } from '@/types/kettlebellComplex'
-import { COMPLEX_MOVEMENTS } from './movements'
+import { COMPLEX_MOVEMENTS, MOVEMENT_GROUPS } from './movements'
 import {
   isBallistic,
   MAX_CONSECUTIVE_HIGH_GRIP,
@@ -56,16 +56,14 @@ function space(bells: BellCount, length: number): Space {
   const drive = vocabulary.map((m) => m.drive)
   const ballistic = vocabulary.map(isBallistic)
   const highGrip = vocabulary.map((m) => m.gripCost === 3)
-  const familyBit = vocabulary.map((m) =>
-    m.family === 'clean' ? 1 : m.family === 'snatch' ? 2 : 0
-  )
+  const groupIndex = new Map(MOVEMENT_GROUPS.map((group, index) => [group, index]))
+  const groupBit = vocabulary.map((m) => 1 << groupIndex.get(m.group)!)
   const minPositions = requiredPositions(length)
   const ballisticCutoff = Math.ceil(length / 2)
 
   const out: Sequence[] = []
   const peaks: number[] = []
   const path: number[] = []
-  const used = new Array<boolean>(vocabulary.length).fill(false)
 
   const walk = (
     height: number,
@@ -73,7 +71,7 @@ function space(bells: BellCount, length: number): Space {
     gripRun: number,
     visited: number,
     peak: number,
-    families: number
+    groups: number
   ) => {
     const depth = path.length
     if (depth === length) {
@@ -85,25 +83,23 @@ function space(bells: BellCount, length: number): Space {
     }
     const lastDrive = depth === 0 ? null : drive[path[depth - 1]]
     for (let i = 0; i < vocabulary.length; i++) {
-      if (used[i] || familyBit[i] & families) continue
-      if (depth === 0 ? from[i] !== 0 : from[i] === 0 || from[i] > height) continue
+      if (groupBit[i] & groups) continue
+      if (from[i] > height || (from[i] === 0 && height !== 0)) continue
       if (ballistic[i] && depth >= ballisticCutoff) continue
       const nextDriveRun = drive[i] === lastDrive ? driveRun + 1 : 1
       if (nextDriveRun > MAX_CONSECUTIVE_SAME_DRIVE) continue
       const nextGripRun = highGrip[i] ? gripRun + 1 : 0
       if (nextGripRun > MAX_CONSECUTIVE_HIGH_GRIP) continue
-      used[i] = true
       path.push(i)
       walk(
         to[i],
         nextDriveRun,
         nextGripRun,
-        visited | (1 << to[i]),
+        to[i] === 0 ? visited : visited | (1 << to[i]),
         Math.max(peak, to[i]),
-        families | familyBit[i]
+        groups | groupBit[i]
       )
       path.pop()
-      used[i] = false
     }
   }
   walk(0, 0, 0, 0, 0, 0)

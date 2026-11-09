@@ -8,7 +8,8 @@
     "baseReps": 5,
     "exclude": [],
     "seed": "7z2s6j",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Petty Alder Horizon",
@@ -17,6 +18,7 @@
         "movement": {
           "id": "b-stance-deadlift",
           "name": "B-stance deadlift",
+          "group": "Deadlift",
           "from": "ground",
           "to": "hang",
           "drive": "grind",
@@ -35,6 +37,7 @@
         "movement": {
           "id": "hang-snatch",
           "name": "Hang snatch",
+          "group": "Snatch",
           "from": "hang",
           "to": "overhead",
           "drive": "ballistic",
@@ -42,8 +45,7 @@
           "gripCost": 3,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true,
-          "family": "snatch"
+          "doublesCompatible": true
         },
         "displayName": "Hang snatch",
         "descendTo": null,
@@ -53,6 +55,7 @@
         "movement": {
           "id": "bulgarian-split-squat",
           "name": "Bulgarian split squat",
+          "group": "Lunge",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
@@ -70,6 +73,7 @@
         "movement": {
           "id": "sldl",
           "name": "Stiff-leg deadlift",
+          "group": "Deadlift",
           "from": "hang",
           "to": "hang",
           "drive": "grind",
@@ -87,6 +91,7 @@
         "movement": {
           "id": "suitcase-lunge",
           "name": "Suitcase lunge",
+          "group": "Lunge",
           "from": "hang",
           "to": "hang",
           "drive": "squat",

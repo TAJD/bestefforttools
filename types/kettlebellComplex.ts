@@ -29,6 +29,29 @@ export interface TrailPoint {
   stepIndex: number | null
 }
 
+/**
+ * The movement pattern a movement belongs to. A complex holds at most one
+ * movement per group, and figurehead mode shows only the group name.
+ */
+export type MovementGroup =
+  | 'Deadlift'
+  | 'Hip thrust'
+  | 'Clean'
+  | 'Snatch'
+  | 'Press'
+  | 'Thruster'
+  | 'Swing'
+  | 'High pull'
+  | 'Row'
+  | 'Lunge'
+  | 'Squat'
+  | 'Good morning'
+  | 'Halo'
+  | 'Overhead squat'
+  | 'Overhead lunge'
+  | 'Windmill'
+  | 'Get-up'
+
 export interface ComplexMovement {
   id: string
   name: string
@@ -36,7 +59,9 @@ export interface ComplexMovement {
   to: BellPosition
   drive: DrivePattern
   action: MovementAction
-  family?: 'clean' | 'snatch'
+  group: MovementGroup
+  /** The one movement figurehead mode keeps from its group (per bell count). */
+  figurehead?: boolean
   /** 1-3; 3 counts as high-grip for the consecutive-grip constraint. */
   gripCost: 1 | 2 | 3
   technicalDemand: 0 | 1 | 2 | 3
@@ -59,6 +84,8 @@ export interface ComplexGenConfig {
   repScheme: RepScheme
   exclude?: MovementTag[]
   bannedIds?: string[]
+  /** Draw from every variant; otherwise only figureheads, shown by group name. */
+  variations?: boolean
   /**
    * Defaults to Math.random. Pass a seeded PRNG (see lib/seededRng.ts) for
    * reproducible complexes and deterministic tests.

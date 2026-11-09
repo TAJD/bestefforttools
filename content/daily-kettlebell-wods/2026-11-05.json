@@ -8,15 +8,17 @@
     "baseReps": 6,
     "exclude": [],
     "seed": "hcincc",
-    "vocabVersion": 8
+    "vocabVersion": 8,
+    "variations": true
   },
   "complex": {
     "name": "The Faint Spruce Skylight",
     "steps": [
       {
         "movement": {
-          "id": "vertical-snatch",
-          "name": "Vertical snatch",
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
           "from": "ground",
           "to": "overhead",
           "drive": "ballistic",
@@ -24,10 +26,9 @@
           "gripCost": 2,
           "technicalDemand": 3,
           "relativeCostPerUnit": 1.8,
-          "doublesCompatible": true,
-          "family": "snatch"
+          "doublesCompatible": true
         },
-        "displayName": "Vertical snatch",
+        "displayName": "Dead snatch",
         "descendTo": null,
         "amount": 6
       },
@@ -35,6 +36,7 @@
         "movement": {
           "id": "jerk",
           "name": "Jerk",
+          "group": "Press",
           "from": "rack",
           "to": "overhead",
           "drive": "press",
@@ -52,6 +54,7 @@
         "movement": {
           "id": "single-leg-abductor-box-squat",
           "name": "Single-leg abductor box squat",
+          "group": "Squat",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
@@ -70,6 +73,7 @@
         "movement": {
           "id": "cossack-squat",
           "name": "Cossack squat",
+          "group": "Lunge",
           "from": "rack",
           "to": "rack",
           "drive": "squat",
