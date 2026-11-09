@@ -32,7 +32,9 @@ export default defineConfig({
     'process.env.NEXT_PUBLIC_FEEDBACK_TOKEN': JSON.stringify(
       process.env.NEXT_PUBLIC_FEEDBACK_TOKEN ?? ''
     ),
-    'process.env.NEXT_PUBLIC_COMMIT_SHA': JSON.stringify(process.env.NEXT_PUBLIC_COMMIT_SHA ?? ''),
+    'process.env.NEXT_PUBLIC_COMMIT_SHA': JSON.stringify(
+      process.env.NEXT_PUBLIC_COMMIT_SHA ?? process.env.WORKERS_CI_COMMIT_SHA ?? ''
+    ),
   },
   build: {
     outDir: 'dist',

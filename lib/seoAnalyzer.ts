@@ -1007,32 +1007,46 @@ function checkCanonicalUrlFormat(slug: string): SEOCheckResult {
   }
 }
 
-function checkSitemapInclusion(): SEOCheckResult {
-  // Check if sitemap.ts exists and would include this post
-  const sitemapPath = path.join(process.cwd(), 'app', 'sitemap.ts')
-  const hasSitemap = fs.existsSync(sitemapPath)
+let routePatterns: string[][] | null = null
 
-  if (!hasSitemap) {
+/**
+ * Route patterns read from viteapp/clientRoutes.ts as text: importing it
+ * pulls in import.meta.glob, which only works inside Vite.
+ */
+function matchesSiteRoute(urlPath: string): boolean {
+  if (!routePatterns) {
+    const source = fs.readFileSync(path.join(process.cwd(), 'viteapp', 'clientRoutes.ts'), 'utf-8')
+    routePatterns = [...source.matchAll(/pattern: '([^']+)'/g)].map((m) => m[1].split('/'))
+  }
+  const segments = (urlPath.length > 1 ? urlPath.replace(/\/$/, '') : urlPath).split('/')
+  return routePatterns.some(
+    (pattern) =>
+      pattern.length === segments.length &&
+      pattern.every((part, i) => (part.startsWith(':') ? segments[i] !== '' : part === segments[i]))
+  )
+}
+
+const SEO_FILES_SCRIPT = path.join(process.cwd(), 'scripts', 'generate-seo-files.ts')
+
+function checkSitemapInclusion(): SEOCheckResult {
+  if (!fs.existsSync(SEO_FILES_SCRIPT)) {
     return {
       name: 'Sitemap',
       category: 'technical',
       score: 'warning',
-      message: 'No sitemap.ts found',
-      suggestion: 'Create app/sitemap.ts to help search engines discover your content.',
+      message: 'No sitemap generator found',
+      suggestion: 'scripts/generate-seo-files.ts writes sitemap.xml at build time.',
     }
   }
 
-  // Read sitemap to check if blog posts are included
-  const sitemapContent = fs.readFileSync(sitemapPath, 'utf-8')
-  const includesBlog = sitemapContent.includes('/blog') || sitemapContent.includes('blog')
-
-  if (!includesBlog) {
+  const generator = fs.readFileSync(SEO_FILES_SCRIPT, 'utf-8')
+  if (!generator.includes('/blog/${post.slug}')) {
     return {
       name: 'Sitemap',
       category: 'technical',
       score: 'warning',
       message: 'Blog posts may not be in sitemap',
-      suggestion: 'Ensure sitemap.ts dynamically includes all blog posts.',
+      suggestion: 'Ensure scripts/generate-seo-files.ts includes every blog post.',
     }
   }
 
@@ -1045,7 +1059,7 @@ function checkSitemapInclusion(): SEOCheckResult {
 }
 
 function checkRobotsTxt(): SEOCheckResult {
-  const robotsPath = path.join(process.cwd(), 'app', 'robots.ts')
+  const robotsPath = SEO_FILES_SCRIPT
   const publicRobotsPath = path.join(process.cwd(), 'public', 'robots.txt')
 
   const hasRobots = fs.existsSync(robotsPath) || fs.existsSync(publicRobotsPath)
@@ -1056,7 +1070,7 @@ function checkRobotsTxt(): SEOCheckResult {
       category: 'technical',
       score: 'warning',
       message: 'No robots.txt configuration found',
-      suggestion: 'Create app/robots.ts or public/robots.txt to control crawler behavior.',
+      suggestion: 'scripts/generate-seo-files.ts writes robots.txt at build time.',
     }
   }
 
@@ -1102,56 +1116,18 @@ function checkBrokenInternalLinks(content: string): SEOCheckResult {
     // Skip anchor links
     if (link.url.startsWith('#')) continue
 
-    // Check if the linked page exists
-    const urlPath = link.url.split('#')[0].split('?')[0]
-    const possiblePaths = [
-      path.join(process.cwd(), 'app', urlPath, 'page.tsx'),
-      path.join(process.cwd(), 'app', urlPath, 'page.ts'),
-      path.join(process.cwd(), 'app', `${urlPath}.tsx`),
-      path.join(process.cwd(), 'content', `${urlPath}.mdx`),
-      path.join(process.cwd(), 'content', `${urlPath}.md`),
-    ]
-
-    // For dynamic routes like /blog/[slug], check content folder
-    if (urlPath.startsWith('/blog/') && urlPath !== '/blog') {
+    const urlPath = link.url
+      .split('#')[0]
+      .split('?')[0]
+      .replace(/(.)\/$/, '$1')
+    if (urlPath.startsWith('/blog/') && urlPath.split('/').length === 3) {
       const blogSlug = urlPath.replace('/blog/', '')
-      possiblePaths.push(
-        path.join(process.cwd(), 'content', 'blog', `${blogSlug}.mdx`),
-        path.join(process.cwd(), 'content', 'blog', `${blogSlug}.md`)
-      )
-    }
-
-    const exists = possiblePaths.some((p) => fs.existsSync(p))
-
-    // Also check for app router dynamic routes
-    if (!exists && urlPath.startsWith('/blog/')) {
-      const dynamicRoute = path.join(process.cwd(), 'app', 'blog', '[slug]', 'page.tsx')
-      if (fs.existsSync(dynamicRoute)) {
-        // Dynamic route exists, check if content exists
-        const blogSlug = urlPath.replace('/blog/', '')
-        const contentExists =
-          fs.existsSync(path.join(process.cwd(), 'content', 'blog', `${blogSlug}.mdx`)) ||
-          fs.existsSync(path.join(process.cwd(), 'content', 'blog', `${blogSlug}.md`))
-        if (!contentExists) {
-          brokenLinks.push(link.url)
-        }
-      } else {
-        brokenLinks.push(link.url)
-      }
-    } else if (!exists) {
-      // For non-blog links, check common app routes
-      const commonRoutes = [
-        '/workout-generator',
-        '/hyrox-workout-generator',
-        '/deckofcards',
-        '/core-activation',
-        '/about',
-        '/feedback',
-        '/timer',
-      ]
-      if (!commonRoutes.some((route) => urlPath.startsWith(route) || urlPath === route)) {
-        brokenLinks.push(link.url)
-      }
+      const contentExists =
+        fs.existsSync(path.join(process.cwd(), 'content', 'blog', `${blogSlug}.mdx`)) ||
+        fs.existsSync(path.join(process.cwd(), 'content', 'blog', `${blogSlug}.md`))
+      if (!contentExists) brokenLinks.push(link.url)
+    } else if (!matchesSiteRoute(urlPath)) {
+      brokenLinks.push(link.url)
     }
   }
 
