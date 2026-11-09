@@ -64,7 +64,7 @@ export const WORKOUT_CONFIG = {
 
 export const EXERCISES: Exercise[] = [
   {
-    name: 'Push-ups',
+    name: 'Push-up',
     type: ['upper', 'total'],
     modality: 'reps',
     timePerStandardMeasure: 2,
@@ -76,7 +76,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['shoulder', 'wrist'],
   },
   {
-    name: 'Band pull aparts',
+    name: 'Band pull apart',
     type: ['upper'],
     modality: 'reps',
     timePerStandardMeasure: 2,
@@ -88,7 +88,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: [],
   },
   {
-    name: 'Bicep Curls',
+    name: 'Bicep Curl',
     type: ['upper'],
     modality: 'reps',
     timePerStandardMeasure: 2,
@@ -100,7 +100,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: [],
   },
   {
-    name: 'Squats',
+    name: 'Squat',
     type: ['lower', 'total'],
     modality: 'reps',
     timePerStandardMeasure: 2,
@@ -112,7 +112,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['knee'],
   },
   {
-    name: 'Burpees',
+    name: 'Burpee',
     type: ['total', 'upper', 'lower'],
     modality: 'reps',
     timePerStandardMeasure: 8,
@@ -160,7 +160,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['shoulder'],
   },
   {
-    name: 'Kettlebell Swings',
+    name: 'Kettlebell Swing',
     type: ['total', 'upper', 'lower'],
     modality: 'reps',
     timePerStandardMeasure: 4,
@@ -172,7 +172,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['back'],
   },
   {
-    name: 'Box Jumps',
+    name: 'Box Jump',
     type: ['total', 'lower'],
     modality: 'reps',
     timePerStandardMeasure: 5,
@@ -184,7 +184,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['knee'],
   },
   {
-    name: 'Wall Balls',
+    name: 'Wall Ball',
     type: ['total', 'lower'],
     modality: 'reps',
     timePerStandardMeasure: 4,
@@ -208,7 +208,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['back', 'shoulder', 'wrist'],
   },
   {
-    name: 'Lunges',
+    name: 'Lunge',
     type: ['lower', 'total'],
     modality: 'reps',
     timePerStandardMeasure: 3,
@@ -220,7 +220,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['knee'],
   },
   {
-    name: 'Cleans',
+    name: 'Clean',
     type: ['upper', 'total'],
     modality: 'reps',
     timePerStandardMeasure: 3,
@@ -232,7 +232,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['back', 'wrist'],
   },
   {
-    name: 'Goblet Squats',
+    name: 'Goblet Squat',
     type: ['lower', 'total'],
     modality: 'reps',
     timePerStandardMeasure: 4,
@@ -244,7 +244,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['knee'],
   },
   {
-    name: 'Roll outs',
+    name: 'Roll out',
     type: ['upper', 'total', 'lower'],
     modality: 'reps',
     timePerStandardMeasure: 10,
@@ -256,7 +256,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['back', 'shoulder', 'wrist'],
   },
   {
-    name: 'Rows',
+    name: 'Row',
     type: ['upper'],
     modality: 'reps',
     timePerStandardMeasure: 3,
@@ -280,7 +280,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['shoulder'],
   },
   {
-    name: 'Deadlifts',
+    name: 'Deadlift',
     type: ['lower', 'total'],
     modality: 'reps',
     timePerStandardMeasure: 4,
@@ -292,7 +292,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['back'],
   },
   {
-    name: 'Thrusters',
+    name: 'Thruster',
     type: ['total', 'upper', 'lower'],
     modality: 'reps',
     timePerStandardMeasure: 5,
@@ -304,7 +304,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['knee', 'back', 'shoulder'],
   },
   {
-    name: 'Mountain climbers',
+    name: 'Mountain climber',
     type: ['total'],
     modality: 'reps',
     timePerStandardMeasure: 2,
@@ -328,7 +328,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['knee', 'shoulder', 'wrist'],
   },
   {
-    name: 'Broad Jumps',
+    name: 'Broad Jump',
     type: ['total', 'lower'],
     modality: 'reps',
     timePerStandardMeasure: 4,
@@ -352,7 +352,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['knee', 'back', 'shoulder'],
   },
   {
-    name: 'Medicine Ball Slams',
+    name: 'Medicine Ball Slam',
     type: ['total', 'upper', 'lower'],
     modality: 'reps',
     timePerStandardMeasure: 4,
@@ -376,7 +376,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['back', 'shoulder', 'wrist'],
   },
   {
-    name: '4 count flutter kicks',
+    name: '4 count flutter kick',
     type: ['total', 'lower'],
     modality: 'reps',
     timePerStandardMeasure: 2,
@@ -388,7 +388,7 @@ export const EXERCISES: Exercise[] = [
     contraindications: ['back'],
   },
   {
-    name: 'Kick throughs',
+    name: 'Kick through',
     type: ['total', 'upper', 'lower'],
     modality: 'reps',
     timePerStandardMeasure: 3,
@@ -399,4 +399,71 @@ export const EXERCISES: Exercise[] = [
     intensityTier: 'light',
     contraindications: ['wrist'],
   },
+  {
+    name: 'Goblet Squat Curl',
+    type: ['lower', 'upper', 'total'],
+    modality: 'reps',
+    timePerStandardMeasure: 5,
+    minUnits: 5,
+    maxUnits: 15,
+    icon: 'dumbbell',
+    equipment: ['Dumbbell', 'Kettlebell'],
+    intensityTier: 'medium',
+    contraindications: ['knee'],
+  },
+  {
+    name: 'Goblet Squat Heartbeat',
+    type: ['lower', 'total'],
+    modality: 'reps',
+    timePerStandardMeasure: 5,
+    minUnits: 5,
+    maxUnits: 15,
+    icon: 'dumbbell',
+    equipment: ['Dumbbell', 'Kettlebell'],
+    intensityTier: 'medium',
+    contraindications: ['knee', 'shoulder'],
+  },
+  {
+    name: 'Somersault Squat',
+    type: ['lower', 'total'],
+    modality: 'reps',
+    timePerStandardMeasure: 6,
+    minUnits: 5,
+    maxUnits: 12,
+    icon: 'dumbbell',
+    equipment: ['Dumbbell', 'Kettlebell'],
+    intensityTier: 'heavy',
+    contraindications: ['knee', 'back'],
+  },
 ]
+
+/**
+ * Names exercises carried before they were standardised to the singular.
+ * Saved favourites, bans, history and old ?w= share links still hold these.
+ */
+export const LEGACY_EXERCISE_NAMES: Readonly<Record<string, string>> = {
+  'Push-ups': 'Push-up',
+  'Band pull aparts': 'Band pull apart',
+  'Bicep Curls': 'Bicep Curl',
+  Squats: 'Squat',
+  Burpees: 'Burpee',
+  'Kettlebell Swings': 'Kettlebell Swing',
+  'Box Jumps': 'Box Jump',
+  'Wall Balls': 'Wall Ball',
+  Lunges: 'Lunge',
+  Cleans: 'Clean',
+  'Goblet Squats': 'Goblet Squat',
+  'Roll outs': 'Roll out',
+  Rows: 'Row',
+  Deadlifts: 'Deadlift',
+  Thrusters: 'Thruster',
+  'Mountain climbers': 'Mountain climber',
+  'Broad Jumps': 'Broad Jump',
+  'Medicine Ball Slams': 'Medicine Ball Slam',
+  '4 count flutter kicks': '4 count flutter kick',
+  'Kick throughs': 'Kick through',
+}
+
+export function canonicalExerciseName(name: string): string {
+  return LEGACY_EXERCISE_NAMES[name] ?? name
+}

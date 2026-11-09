@@ -15,12 +15,12 @@ vi.mock('@/lib/workoutGenerator', () => ({
 const ex = (name: string) => EXERCISES.find((e) => e.name === name)!
 const mv = (name: string, units = 10): WorkoutMovement => ({ exercise: ex(name), units })
 const workoutA: GeneratedWorkout = {
-  movements: [mv('Push-ups'), mv('Squats')],
+  movements: [mv('Push-up'), mv('Squat')],
   rounds: 5,
   estimatedTime: 600,
 }
 const workoutB: GeneratedWorkout = {
-  movements: [mv('Lunges'), mv('Burpees')],
+  movements: [mv('Lunge'), mv('Burpee')],
   rounds: 5,
   estimatedTime: 600,
 }
@@ -45,9 +45,9 @@ describe('IV-338: RPE goes to the right history entry', () => {
     vi.mocked(generateWorkout).mockReturnValueOnce(workoutA).mockReturnValueOnce(workoutB)
     render(<WorkoutGenerator />)
     fireEvent.click(await screen.findByRole('button', { name: /generate workout/i }))
-    await screen.findByLabelText('RPE for Push-ups')
+    await screen.findByLabelText('RPE for Push-up')
     fireEvent.click(screen.getByRole('button', { name: /generate another/i }))
-    await screen.findByLabelText('RPE for Lunges')
+    await screen.findByLabelText('RPE for Lunge')
     await waitFor(() => expect(history()).toHaveLength(2))
   }
 
@@ -56,26 +56,26 @@ describe('IV-338: RPE goes to the right history entry', () => {
     fireEvent.click(screen.getByRole('button', { name: 'View workout history' }))
     const entries = screen.getAllByRole('button', { name: /Total Body · Couplet/ })
     fireEvent.click(entries[1])
-    fireEvent.change(await screen.findByLabelText('RPE for Push-ups'), { target: { value: '7' } })
+    fireEvent.change(await screen.findByLabelText('RPE for Push-up'), { target: { value: '7' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save RPE' }))
 
-    await waitFor(() => expect(byFirstMove('Push-ups').rpePerMovement?.[0]).toBe(7))
-    expect(byFirstMove('Lunges').rpePerMovement).toBeUndefined()
+    await waitFor(() => expect(byFirstMove('Push-up').rpePerMovement?.[0]).toBe(7))
+    expect(byFirstMove('Lunge').rpePerMovement).toBeUndefined()
   })
 
   it('after Replace, RPE is not attributed to the swapped-out movement', async () => {
     await generateAThenB()
-    vi.mocked(replaceMovement).mockReturnValueOnce(mv('Rows'))
-    fireEvent.change(screen.getByLabelText('RPE for Lunges'), { target: { value: '8' } })
+    vi.mocked(replaceMovement).mockReturnValueOnce(mv('Row'))
+    fireEvent.change(screen.getByLabelText('RPE for Lunge'), { target: { value: '8' } })
     fireEvent.click(screen.getAllByRole('button', { name: /replace/i })[0])
-    await screen.findByLabelText('RPE for Rows')
-    expect(screen.getByLabelText('RPE for Rows')).toHaveValue(null)
-    fireEvent.change(screen.getByLabelText('RPE for Rows'), { target: { value: '6' } })
+    await screen.findByLabelText('RPE for Row')
+    expect(screen.getByLabelText('RPE for Row')).toHaveValue(null)
+    fireEvent.change(screen.getByLabelText('RPE for Row'), { target: { value: '6' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save RPE' }))
 
     await waitFor(() => {
-      const e = history().find((h) => h.workout.movements[1].exercise.name === 'Burpees')!
-      expect(e.workout.movements[0].exercise.name).toBe('Rows')
+      const e = history().find((h) => h.workout.movements[1].exercise.name === 'Burpee')!
+      expect(e.workout.movements[0].exercise.name).toBe('Row')
       expect(e.rpePerMovement?.[0]).toBe(6)
     })
   })

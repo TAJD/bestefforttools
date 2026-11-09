@@ -1,6 +1,6 @@
 'use client'
 
-import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
+import { canonicalExerciseName, WORKOUT_CONFIG } from '@/lib/workoutConstants'
 import { ALL_STORAGE_KEYS, STORAGE_KEYS } from '@/lib/storageKeys'
 import type {
   EmomMode,
@@ -45,6 +45,11 @@ const DEFAULTS: UserPrefs = {
   injuryFlags: [],
 }
 
+function canonicalNames(names: unknown): string[] {
+  if (!Array.isArray(names)) return []
+  return [...new Set(names.map((name) => canonicalExerciseName(String(name))))]
+}
+
 function read(): UserPrefs {
   if (typeof window === 'undefined') return { ...DEFAULTS }
   try {
@@ -54,8 +59,8 @@ function read(): UserPrefs {
     return {
       ...DEFAULTS,
       ...parsed,
-      favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
-      banned: Array.isArray(parsed.banned) ? parsed.banned : [],
+      favorites: canonicalNames(parsed.favorites),
+      banned: canonicalNames(parsed.banned),
       injuryFlags: Array.isArray(parsed.injuryFlags) ? parsed.injuryFlags : [],
       profile: parsed.profile ?? {},
       goals: parsed.goals ?? {},

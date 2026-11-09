@@ -1,6 +1,7 @@
 'use client'
 
 import type { GeneratedWorkout, WorkoutFocus, WorkoutMovement, WorkoutType } from '@/types/workouts'
+import { canonicalExerciseName } from './workoutConstants'
 
 export interface HistoryEntry {
   id: string
@@ -117,9 +118,23 @@ function read(): HistoryEntry[] {
     const raw = window.localStorage.getItem(KEY)
     if (!raw) return []
     const parsed: unknown = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed.filter(isValidEntry) : []
+    return Array.isArray(parsed) ? parsed.filter(isValidEntry).map(withCanonicalNames) : []
   } catch {
     return []
+  }
+}
+
+function withCanonicalNames(entry: HistoryEntry): HistoryEntry {
+  if (entry.type === 'hyrox-wod' || entry.source === 'hyrox-wod') return entry
+  return {
+    ...entry,
+    workout: {
+      ...entry.workout,
+      movements: entry.workout.movements.map((movement) => ({
+        ...movement,
+        exercise: { ...movement.exercise, name: canonicalExerciseName(movement.exercise.name) },
+      })),
+    },
   }
 }
 
