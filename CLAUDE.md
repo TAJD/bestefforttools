@@ -65,13 +65,14 @@ Non-obvious wiring (everything else is discoverable from the tree):
 - **Daily WOD archive**: `content/daily-wods/YYYY-MM-DD.json` are git-committed snapshots written by `.github/workflows/daily-wod.yml` (`pnpm snapshot:daily-wod`); `lib/dailyWodArchive.ts` reads them and falls back to computing today's WOD on the fly when the cron hasn't landed yet.
 - **History**: `lib/workoutHistory.ts` (`loadHistory`, `saveHistoryEntry`, `getCurrentStreak`, `getExerciseFrequency`) feeds the home `ContinueLastSession` tile and the "Repeat n/4" badge in `WorkoutGenerator.tsx`.
 - **Feedback**: a post-generation feedback widget (`components/FeedbackWidget.tsx`, `lib/feedbackClient.ts`) is mounted on `WorkoutDisplay`, `DeckOfCardsWorkoutGenerator`, `KettlebellComplexGenerator`, and the three Hyrox modals; it POSTs thumbs-up/down + optional comments directly to a projektor feedback source (`NEXT_PUBLIC_FEEDBACK_ENDPOINT`/`NEXT_PUBLIC_FEEDBACK_TOKEN`, both public by design) and no-ops when those env vars are absent. `/feedback` keeps its `mailto:feedback@ironvolume.com` link and also renders the widget in `mode="comment-only"` (no rating, body-only) as a lower-friction alternative.
+- **Tool form controls**: build tool forms from `components/ui/` — `PageTitle` (eyebrow + title + one-line description), `ToolPanel` + `FIELD_LABEL`, `ChoiceChips` (any 2–5 option single choice; not `Switch`, not ad-hoc `aria-pressed` buttons), `NumberField` (bounded numbers; text input with `inputMode`, clamps on blur), and `MoreOptions` for progressive disclosure: essentials stay visible, anything optional goes behind it, and pass `changed` labels + `onReset` so collapsed non-default settings are never invisible. Import these by file path, not the `@/components/ui` barrel — the barrel blew the pacing page's bundle budget.
 - **UI kit**: shadcn/ui in `components/ui/` with barrel export (`import { Button } from '@/components/ui'`); `cn()` from `@/lib/utils`; variants via class-variance-authority.
 
 ## Code Reuse (DRY)
 
 - **Rule of three**: extract shared logic at 3+ call sites, not the first repeat. Don't abstract speculatively; when in doubt leave a `TODO(dry):` and file a projektor issue.
 - Before writing, search for a nearby file solving the same problem (another modal, share-link encoder, generator page) and extend it instead of copying.
-- Hyrox modal scaffolding lives in `components/hyrox/` (`HyroxModalShell`, `WodOutput`, `BoundedNumberInput`, `useHyroxSeedAutogenerate`) — build a new modal on those. Only the exercise-checkbox grid is still copied (in two modals); a third copy is the trigger to extract it.
+- Hyrox modal scaffolding lives in `components/hyrox/` (`HyroxModalShell`, `WodOutput`, `useHyroxSeedAutogenerate`) — build a new modal on those. Only the exercise-checkbox grid is still copied (in two modals); a third copy is the trigger to extract it.
 
 ## Gotchas
 

@@ -23,6 +23,12 @@ export function useBoundedNumberField({
   max,
 }: UseBoundedNumberFieldOptions): BoundedNumberField {
   const [text, setText] = useState(String(value))
+  const [syncedValue, setSyncedValue] = useState(value)
+
+  if (value !== syncedValue) {
+    setSyncedValue(value)
+    if (Number(text) !== value) setText(String(value))
+  }
 
   const parsed = text.trim() === '' ? NaN : Number(text)
   const isValid = Number.isFinite(parsed) && parsed >= min && parsed <= max

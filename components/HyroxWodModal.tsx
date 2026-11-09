@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { FormErrorAlert } from '@/components/FormErrorAlert'
-import { BoundedNumberInput } from '@/components/hyrox/BoundedNumberInput'
+import { NumberField } from '@/components/ui/number-field'
 import { HyroxLoadingSkeleton, HyroxModalShell } from '@/components/hyrox/HyroxModalShell'
 import {
   useAutogenerateFromSeed,
@@ -315,7 +315,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
 
           <div className="grid min-h-[92px] grid-cols-1 items-start gap-4 sm:grid-cols-3">
             {(format === 'amrap' || format === 'emom') && (
-              <BoundedNumberInput
+              <NumberField
+                inputClassName="w-full"
                 id="wod-duration-minutes"
                 label="Total minutes"
                 min={1}
@@ -327,7 +328,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
             )}
 
             {format === 'emom' && (
-              <BoundedNumberInput
+              <NumberField
+                inputClassName="w-full"
                 id="wod-interval-seconds"
                 label="Interval (sec)"
                 min={30}
@@ -341,7 +343,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
 
             {format === 'intervals' && (
               <>
-                <BoundedNumberInput
+                <NumberField
+                  inputClassName="w-full"
                   id="wod-work-seconds"
                   label="Work (sec)"
                   min={15}
@@ -351,7 +354,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
                   onChange={setWorkSeconds}
                   onValidChange={(valid) => setFieldValid('workSeconds', valid)}
                 />
-                <BoundedNumberInput
+                <NumberField
+                  inputClassName="w-full"
                   id="wod-rest-seconds"
                   label="Rest (sec)"
                   min={0}
@@ -361,7 +365,8 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
                   onChange={setRestSeconds}
                   onValidChange={(valid) => setFieldValid('restSeconds', valid)}
                 />
-                <BoundedNumberInput
+                <NumberField
+                  inputClassName="w-full"
                   id="wod-total-rounds"
                   label="Rounds"
                   min={1}

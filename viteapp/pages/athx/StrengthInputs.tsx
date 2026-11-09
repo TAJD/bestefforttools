@@ -1,3 +1,4 @@
+import { ChoiceChips } from '@/components/ui/choice-chips'
 import type { StrengthLifts } from '@/lib/athx/types'
 import { inverseEpley } from '@/lib/athx/scoring'
 
@@ -52,25 +53,19 @@ export function StrengthInputs({ lifts, onChange }: Props) {
           <label htmlFor="squat-value" className="text-sm text-fg">
             Back squat (kg)
           </label>
-          <div className="flex gap-1 text-xs">
-            {([1, 3] as const).map((rm) => (
-              <button
-                key={rm}
-                type="button"
-                onClick={() =>
-                  onChange({ ...lifts, squat: { value: lifts.squat.value, asRepMax: rm } })
-                }
-                className={`rounded-none border px-2 py-0.5 font-medium ${
-                  lifts.squat.asRepMax === rm
-                    ? 'border-ink bg-ink text-bone dark:border-bone dark:bg-bone dark:text-ink'
-                    : 'border-ink/30 text-fg-muted hover:border-ink dark:border-bone/30 dark:hover:border-bone'
-                }`}
-                aria-pressed={lifts.squat.asRepMax === rm}
-              >
-                {rm}RM
-              </button>
-            ))}
-          </div>
+          <ChoiceChips
+            legend="Back squat rep max"
+            hideLegend
+            size="sm"
+            options={[
+              { value: 1, label: '1RM' },
+              { value: 3, label: '3RM' },
+            ]}
+            value={lifts.squat.asRepMax}
+            onChange={(rm) =>
+              onChange({ ...lifts, squat: { value: lifts.squat.value, asRepMax: rm } })
+            }
+          />
         </div>
         <div className="flex items-baseline gap-2">
           <input
@@ -97,28 +92,19 @@ export function StrengthInputs({ lifts, onChange }: Props) {
           <label htmlFor="deadlift-value" className="text-sm text-fg">
             Deadlift (kg)
           </label>
-          <div className="flex gap-1 text-xs">
-            {([1, 5] as const).map((rm) => (
-              <button
-                key={rm}
-                type="button"
-                onClick={() =>
-                  onChange({
-                    ...lifts,
-                    deadlift: { value: lifts.deadlift.value, asRepMax: rm },
-                  })
-                }
-                className={`rounded-none border px-2 py-0.5 font-medium ${
-                  lifts.deadlift.asRepMax === rm
-                    ? 'border-ink bg-ink text-bone dark:border-bone dark:bg-bone dark:text-ink'
-                    : 'border-ink/30 text-fg-muted hover:border-ink dark:border-bone/30 dark:hover:border-bone'
-                }`}
-                aria-pressed={lifts.deadlift.asRepMax === rm}
-              >
-                {rm}RM
-              </button>
-            ))}
-          </div>
+          <ChoiceChips
+            legend="Deadlift rep max"
+            hideLegend
+            size="sm"
+            options={[
+              { value: 1, label: '1RM' },
+              { value: 5, label: '5RM' },
+            ]}
+            value={lifts.deadlift.asRepMax}
+            onChange={(rm) =>
+              onChange({ ...lifts, deadlift: { value: lifts.deadlift.value, asRepMax: rm } })
+            }
+          />
         </div>
         <div className="flex items-baseline gap-2">
           <input

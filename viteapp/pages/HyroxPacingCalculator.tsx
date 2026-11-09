@@ -2,18 +2,14 @@ import { useCallback, useEffect, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
 import { Button } from '@/components/ui/button'
 import { ToolPanel, FIELD_LABEL } from '@/components/ui/tool-panel'
+import { ChoiceChips } from '@/components/ui/choice-chips'
+import { NumberField } from '@/components/ui/number-field'
+import { MoreOptions } from '@/components/ui/more-options'
 import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { calculatePacing, formatDuration, type PacingResult } from '@/lib/hyroxPacingCalculator'
 import { buildHyroxPacingShareSpec } from '@/lib/hyroxPacingSharePayload'
 import { decodePacingSetup, hasPacingSetupParams } from '@/lib/hyroxPacingSetupLink'
@@ -155,75 +151,46 @@ export function HyroxPacingCalculator() {
             <div className="grid gap-5 sm:grid-cols-2">
               <fieldset>
                 <legend className={FIELD_LABEL}>Goal time</legend>
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-1">
-                    <label htmlFor="pace-hours" className="sr-only">
-                      Hours
-                    </label>
-                    <input
-                      id="pace-hours"
-                      type="number"
-                      min={0}
-                      max={3}
-                      value={hours}
-                      onChange={(e) =>
-                        setHours(Math.max(0, Math.min(3, Number(e.target.value) || 0)))
-                      }
-                      className="h-12 w-16 rounded-none border-2 border-ink bg-bone px-2 text-center font-mono text-lg text-fg dark:border-bone dark:bg-ink dark:text-bone"
-                      aria-label="Hours"
-                    />
-                    <span className="text-fg" aria-hidden="true">
-                      h
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <label htmlFor="pace-minutes" className="sr-only">
-                      Minutes
-                    </label>
-                    <input
-                      id="pace-minutes"
-                      type="number"
-                      min={0}
-                      max={59}
-                      value={minutes}
-                      onChange={(e) =>
-                        setMinutes(Math.max(0, Math.min(59, Number(e.target.value) || 0)))
-                      }
-                      className="h-12 w-20 rounded-none border-2 border-ink bg-bone px-2 text-center font-mono text-lg text-fg dark:border-bone dark:bg-ink dark:text-bone"
-                      aria-label="Minutes"
-                    />
-                    <span className="text-fg" aria-hidden="true">
-                      min
-                    </span>
-                  </div>
+                <div className="flex items-center gap-4">
+                  <NumberField
+                    id="pace-hours"
+                    label="Hours"
+                    hideLabel
+                    unit="h"
+                    min={0}
+                    max={3}
+                    value={hours}
+                    onChange={setHours}
+                    inputClassName="w-16 text-center"
+                  />
+                  <NumberField
+                    id="pace-minutes"
+                    label="Minutes"
+                    hideLabel
+                    unit="min"
+                    min={0}
+                    max={59}
+                    value={minutes}
+                    onChange={setMinutes}
+                    inputClassName="w-20 text-center"
+                  />
                 </div>
                 <p className="mt-1 text-xs text-fg-muted">30 min – 3 hours</p>
               </fieldset>
 
-              <div>
-                <label htmlFor="pace-division" className={FIELD_LABEL}>
-                  Division
-                </label>
-                <Select value={division} onValueChange={(v) => setDivision(v as Division)}>
-                  <SelectTrigger
-                    id="pace-division"
-                    className="h-12 w-full rounded-none border-2 border-ink text-fg dark:border-bone dark:bg-ink"
-                  >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {DIVISIONS.map((d) => (
-                      <SelectItem key={d} value={d}>
-                        {DIVISION_LABELS[d]}
-                        {PROVISIONAL_DIVISIONS.has(d) ? ' (provisional)' : ''}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+              <ChoiceChips
+                legend="Division"
+                options={DIVISIONS.map((d) => ({ value: d, label: DIVISION_LABELS[d] }))}
+                value={division}
+                onChange={setDivision}
+              />
             </div>
 
-            <div className="mt-5">
+            <MoreOptions
+              className="mt-5"
+              changed={biasPercent === 0 ? [] : [biasLabel]}
+              onReset={() => setBiasPercent(0)}
+            >
               <label htmlFor="pace-bias" className={FIELD_LABEL}>
                 Run / station bias — <span className="text-fg">{biasLabel}</span>
               </label>
@@ -243,7 +210,7 @@ export function HyroxPacingCalculator() {
                 <span>More time in stations</span>
                 <span>More time in runs</span>
               </div>
-            </div>
+            </MoreOptions>
 
             <Button type="button" onClick={handleCalculate} className="mt-5 min-h-[44px] w-full">
               Calculate splits

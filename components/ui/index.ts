@@ -83,3 +83,6 @@ export { Textarea } from './textarea'
 
 // Tool panel
 export { ToolPanel, FIELD_LABEL } from './tool-panel'
+export { ChoiceChips, type ChoiceOption } from './choice-chips'
+export { NumberField } from './number-field'
+export { MoreOptions } from './more-options'

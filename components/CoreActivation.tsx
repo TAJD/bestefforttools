@@ -2,8 +2,7 @@
 
 import React, { useState, useMemo, useSyncExternalStore } from 'react'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Switch } from '@/components/ui/switch'
-import { Label } from '@/components/ui/label'
+import { ChoiceChips } from '@/components/ui/choice-chips'
 import { ExternalLink, RefreshCw } from 'lucide-react'
 import { ExerciseType } from '@/types/coreActivation'
 import {
@@ -12,6 +11,11 @@ import {
   localDateKey,
 } from '@/lib/coreActivationGenerator'
 import { subscribeToDayChange } from '@/lib/dailyDateKey'
+
+const TYPE_OPTIONS = [
+  { value: 'exercise', label: 'Exercises' },
+  { value: 'yoga', label: 'Yoga' },
+] as const
 
 function getServerDateKey(): string | null {
   return null
@@ -42,43 +46,22 @@ const CoreActivation: React.FC = () => {
     }, 300)
   }
 
-  const handleTypeToggle = (checked: boolean) => {
-    setExerciseType(checked ? 'yoga' : 'exercise')
-  }
-
   return (
     <div className="rounded-none bg-bone p-6 shadow-brutal dark:bg-ink-2">
       {/* Header with toggle */}
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-fg">Daily Core Activation</h2>
           <p className="mt-1 text-sm text-fg-muted">3 exercises from different modalities</p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Label
-            htmlFor="exercise-type"
-            className={`text-sm font-medium ${
-              exerciseType === 'exercise' ? 'text-fg' : 'text-fg-muted'
-            }`}
-          >
-            Exercises
-          </Label>
-          <Switch
-            id="exercise-type"
-            checked={exerciseType === 'yoga'}
-            onCheckedChange={handleTypeToggle}
-            className="data-[state=checked]:bg-lime"
-          />
-          <Label
-            htmlFor="exercise-type"
-            className={`text-sm font-medium ${
-              exerciseType === 'yoga' ? 'text-fg' : 'text-fg-muted'
-            }`}
-          >
-            Yoga
-          </Label>
-        </div>
+        <ChoiceChips
+          legend="Exercise type"
+          hideLegend
+          options={TYPE_OPTIONS}
+          value={exerciseType}
+          onChange={setExerciseType}
+        />
       </div>
 
       {/* Exercise cards */}
