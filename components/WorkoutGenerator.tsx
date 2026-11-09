@@ -189,6 +189,7 @@ const WorkoutGenerator: React.FC = () => {
   // Seed to replay on the *next* generate (set when ?seed= is in the URL,
   // cleared after one use so subsequent re-rolls produce fresh workouts).
   const [pendingSeed, setPendingSeed] = useState<string | null>(null)
+  const [staleLinkSeed, setStaleLinkSeed] = useState<string | null>(null)
   const [showCustomize, setShowCustomize] = useState(false)
   const [showHistory, setShowHistory] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -218,8 +219,9 @@ const WorkoutGenerator: React.FC = () => {
     /* eslint-disable react-hooks/set-state-in-effect */
     setHistory(loadHistory())
     const params = new URLSearchParams(window.location.search)
-    const { pendingSeed: hydratedSeed, setupPatch, fullWorkout } = hydrateFromUrl(params)
+    const { pendingSeed: hydratedSeed, staleSeed, setupPatch, fullWorkout } = hydrateFromUrl(params)
     if (hydratedSeed) setPendingSeed(hydratedSeed)
+    if (hydratedSeed && staleSeed) setStaleLinkSeed(hydratedSeed)
     if (Object.keys(setupPatch).length > 0) {
       setPrefs((p) => ({ ...p, ...setupPatch }))
     }
@@ -693,6 +695,16 @@ const WorkoutGenerator: React.FC = () => {
           <Skeleton className="h-5 w-1/2" />
           <span className="sr-only">Generating workout…</span>
         </div>
+      )}
+
+      {!isLoading && workout && seed !== null && seed === staleLinkSeed && (
+        <p
+          role="status"
+          className="mt-4 border-l-4 border-lime bg-surface-2 p-3 text-sm text-fg dark:bg-ink"
+        >
+          This link was made with an older exercise list. The workout below is rebuilt from the same
+          seed and may differ from the one that was shared.
+        </p>
       )}
 
       {!isLoading && workout && (

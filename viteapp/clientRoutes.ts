@@ -1,5 +1,7 @@
 import type { ComponentType } from 'react'
 import { preloadMDXPost } from './mdxPosts'
+import { preloadDailyWod, preloadLatestDailyWod } from '@/lib/dailyWodStore'
+import { preloadDailyKettlebell, preloadLatestDailyKettlebell } from '@/lib/dailyKettlebellStore'
 
 export type PageProps = { params: Record<string, string> }
 export type PageLoader = (
@@ -13,7 +15,10 @@ export type PageLoader = (
  * markup, and hydration must not swap in a fallback over the served HTML.
  */
 export const loaders = {
-  Home: () => import('./pages/Home').then((m) => ({ default: m.Home })),
+  Home: async () => {
+    const [page] = await Promise.all([import('./pages/Home'), preloadLatestDailyKettlebell()])
+    return { default: page.Home }
+  },
   DeckOfCards: () => import('./pages/DeckOfCards').then((m) => ({ default: m.DeckOfCards })),
   KettlebellComplexGenerator: () =>
     import('./pages/KettlebellComplexGenerator').then((m) => ({
@@ -27,18 +32,40 @@ export const loaders = {
     import('./pages/HyroxPacingCalculator').then((m) => ({ default: m.HyroxPacingCalculator })),
   CoreActivationPage: () =>
     import('./pages/CoreActivation').then((m) => ({ default: m.CoreActivationPage })),
-  HyroxWorkoutGenerator: () =>
-    import('./pages/HyroxWorkoutGenerator').then((m) => ({ default: m.HyroxWorkoutGenerator })),
-  HyroxWod: () => import('./pages/HyroxWod').then((m) => ({ default: m.HyroxWod })),
-  KettlebellWod: () => import('./pages/KettlebellWod').then((m) => ({ default: m.KettlebellWod })),
-  DailyKettlebellWod: () =>
-    import('./pages/DailyKettlebellWod').then((m) => ({ default: m.DailyKettlebellWod })),
+  HyroxWorkoutGenerator: async () => {
+    const [page] = await Promise.all([
+      import('./pages/HyroxWorkoutGenerator'),
+      preloadLatestDailyWod(),
+    ])
+    return { default: page.HyroxWorkoutGenerator }
+  },
+  HyroxWod: async () => {
+    const [page] = await Promise.all([import('./pages/HyroxWod'), preloadLatestDailyWod()])
+    return { default: page.HyroxWod }
+  },
+  KettlebellWod: async () => {
+    const [page] = await Promise.all([
+      import('./pages/KettlebellWod'),
+      preloadLatestDailyKettlebell(),
+    ])
+    return { default: page.KettlebellWod }
+  },
+  DailyKettlebellWod: async (params) => {
+    const [page] = await Promise.all([
+      import('./pages/DailyKettlebellWod'),
+      preloadDailyKettlebell(params.date),
+    ])
+    return { default: page.DailyKettlebellWod }
+  },
   BlogPost: async (params) => {
     const [page] = await Promise.all([import('./pages/BlogPost'), preloadMDXPost(params.slug)])
     return { default: page.BlogPost }
   },
   BlogTag: () => import('./pages/BlogTag').then((m) => ({ default: m.BlogTag })),
-  DailyWod: () => import('./pages/DailyWod').then((m) => ({ default: m.DailyWod })),
+  DailyWod: async (params) => {
+    const [page] = await Promise.all([import('./pages/DailyWod'), preloadDailyWod(params.date)])
+    return { default: page.DailyWod }
+  },
   About: () => import('./pages/About').then((m) => ({ default: m.About })),
   Blog: () => import('./pages/Blog').then((m) => ({ default: m.Blog })),
   BlogCategory: () => import('./pages/BlogCategory').then((m) => ({ default: m.BlogCategory })),

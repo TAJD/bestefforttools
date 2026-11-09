@@ -1,6 +1,12 @@
 import { z } from 'zod'
 import { decodeSetup, hasSetupParams } from '@/lib/setupLink'
-import { canonicalExerciseName, EXERCISES, WORKOUT_CONFIG } from '@/lib/workoutConstants'
+import {
+  canonicalExerciseName,
+  EXERCISE_LIST_VERSION,
+  EXERCISES,
+  WORKOUT_CONFIG,
+} from '@/lib/workoutConstants'
+import { readBoundedInt } from '@/lib/searchParamReader'
 import type {
   EmomMode,
   Equipment,
@@ -12,6 +18,8 @@ import type {
 
 export interface UrlHydration {
   pendingSeed: string | null
+  /** The seed link was made against an older exercise list, so it may not replay. */
+  staleSeed: boolean
   setupPatch: {
     focus?: WorkoutFocus
     type?: WorkoutType
@@ -112,8 +120,12 @@ function readEncodedWorkout(params: URLSearchParams): UrlHydration['fullWorkout'
  * branches live here instead of inline.
  */
 export function hydrateFromUrl(params: URLSearchParams): UrlHydration {
+  const pendingSeed = readPendingSeed(params)
   return {
-    pendingSeed: readPendingSeed(params),
+    pendingSeed,
+    staleSeed:
+      pendingSeed !== null &&
+      readBoundedInt(params, 'v', 1, Number.MAX_SAFE_INTEGER) !== EXERCISE_LIST_VERSION,
     setupPatch: readSetupPatch(params),
     fullWorkout: readEncodedWorkout(params),
   }

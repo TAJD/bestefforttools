@@ -1,5 +1,6 @@
 import { useMemo, useSyncExternalStore } from 'react'
-import { getDailyWodByDate, listDailyWodDates, type DailyWodSnapshot } from './dailyWodArchive'
+import type { DailyWodSnapshot } from './dailyWodArchive'
+import { getDailyWodByDate, listDailyWodDates } from './dailyWodStore'
 import { todayDateKey } from './dailyHyroxWod'
 
 function subscribe(): () => void {

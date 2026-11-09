@@ -3,7 +3,7 @@ import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { WodOutput } from '@/components/hyrox/WodOutput'
-import { listDailyWodDates } from '@/lib/dailyWodArchive'
+import { listDailyWodDates } from '@/lib/dailyWodStore'
 import { useCurrentDailyWod } from '@/lib/useCurrentDailyWod'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
 import {

@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import {
-  getDailyKettlebellSnapshot,
-  listDailyKettlebellDates,
-  type DailyKettlebellSnapshot,
-} from './dailyKettlebellSnapshots'
+import type { DailyKettlebellSnapshot } from './dailyKettlebellSnapshots'
+import { getDailyKettlebellSnapshot, listDailyKettlebellDates } from './dailyKettlebellStore'
 import { todayDateKey } from './dailyDateKey'
 
 function subscribe(): () => void {
@@ -31,10 +28,15 @@ export function useCurrentDailyKettlebell(): CurrentDailyKettlebell {
   const [computed, setComputed] = useState<DailyKettlebellSnapshot | null>(null)
 
   useEffect(() => {
-    if (!date || snapshot) return
+    if (!date || snapshot || date !== todayDateKey()) return
     let cancelled = false
-    void import('./dailyKettlebellArchive').then((archive) => {
-      if (!cancelled) setComputed(archive.getDailyKettlebellByDate(date))
+    void import('./dailyKettlebellComplex').then(({ getDailyKettlebellComplex }) => {
+      if (cancelled) return
+      setComputed({
+        ...getDailyKettlebellComplex(date),
+        generatedAt: new Date().toISOString(),
+        generatorVersion: 'computed',
+      })
     })
     return () => {
       cancelled = true

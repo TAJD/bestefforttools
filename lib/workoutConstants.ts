@@ -62,6 +62,14 @@ export const WORKOUT_CONFIG = {
   ],
 } as const
 
+/**
+ * Bump whenever EXERCISES or the generator's draw logic changes what a seed
+ * produces. Seed share links carry it (`v=`) so an outdated link is flagged
+ * instead of silently showing a different workout. Version 1 is implicit:
+ * links made before stamping carry no `v`.
+ */
+export const EXERCISE_LIST_VERSION = 2
+
 export const EXERCISES: Exercise[] = [
   {
     name: 'Push-up',

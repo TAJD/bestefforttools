@@ -5,7 +5,7 @@ import { getDailyKettlebellComplex } from '@/lib/dailyKettlebellComplex'
 
 const FIXTURE = getDailyKettlebellComplex('2026-09-04')
 
-vi.mock('@/lib/dailyKettlebellSnapshots', () => ({
+vi.mock('@/lib/dailyKettlebellStore', () => ({
   getDailyKettlebellSnapshot: (date: string) => {
     if (date === '2026-09-04') return { ...FIXTURE, generatedAt: '2026-09-04T00:05:00Z' }
     if (date === '2026-09-03') {

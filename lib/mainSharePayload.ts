@@ -1,6 +1,6 @@
 import { encodeSetup } from '@/lib/setupLink'
 import type { ShareRow, ShareSpec } from '@/lib/sharePayload'
-import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
+import { WORKOUT_CONFIG, EXERCISE_LIST_VERSION } from '@/lib/workoutConstants'
 import type {
   EmomMode,
   Equipment,
@@ -107,7 +107,7 @@ export function buildMainShareSpec(inputs: MainShareInputs): ShareSpec {
     textFooter: textFooterFor(workout.rounds, estMinutes),
     buildLink: () => {
       const base = `${window.location.origin}/workout-generator`
-      const qs = seed ? `seed=${seed}&${setupQs}` : setupQs
+      const qs = seed ? `seed=${seed}&v=${EXERCISE_LIST_VERSION}&${setupQs}` : setupQs
       return `${base}?${qs}`
     },
     fileStem: `ironvolume-workout-${seed ?? Date.now()}`,

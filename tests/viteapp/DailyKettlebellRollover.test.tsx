@@ -8,16 +8,20 @@ import { getDailyKettlebellComplex } from '@/lib/dailyKettlebellComplex'
 const BUILD_DAY = '2026-09-26'
 const CLIENT_DAY = '2026-09-27'
 
-vi.mock('@/lib/dailyKettlebellArchive.generated', async () => {
+vi.mock('@/lib/dailyKettlebellStore', async () => {
   const { getDailyKettlebellComplex: gen } = await import('@/lib/dailyKettlebellComplex')
-  return {
-    DAILY_KETTLEBELL_SNAPSHOTS: {
-      '2026-09-26': {
-        ...gen('2026-09-26'),
-        generatedAt: '2026-09-26T00:05:00Z',
-        generatorVersion: 'test',
-      },
+  const built = {
+    '2026-09-26': {
+      ...gen('2026-09-26'),
+      generatedAt: '2026-09-26T00:05:00Z',
+      generatorVersion: 'test',
     },
+  }
+  return {
+    listDailyKettlebellDates: () => ['2026-09-26'],
+    preloadDailyKettlebell: async () => {},
+    preloadLatestDailyKettlebell: async () => {},
+    getDailyKettlebellSnapshot: (d: string) => built[d as keyof typeof built] ?? null,
   }
 })
 
