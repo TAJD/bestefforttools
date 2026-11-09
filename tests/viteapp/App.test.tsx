@@ -6,7 +6,7 @@ import { loaders, matchRoute } from '@/viteapp/clientRoutes'
 /** Mirrors what entry-client/entry-server do: resolve the chunk, then render. */
 async function renderRoute(path: string) {
   const match = matchRoute(path)
-  const Component = match ? (await loaders[match.key]()).default : undefined
+  const Component = match ? (await loaders[match.key](match.params)).default : undefined
   return render(<App path={path} Component={Component} params={match?.params} />)
 }
 

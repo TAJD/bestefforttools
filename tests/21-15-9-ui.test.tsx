@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import WorkoutGenerator from '@/components/WorkoutGenerator'
 import { generateWorkout } from '@/lib/workoutGenerator'
+import type { GeneratedWorkout } from '@/types/workouts'
 
 // Mock the workout generator
 vi.mock('@/lib/workoutGenerator', () => ({
@@ -10,8 +11,9 @@ vi.mock('@/lib/workoutGenerator', () => ({
   replaceMovement: vi.fn(),
 }))
 
-const openCustomize = () => {
+const openCustomize = async () => {
   fireEvent.click(screen.getByRole('button', { name: /customize workout/i }))
+  await screen.findByText('Couplet (2 movements)')
 }
 
 describe('21-15-9 UI Behavior', () => {
@@ -40,7 +42,7 @@ describe('21-15-9 UI Behavior', () => {
     ],
     rounds: 3,
     estimatedTime: 600,
-  }
+  } as GeneratedWorkout
 
   beforeEach(() => {
     vi.clearAllMocks()
@@ -50,7 +52,7 @@ describe('21-15-9 UI Behavior', () => {
 
   it('should disable time dropdown when 21-15-9 is selected', async () => {
     render(<WorkoutGenerator />)
-    openCustomize()
+    await openCustomize()
 
     const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
     expect(typeSelectButton).toBeTruthy()
@@ -68,7 +70,7 @@ describe('21-15-9 UI Behavior', () => {
 
   it('should display "21-15-9 For Time:" as workout header after generation', async () => {
     render(<WorkoutGenerator />)
-    openCustomize()
+    await openCustomize()
 
     const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
     fireEvent.click(typeSelectButton!)
@@ -87,7 +89,7 @@ describe('21-15-9 UI Behavior', () => {
 
   it('should display three rounds with correct rep counts', async () => {
     render(<WorkoutGenerator />)
-    openCustomize()
+    await openCustomize()
 
     const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
     fireEvent.click(typeSelectButton!)
@@ -108,7 +110,7 @@ describe('21-15-9 UI Behavior', () => {
 
   it('should display exercise names WITHOUT rep counts for 21-15-9', async () => {
     render(<WorkoutGenerator />)
-    openCustomize()
+    await openCustomize()
 
     const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
     fireEvent.click(typeSelectButton!)
@@ -135,7 +137,7 @@ describe('21-15-9 UI Behavior', () => {
 
   it('should clear workout when switching workout types', async () => {
     render(<WorkoutGenerator />)
-    openCustomize()
+    await openCustomize()
 
     const typeSelectButton = screen.getByText('Couplet (2 movements)').closest('button')
     fireEvent.click(typeSelectButton!)

@@ -27,7 +27,7 @@ describe('complex share link', () => {
 
   it('flags a seeded link whose version is missing or behind as stale', () => {
     expect(isStaleLink(decode('seed=abc123'))).toBe(true)
-    expect(isStaleLink(decode('seed=abc123&v=1'))).toBe(VOCAB_VERSION !== 1)
+    expect(isStaleLink(decode('seed=abc123&v=1'))).toBe((VOCAB_VERSION as number) !== 1)
     expect(isStaleLink(decode(encodeComplexSetup(setup)))).toBe(false)
   })
 

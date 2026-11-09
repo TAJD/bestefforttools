@@ -6,7 +6,7 @@ import {
 import { generateHyroxWod } from '@/lib/hyroxWodGenerator'
 import { lookupSeedTable, SEED_TABLE_CONFIG } from '@/lib/hyroxSeedTable'
 import { HYROX_SEED_TABLE } from '@/lib/hyroxSeedTable.generated'
-import { HYROX_EXERCISES } from '@/lib/hyroxExerciseData'
+import { HYROX_EXERCISES, TIME_BOXES } from '@/lib/hyroxExerciseData'
 import { rngFromSeed } from '@/lib/seededRng'
 
 /**
@@ -19,7 +19,7 @@ import { rngFromSeed } from '@/lib/seededRng'
 describe('hyrox client-call parity', () => {
   it('transition workout matches the pinned baseline for a fixed seed', () => {
     const workout = generateHyroxTransitionWorkout({
-      selectedTimeBox: 20,
+      selectedTimeBox: TIME_BOXES[0],
       selectedHyroxExercise: HYROX_EXERCISES[0],
       percentageRaceDistance: 0.5,
       running: true,
@@ -28,23 +28,23 @@ describe('hyrox client-call parity', () => {
     })
 
     expect(workout).toEqual({
-      totalTimeRound: NaN,
+      totalTimeRound: 16.7,
       exercises: [
         { name: 'SkiErg', amountPerRound: 500, unit: 'distance' },
-        { name: 'Wall Balls', amountPerRound: 50, unit: 'rep' },
-        { name: 'Sled Push', amountPerRound: 50, unit: 'distance' },
-        { name: 'Running', amountPerRound: 150, unit: 'distance' },
+        { name: 'Wall Balls', amountPerRound: 60, unit: 'rep' },
+        { name: 'Sled Push', amountPerRound: 40, unit: 'distance' },
+        { name: 'Running', amountPerRound: 250, unit: 'distance' },
       ],
-      rounds: NaN,
+      rounds: 2,
       restPeriodSeconds: 105,
-      totalTimeWithRest: NaN,
+      totalTimeWithRest: 20.2,
     })
   })
 
   it('generic workout matches the pinned baseline for a fixed seed (GA fallback path)', () => {
     const genericExercises = HYROX_EXERCISES.filter((ex) => [5, 6, 7, 8, 9].includes(ex.id))
     const workout = generateHyroxGenericWorkout(
-      20,
+      TIME_BOXES[0],
       4,
       genericExercises,
       true,
@@ -52,17 +52,17 @@ describe('hyrox client-call parity', () => {
     )
 
     expect(workout).toEqual({
-      totalTimeRound: NaN,
+      totalTimeRound: 16.1,
       exercises: [
-        { name: 'Farmers Carry', amountPerRound: 40, unit: 'distance' },
-        { name: 'Wall Balls', amountPerRound: 70, unit: 'rep' },
-        { name: 'Rowing', amountPerRound: 800, unit: 'distance' },
-        { name: 'Sandbag Lunges', amountPerRound: 60, unit: 'distance' },
-        { name: 'Running', amountPerRound: 550, unit: 'distance' },
+        { name: 'Farmers Carry', amountPerRound: 10, unit: 'distance' },
+        { name: 'Wall Balls', amountPerRound: 40, unit: 'rep' },
+        { name: 'Rowing', amountPerRound: 600, unit: 'distance' },
+        { name: 'Sandbag Lunges', amountPerRound: 10, unit: 'distance' },
+        { name: 'Running', amountPerRound: 300, unit: 'distance' },
       ],
-      rounds: NaN,
+      rounds: 2,
       restPeriodSeconds: 120,
-      totalTimeWithRest: NaN,
+      totalTimeWithRest: 20.1,
     })
   })
 

@@ -20,14 +20,8 @@ export default mergeConfig(
       coverage: {
         provider: 'v8',
         reporter: ['text', 'html', 'json-summary'],
-        include: ['app/**/*.{ts,tsx}', 'components/**/*.{ts,tsx}', 'lib/**/*.{ts,tsx}'],
-        exclude: [
-          '**/*.test.{ts,tsx}',
-          '**/*.d.ts',
-          'components/ui/**',
-          'app/**/layout.tsx',
-          'app/**/page.tsx',
-        ],
+        include: ['viteapp/**/*.{ts,tsx}', 'components/**/*.{ts,tsx}', 'lib/**/*.{ts,tsx}'],
+        exclude: ['**/*.test.{ts,tsx}', '**/*.d.ts', 'components/ui/**', '**/*.generated.ts'],
         thresholds: {
           lines: 60,
           functions: 60,

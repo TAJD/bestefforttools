@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { HyroxGenericModal } from '@/components/HyroxGenericModal'
 import { generateHyroxGenericWorkout } from '@/lib/hyroxWorkoutGenerator'
 import { lookupSeedTable } from '@/lib/hyroxSeedTable'
+import type { HyroxWorkout } from '@/types/hyrox'
 
 vi.mock('@/lib/hyroxWorkoutGenerator', () => ({
   generateHyroxGenericWorkout: vi.fn(),
@@ -22,7 +23,7 @@ const mockWorkout = {
   totalTimeRound: 25,
   restPeriodSeconds: 0,
   totalTimeWithRest: 100,
-}
+} as HyroxWorkout
 
 describe('HyroxGenericModal', () => {
   beforeEach(() => {

@@ -7,7 +7,11 @@ import {
   listDailyKettlebellDates,
 } from '@/lib/dailyKettlebellSnapshots'
 
-const FIXTURE = { ...getDailyKettlebellComplex('2026-09-04'), generatedAt: '2026-09-04T00:05:00Z' }
+const FIXTURE = {
+  ...getDailyKettlebellComplex('2026-09-04'),
+  generatedAt: '2026-09-04T00:05:00Z',
+  generatorVersion: 'test',
+}
 
 vi.mock('@/lib/dailyKettlebellSnapshots', () => ({
   getDailyKettlebellSnapshot: vi.fn((date: string) => (date === '2026-09-04' ? FIXTURE : null)),

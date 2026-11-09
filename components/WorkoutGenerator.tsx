@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import {
   ArrowDownUp,
   ArrowLeftRight,
@@ -50,11 +50,14 @@ import type {
 
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import ActiveWorkoutRunner from '@/components/ActiveWorkoutRunner'
 import { ActiveSettingsChips } from '@/components/ActiveSettingsChips'
-import { CustomizeDrawer } from '@/components/CustomizeDrawer'
 import { HistoryPanel } from '@/components/HistoryPanel'
 import { WorkoutDisplay } from '@/components/WorkoutDisplay'
+
+const ActiveWorkoutRunner = lazy(() => import('@/components/ActiveWorkoutRunner'))
+const CustomizeDrawer = lazy(() =>
+  import('@/components/CustomizeDrawer').then((module) => ({ default: module.CustomizeDrawer }))
+)
 
 const iconMap: Record<string, LucideIcon> = {
   'arrow-down-up': ArrowDownUp,
@@ -643,32 +646,34 @@ const WorkoutGenerator: React.FC = () => {
 
       {/* Customize drawer */}
       {showCustomize && (
-        <CustomizeDrawer
-          focus={focus}
-          type={type}
-          targetTime={targetTime}
-          selectedEquipment={selectedEquipment}
-          emomMode={emomMode}
-          emomInterval={emomInterval}
-          emomTotal={emomTotal}
-          userPrefs={userPrefsState}
-          overloadOn={overloadOn}
-          bookendOn={bookendOn}
-          shareStatus={setupLinkStatus}
-          onChangeFocus={handleChangeFocus}
-          onChangeType={handleChangeType}
-          onChangeTargetTime={handleChangeTargetTime}
-          onChangeEmomMode={handleChangeEmomMode}
-          onChangeEmomInterval={handleChangeEmomInterval}
-          onChangeEmomTotal={handleChangeEmomTotal}
-          onApplyPreset={applyPreset}
-          onToggleEquipment={handleToggleEquipment}
-          onSetIntensityTier={handleSetIntensityTier}
-          onToggleInjury={handleToggleInjury}
-          onChangeOverload={setOverloadOn}
-          onChangeBookend={setBookendOn}
-          onCopySetupLink={copySetupLink}
-        />
+        <Suspense fallback={null}>
+          <CustomizeDrawer
+            focus={focus}
+            type={type}
+            targetTime={targetTime}
+            selectedEquipment={selectedEquipment}
+            emomMode={emomMode}
+            emomInterval={emomInterval}
+            emomTotal={emomTotal}
+            userPrefs={userPrefsState}
+            overloadOn={overloadOn}
+            bookendOn={bookendOn}
+            shareStatus={setupLinkStatus}
+            onChangeFocus={handleChangeFocus}
+            onChangeType={handleChangeType}
+            onChangeTargetTime={handleChangeTargetTime}
+            onChangeEmomMode={handleChangeEmomMode}
+            onChangeEmomInterval={handleChangeEmomInterval}
+            onChangeEmomTotal={handleChangeEmomTotal}
+            onApplyPreset={applyPreset}
+            onToggleEquipment={handleToggleEquipment}
+            onSetIntensityTier={handleSetIntensityTier}
+            onToggleInjury={handleToggleInjury}
+            onChangeOverload={setOverloadOn}
+            onChangeBookend={setBookendOn}
+            onCopySetupLink={copySetupLink}
+          />
+        </Suspense>
       )}
 
       {error && (
@@ -718,17 +723,19 @@ const WorkoutGenerator: React.FC = () => {
         />
       )}
 
-      {workout && (
-        <ActiveWorkoutRunner
-          isOpen={runnerOpen}
-          onClose={() => setRunnerOpen(false)}
-          onComplete={() => {
-            if (currentEntryId && markEntryCompleted(currentEntryId)) setHistory(loadHistory())
-          }}
-          workout={workout}
-          type={type}
-          targetTime={targetTime}
-        />
+      {workout && runnerOpen && (
+        <Suspense fallback={null}>
+          <ActiveWorkoutRunner
+            isOpen={runnerOpen}
+            onClose={() => setRunnerOpen(false)}
+            onComplete={() => {
+              if (currentEntryId && markEntryCompleted(currentEntryId)) setHistory(loadHistory())
+            }}
+            workout={workout}
+            type={type}
+            targetTime={targetTime}
+          />
+        </Suspense>
       )}
     </div>
   )
