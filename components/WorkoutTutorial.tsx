@@ -140,7 +140,7 @@ export const WorkoutTutorial: React.FC = () => {
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-lime dark:text-lime" aria-hidden="true" />
+            <HelpCircle className="h-5 w-5 text-ink dark:text-lime" aria-hidden="true" />
             <CardTitle className="text-lg text-fg dark:text-bone">
               How to Use the Workout Generator
             </CardTitle>
@@ -191,7 +191,9 @@ export const WorkoutTutorial: React.FC = () => {
                 <ul className="space-y-1 text-sm text-fg dark:text-fg-muted">
                   {step.details.map((detail, detailIndex) => (
                     <li key={detailIndex} className="flex items-start gap-2">
-                      <span className="mt-1 text-lime">•</span>
+                      <span className="mt-1 text-ink dark:text-lime" aria-hidden="true">
+                        •
+                      </span>
                       <span>{detail}</span>
                     </li>
                   ))}

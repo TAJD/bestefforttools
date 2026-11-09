@@ -156,7 +156,9 @@ export function DailyWod({ params }: { params: Record<string, string> }) {
                       {t.amount}
                       {t.unit === 'distance' ? 'm' : ' reps'}
                     </td>
-                    <td className="py-2 pr-4 text-lime">{formatDuration(t.targetSeconds)}</td>
+                    <td className="py-2 pr-4 font-mono font-bold text-fg dark:text-lime">
+                      {formatDuration(t.targetSeconds)}
+                    </td>
                   </tr>
                 ))}
               </tbody>

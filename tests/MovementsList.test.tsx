@@ -52,7 +52,7 @@ describe('MovementsList locked-row highlight', () => {
     // "text-boneborder-l-4" (the original missing-space bug), so each is a
     // real, applied class.
     expect(lockedRow).toHaveClass('border-l-4')
-    expect(lockedRow).toHaveClass('border-lime')
+    expect(lockedRow).toHaveClass('border-ink')
     expect(lockedRow).toHaveClass('dark:text-bone')
   })
 

@@ -282,7 +282,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
           {staleLink && (
             <p
               role="status"
-              className="mb-4 border-l-4 border-lime bg-surface-2 p-3 text-sm text-fg dark:bg-ink"
+              className="mb-4 border-l-4 border-ink bg-surface-2 p-3 text-sm text-fg dark:border-lime dark:bg-ink"
             >
               This link was made with an older movement list. The complex below is rebuilt from the
               same seed and may differ from the one that was shared.

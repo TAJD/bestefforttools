@@ -701,7 +701,7 @@ const WorkoutGenerator: React.FC = () => {
       {!isLoading && workout && seed !== null && seed === staleLinkSeed && (
         <p
           role="status"
-          className="mt-4 border-l-4 border-lime bg-surface-2 p-3 text-sm text-fg dark:bg-ink"
+          className="mt-4 border-l-4 border-ink bg-surface-2 p-3 text-sm text-fg dark:border-lime dark:bg-ink"
         >
           This link was made with an older exercise list. The workout below is rebuilt from the same
           seed and may differ from the one that was shared.

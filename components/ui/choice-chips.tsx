@@ -32,6 +32,13 @@ const SIZES = {
   sm: 'min-h-[32px] px-2 text-[10px]',
 }
 
+const FOCUS_VISIBLE =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink dark:focus-visible:outline-lime'
+
+export function chipClass(selected: boolean, size: keyof typeof SIZES = 'default') {
+  return cn(CHIP_BASE, FOCUS_VISIBLE, SIZES[size], selected ? CHIP_SELECTED : CHIP_IDLE)
+}
+
 export function ChoiceChips<T extends string | number>({
   legend,
   options,

@@ -6,6 +6,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react'
 import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
 import { EQUIPMENT_PRESETS, detectPreset, type EquipmentPresetId } from '@/lib/equipmentPresets'
 import type { Equipment } from '@/types/workouts'
+import { ChoiceChips, chipClass } from '@/components/ui/choice-chips'
 
 interface CustomizeDrawerEquipmentProps {
   selectedEquipment: Equipment[]
@@ -25,35 +26,21 @@ export const CustomizeDrawerEquipment: React.FC<CustomizeDrawerEquipmentProps> =
 
   return (
     <div>
-      <div className="mb-2 text-sm font-medium text-ink dark:text-bone">
-        Where are you training?
-      </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Equipment preset">
-        {EQUIPMENT_PRESETS.map((preset) => {
-          const active = activePreset === preset.id
-          return (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => onApplyPreset(preset.id)}
-              aria-pressed={active}
-              className={`min-h-[44px] rounded-none border px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 ${
-                active
-                  ? 'border-ink bg-ink text-bone dark:border-bone dark:bg-bone dark:text-ink'
-                  : 'border-ink bg-bone text-ink hover:border-ink dark:border-bone dark:bg-ink-2 dark:text-bone'
-              }`}
-              title={preset.description}
-            >
-              {preset.label}
-            </button>
-          )
-        })}
-      </div>
+      <ChoiceChips
+        legend="Where are you training?"
+        options={EQUIPMENT_PRESETS.map((preset) => ({ value: preset.id, label: preset.label }))}
+        value={activePreset ?? ''}
+        onChange={(id) => id && onApplyPreset(id)}
+        hint={
+          EQUIPMENT_PRESETS.find((preset) => preset.id === activePreset)?.description ??
+          'Custom selection'
+        }
+      />
       <button
         type="button"
         onClick={() => setShowEquipment((v) => !v)}
         aria-expanded={showEquipment}
-        className="mt-2 inline-flex items-center gap-1 text-sm text-fg-muted hover:text-ink dark:text-bone"
+        className="mt-3 inline-flex min-h-[44px] items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted hover:text-fg"
       >
         {showEquipment ? (
           <ChevronUp className="h-4 w-4" aria-hidden="true" />
@@ -72,11 +59,7 @@ export const CustomizeDrawerEquipment: React.FC<CustomizeDrawerEquipmentProps> =
                 type="button"
                 aria-pressed={active}
                 onClick={() => onToggleEquipment(equipment.value)}
-                className={`min-h-[44px] rounded-none border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 ${
-                  active
-                    ? 'border-lime bg-lime/20 text-ink dark:text-lime'
-                    : 'border-ink bg-bone text-fg-muted hover:border-ink dark:border-bone dark:bg-ink-2 dark:text-bone'
-                }`}
+                className={chipClass(active)}
               >
                 {equipment.label}
               </button>

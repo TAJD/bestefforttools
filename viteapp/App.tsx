@@ -40,7 +40,7 @@ export function App({
           'focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50',
           'focus:rounded focus:bg-ink focus:px-4 focus:py-2',
           'focus:font-mono focus:text-sm focus:font-semibold focus:uppercase focus:tracking-widest',
-          'focus:text-bone focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-lime',
+          'focus:text-bone focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-ink dark:focus:outline-lime',
           'dark:focus:bg-bone dark:focus:text-ink',
         ].join(' ')}
       >

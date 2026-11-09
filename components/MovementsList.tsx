@@ -109,7 +109,7 @@ const MovementRow: React.FC<MovementRowProps> = ({
         } as React.CSSProperties
       }
       className={`flex items-center gap-3 dark:text-bone ${
-        isLocked ? 'border-l-4 border-lime pl-2' : ''
+        isLocked ? 'border-l-4 border-ink pl-2 dark:border-lime' : ''
       }`}
     >
       {renderIcon(movement.exercise.icon)}
