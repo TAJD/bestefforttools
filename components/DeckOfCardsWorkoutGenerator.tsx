@@ -4,6 +4,7 @@ import React, { useCallback, useId, useState } from 'react'
 import { encodeDeckSetup } from '@/lib/deckShareLink'
 import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
+import { useRevealResult } from '@/lib/useRevealResult'
 import { EXERCISES } from '@/lib/workoutConstants'
 import { Shuffle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -144,6 +145,7 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
   }, [exercises])
 
   const share = useWorkoutShare(buildShareSpec)
+  const runningRef = useRevealResult<HTMLDivElement>(isWorkoutStarted ? 'running' : null)
 
   if (!isWorkoutStarted) {
     return (
@@ -204,7 +206,11 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
   const isLastCard = currentCardIndex === deck.length - 1
 
   return (
-    <Card className="mx-auto w-full max-w-md">
+    <Card
+      ref={runningRef}
+      tabIndex={-1}
+      className="mx-auto w-full max-w-md scroll-mt-24 focus:outline-none"
+    >
       <CardHeader className="space-y-2">
         <div className="flex justify-between font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
           <span>
@@ -227,27 +233,37 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
         </div>
       </CardHeader>
       <CardContent className="space-y-6 text-center">
-        <div className="text-6xl font-bold">
-          <span className={getSuitColor(currentCard.suit)}>
-            {currentCard.value}
-            {currentCard.suit}
-          </span>
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          Card {currentCardIndex + 1} of {deck.length}: {currentCard.value}
+          {currentCard.suit}, {getRepCount(currentCard.value)} reps{' '}
+          {getExerciseForSuit(currentCard.suit)}
+        </p>
+        <div
+          aria-hidden="true"
+          className={`mx-auto flex h-28 w-20 items-center justify-center border-2 border-ink bg-bone font-display text-4xl dark:border-bone dark:bg-ink ${getSuitColor(currentCard.suit)}`}
+        >
+          {currentCard.value}
+          {currentCard.suit}
         </div>
-        <div className="space-y-2">
-          <div className="text-2xl font-semibold">{getExerciseForSuit(currentCard.suit)}</div>
-          <div className="text-xl">{getRepCount(currentCard.value)} reps</div>
+        <div>
+          <div className="font-display text-6xl leading-none tracking-wide text-fg">
+            {getRepCount(currentCard.value)} reps
+          </div>
+          <div className="mt-2 text-2xl font-semibold text-fg">
+            {getExerciseForSuit(currentCard.suit)}
+          </div>
         </div>
       </CardContent>
       <CardFooter className="flex gap-2">
-        <Button onClick={resetWorkout} variant="outline" className="w-1/2">
-          Reset
+        <Button onClick={resetWorkout} variant="ghost" className="min-h-[44px] px-3">
+          End
         </Button>
         {!isLastCard ? (
-          <Button onClick={nextCard} className="w-1/2">
+          <Button onClick={nextCard} className="min-h-[44px] flex-1">
             Next Card
           </Button>
         ) : (
-          <Button onClick={resetWorkout} className="w-1/2">
+          <Button onClick={resetWorkout} className="min-h-[44px] flex-1">
             Finish Workout
           </Button>
         )}
