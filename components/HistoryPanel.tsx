@@ -40,7 +40,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               onClick={() => onToggleFavourite(entry.id)}
               aria-label={entry.favourite ? 'Unfavourite' : 'Favourite'}
               aria-pressed={entry.favourite}
-              className="flex h-11 w-11 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus:outline-none focus:ring-2 focus:ring-ink dark:hover:bg-ink-2"
+              className="flex h-11 w-11 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink dark:hover:bg-ink-2 dark:focus-visible:ring-lime"
             >
               <Heart
                 className={`h-4 w-4 ${entry.favourite ? 'fill-danger text-danger' : ''}`}
@@ -62,7 +62,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               type="button"
               onClick={() => onRemove(entry.id)}
               aria-label="Delete saved workout"
-              className="flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 hover:text-danger focus:outline-none focus:ring-2 focus:ring-ink dark:hover:bg-ink-2"
+              className="flex h-8 w-8 items-center justify-center rounded-none text-fg-muted hover:bg-bone-2 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink dark:hover:bg-ink-2 dark:focus-visible:ring-lime"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
             </button>

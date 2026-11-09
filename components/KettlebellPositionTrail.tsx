@@ -54,7 +54,12 @@ export const KettlebellPositionTrail: React.FC<KettlebellPositionTrailProps> = (
 
   return (
     <figure className={className}>
-      <div className="overflow-x-auto">
+      <div
+        className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink dark:focus-visible:outline-lime"
+        tabIndex={0}
+        role="region"
+        aria-label="Bell path graph"
+      >
         <svg
           viewBox={`0 0 ${width} ${HEIGHT}`}
           role="img"

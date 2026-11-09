@@ -577,9 +577,10 @@ const WorkoutGenerator: React.FC = () => {
   const resultRef = useRevealResult<HTMLDivElement>(isLoading ? null : generation)
 
   const headerButtonClassName =
-    'text-ink focus:ring-ink inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-none sm:flex-none ' +
-    'border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none ' +
-    'focus:ring-2 focus:ring-offset-2 dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-ink-3'
+    'inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-none sm:flex-none ' +
+    'border-2 border-ink bg-bone px-3 py-2 text-sm font-medium text-ink hover:bg-bone-2 ' +
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 ' +
+    'dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-ink-3 dark:focus-visible:ring-lime'
 
   return (
     <div className="rounded-none border-2 border-ink bg-bone p-4 shadow-brutal dark:border-bone dark:bg-ink-2 sm:p-6">

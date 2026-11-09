@@ -7,6 +7,7 @@ import { type UserPrefs } from '@/lib/userPrefs'
 import { CustomizeDrawerEmomFields } from '@/components/CustomizeDrawerEmomFields'
 import { CustomizeDrawerPersonalization } from '@/components/CustomizeDrawerPersonalization'
 import type { EmomMode, InjuryFlag, IntensityTier, WorkoutType } from '@/types/workouts'
+import { Button } from '@/components/ui/button'
 
 interface CustomizeDrawerAdvancedProps {
   type: WorkoutType
@@ -72,24 +73,17 @@ export const CustomizeDrawerAdvanced: React.FC<CustomizeDrawerAdvancedProps> = (
       />
 
       <div className="border-t-2 border-ink pt-4 dark:border-bone">
-        <button
+        <Button
           type="button"
+          variant="outline"
           onClick={onCopySetupLink}
           aria-label="Copy settings-only share link"
-          title={
-            'Copy a settings-only link — recipient lands on the same focus/type/equipment ' +
-            'and rolls their own workout. Use the Share button on a generated workout to ' +
-            'reproduce that exact workout instead.'
-          }
-          className={
-            'border-ink text-ink hover:bg-ink hover:text-bone focus:ring-ink ' +
-            'inline-flex min-h-[44px] items-center gap-2 rounded-none border px-3 py-2 text-sm' +
-            'focus:outline-none focus:ring-2 focus:ring-offset-2'
-          }
+          title="Recipient gets the same focus, type and equipment, and rolls their own workout."
+          className="min-h-[44px]"
         >
-          <Share2 className="h-4 w-4" aria-hidden="true" />
+          <Share2 aria-hidden="true" />
           Copy settings link
-        </button>
+        </Button>
         <p className="mt-1 text-xs text-fg-muted">
           Shares this configuration only — recipient generates their own workout. To share the exact
           workout you see, use the Share button after generating.

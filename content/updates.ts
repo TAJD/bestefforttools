@@ -18,7 +18,11 @@ export const APP_UPDATES: AppUpdate[] = [
       'One style of option chips and number fields across every tool. Number fields can be cleared while typing.',
       'HYROX generator modes are cards with clear buttons. Deck of Cards shows your progress through the deck.',
       'Kettlebell results show the sequence first, with a short note on how to run the complex.',
-      'Selected options and focus outlines are readable in light mode.',
+      'After you generate or calculate, the result scrolls into view.',
+      'Workout movements show Swap and a More actions menu instead of four small icons, and Start workout is the main button.',
+      'HYROX generators keep the Generate button pinned to the bottom of the screen.',
+      'ATHX pace is entered as minutes and seconds, and your scores sit beside your inputs on desktop.',
+      'Selected options and focus outlines are readable in light and dark mode.',
       'New pages: this one, and a list of the open source software Iron Volume uses.',
     ],
     links: [
