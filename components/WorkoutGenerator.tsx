@@ -37,6 +37,7 @@ import { useUserPrefs } from '@/lib/useUserPrefs'
 import { sanitizeGeneratorPrefs, type GeneratorPrefs, type UserPrefs } from '@/lib/userPrefs'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { buildMainShareSpec } from '@/lib/mainSharePayload'
+import { STORAGE_KEYS } from '@/lib/storageKeys'
 
 import type {
   EmomMode,
@@ -148,7 +149,7 @@ function buildWorkoutConfig(opts: BuildWorkoutConfigOpts) {
 
 const WorkoutGenerator: React.FC = () => {
   const [prefs, setPrefs] = useLocalStorage<StoredPrefs>(
-    'ironvolume.prefs.v1',
+    STORAGE_KEYS.generatorPrefs,
     DEFAULT_PREFS,
     parsePrefs
   )
@@ -180,10 +181,10 @@ const WorkoutGenerator: React.FC = () => {
     toggleInjury: handleToggleInjury,
   } = useUserPrefs()
   const [overloadOn, setOverloadOn] = useLocalStorage<boolean>(
-    'ironvolume.progressiveOverload.v1',
+    STORAGE_KEYS.progressiveOverload,
     false
   )
-  const [bookendOn, setBookendOn] = useLocalStorage<boolean>('ironvolume.bookend.v1', false)
+  const [bookendOn, setBookendOn] = useLocalStorage<boolean>(STORAGE_KEYS.bookend, false)
   // Seed of the currently-displayed workout (set from each generate response).
   const [seed, setSeed] = useState<string | null>(null)
   // Seed to replay on the *next* generate (set when ?seed= is in the URL,

@@ -7,8 +7,16 @@ vi.mock('@/lib/userPrefs', () => ({
   setGoals: vi.fn(),
 }))
 
+const NOW = Date.now()
+const entry = (minutes: number, completedAt?: number) => ({
+  id: String(minutes),
+  createdAt: NOW,
+  completedAt,
+  workout: { movements: [], rounds: 1, estimatedTime: minutes * 60 },
+})
+
 vi.mock('@/lib/workoutHistory', () => ({
-  loadHistory: () => [],
+  loadHistory: () => [entry(20, NOW), entry(30)],
   getCurrentStreak: () => 0,
   getDailyWorkoutCounts: () => [],
 }))
@@ -19,6 +27,14 @@ describe('Goals', () => {
 
     await waitFor(() => {
       expect(screen.getByPlaceholderText('3')).toHaveValue(4)
+    })
+  })
+
+  it('counts minutes only from finished workouts', async () => {
+    render(<Goals />)
+
+    await waitFor(() => {
+      expect(screen.getByText('20 / 240 min')).toBeInTheDocument()
     })
   })
 

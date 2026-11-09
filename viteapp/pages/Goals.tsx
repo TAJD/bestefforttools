@@ -10,6 +10,7 @@ import {
   loadHistory,
   type HistoryEntry,
 } from '@/lib/workoutHistory'
+import { OptionalNumberInput } from '@/components/OptionalNumberInput'
 
 const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000
 
@@ -20,7 +21,7 @@ function sessionsLastWeek(): number {
 function minutesLastMonth(entries: HistoryEntry[]): number {
   const cutoff = Date.now() - THIRTY_DAYS
   return entries
-    .filter((e) => e.createdAt >= cutoff)
+    .filter((e) => e.completedAt !== undefined && e.completedAt >= cutoff)
     .reduce((total, e) => total + Math.round(e.workout.estimatedTime / 60), 0)
 }
 
@@ -118,7 +119,7 @@ export function Goals() {
               current={minutesCurrent}
               target={minutesTarget}
               unit="min"
-              hint="Estimated workout minutes in the last 30 days."
+              hint="Estimated minutes from workouts you finished in the last 30 days."
             />
             <ProgressBar
               label="Current streak"
@@ -136,46 +137,34 @@ export function Goals() {
             <h2 className="mb-2 font-display text-lg text-fg">Targets</h2>
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-fg">Sessions per week</span>
-              <input
-                type="number"
+              <OptionalNumberInput
                 min={1}
                 max={14}
-                value={goals.sessionsPerWeek ?? ''}
-                onChange={(e) =>
-                  update('sessionsPerWeek', e.target.value ? Number(e.target.value) : undefined)
-                }
+                value={goals.sessionsPerWeek}
+                onChange={(next) => update('sessionsPerWeek', next)}
                 className="h-10 w-full border-2 border-ink bg-bone px-2 text-fg dark:border-bone dark:bg-ink"
                 placeholder="3"
               />
             </label>
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-fg">Monthly volume (minutes)</span>
-              <input
-                type="number"
+              <OptionalNumberInput
                 min={30}
                 max={3000}
                 step={30}
-                value={goals.monthlyVolumeMinutes ?? ''}
-                onChange={(e) =>
-                  update(
-                    'monthlyVolumeMinutes',
-                    e.target.value ? Number(e.target.value) : undefined
-                  )
-                }
+                value={goals.monthlyVolumeMinutes}
+                onChange={(next) => update('monthlyVolumeMinutes', next)}
                 className="h-10 w-full border-2 border-ink bg-bone px-2 text-fg dark:border-bone dark:bg-ink"
                 placeholder="240"
               />
             </label>
             <label className="block text-sm">
               <span className="mb-1 block font-medium text-fg">Streak target (days)</span>
-              <input
-                type="number"
+              <OptionalNumberInput
                 min={1}
                 max={365}
-                value={goals.streakTargetDays ?? ''}
-                onChange={(e) =>
-                  update('streakTargetDays', e.target.value ? Number(e.target.value) : undefined)
-                }
+                value={goals.streakTargetDays}
+                onChange={(next) => update('streakTargetDays', next)}
                 className="h-10 w-full border-2 border-ink bg-bone px-2 text-fg dark:border-bone dark:bg-ink"
                 placeholder="7"
               />

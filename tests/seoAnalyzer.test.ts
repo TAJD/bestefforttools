@@ -12,6 +12,7 @@ import {
   checkImageOptimization,
   checkInternalLinkStructure,
   checkFeaturedSnippetOpportunity,
+  checkSentenceLength,
 } from '../lib/seoAnalyzer'
 
 // ============================================================================
@@ -441,5 +442,18 @@ It talks about workouts but does not have clear snippet opportunities.
     const result = checkFeaturedSnippetOpportunity(content, 'General Workout Tips')
     expect(result.score).toBe('warning')
     expect(result.suggestion).toBeDefined()
+  })
+})
+
+describe('IV-105: robustness', () => {
+  it('handles keywords containing regex metacharacters', () => {
+    expect(() =>
+      checkKeywordDensity('Try the c++ (beta) workout today.', ['c++ (beta)', '[x]'])
+    ).not.toThrow()
+  })
+
+  it('does not report NaN when content has no sentence punctuation', () => {
+    const result = checkSentenceLength('')
+    expect(result.message).not.toMatch(/NaN/)
   })
 })

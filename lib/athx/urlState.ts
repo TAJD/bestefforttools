@@ -1,4 +1,6 @@
-import { readBoundedInt } from '@/lib/searchParamReader'
+import { readBoundedHalf, readBoundedInt } from '@/lib/searchParamReader'
+
+const half = (n: number) => String(Math.round(n * 2) / 2)
 import type { AthleteInputs, Division, Gender, MetconInputMode } from './types'
 import { DEFAULT_METCON_RATES } from './format-2026'
 
@@ -39,10 +41,10 @@ export function encodeAthxState(inputs: AthleteInputs): string {
   p.set('v', URL_VERSION)
   p.set('d', String(DIVISIONS.indexOf(inputs.division)))
   p.set('g', String(GENDERS.indexOf(inputs.gender)))
-  p.set('p1', String(Math.round(inputs.lifts.press1RM)))
-  p.set('sq', String(Math.round(inputs.lifts.squat.value)))
+  p.set('p1', half(inputs.lifts.press1RM))
+  p.set('sq', half(inputs.lifts.squat.value))
   p.set('sqr', String(inputs.lifts.squat.asRepMax))
-  p.set('dl', String(Math.round(inputs.lifts.deadlift.value)))
+  p.set('dl', half(inputs.lifts.deadlift.value))
   p.set('dlr', String(inputs.lifts.deadlift.asRepMax))
   p.set('rp', String(Math.round(inputs.endurance.runPaceSecPerKm)))
   p.set('rw', String(Math.round(inputs.endurance.rowPaceSecPer500)))
@@ -94,13 +96,13 @@ export function decodeAthxState(params: URLSearchParams): AthleteInputs {
     division: readDivision(params),
     gender: readGender(params),
     lifts: {
-      press1RM: readBoundedInt(params, 'p1', 0, 500) ?? d.lifts.press1RM,
+      press1RM: readBoundedHalf(params, 'p1', 0, 500) ?? d.lifts.press1RM,
       squat: {
-        value: readBoundedInt(params, 'sq', 0, 600) ?? d.lifts.squat.value,
+        value: readBoundedHalf(params, 'sq', 0, 600) ?? d.lifts.squat.value,
         asRepMax: readSquatAsRepMax(params),
       },
       deadlift: {
-        value: readBoundedInt(params, 'dl', 0, 700) ?? d.lifts.deadlift.value,
+        value: readBoundedHalf(params, 'dl', 0, 700) ?? d.lifts.deadlift.value,
         asRepMax: readDeadliftAsRepMax(params),
       },
     },

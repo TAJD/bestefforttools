@@ -68,7 +68,7 @@ export const WORKOUT_CONFIG = {
  * instead of silently showing a different workout. Version 1 is implicit:
  * links made before stamping carry no `v`.
  */
-export const EXERCISE_LIST_VERSION = 2
+export const EXERCISE_LIST_VERSION = 3
 
 export const EXERCISES: Exercise[] = [
   {

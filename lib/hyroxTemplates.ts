@@ -1,5 +1,7 @@
 'use client'
 
+import { STORAGE_KEYS } from '@/lib/storageKeys'
+
 export interface HyroxTransitionTemplate {
   id: string
   name: string
@@ -10,7 +12,7 @@ export interface HyroxTransitionTemplate {
   includeRunning: boolean
 }
 
-const KEY = 'ironvolume.hyroxTemplates.v1'
+const KEY = STORAGE_KEYS.hyroxTemplates
 
 export function loadTemplates(): HyroxTransitionTemplate[] {
   if (typeof window === 'undefined') return []

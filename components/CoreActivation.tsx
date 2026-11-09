@@ -11,10 +11,7 @@ import {
   generateRandomCoreActivation,
   localDateKey,
 } from '@/lib/coreActivationGenerator'
-
-function subscribeToNothing(): () => void {
-  return () => {}
-}
+import { subscribeToDayChange } from '@/lib/dailyDateKey'
 
 function getServerDateKey(): string | null {
   return null
@@ -26,7 +23,7 @@ const CoreActivation: React.FC = () => {
   const [isRegenerating, setIsRegenerating] = useState(false)
 
   // Generate exercises based on type and regeneration key
-  const dateKey = useSyncExternalStore(subscribeToNothing, localDateKey, getServerDateKey)
+  const dateKey = useSyncExternalStore(subscribeToDayChange, localDateKey, getServerDateKey)
   const exercises = useMemo(() => {
     if (regenerationKey === 0) {
       return dateKey ? generateDailyCoreActivation(exerciseType, dateKey) : null

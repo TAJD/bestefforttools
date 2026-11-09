@@ -115,3 +115,20 @@ describe('decodeAthxState — version honour', () => {
     expect(decoded.division).toBe(DEFAULT_INPUTS.division)
   })
 })
+
+describe('IV-348: lift precision', () => {
+  it('round-trips 0.5 kg lifts', () => {
+    const inputs: AthleteInputs = {
+      ...SAMPLE,
+      lifts: {
+        press1RM: 62.5,
+        squat: { value: 102.5, asRepMax: 3 },
+        deadlift: { value: 140.5, asRepMax: 5 },
+      },
+    }
+    const decoded = decodeAthxState(new URLSearchParams(encodeAthxState(inputs)))
+    expect(decoded.lifts.press1RM).toBe(62.5)
+    expect(decoded.lifts.squat.value).toBe(102.5)
+    expect(decoded.lifts.deadlift.value).toBe(140.5)
+  })
+})

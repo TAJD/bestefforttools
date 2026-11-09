@@ -621,7 +621,7 @@ function checkParagraphLength(content: string): SEOCheckResult {
   }
 }
 
-function checkSentenceLength(content: string): SEOCheckResult {
+export function checkSentenceLength(content: string): SEOCheckResult {
   const sentences = getSentences(content)
   const { maxSentenceLength } = SEO_CRITERIA.readability
 
@@ -630,7 +630,8 @@ function checkSentenceLength(content: string): SEOCheckResult {
     return wordCount > maxSentenceLength
   })
 
-  const percentage = Math.round((longSentences.length / sentences.length) * 100)
+  const percentage =
+    sentences.length === 0 ? 0 : Math.round((longSentences.length / sentences.length) * 100)
 
   if (percentage > 30) {
     return {
@@ -1575,7 +1576,7 @@ export function checkKeywordDensity(content: string, keywords: string[]): SEOChe
   const keywordCounts: Record<string, number> = {}
 
   for (const keyword of keywords) {
-    const regex = new RegExp(keyword.toLowerCase(), 'gi')
+    const regex = new RegExp(keyword.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')
     const matches = plainText.match(regex) || []
     keywordCounts[keyword] = matches.length
     totalKeywordOccurrences += matches.length * keyword.split(/\s+/).length
