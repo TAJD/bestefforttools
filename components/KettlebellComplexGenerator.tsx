@@ -299,7 +299,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
             · seed {seed}
           </p>
 
-          <KettlebellComplexResult complex={complex} />
+          <KettlebellComplexResult complex={complex} bells={setup.bells} />
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <WorkoutShareMenu controller={share} disabled={!complex} />

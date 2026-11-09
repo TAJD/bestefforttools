@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { PageTitle } from '@/components/ui/page-title'
+import { Button } from '@/components/ui/button'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
 import { getDailyKettlebellSnapshot, listDailyKettlebellDates } from '@/lib/dailyKettlebellStore'
 import { encodeComplexSetup, isStaleLink } from '@/lib/kettlebellComplex/shareLink'
@@ -75,7 +76,11 @@ export function DailyKettlebellWod({ params }: { params: Record<string, string> 
           ]}
         />
 
-        <PageTitle title={`Kettlebell complex for ${label}`} eyebrow={snapshot.complex.name} />
+        <PageTitle
+          eyebrow="Kettlebell · Daily"
+          title={`Kettlebell complex for ${label}`}
+          description={intro}
+        />
 
         <nav
           aria-label="Complex archive"
@@ -107,25 +112,34 @@ export function DailyKettlebellWod({ params }: { params: Record<string, string> 
           )}
         </nav>
 
-        <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
-          <p className="text-sm leading-relaxed text-fg">{intro}</p>
-        </div>
-
         <div className="rounded-none border-2 border-ink bg-surface-2 p-5 dark:border-bone dark:bg-ink-2">
-          <KettlebellComplexResult complex={snapshot.complex} headingLevel={2} />
+          <p className="mb-1 font-display text-3xl tracking-wide text-fg">
+            {snapshot.complex.name}
+          </p>
+          <KettlebellComplexResult
+            complex={snapshot.complex}
+            bells={snapshot.setup.bells}
+            headingLevel={2}
+          />
         </div>
 
-        <p className="text-sm text-fg">
+        <div className="flex flex-wrap gap-3">
           {!isStaleLink(snapshot.setup) && (
-            <>
-              <Link href={`/kettlebell-complex-generator?${encodeComplexSetup(snapshot.setup)}`}>
+            <Button asChild>
+              <Link
+                href={`/kettlebell-complex-generator?${encodeComplexSetup(snapshot.setup)}`}
+                className="no-underline"
+              >
                 Open in the generator
-              </Link>{' '}
-              ·{' '}
-            </>
+              </Link>
+            </Button>
           )}
-          <Link href="/kettlebell-wod">Today&apos;s complex</Link>
-        </p>
+          <Button asChild variant="outline">
+            <Link href="/kettlebell-wod" className="no-underline">
+              Today&apos;s complex
+            </Link>
+          </Button>
+        </div>
       </div>
     </>
   )
