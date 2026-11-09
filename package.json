@@ -30,6 +30,7 @@
     "seo:live": "npx tsx scripts/analyze-seo-live.ts",
     "indexnow": "npx tsx scripts/submit-indexnow.ts",
     "worktree:remove": "npx tsx scripts/remove-worktree.ts",
+    "generate:open-source": "npx tsx scripts/generate-open-source.ts",
     "prepare": "husky"
   },
   "lint-staged": {

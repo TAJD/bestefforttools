@@ -25,6 +25,8 @@ const staticPaths = [
   '/hyrox-pacing-calculator',
   '/athx-benchmark-calculator',
   '/about',
+  '/updates',
+  '/open-source',
   '/deckofcards',
   '/core-activation',
   '/blog',

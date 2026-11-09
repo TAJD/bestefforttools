@@ -115,8 +115,9 @@ export const navigationGroups: NavigationGroup[] = [
     items: [
       { href: '/blog', label: 'Blog' },
       { href: '/about', label: 'About' },
+      { href: '/updates', label: "What's new" },
     ],
-    matches: ['/blog', '/about'],
+    matches: ['/blog', '/about', '/updates', '/open-source'],
   },
 ]
 

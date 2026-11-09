@@ -21,6 +21,8 @@ export function Footer() {
       links: [
         { label: 'Blog', href: '/blog' },
         { label: 'About', href: '/about' },
+        { label: "What's new", href: '/updates' },
+        { label: 'Open source', href: '/open-source' },
       ],
     },
     {
