@@ -23,6 +23,7 @@ interface NumberFieldProps {
   placeholder?: string
   trailing?: ReactNode
   labelAside?: ReactNode
+  pad?: number
 }
 
 export function NumberField({
@@ -45,10 +46,19 @@ export function NumberField({
   placeholder,
   trailing,
   labelAside,
+  pad,
 }: NumberFieldProps) {
   const autoId = useId()
   const inputId = id ?? autoId
-  const field = useBoundedNumberField({ value, onChange, min, max, emptyValue, live })
+  const field = useBoundedNumberField({
+    value,
+    onChange,
+    min,
+    max,
+    emptyValue,
+    live,
+    pad,
+  })
   const describedBy = [
     hint ? `${inputId}-hint` : null,
     field.errorMessage ? `${inputId}-error` : null,

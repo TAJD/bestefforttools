@@ -172,6 +172,7 @@ export function HyroxPacingCalculator() {
                     unit="min"
                     min={0}
                     max={59}
+                    pad={2}
                     value={minutes}
                     onChange={setMinutes}
                     inputClassName="w-20 text-center"

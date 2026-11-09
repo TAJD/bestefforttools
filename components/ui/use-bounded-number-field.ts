@@ -7,6 +7,7 @@ interface UseBoundedNumberFieldOptions {
   max: number
   emptyValue?: number
   live?: boolean
+  pad?: number
 }
 
 interface BoundedNumberField {
@@ -25,8 +26,10 @@ export function useBoundedNumberField({
   max,
   emptyValue,
   live = false,
+  pad,
 }: UseBoundedNumberFieldOptions): BoundedNumberField {
-  const display = (n: number) => (emptyValue !== undefined && n === emptyValue ? '' : String(n))
+  const display = (n: number) =>
+    emptyValue !== undefined && n === emptyValue ? '' : String(n).padStart(pad ?? 0, '0')
   const [text, setText] = useState(display(value))
   const [syncedValue, setSyncedValue] = useState(value)
 

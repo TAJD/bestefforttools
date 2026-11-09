@@ -11,7 +11,7 @@ describe('IV-331: ATHX inputs stay editable while typing', () => {
     render(<AthxBenchmarkCalculator />)
     const minutes = field('run-pace-min')
     expect(minutes.value).toBe('5')
-    expect(field('run-pace-sec').value).toBe('0')
+    expect(field('run-pace-sec').value).toBe('00')
 
     await user.tripleClick(minutes)
     await user.keyboard('4')
@@ -27,9 +27,10 @@ describe('IV-331: ATHX inputs stay editable while typing', () => {
 
     await user.clear(seconds)
     expect(seconds.value).toBe('')
-    await user.type(seconds, '30')
+    await user.type(seconds, '5')
+    expect(seconds.value).toBe('5')
     await user.tab()
-    expect(seconds.value).toBe('30')
+    expect(seconds.value).toBe('05')
     expect(field('run-pace-min').value).toBe('5')
   })
 

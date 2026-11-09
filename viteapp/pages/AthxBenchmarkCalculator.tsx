@@ -24,7 +24,9 @@ import { StrengthInputs } from './athx/StrengthInputs'
 import { EnduranceInputs } from './athx/EnduranceInputs'
 import { MetconInputs } from './athx/MetconInputs'
 import { ResultPanel } from './athx/ResultPanel'
-import { ShareBar } from './athx/ShareBar'
+import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
+import { useWorkoutShare } from '@/lib/useWorkoutShare'
+import { buildAthxShareSpec } from '@/lib/athxSharePayload'
 import {
   softwareApplicationStructuredData,
   breadcrumbStructuredData,
@@ -136,6 +138,21 @@ export function AthxBenchmarkCalculator() {
   const hasAnyScore =
     scores.strength != null || scores.enduranceMetres != null || scores.metcon != null
 
+  const buildShareSpec = useCallback(
+    () =>
+      buildAthxShareSpec({
+        strengthTotal: scores.strength?.total ?? null,
+        enduranceMetres: scores.enduranceMetres ?? null,
+        metconSeconds: scores.metcon?.seconds ?? null,
+        metconCapped: scores.metcon?.capped ?? false,
+        division: inputs.division,
+        gender: inputs.gender,
+        buildLink,
+      }),
+    [scores, inputs.division, inputs.gender, buildLink]
+  )
+  const share = useWorkoutShare(buildShareSpec)
+
   return (
     <>
       <script
@@ -214,7 +231,11 @@ export function AthxBenchmarkCalculator() {
               division={inputs.division}
               gender={inputs.gender}
             />
-            {hasAnyScore && <ShareBar buildLink={buildLink} />}
+            {hasAnyScore && (
+              <div className="border-t-2 border-ink pt-4 dark:border-bone">
+                <WorkoutShareMenu controller={share} />
+              </div>
+            )}
           </div>
         </div>
 

@@ -53,6 +53,7 @@ function PaceInput({
           unit="sec"
           min={0}
           max={59}
+          pad={2}
           value={seconds}
           onChange={(s) => set(minutes, s)}
           live
