@@ -1,5 +1,7 @@
 import WorkoutGenerator from '@/components/WorkoutGenerator'
-import { WorkoutTutorial } from '@/components/WorkoutTutorial'
+import { Dumbbell, Play, Sparkles, Target } from 'lucide-react'
+import { QuickStartGuide } from '../components/QuickStartGuide'
+import { STORAGE_KEYS } from '@/lib/storageKeys'
 import { TutorialLauncher } from '@/components/TutorialLauncher'
 import { PageTitle } from '@/components/ui/page-title'
 import { Breadcrumbs } from '../components/Breadcrumbs'
@@ -90,7 +92,38 @@ export function WorkoutGeneratorPage() {
           <WorkoutGenerator />
         </div>
 
-        <WorkoutTutorial action={<TutorialLauncher />} />
+        <QuickStartGuide
+          eyebrow="/ How this works"
+          title="How this works"
+          subtitle="Four steps from settings to a finished session."
+          headingLevel="h2"
+          storageKey={STORAGE_KEYS.workoutQuickStart}
+          showCta={false}
+          action={<TutorialLauncher />}
+          steps={[
+            {
+              icon: Target,
+              title: 'Pick a focus and type',
+              description:
+                'Total, upper or lower body; couplet, triplet, rep goal, 21-15-9 or EMOM.',
+            },
+            {
+              icon: Dumbbell,
+              title: 'Choose your kit',
+              description: 'Pick where you are training. Fine-tune individual equipment if needed.',
+            },
+            {
+              icon: Sparkles,
+              title: 'Generate',
+              description: 'Not quite right? Swap a single movement or generate again.',
+            },
+            {
+              icon: Play,
+              title: 'Start the timer',
+              description: 'Step through the session, then log how hard it felt.',
+            },
+          ]}
+        />
 
         <section data-testid="seo-copy">
           <p>

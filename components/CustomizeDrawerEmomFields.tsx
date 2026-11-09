@@ -3,14 +3,14 @@
 import React from 'react'
 
 import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { ChoiceChips } from '@/components/ui/choice-chips'
 import type { EmomMode } from '@/types/workouts'
+
+const EMOM_MODE_LABELS: Record<EmomMode, string> = {
+  single: 'Single',
+  alternating: 'Alternating',
+  combo: 'Combo',
+}
 
 interface CustomizeDrawerEmomFieldsProps {
   emomMode: EmomMode
@@ -33,55 +33,38 @@ export const CustomizeDrawerEmomFields: React.FC<CustomizeDrawerEmomFieldsProps>
   onChangeEmomTotal,
 }) => {
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
-      <Select value={emomMode} onValueChange={(val) => onChangeEmomMode(val as EmomMode)}>
-        <SelectTrigger
-          aria-label="EMOM mode"
-          className="min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
-        >
-          <SelectValue placeholder="EMOM Mode" />
-        </SelectTrigger>
-        <SelectContent className="rounded-none border border-ink bg-bone">
-          {WORKOUT_CONFIG.emomModeOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      <Select
-        value={emomInterval.toString()}
-        onValueChange={(val) => onChangeEmomInterval(Number(val))}
-      >
-        <SelectTrigger
-          aria-label="EMOM interval"
-          className="min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
-        >
-          <SelectValue placeholder="Interval" />
-        </SelectTrigger>
-        <SelectContent className="rounded-none border border-ink bg-bone">
-          {WORKOUT_CONFIG.emomIntervalOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value.toString()}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      <Select value={emomTotal.toString()} onValueChange={(val) => onChangeEmomTotal(Number(val))}>
-        <SelectTrigger
-          aria-label="EMOM total time"
-          className="min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
-        >
-          <SelectValue placeholder="Total Time" />
-        </SelectTrigger>
-        <SelectContent className="rounded-none border border-ink bg-bone">
-          {WORKOUT_CONFIG.emomTotalOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value.toString()}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+    <div className="space-y-5">
+      <ChoiceChips
+        legend="EMOM style"
+        size="sm"
+        options={WORKOUT_CONFIG.emomModeOptions.map((o) => ({
+          value: o.value,
+          label: EMOM_MODE_LABELS[o.value as EmomMode] ?? o.label,
+        }))}
+        value={emomMode}
+        onChange={(v) => onChangeEmomMode(v as EmomMode)}
+        hint={WORKOUT_CONFIG.emomModeOptions.find((o) => o.value === emomMode)?.label}
+      />
+      <ChoiceChips
+        legend="Work every"
+        size="sm"
+        options={WORKOUT_CONFIG.emomIntervalOptions.map((o) => ({
+          value: o.value,
+          label: `${o.value} min`,
+        }))}
+        value={emomInterval}
+        onChange={onChangeEmomInterval}
+      />
+      <ChoiceChips
+        legend="Total time"
+        size="sm"
+        options={WORKOUT_CONFIG.emomTotalOptions.map((o) => ({
+          value: o.value,
+          label: o.label.replace(' minutes', ' min'),
+        }))}
+        value={emomTotal}
+        onChange={onChangeEmomTotal}
+      />
     </div>
   )
 }

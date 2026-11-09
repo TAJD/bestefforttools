@@ -11,13 +11,7 @@ import { encodeGenericSetup, type HyroxGenericSetup } from '@/lib/hyroxGenericSh
 import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { TimeBox, HyroxWorkout, DimensionedExercise } from '../types/hyrox'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { ChoiceChips } from '@/components/ui/choice-chips'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -210,64 +204,24 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="generic-duration-select" className="block text-sm font-medium text-fg">
-              Target Duration
-            </label>
-            <Select
-              value={selectedTimeBox.value.toString()}
-              onValueChange={(val) =>
-                setSelectedTimeBox(
-                  TIME_BOXES.find((tb) => tb.value === Number(val)) || TIME_BOXES[0]
-                )
-              }
-            >
-              <SelectTrigger
-                id="generic-duration-select"
-                className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2"
-              >
-                <SelectValue placeholder="Select Target Duration" />
-              </SelectTrigger>
-              <SelectContent className="rounded-none border border-ink bg-bone">
-                {TIME_BOXES.map((timeBox) => (
-                  <SelectItem
-                    key={timeBox.value}
-                    value={timeBox.value.toString()}
-                    className="text-fg"
-                  >
-                    {timeBox.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          <ChoiceChips
+            legend="Target Duration"
+            options={TIME_BOXES.map((tb) => ({
+              value: tb.value,
+              label: tb.label.replace(' minutes', ' min'),
+            }))}
+            value={selectedTimeBox.value}
+            onChange={(v) =>
+              setSelectedTimeBox(TIME_BOXES.find((tb) => tb.value === v) || TIME_BOXES[0])
+            }
+          />
 
-          <div>
-            <label
-              htmlFor="generic-exercise-count-select"
-              className="block text-sm font-medium text-fg"
-            >
-              Number of Exercises
-            </label>
-            <Select
-              value={exerciseCount.toString()}
-              onValueChange={(val) => setExerciseCount(Number(val))}
-            >
-              <SelectTrigger
-                id="generic-exercise-count-select"
-                className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2"
-              >
-                <SelectValue placeholder="Select Exercise Count" />
-              </SelectTrigger>
-              <SelectContent className="rounded-none border border-ink bg-bone">
-                {[2, 3, 4, 5, 6].map((count) => (
-                  <SelectItem key={count} value={count.toString()} className="text-fg">
-                    {count} exercises
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          <ChoiceChips
+            legend="Number of Exercises"
+            options={[2, 3, 4, 5, 6].map((count) => ({ value: count, label: String(count) }))}
+            value={exerciseCount}
+            onChange={setExerciseCount}
+          />
 
           <div className="flex items-center justify-between py-2">
             <label

@@ -1,14 +1,24 @@
 import { describe, it, expect, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
-import { OptionalNumberInput } from '@/components/OptionalNumberInput'
+import { NumberField } from '@/components/ui/number-field'
 
-const setup = (value: number | undefined = undefined) => {
+const setup = (value = 0) => {
   const onChange = vi.fn()
-  render(<OptionalNumberInput value={value} onChange={onChange} min={20} max={300} />)
-  return { input: screen.getByRole('spinbutton'), onChange }
+  render(
+    <NumberField
+      label="Weight"
+      value={value}
+      onChange={onChange}
+      min={20}
+      max={300}
+      emptyValue={0}
+      live
+    />
+  )
+  return { input: screen.getByLabelText('Weight'), onChange }
 }
 
-describe('OptionalNumberInput', () => {
+describe('NumberField as an optional field (emptyValue + live)', () => {
   it('saves in-range values as they are typed', () => {
     const { input, onChange } = setup()
     fireEvent.change(input, { target: { value: '78' } })
@@ -21,19 +31,20 @@ describe('OptionalNumberInput', () => {
     expect(onChange).not.toHaveBeenCalled()
     fireEvent.blur(input)
     expect(onChange).toHaveBeenLastCalledWith(20)
-    expect(input).toHaveValue(20)
+    expect(input).toHaveValue('20')
   })
 
   it('lets partial input through without saving it', () => {
     const { input, onChange } = setup()
     fireEvent.change(input, { target: { value: '5' } })
     expect(onChange).not.toHaveBeenCalled()
-    expect(input).toHaveValue(5)
+    expect(input).toHaveValue('5')
   })
 
-  it('clears the value when emptied', () => {
+  it('reports the empty value when cleared', () => {
     const { input, onChange } = setup(70)
     fireEvent.change(input, { target: { value: '' } })
-    expect(onChange).toHaveBeenLastCalledWith(undefined)
+    expect(onChange).toHaveBeenLastCalledWith(0)
+    expect(input).toHaveValue('')
   })
 })

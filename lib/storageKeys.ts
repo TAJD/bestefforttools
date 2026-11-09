@@ -8,6 +8,7 @@ export const STORAGE_KEYS = {
   hyroxTemplates: 'ironvolume.hyroxTemplates.v1',
   athxQuickStart: 'athx-quick-start-dismissed',
   hyroxQuickStart: 'hyrox-quick-start-dismissed',
+  workoutQuickStart: 'workout-quick-start-expanded',
   workoutTutorialDismissed: 'workoutTutorialDismissed',
   interactiveTutorialCompleted: 'tutorialCompleted',
 } as const

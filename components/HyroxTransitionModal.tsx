@@ -17,13 +17,8 @@ import {
 import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { HyroxExercise, TimeBox, HyroxWorkout, DimensionedExercise } from '../types/hyrox'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { ChoiceChips } from '@/components/ui/choice-chips'
+import { FIELD_LABEL } from '@/components/ui/tool-panel'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
 import { FormErrorAlert } from '@/components/FormErrorAlert'
@@ -228,77 +223,37 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="transition-exercise-select"
-              className="block text-sm font-medium text-fg"
-            >
-              Select HYROX Exercise
-            </label>
-            <Select
-              value={selectedExercise.id.toString()}
-              onValueChange={(val) =>
-                setSelectedExercise(
-                  HYROX_EXERCISES.find((ex) => ex.id === Number(val)) || HYROX_EXERCISES[0]
-                )
-              }
-            >
-              <SelectTrigger
-                id="transition-exercise-select"
-                className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2"
-              >
-                <SelectValue placeholder="Select HYROX Exercise" />
-              </SelectTrigger>
-              <SelectContent className="rounded-none border border-ink bg-bone">
-                {HYROX_EXERCISES.map((exercise) => (
-                  <SelectItem key={exercise.id} value={exercise.id.toString()} className="text-fg">
-                    {exercise.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          <ChoiceChips
+            legend="Station to drill"
+            size="sm"
+            className="sm:col-span-2"
+            options={HYROX_EXERCISES.map((exercise) => ({
+              value: exercise.id,
+              label: exercise.name,
+            }))}
+            value={selectedExercise.id}
+            onChange={(id) =>
+              setSelectedExercise(HYROX_EXERCISES.find((ex) => ex.id === id) || HYROX_EXERCISES[0])
+            }
+          />
 
-          <div>
-            <label
-              htmlFor="transition-duration-select"
-              className="block text-sm font-medium text-fg"
-            >
-              Target Duration
-            </label>
-            <Select
-              value={selectedTimeBox.value.toString()}
-              onValueChange={(val) =>
-                setSelectedTimeBox(
-                  TIME_BOXES.find((tb) => tb.value === Number(val)) || TIME_BOXES[0]
-                )
-              }
-            >
-              <SelectTrigger
-                id="transition-duration-select"
-                className="h-12 w-full rounded-none text-fg dark:border-bone dark:bg-ink-2"
-              >
-                <SelectValue placeholder="Select Target Duration" />
-              </SelectTrigger>
-              <SelectContent className="rounded-none border border-ink bg-bone">
-                {TIME_BOXES.map((timeBox) => (
-                  <SelectItem
-                    key={timeBox.value}
-                    value={timeBox.value.toString()}
-                    className="text-fg"
-                  >
-                    {timeBox.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          <ChoiceChips
+            legend="Target Duration"
+            options={TIME_BOXES.map((tb) => ({
+              value: tb.value,
+              label: tb.label.replace(' minutes', ' min'),
+            }))}
+            value={selectedTimeBox.value}
+            onChange={(v) =>
+              setSelectedTimeBox(TIME_BOXES.find((tb) => tb.value === v) || TIME_BOXES[0])
+            }
+          />
         </div>
 
         <div className="space-y-4">
           <div>
-            <label htmlFor="transition-race-distance" className="block text-sm font-medium text-fg">
-              Race Distance Percentage ({percentageRaceDistance}%)
+            <label htmlFor="transition-race-distance" className={FIELD_LABEL}>
+              Race distance — <span className="text-fg">{percentageRaceDistance}%</span>
             </label>
             <input
               id="transition-race-distance"
@@ -308,7 +263,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
               step="5"
               value={percentageRaceDistance}
               onChange={(e) => setPercentageRaceDistance(Number(e.target.value))}
-              className="w-full"
+              className="h-2 w-full cursor-pointer accent-ink dark:accent-lime"
             />
           </div>
 

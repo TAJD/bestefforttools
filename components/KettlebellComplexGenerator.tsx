@@ -4,7 +4,7 @@ import React, { useCallback, useId, useState } from 'react'
 
 import { Printer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { ToolPanel, FIELD_LABEL } from '@/components/ui/tool-panel'
+import { ToolPanel, FIELD_LABEL, OPTION_CARD, OPTION_CHECKBOX } from '@/components/ui/tool-panel'
 import { ChoiceChips } from '@/components/ui/choice-chips'
 import { NumberField } from '@/components/ui/number-field'
 import { MoreOptions } from '@/components/ui/more-options'
@@ -220,15 +220,12 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
             <legend className={FIELD_LABEL}>Leave out</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {EXCLUSION_OPTIONS.map((option) => (
-                <label
-                  key={option.value}
-                  className="flex min-h-[44px] cursor-pointer items-start gap-3 border-2 border-ink p-2 has-[:checked]:bg-ink has-[:checked]:text-bone dark:border-bone dark:has-[:checked]:bg-lime dark:has-[:checked]:text-ink"
-                >
+                <label key={option.value} className={OPTION_CARD}>
                   <input
                     type="checkbox"
                     checked={exclude.includes(option.value)}
                     onChange={() => toggleExclusion(option.value)}
-                    className="mt-1 h-4 w-4 accent-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink dark:accent-lime dark:focus-visible:outline-lime"
+                    className={OPTION_CHECKBOX}
                   />
                   <span>
                     <span className="block font-mono text-[11px] font-bold uppercase tracking-widest">

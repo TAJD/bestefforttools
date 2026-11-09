@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore, type FC } from 'react'
+import { useState, useSyncExternalStore, type FC, type ReactNode } from 'react'
 import { ChevronDown, Play, Target, Timer, Dumbbell, type LucideIcon } from 'lucide-react'
 import { Link } from '@/components/Link'
 import { AnimateHeight } from '@/components/animations'
@@ -74,6 +74,7 @@ export interface QuickStartGuideProps {
   showCta?: boolean
   headingLevel?: 'h2' | 'h3'
   storageKey?: string
+  action?: ReactNode
 }
 
 export const QuickStartGuide: FC<QuickStartGuideProps> = ({
@@ -86,6 +87,7 @@ export const QuickStartGuide: FC<QuickStartGuideProps> = ({
   showCta = true,
   headingLevel = 'h3',
   storageKey,
+  action,
 }) => {
   const [localExpanded, setLocalExpanded] = useState(false)
   const storedExpanded = useSyncExternalStore(
@@ -168,6 +170,7 @@ export const QuickStartGuide: FC<QuickStartGuideProps> = ({
               )
             })}
           </div>
+          {action && <div className="mt-6">{action}</div>}
           {showCta && (
             <div className="mt-6 text-center">
               <Link

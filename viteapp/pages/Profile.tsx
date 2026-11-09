@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { PageTitle } from '@/components/ui/page-title'
 import { ChoiceChips } from '@/components/ui/choice-chips'
-import { FIELD_LABEL } from '@/components/ui/tool-panel'
+import { ToolPanel } from '@/components/ui/tool-panel'
 import { Link } from '@/components/Link'
 import { loadPrefs, setProfile, type UserProfile } from '@/lib/userPrefs'
-import { OptionalNumberInput } from '@/components/OptionalNumberInput'
+import { NumberField } from '@/components/ui/number-field'
 
 const SEX_OPTIONS: { value: NonNullable<UserProfile['sex']>; label: string }[] = [
   { value: 'male', label: 'Male' },
@@ -67,53 +67,55 @@ export function Profile() {
         </div>
       ) : (
         <div className="space-y-6">
-          <section className="grid gap-4 border-2 border-ink bg-surface-2 p-6 dark:border-bone dark:bg-ink-2 sm:grid-cols-2">
-            <label className="block text-sm">
-              <span className={FIELD_LABEL}>Height (cm)</span>
-              <OptionalNumberInput
+          <ToolPanel title="About you">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <NumberField
+                label="Height (cm)"
                 min={50}
                 max={250}
-                value={profile.heightCm}
-                onChange={(next) => update('heightCm', next)}
-                className="h-10 w-full border-2 border-ink bg-bone px-2 text-fg dark:border-bone dark:bg-ink"
+                emptyValue={0}
+                live
                 placeholder="e.g. 178"
+                value={profile.heightCm ?? 0}
+                onChange={(v) => update('heightCm', v === 0 ? undefined : v)}
+                inputClassName="w-full"
               />
-            </label>
 
-            <label className="block text-sm">
-              <span className={FIELD_LABEL}>Weight (kg)</span>
-              <OptionalNumberInput
+              <NumberField
+                label="Weight (kg)"
                 min={20}
                 max={300}
                 step={0.1}
-                value={profile.weightKg}
-                onChange={(next) => update('weightKg', next)}
-                className="h-10 w-full border-2 border-ink bg-bone px-2 text-fg dark:border-bone dark:bg-ink"
+                emptyValue={0}
+                live
                 placeholder="e.g. 78"
+                value={profile.weightKg ?? 0}
+                onChange={(v) => update('weightKg', v === 0 ? undefined : v)}
+                inputClassName="w-full"
               />
-            </label>
 
-            <label className="block text-sm">
-              <span className={FIELD_LABEL}>Age (years)</span>
-              <OptionalNumberInput
+              <NumberField
+                label="Age (years)"
                 min={10}
                 max={120}
-                value={profile.ageYears}
-                onChange={(next) => update('ageYears', next)}
-                className="h-10 w-full border-2 border-ink bg-bone px-2 text-fg dark:border-bone dark:bg-ink"
+                emptyValue={0}
+                live
                 placeholder="e.g. 32"
+                value={profile.ageYears ?? 0}
+                onChange={(v) => update('ageYears', v === 0 ? undefined : v)}
+                inputClassName="w-full"
               />
-            </label>
 
-            <ChoiceChips
-              legend="Sex"
-              size="sm"
-              className="sm:col-span-2"
-              options={[{ value: '', label: 'Not set' }, ...SEX_OPTIONS]}
-              value={profile.sex ?? ''}
-              onChange={(v) => update('sex', v ? (v as UserProfile['sex']) : undefined)}
-            />
-          </section>
+              <ChoiceChips
+                legend="Sex"
+                size="sm"
+                className="sm:col-span-2"
+                options={[{ value: '', label: 'Not set' }, ...SEX_OPTIONS]}
+                value={profile.sex ?? ''}
+                onChange={(v) => update('sex', v ? (v as UserProfile['sex']) : undefined)}
+              />
+            </div>
+          </ToolPanel>
 
           <section
             aria-label="Estimated burn"

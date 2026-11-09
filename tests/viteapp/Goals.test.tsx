@@ -26,7 +26,7 @@ describe('Goals', () => {
     render(<Goals />)
 
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('3')).toHaveValue(4)
+      expect(screen.getByPlaceholderText('3')).toHaveValue('4')
     })
   })
 

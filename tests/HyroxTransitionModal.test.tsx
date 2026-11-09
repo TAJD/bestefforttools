@@ -34,7 +34,7 @@ describe('HyroxTransitionModal', () => {
     render(<HyroxTransitionModal isOpen={true} onClose={() => {}} />)
 
     expect(screen.getByText('HYROX Transition Workout Generator')).toBeInTheDocument()
-    expect(screen.getByText('Select HYROX Exercise')).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Station to drill' })).toBeInTheDocument()
     expect(screen.getByText('Target Duration')).toBeInTheDocument()
   })
 
@@ -97,7 +97,7 @@ describe('HyroxTransitionModal', () => {
 
     // Check that the slider and percentage display are present
     expect(screen.getByRole('slider')).toBeInTheDocument()
-    expect(screen.getByText('Race Distance Percentage (50%)')).toBeInTheDocument()
+    expect(screen.getByLabelText(/Race distance/)).toHaveValue('50')
   })
 
   it('should toggle running inclusion', async () => {
@@ -149,9 +149,9 @@ describe('HyroxTransitionModal', () => {
   it('should have proper form fields and labels', () => {
     render(<HyroxTransitionModal isOpen={true} onClose={() => {}} />)
 
-    expect(screen.getByText('Select HYROX Exercise')).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Station to drill' })).toBeInTheDocument()
     expect(screen.getByText('Target Duration')).toBeInTheDocument()
-    expect(screen.getByText('Race Distance Percentage (50%)')).toBeInTheDocument()
+    expect(screen.getByLabelText(/Race distance/)).toHaveValue('50')
     expect(screen.getByText('Include Running')).toBeInTheDocument()
   })
 })

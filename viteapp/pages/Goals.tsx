@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { PageTitle } from '@/components/ui/page-title'
-import { FIELD_LABEL } from '@/components/ui/tool-panel'
+import { ToolPanel } from '@/components/ui/tool-panel'
 import { Link } from '@/components/Link'
 import { loadPrefs, setGoals, type UserGoals } from '@/lib/userPrefs'
 import {
@@ -11,7 +11,7 @@ import {
   loadHistory,
   type HistoryEntry,
 } from '@/lib/workoutHistory'
-import { OptionalNumberInput } from '@/components/OptionalNumberInput'
+import { NumberField } from '@/components/ui/number-field'
 
 const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000
 
@@ -135,46 +135,42 @@ export function Goals() {
             />
           </section>
 
-          <section
-            aria-label="Edit targets"
-            className="space-y-3 border-2 border-ink bg-surface-2 p-6 dark:border-bone dark:bg-ink-2"
-          >
-            <h2 className="mb-2 font-display text-lg text-fg">Targets</h2>
-            <label className="block text-sm">
-              <span className={FIELD_LABEL}>Sessions per week</span>
-              <OptionalNumberInput
-                min={1}
-                max={14}
-                value={goals.sessionsPerWeek}
-                onChange={(next) => update('sessionsPerWeek', next)}
-                className="h-10 w-full border-2 border-ink bg-bone px-2 text-fg dark:border-bone dark:bg-ink"
-                placeholder="3"
-              />
-            </label>
-            <label className="block text-sm">
-              <span className={FIELD_LABEL}>Monthly volume (minutes)</span>
-              <OptionalNumberInput
-                min={30}
-                max={3000}
-                step={30}
-                value={goals.monthlyVolumeMinutes}
-                onChange={(next) => update('monthlyVolumeMinutes', next)}
-                className="h-10 w-full border-2 border-ink bg-bone px-2 text-fg dark:border-bone dark:bg-ink"
-                placeholder="240"
-              />
-            </label>
-            <label className="block text-sm">
-              <span className={FIELD_LABEL}>Streak target (days)</span>
-              <OptionalNumberInput
-                min={1}
-                max={365}
-                value={goals.streakTargetDays}
-                onChange={(next) => update('streakTargetDays', next)}
-                className="h-10 w-full border-2 border-ink bg-bone px-2 text-fg dark:border-bone dark:bg-ink"
-                placeholder="7"
-              />
-            </label>
-          </section>
+          <ToolPanel title="Targets" className="space-y-4">
+            <NumberField
+              label="Sessions per week"
+              min={1}
+              max={14}
+              emptyValue={0}
+              live
+              placeholder="3"
+              value={goals.sessionsPerWeek ?? 0}
+              onChange={(v) => update('sessionsPerWeek', v === 0 ? undefined : v)}
+              inputClassName="w-full"
+            />
+            <NumberField
+              label="Monthly volume (minutes)"
+              min={30}
+              max={3000}
+              step={30}
+              emptyValue={0}
+              live
+              placeholder="240"
+              value={goals.monthlyVolumeMinutes ?? 0}
+              onChange={(v) => update('monthlyVolumeMinutes', v === 0 ? undefined : v)}
+              inputClassName="w-full"
+            />
+            <NumberField
+              label="Streak target (days)"
+              min={1}
+              max={365}
+              emptyValue={0}
+              live
+              placeholder="7"
+              value={goals.streakTargetDays ?? 0}
+              onChange={(v) => update('streakTargetDays', v === 0 ? undefined : v)}
+              inputClassName="w-full"
+            />
+          </ToolPanel>
 
           <div role="status" aria-live="polite" className="sr-only">
             {saved ? 'Goals saved' : ''}

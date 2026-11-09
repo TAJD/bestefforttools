@@ -3,27 +3,21 @@
 import React from 'react'
 
 import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { HelpTooltip } from '@/components/HelpTooltip'
+import { ChoiceChips } from '@/components/ui/choice-chips'
 import type { WorkoutFocus, WorkoutType } from '@/types/workouts'
-import { FIELD_LABEL } from '@/components/ui/tool-panel'
 
-const WORKOUT_TYPE_HELP =
-  'Couplet = 2 movements alternated. Triplet = 3 movements alternated. Total Rep Goal = ' +
-  'pick a rep target instead of a time. 21-15-9 = three rounds of descending reps (21, ' +
-  'then 15, then 9). EMOM = Every Minute On the Minute — do the work, rest whatever time ' +
-  'is left in that minute.'
-
-const TARGET_PLACEHOLDERS: Partial<Record<WorkoutType, string>> = {
-  '21-15-9': 'Fixed rep scheme (21-15-9)',
-  emom: 'Configure EMOM below',
+const TYPE_CHIPS: Record<WorkoutType, { label: string; hint: string }> = {
+  couplet: { label: 'Couplet', hint: '2 movements, alternated each round.' },
+  triplet: { label: 'Triplet', hint: '3 movements, alternated each round.' },
+  totalreps: { label: 'Rep goal', hint: 'Hit a total rep target instead of racing a clock.' },
+  '21-15-9': { label: '21-15-9', hint: 'Three rounds of descending reps: 21, then 15, then 9.' },
+  emom: {
+    label: 'EMOM',
+    hint: 'Every minute on the minute: do the work, rest for what is left of the minute.',
+  },
 }
+
+const shortTime = (label: string) => label.replace(' minutes', ' min')
 
 interface CustomizeDrawerBasicsProps {
   focus: WorkoutFocus
@@ -34,8 +28,6 @@ interface CustomizeDrawerBasicsProps {
   onChangeTargetTime: (v: number) => void
 }
 
-// Focus / workout type / time — always visible, no click needed. Split out
-// of CustomizeDrawer to keep that component's line count down.
 export const CustomizeDrawerBasics: React.FC<CustomizeDrawerBasicsProps> = ({
   focus,
   type,
@@ -44,84 +36,43 @@ export const CustomizeDrawerBasics: React.FC<CustomizeDrawerBasicsProps> = ({
   onChangeType,
   onChangeTargetTime,
 }) => {
-  const targetDisabled = type === '21-15-9' || type === 'emom'
-  const targetPlaceholder = TARGET_PLACEHOLDERS[type] ?? 'Select Time/Reps'
+  const targetFixed =
+    type === '21-15-9'
+      ? 'Time: as fast as you can — the rep scheme is fixed.'
+      : type === 'emom'
+        ? 'Time: set by the EMOM settings below.'
+        : null
   const targetOptions =
     type === 'totalreps' ? WORKOUT_CONFIG.totalRepsOptions : WORKOUT_CONFIG.timeOptions
 
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
-      <div className="min-w-0">
-        <span className={FIELD_LABEL} aria-hidden="true">
-          Focus
-        </span>
-        <Select value={focus} onValueChange={(val) => onChangeFocus(val as WorkoutFocus)}>
-          <SelectTrigger
-            aria-label="Workout focus"
-            className="min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2"
-          >
-            <SelectValue placeholder="Select Focus" />
-          </SelectTrigger>
-          <SelectContent className="rounded-none border border-ink bg-bone">
-            {WORKOUT_CONFIG.focusOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="min-w-0">
-        <span className={FIELD_LABEL} aria-hidden="true">
-          Type
-        </span>
-        <div className="flex min-w-0 items-center gap-1">
-          <Select value={type} onValueChange={(val) => onChangeType(val as WorkoutType)}>
-            <SelectTrigger
-              aria-label="Workout type"
-              className="min-h-[44px] w-full min-w-0 rounded-none dark:border-bone dark:bg-ink-2"
-            >
-              <SelectValue placeholder="Select Workout Type" />
-            </SelectTrigger>
-            <SelectContent className="rounded-none border border-ink bg-bone">
-              {WORKOUT_CONFIG.typeOptions.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <HelpTooltip content={WORKOUT_TYPE_HELP} />
-        </div>
-      </div>
-
-      <div className="min-w-0">
-        <span className={FIELD_LABEL} aria-hidden="true">
-          {type === 'totalreps' ? 'Reps' : 'Time'}
-        </span>
-        <Select
-          value={targetTime.toString()}
-          onValueChange={(val) => onChangeTargetTime(Number(val))}
-          disabled={targetDisabled}
-        >
-          <SelectTrigger
-            aria-label="Target time or reps"
-            className={`min-h-[44px] w-full rounded-none dark:border-bone dark:bg-ink-2 ${
-              targetDisabled ? 'cursor-not-allowed opacity-50' : ''
-            }`}
-          >
-            <SelectValue placeholder={targetPlaceholder} />
-          </SelectTrigger>
-          <SelectContent className="rounded-none border border-ink bg-bone">
-            {targetOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value.toString()}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+    <div className="space-y-5">
+      <ChoiceChips
+        legend="Focus"
+        options={WORKOUT_CONFIG.focusOptions}
+        value={focus}
+        onChange={(v) => onChangeFocus(v as WorkoutFocus)}
+      />
+      <ChoiceChips
+        legend="Type"
+        options={WORKOUT_CONFIG.typeOptions.map((o) => ({
+          value: o.value,
+          label: TYPE_CHIPS[o.value as WorkoutType]?.label ?? o.label,
+        }))}
+        value={type}
+        onChange={(v) => onChangeType(v as WorkoutType)}
+        hint={TYPE_CHIPS[type]?.hint}
+      />
+      {targetFixed ? (
+        <p className="text-xs text-fg-muted">{targetFixed}</p>
+      ) : (
+        <ChoiceChips
+          legend={type === 'totalreps' ? 'Rep target' : 'Time'}
+          options={targetOptions.map((o) => ({ value: o.value, label: shortTime(o.label) }))}
+          value={targetTime}
+          onChange={onChangeTargetTime}
+        />
+      )}
     </div>
   )
 }
