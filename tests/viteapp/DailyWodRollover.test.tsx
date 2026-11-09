@@ -12,15 +12,23 @@ const BUILD_DAY = '2026-09-26'
 const PREV_DAY = '2026-09-25'
 const CLIENT_DAY = '2026-09-27'
 
-vi.mock('@/lib/dailyWodArchive.generated', async () => {
-  const { getDailyHyroxWod: gen } = await import('@/lib/dailyHyroxWod')
-  const snap = (d: string) => ({
+vi.mock('@/lib/dailyWodStore', async () => {
+  const { getDailyHyroxWod: gen, todayDateKey } = await import('@/lib/dailyHyroxWod')
+  const snap = (d: string, version: string) => ({
     ...gen(d),
     generatedAt: `${d}T00:05:00Z`,
-    generatorVersion: 'test',
+    generatorVersion: version,
   })
+  const built: Record<string, ReturnType<typeof snap>> = {
+    '2026-09-25': snap('2026-09-25', 'test'),
+    '2026-09-26': snap('2026-09-26', 'test'),
+  }
   return {
-    DAILY_WOD_SNAPSHOTS: { '2026-09-25': snap('2026-09-25'), '2026-09-26': snap('2026-09-26') },
+    listDailyWodDates: () => ['2026-09-26', '2026-09-25'],
+    preloadDailyWod: async () => {},
+    preloadLatestDailyWod: async () => {},
+    getDailyWodByDate: (d: string) =>
+      built[d] ?? (d === todayDateKey() ? snap(d, 'computed') : null),
   }
 })
 

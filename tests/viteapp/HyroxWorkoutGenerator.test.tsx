@@ -5,7 +5,7 @@ import { getDailyHyroxWod } from '@/lib/dailyHyroxWod'
 
 const FIXTURE = getDailyHyroxWod('2026-09-04')
 
-vi.mock('@/lib/dailyWodArchive', () => ({
+vi.mock('@/lib/dailyWodStore', () => ({
   getDailyWodByDate: (date: string) =>
     date === '2026-09-04' ? { ...FIXTURE, generatedAt: '2026-09-04T00:05:00Z' } : undefined,
   listDailyWodDates: () => ['2026-09-04'],

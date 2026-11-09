@@ -4,10 +4,7 @@ import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { PageTitle } from '@/components/ui/page-title'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
-import {
-  getDailyKettlebellSnapshot,
-  listDailyKettlebellDates,
-} from '@/lib/dailyKettlebellSnapshots'
+import { getDailyKettlebellSnapshot, listDailyKettlebellDates } from '@/lib/dailyKettlebellStore'
 import { encodeComplexSetup, isStaleLink } from '@/lib/kettlebellComplex/shareLink'
 import { articleStructuredData, breadcrumbStructuredData } from '@/lib/structuredData'
 import config from '@/config'

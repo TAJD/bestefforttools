@@ -3,7 +3,7 @@ import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
-import { listDailyKettlebellDates } from '@/lib/dailyKettlebellSnapshots'
+import { listDailyKettlebellDates } from '@/lib/dailyKettlebellStore'
 import { encodeComplexSetup, isStaleLink } from '@/lib/kettlebellComplex/shareLink'
 import { useCurrentDailyKettlebell } from '@/lib/useCurrentDailyKettlebell'
 import {

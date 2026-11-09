@@ -1,7 +1,6 @@
-import type { BellCount, BellPosition, ComplexMovement } from '@/types/kettlebellComplex'
-import { COMPLEX_MOVEMENTS } from './movements'
-import { POSITION_HEIGHT } from './grammar'
-import { LENGTHS, legalPeakHeights, legalSequences, type Sequence } from './space'
+import type { BellCount, ComplexMovement } from '@/types/kettlebellComplex'
+import { peakName, rankerFor, type NamedPeak } from './rank'
+import { LENGTHS, type Sequence } from './space'
 
 /**
  * Names are generated rather than drawn from the published complexes, which
@@ -278,8 +277,6 @@ export const MODIFIERS = [
   'Hill',
 ] as const
 
-type NamedPeak = Exclude<BellPosition, 'ground'>
-
 export const NOUNS: Record<NamedPeak, readonly string[]> = {
   hang: [
     'Undertow',
@@ -469,84 +466,49 @@ function modInverse(a: number, m: number): number {
 
 const mulMod = (a: number, b: number, m: number) => Number((BigInt(a) * BigInt(b)) % BigInt(m))
 
-const peakOf = (sequence: Sequence): NamedPeak => {
-  const peak = sequence.reduce<BellPosition>(
-    (highest, movement) =>
-      POSITION_HEIGHT[movement.to] > POSITION_HEIGHT[highest] ? movement.to : highest,
-    'ground'
-  )
-  return peak === 'ground' ? 'hang' : peak
-}
-
-const PEAK_BY_HEIGHT: readonly NamedPeak[] = ['hang', 'hang', 'rack', 'overhead']
-
-const vocabIndex = new Map(COMPLEX_MOVEMENTS.map((movement, index) => [movement.id, index]))
-
-function compare(a: Sequence, b: Sequence): number {
-  for (let i = 0; i < Math.min(a.length, b.length); i++) {
-    const diff = vocabIndex.get(a[i].id)! - vocabIndex.get(b[i].id)!
-    if (diff !== 0) return diff
-  }
-  return a.length - b.length
-}
-
 const BELL_ORDER: readonly BellCount[] = ['single', 'double']
 
 interface Block {
   bells: BellCount
+  length: number
   offset: number
-  sequences: readonly Sequence[]
+  size: number
 }
 
-let groups: Record<NamedPeak, Block[]> | null = null
+const blockCache = new Map<NamedPeak, Block[]>()
 
-/** For each peak, its complexes as ordered blocks of (bells, length), with running offsets. */
-function peakGroups(): Record<NamedPeak, Block[]> {
-  if (groups) return groups
-  const built: Record<NamedPeak, Block[]> = { hang: [], rack: [], overhead: [] }
-  const offsets: Record<NamedPeak, number> = { hang: 0, rack: 0, overhead: 0 }
+/** For a peak, its complexes as ordered blocks of (bells, length), with running offsets. */
+function blocksFor(peak: NamedPeak): Block[] {
+  const cached = blockCache.get(peak)
+  if (cached) return cached
+  const blocks: Block[] = []
+  let offset = 0
   for (const bells of BELL_ORDER) {
     for (const length of LENGTHS) {
-      const byPeak: Record<NamedPeak, Sequence[]> = { hang: [], rack: [], overhead: [] }
-      const heights = legalPeakHeights(bells, length)
-      legalSequences(bells, length).forEach((sequence, i) => {
-        byPeak[PEAK_BY_HEIGHT[heights[i]]].push(sequence)
-      })
-      for (const peak of Object.keys(byPeak) as NamedPeak[]) {
-        if (byPeak[peak].length === 0) continue
-        built[peak].push({ bells, offset: offsets[peak], sequences: byPeak[peak] })
-        offsets[peak] += byPeak[peak].length
-      }
+      const size = rankerFor(bells, length, peak).total()
+      if (size === 0) continue
+      blocks.push({ bells, length, offset, size })
+      offset += size
     }
   }
-  groups = built
-  return built
+  blockCache.set(peak, blocks)
+  return blocks
 }
 
 /** Number of legal complexes that share each peak — the demand each name pool must meet. */
 export function complexesPerPeak(): Record<NamedPeak, number> {
-  const all = peakGroups()
-  const total = (peak: NamedPeak) => all[peak].reduce((sum, b) => sum + b.sequences.length, 0)
+  const total = (peak: NamedPeak) => blocksFor(peak).reduce((sum, b) => sum + b.size, 0)
   return { hang: total('hang'), rack: total('rack'), overhead: total('overhead') }
 }
 
 export const nameCapacity = namesFor
 
 function indexOf(bells: BellCount, sequence: Sequence): { peak: NamedPeak; index: number } | null {
-  const peak = peakOf(sequence)
-  for (const block of peakGroups()[peak]) {
-    if (block.bells !== bells || block.sequences[0].length !== sequence.length) continue
-    let lo = 0
-    let hi = block.sequences.length - 1
-    while (lo <= hi) {
-      const mid = (lo + hi) >> 1
-      const order = compare(block.sequences[mid], sequence)
-      if (order === 0) return { peak, index: block.offset + mid }
-      if (order < 0) lo = mid + 1
-      else hi = mid - 1
-    }
-  }
-  return null
+  const peak = peakName(sequence)
+  const block = blocksFor(peak).find((b) => b.bells === bells && b.length === sequence.length)
+  if (!block) return null
+  const rank = rankerFor(bells, sequence.length, peak).rank(sequence)
+  return rank === null ? null : { peak, index: block.offset + rank }
 }
 
 export function nameComplex(bells: BellCount, movements: readonly ComplexMovement[]): string {
@@ -573,10 +535,13 @@ export function complexFromName(
   const capacity = namesFor(peak)
   const code = a + m * A + NOUNS[peak].indexOf(match[3]) * A * M
   const index = mulMod(code, modInverse(STRIDE, capacity), capacity)
-  for (const block of peakGroups()[peak]) {
+  for (const block of blocksFor(peak)) {
     const local = index - block.offset
-    if (local >= 0 && local < block.sequences.length) {
-      return { bells: block.bells, movements: block.sequences[local] }
+    if (local >= 0 && local < block.size) {
+      return {
+        bells: block.bells,
+        movements: rankerFor(block.bells, block.length, peak).unrank(local),
+      }
     }
   }
   return null

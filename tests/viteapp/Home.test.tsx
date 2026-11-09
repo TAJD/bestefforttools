@@ -2,10 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { Home } from '@/viteapp/pages/Home'
 import { getDailyKettlebellComplex } from '@/lib/dailyKettlebellComplex'
-import {
-  getDailyKettlebellSnapshot,
-  listDailyKettlebellDates,
-} from '@/lib/dailyKettlebellSnapshots'
+import { getDailyKettlebellSnapshot, listDailyKettlebellDates } from '@/lib/dailyKettlebellStore'
 
 const FIXTURE = {
   ...getDailyKettlebellComplex('2026-09-04'),
@@ -13,7 +10,7 @@ const FIXTURE = {
   generatorVersion: 'test',
 }
 
-vi.mock('@/lib/dailyKettlebellSnapshots', () => ({
+vi.mock('@/lib/dailyKettlebellStore', () => ({
   getDailyKettlebellSnapshot: vi.fn((date: string) => (date === '2026-09-04' ? FIXTURE : null)),
   listDailyKettlebellDates: vi.fn(() => ['2026-09-04']),
 }))
