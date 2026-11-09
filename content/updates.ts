@@ -23,6 +23,10 @@ export const APP_UPDATES: AppUpdate[] = [
       'HYROX generators keep the Generate button pinned to the bottom of the screen.',
       'ATHX pace is entered as minutes and seconds, and your scores sit beside your inputs on desktop.',
       'Selected options and focus outlines are readable in light and dark mode.',
+      'Every setting in the workout generator is a tap-to-pick chip, with advanced options folded away.',
+      'Deck of Cards asks before ending and shows a summary of your reps. Aces now count as 11 reps, as the guide always said.',
+      'Help icons open with a tap on phones and stay on screen.',
+      'ATHX keeps your live scores in view at the bottom of the screen while you fill in the form.',
       'New pages: this one, and a list of the open source software Iron Volume uses.',
     ],
     links: [
