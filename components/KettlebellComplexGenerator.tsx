@@ -4,6 +4,7 @@ import React, { useCallback, useId, useState } from 'react'
 
 import { Printer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { ToolPanel, FIELD_LABEL } from '@/components/ui/tool-panel'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
@@ -71,7 +72,7 @@ const EXCLUSION_OPTIONS: { value: MovementTag; label: string; hint: string }[] =
 const CHIP =
   'inline-flex min-h-[44px] items-center justify-center border-2 border-ink px-3 font-mono text-[11px] font-bold uppercase tracking-widest text-fg transition-colors hover:bg-ink hover:text-bone has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-lime dark:border-bone dark:hover:bg-lime dark:hover:text-ink'
 const CHIP_SELECTED = 'bg-ink text-bone dark:bg-lime dark:text-ink'
-const LEGEND = 'mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted'
+const LEGEND = FIELD_LABEL
 
 function attempt(config: Omit<ComplexSetup, 'seed'>, seed: string): Outcome {
   try {
@@ -174,17 +175,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
 
   return (
     <div className="space-y-6">
-      <section
-        aria-labelledby={`${groupId}-controls`}
-        className="border-2 border-ink bg-surface-2 p-5 dark:border-bone dark:bg-ink-2"
-      >
-        <h2
-          id={`${groupId}-controls`}
-          className="mb-4 font-mono text-xs font-bold uppercase tracking-widest text-fg"
-        >
-          Build the complex
-        </h2>
-
+      <ToolPanel title="Build the complex" id={`${groupId}-controls`}>
         <div className="grid gap-5 sm:grid-cols-2">
           <fieldset>
             <legend className={LEGEND}>Bells</legend>
@@ -334,7 +325,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
         >
           Generate complex
         </Button>
-      </section>
+      </ToolPanel>
 
       <div aria-live="polite" aria-atomic="true" className="sr-only">
         {complex

@@ -81,7 +81,11 @@ export function CoreActivationPage() {
       />
       <ToolPage>
         <Breadcrumbs items={[{ label: 'Core Activation', href: '/core-activation' }]} />
-        <PageTitle title="Daily Core Activation Generator" />
+        <PageTitle
+          eyebrow="Warm-up · Daily"
+          title="Daily Core Activation Generator"
+          description="Three short core exercises from different movement patterns. A fresh set every day — five minutes before you train."
+        />
 
         <div data-testid="tool">
           <CoreActivation />

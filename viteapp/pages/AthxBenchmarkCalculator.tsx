@@ -154,13 +154,13 @@ export function AthxBenchmarkCalculator() {
         <Breadcrumbs
           items={[{ label: 'ATHX Benchmark Calculator', href: '/athx-benchmark-calculator' }]}
         />
-        <PageTitle title="ATHX Benchmark Calculator" />
+        <PageTitle
+          eyebrow="ATHX · Calculator"
+          title="ATHX Benchmark Calculator"
+          description="Enter what you know — strength, endurance, and MetCon (optional) — for live scores."
+        />
 
         <AthxQuickStart />
-
-        <section>
-          <p>Enter what you know — strength, endurance, and MetCon (optional) — for live scores.</p>
-        </section>
 
         <div data-testid="tool" className="space-y-8">
           <DivisionToggle

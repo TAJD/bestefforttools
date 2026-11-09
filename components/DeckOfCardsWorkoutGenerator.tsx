@@ -5,6 +5,7 @@ import { encodeDeckSetup } from '@/lib/deckShareLink'
 import type { ShareSpec } from '@/lib/sharePayload'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { EXERCISES } from '@/lib/workoutConstants'
+import { Shuffle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import {
@@ -147,9 +148,22 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
   if (!isWorkoutStarted) {
     return (
       <Card className="mx-auto w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Deck of Cards Workout</CardTitle>
-          <CardDescription>Assign exercises to suits to begin your workout</CardDescription>
+        <CardHeader className="flex-row items-start justify-between gap-4 space-y-0">
+          <div className="space-y-1.5">
+            <CardTitle>Your deck</CardTitle>
+            <CardDescription>One exercise per suit</CardDescription>
+          </div>
+          <Button
+            type="button"
+            onClick={surpriseMe}
+            variant="outline"
+            size="sm"
+            className="shrink-0"
+            aria-label="Fill exercises with a random selection"
+          >
+            <Shuffle aria-hidden="true" />
+            Surprise me
+          </Button>
         </CardHeader>
         <CardContent className="space-y-4">
           <datalist id={exerciseListId}>
@@ -157,27 +171,23 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
               <option key={name} value={name} />
             ))}
           </datalist>
-          <Button
-            type="button"
-            onClick={surpriseMe}
-            variant="outline"
-            className="w-full"
-            aria-label="Fill exercises with a random selection"
-          >
-            Surprise me
+          <div className="grid gap-4 sm:grid-cols-2">
+            {['Spades ♠', 'Hearts ♥', 'Clubs ♣', 'Diamonds ♦'].map((suit, index) => (
+              <div key={suit} className="space-y-2">
+                <Label htmlFor={`exercise-${index}`}>{suit}</Label>
+                <Input
+                  id={`exercise-${index}`}
+                  list={exerciseListId}
+                  placeholder="Enter exercise"
+                  value={exercises[index]}
+                  onChange={(e) => handleExerciseChange(index, e.target.value)}
+                />
+              </div>
+            ))}
+          </div>
+          <Button onClick={startWorkout} size="lg" className="w-full">
+            Start Workout
           </Button>
-          {['Spades ♠', 'Hearts ♥', 'Clubs ♣', 'Diamonds ♦'].map((suit, index) => (
-            <div key={suit} className="space-y-2">
-              <Label htmlFor={`exercise-${index}`}>{suit}</Label>
-              <Input
-                id={`exercise-${index}`}
-                list={exerciseListId}
-                placeholder="Enter exercise"
-                value={exercises[index]}
-                onChange={(e) => handleExerciseChange(index, e.target.value)}
-              />
-            </div>
-          ))}
           <div className="border-t-2 border-ink pt-4 dark:border-bone">
             <WorkoutShareMenu
               controller={share}
@@ -186,11 +196,6 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
             />
           </div>
         </CardContent>
-        <CardFooter>
-          <Button onClick={startWorkout} className="w-full">
-            Start Workout
-          </Button>
-        </CardFooter>
       </Card>
     )
   }
@@ -200,11 +205,26 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
 
   return (
     <Card className="mx-auto w-full max-w-md">
-      <CardHeader>
-        {/* <CardTitle>Current Exercise</CardTitle> */}
-        {/* <CardDescription>
-          Card {currentCardIndex + 1} of {deck.length}
-        </CardDescription> */}
+      <CardHeader className="space-y-2">
+        <div className="flex justify-between font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
+          <span>
+            Card {currentCardIndex + 1} of {deck.length}
+          </span>
+          <span>{deck.length - currentCardIndex - 1} left</span>
+        </div>
+        <div
+          className="h-2 w-full border border-ink dark:border-bone"
+          role="progressbar"
+          aria-label="Deck progress"
+          aria-valuemin={0}
+          aria-valuemax={deck.length}
+          aria-valuenow={currentCardIndex + 1}
+        >
+          <div
+            className="h-full bg-ink transition-[width] dark:bg-lime"
+            style={{ width: `${((currentCardIndex + 1) / deck.length) * 100}%` }}
+          />
+        </div>
       </CardHeader>
       <CardContent className="space-y-6 text-center">
         <div className="text-6xl font-bold">

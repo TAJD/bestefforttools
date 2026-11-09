@@ -12,6 +12,8 @@ import { HomepageFAQ } from './HomepageFAQ'
 import { navigationItems } from '@/config/navigation'
 import { FadeInUp, FadeInView, StaggerContainerView, StaggerItem } from '@/components/animations'
 
+const toolItems = navigationItems.filter((i) => i.href !== '/' && i.description)
+
 interface HomePageContentProps {
   dailyWodSlot: ReactNode
 }
@@ -77,7 +79,7 @@ export function HomePageContent({ dailyWodSlot }: HomePageContentProps) {
         </div>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 overflow-hidden border-t-2 border-ink bg-lime py-2 dark:border-bone">
+      <div className="relative overflow-hidden border-y-2 border-ink bg-lime py-2 dark:border-bone">
         <div
           aria-hidden="true"
           className={
@@ -115,7 +117,7 @@ export function HomePageContent({ dailyWodSlot }: HomePageContentProps) {
         </button>
       </div>
 
-      <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 pb-20 sm:px-6 sm:py-16 sm:pb-24">
+      <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-16">
         <ContinueLastSession />
         <FadeInUp delay={0.1}>
           <QuickStartGuide headingLevel="h2" />
@@ -125,15 +127,15 @@ export function HomePageContent({ dailyWodSlot }: HomePageContentProps) {
           <div className="mb-6 flex items-end justify-between">
             <h2 className="font-display text-4xl text-ink dark:text-bone">Pick your tool</h2>
             <span className="hidden font-mono text-[10px] uppercase tracking-widest text-fg-muted sm:block">
-              ↓ {navigationItems.filter((i) => i.href !== '/' && i.description).length} available
+              ↓ {toolItems.length} available
             </span>
           </div>
           <StaggerContainerView
             staggerDelay={0.08}
-            className="grid gap-0 border-2 border-ink dark:border-bone sm:grid-cols-2"
+            className="grid gap-[2px] border-2 border-ink bg-ink dark:border-bone dark:bg-bone sm:grid-cols-2"
           >
-            {navigationItems.map((item) => (
-              <StaggerItem key={item.href}>
+            {toolItems.map((item) => (
+              <StaggerItem key={item.href} className="h-full">
                 <HomeCard {...item} />
               </StaggerItem>
             ))}

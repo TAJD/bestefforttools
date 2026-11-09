@@ -572,12 +572,12 @@ const WorkoutGenerator: React.FC = () => {
   }
 
   const headerButtonClassName =
-    'text-ink focus:ring-ink inline-flex min-h-[44px] items-center gap-1 rounded-none ' +
+    'text-ink focus:ring-ink inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-none sm:flex-none ' +
     'border border-ink bg-bone px-3 py-2 text-sm font-medium hover:bg-bone-2 focus:outline-none ' +
     'focus:ring-2 focus:ring-offset-2 dark:border-bone dark:bg-ink-2 dark:text-bone dark:hover:bg-ink-3'
 
   return (
-    <div className="rounded-none bg-bone p-4 shadow-brutal dark:bg-ink-2 sm:p-6">
+    <div className="rounded-none border-2 border-ink bg-bone p-4 shadow-brutal dark:border-bone dark:bg-ink-2 sm:p-6">
       {/* Hero CTA */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -590,7 +590,7 @@ const WorkoutGenerator: React.FC = () => {
             {type !== '21-15-9' && type !== 'emom' && ` · ${targetTime} min`}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="mt-2 flex gap-2 sm:mt-0">
           <button
             type="button"
             onClick={() => setShowHistory((v) => !v)}
@@ -599,7 +599,7 @@ const WorkoutGenerator: React.FC = () => {
             className={headerButtonClassName}
           >
             <History className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">History</span>
+            <span>History</span>
           </button>
           <button
             type="button"
@@ -609,7 +609,7 @@ const WorkoutGenerator: React.FC = () => {
             className={headerButtonClassName}
           >
             <Settings2 className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Customize</span>
+            <span>Customize</span>
           </button>
         </div>
       </div>

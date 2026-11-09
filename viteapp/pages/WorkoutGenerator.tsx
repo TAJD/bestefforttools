@@ -2,7 +2,8 @@ import WorkoutGenerator from '@/components/WorkoutGenerator'
 import { WorkoutTutorial } from '@/components/WorkoutTutorial'
 import { TutorialLauncher } from '@/components/TutorialLauncher'
 import { PageTitle } from '@/components/ui/page-title'
-import { Link } from '@/components/Link'
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { ToolPage } from '../components/ToolPage'
 import { FaqSection } from '@/components/FaqSection'
 import {
   howToStructuredData,
@@ -76,30 +77,32 @@ export function WorkoutGeneratorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
       />
-      <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
-        <nav aria-label="Breadcrumb">
-          <Link href="/">Home</Link> / <span>Workout Generator</span>
-        </nav>
+      <ToolPage>
+        <Breadcrumbs items={[{ label: 'Workout Generator', href: '/workout-generator' }]} />
 
-        <PageTitle title="Free WOD Generator" />
+        <PageTitle
+          eyebrow="WOD · Generator"
+          title="Free WOD Generator"
+          description="One tap for a balanced workout. Customize focus, equipment and time cap whenever you want more control."
+        />
 
-        <WorkoutTutorial />
-        <TutorialLauncher />
         <div data-testid="tool">
           <WorkoutGenerator />
         </div>
 
-        <div
-          data-testid="seo-copy"
-          className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50"
-        >
-          <p className="text-sm leading-relaxed text-fg">
+        <div className="space-y-3">
+          <WorkoutTutorial />
+          <TutorialLauncher />
+        </div>
+
+        <section data-testid="seo-copy">
+          <p>
             Iron Volume&apos;s free WOD generator builds balanced, randomized workouts from a
             library of 100+ functional fitness exercises in under a minute. No programming
             experience needed — set your focus, pick your available equipment, choose a time cap,
             and the engine handles the rest.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-fg">
+          <p>
             Four equipment presets — Bodyweight, Travel, Home, and Gym — filter the exercise pool to
             what you actually have access to. The CrossFit WOD generator supports couplets,
             triplets, 21-15-9 ladders, EMOM blocks, and total-rep challenges, as well as endurance
@@ -108,17 +111,17 @@ export function WorkoutGeneratorPage() {
             focus to upper or lower body, and use the Bodyweight preset for a joint-prep sequence
             that won&apos;t wreck you before the main session.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-fg">
+          <p>
             Every result is shareable via text or image, and the workout history tile on the home
             screen lets you track what you&apos;ve done and spot training gaps over time. Re-roll as
             many times as you like until the stimulus matches your goal for the session. Whether you
             want a 10-minute finisher or a 45-minute endurance WOD, Iron Volume&apos;s free workout
             generator produces a fresh, well-balanced session every time.
           </p>
-        </div>
+        </section>
 
         <FaqSection faqs={WOD_FAQS} headingId="wod-faq-heading" />
-      </div>
+      </ToolPage>
     </>
   )
 }

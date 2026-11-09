@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
+import { Button } from '@/components/ui/button'
+import { ToolPanel, FIELD_LABEL } from '@/components/ui/tool-panel'
 import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
@@ -142,87 +144,88 @@ export function HyroxPacingCalculator() {
         <Breadcrumbs
           items={[{ label: 'HYROX Pacing Calculator', href: '/hyrox-pacing-calculator' }]}
         />
-        <PageTitle title="HYROX Race-Day Pacing Calculator" />
-
-        <p>
-          Enter your goal time and division to generate per-segment split targets for all 8 runs and
-          8 stations. Splits sum exactly to your goal time.
-        </p>
+        <PageTitle
+          eyebrow="HYROX · Calculator"
+          title="HYROX Race-Day Pacing Calculator"
+          description="Enter your goal time and division to get split targets for all 8 runs and 8 stations. Splits sum exactly to your goal time."
+        />
 
         <div data-testid="tool" className="space-y-6">
-          <section aria-label="Pacing calculator inputs" className="space-y-4">
-            <fieldset className="space-y-1">
-              <legend className="text-sm font-medium text-fg">Goal Time</legend>
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1">
-                  <label htmlFor="pace-hours" className="sr-only">
-                    Hours
-                  </label>
-                  <input
-                    id="pace-hours"
-                    type="number"
-                    min={0}
-                    max={3}
-                    value={hours}
-                    onChange={(e) =>
-                      setHours(Math.max(0, Math.min(3, Number(e.target.value) || 0)))
-                    }
-                    className="h-12 w-16 rounded-none border-2 border-ink bg-bone px-2 text-center text-lg text-fg dark:border-bone dark:bg-ink-2 dark:text-bone"
-                    aria-label="Hours"
-                  />
-                  <span className="text-fg" aria-hidden="true">
-                    h
-                  </span>
+          <ToolPanel title="Plan your race">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <fieldset>
+                <legend className={FIELD_LABEL}>Goal time</legend>
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-1">
+                    <label htmlFor="pace-hours" className="sr-only">
+                      Hours
+                    </label>
+                    <input
+                      id="pace-hours"
+                      type="number"
+                      min={0}
+                      max={3}
+                      value={hours}
+                      onChange={(e) =>
+                        setHours(Math.max(0, Math.min(3, Number(e.target.value) || 0)))
+                      }
+                      className="h-12 w-16 rounded-none border-2 border-ink bg-bone px-2 text-center font-mono text-lg text-fg dark:border-bone dark:bg-ink dark:text-bone"
+                      aria-label="Hours"
+                    />
+                    <span className="text-fg" aria-hidden="true">
+                      h
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <label htmlFor="pace-minutes" className="sr-only">
+                      Minutes
+                    </label>
+                    <input
+                      id="pace-minutes"
+                      type="number"
+                      min={0}
+                      max={59}
+                      value={minutes}
+                      onChange={(e) =>
+                        setMinutes(Math.max(0, Math.min(59, Number(e.target.value) || 0)))
+                      }
+                      className="h-12 w-20 rounded-none border-2 border-ink bg-bone px-2 text-center font-mono text-lg text-fg dark:border-bone dark:bg-ink dark:text-bone"
+                      aria-label="Minutes"
+                    />
+                    <span className="text-fg" aria-hidden="true">
+                      min
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1">
-                  <label htmlFor="pace-minutes" className="sr-only">
-                    Minutes
-                  </label>
-                  <input
-                    id="pace-minutes"
-                    type="number"
-                    min={0}
-                    max={59}
-                    value={minutes}
-                    onChange={(e) =>
-                      setMinutes(Math.max(0, Math.min(59, Number(e.target.value) || 0)))
-                    }
-                    className="h-12 w-20 rounded-none border-2 border-ink bg-bone px-2 text-center text-lg text-fg dark:border-bone dark:bg-ink-2 dark:text-bone"
-                    aria-label="Minutes"
-                  />
-                  <span className="text-fg" aria-hidden="true">
-                    min
-                  </span>
-                </div>
-              </div>
-              <p className="text-xs text-fg-muted">30 min – 3 hours</p>
-            </fieldset>
+                <p className="mt-1 text-xs text-fg-muted">30 min – 3 hours</p>
+              </fieldset>
 
-            <div className="space-y-1">
-              <label htmlFor="pace-division" className="text-sm font-medium text-fg">
-                Division
-              </label>
-              <Select value={division} onValueChange={(v) => setDivision(v as Division)}>
-                <SelectTrigger
-                  id="pace-division"
-                  className="h-12 w-48 rounded-none text-fg dark:border-bone dark:bg-ink-2"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {DIVISIONS.map((d) => (
-                    <SelectItem key={d} value={d}>
-                      {DIVISION_LABELS[d]}
-                      {PROVISIONAL_DIVISIONS.has(d) ? ' (provisional)' : ''}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <div>
+                <label htmlFor="pace-division" className={FIELD_LABEL}>
+                  Division
+                </label>
+                <Select value={division} onValueChange={(v) => setDivision(v as Division)}>
+                  <SelectTrigger
+                    id="pace-division"
+                    className="h-12 w-full rounded-none border-2 border-ink text-fg dark:border-bone dark:bg-ink"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {DIVISIONS.map((d) => (
+                      <SelectItem key={d} value={d}>
+                        {DIVISION_LABELS[d]}
+                        {PROVISIONAL_DIVISIONS.has(d) ? ' (provisional)' : ''}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
 
-            <div className="space-y-1">
-              <label htmlFor="pace-bias" className="text-sm font-medium text-fg">
-                Run / Station bias — {biasLabel}
+            <div className="mt-5">
+              <label htmlFor="pace-bias" className={FIELD_LABEL}>
+                Run / station bias — <span className="text-fg">{biasLabel}</span>
               </label>
               <input
                 id="pace-bias"
@@ -232,23 +235,20 @@ export function HyroxPacingCalculator() {
                 step={1}
                 value={biasPercent}
                 onChange={(e) => setBiasPercent(Number(e.target.value))}
-                className="h-2 w-64 cursor-pointer accent-ink dark:accent-bone"
+                className="h-2 w-full cursor-pointer accent-ink dark:accent-lime"
                 aria-label="Run station bias"
                 aria-valuetext={biasLabel}
               />
-              <p className="text-xs text-fg-muted">
-                Negative = more time in stations; positive = more time in runs
-              </p>
+              <div className="mt-1 flex justify-between text-xs text-fg-muted">
+                <span>More time in stations</span>
+                <span>More time in runs</span>
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCalculate}
-              className="inline-flex min-h-[44px] items-center rounded-none border-2 border-ink bg-ink px-6 py-2 text-sm font-medium text-bone hover:bg-ink/90 dark:border-bone dark:bg-bone dark:text-ink dark:hover:bg-bone/90"
-            >
+            <Button type="button" onClick={handleCalculate} className="mt-5 min-h-[44px] w-full">
               Calculate splits
-            </button>
-          </section>
+            </Button>
+          </ToolPanel>
 
           {isProvisionalDivision && (
             <div className="border-l-4 border-warning bg-warning px-4 py-3 text-sm text-warning-text">

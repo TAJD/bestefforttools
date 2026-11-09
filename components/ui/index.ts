@@ -80,3 +80,6 @@ export { Switch } from './switch'
 
 // Textarea
 export { Textarea } from './textarea'
+
+// Tool panel
+export { ToolPanel, FIELD_LABEL } from './tool-panel'

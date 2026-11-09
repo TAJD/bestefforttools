@@ -100,7 +100,11 @@ export function KettlebellComplexGenerator() {
         <Breadcrumbs
           items={[{ label: 'Kettlebell Complex Generator', href: '/kettlebell-complex-generator' }]}
         />
-        <PageTitle title="Kettlebell Complex Generator" eyebrow="Kettlebell" />
+        <PageTitle
+          eyebrow="Kettlebell · Generator"
+          title="Kettlebell Complex Generator"
+          description="Chains where the bell never touches down — every movement starts where the last one finished."
+        />
 
         <div data-testid="tool">
           <KettlebellComplexGeneratorTool

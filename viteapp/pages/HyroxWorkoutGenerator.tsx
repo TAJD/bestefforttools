@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
+import { Button } from '@/components/ui/button'
+import { ToolPanel } from '@/components/ui/tool-panel'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { DailyHyroxWod } from '../components/DailyHyroxWod'
 import { HyroxTransitionModal } from '@/components/HyroxTransitionModal'
@@ -124,43 +126,61 @@ export function HyroxWorkoutGenerator() {
         <Breadcrumbs
           items={[{ label: 'HYROX Workout Generator', href: '/hyrox-workout-generator' }]}
         />
-        <PageTitle title="HYROX Workout Generator" />
+        <PageTitle
+          eyebrow="HYROX · Generator"
+          title="HYROX Workout Generator"
+          description="Race transitions, custom station mixes, or format-driven WODs — pick a mode and get a session in seconds."
+        />
 
-        <HyroxQuickStart />
+        <div data-testid="tool">
+          <ToolPanel title="Pick a mode">
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                {
+                  title: 'Transition Workouts',
+                  body: 'Drill a station with its race neighbours and the run in between.',
+                  cta: 'Create Transition Workout',
+                  ref: transitionTriggerRef,
+                  open: () => setTransitionModalOpen(true),
+                },
+                {
+                  title: 'Generic Workouts',
+                  body: 'Any combination of HYROX stations, scaled to your kit.',
+                  cta: 'Create Generic Workout',
+                  ref: genericTriggerRef,
+                  open: () => setGenericModalOpen(true),
+                },
+                {
+                  title: 'WOD Mode',
+                  body: 'Pair 2–4 stations with AMRAP, EMOM, 21-15-9 or intervals.',
+                  cta: 'Create WOD',
+                  ref: wodTriggerRef,
+                  open: () => setWodModalOpen(true),
+                },
+              ].map((mode) => (
+                <div
+                  key={mode.title}
+                  className="flex flex-col border-2 border-ink bg-bone p-4 dark:border-bone dark:bg-ink"
+                >
+                  <h3 className="mb-1 text-base">{mode.title}</h3>
+                  <p className="mb-4 flex-1 text-sm text-fg-muted">{mode.body}</p>
+                  <Button
+                    ref={mode.ref}
+                    type="button"
+                    onClick={mode.open}
+                    className="h-auto min-h-[44px] w-full whitespace-normal py-2 text-center"
+                  >
+                    {mode.cta}
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </ToolPanel>
+        </div>
 
         <DailyHyroxWod daily={daily} hasDatedPage={hasDatedPage} />
 
-        <section>
-          <h2>Transition Workouts</h2>
-          <p>
-            Focus on specific HYROX exercise transitions with adjacent movements for race
-            preparation.
-          </p>
-          <button ref={transitionTriggerRef} onClick={() => setTransitionModalOpen(true)}>
-            Create Transition Workout
-          </button>
-        </section>
-
-        <section>
-          <h2>Generic Workouts</h2>
-          <p>Customize your training with any combination of HYROX exercises and equipment.</p>
-          <button ref={genericTriggerRef} onClick={() => setGenericModalOpen(true)}>
-            Create Generic Workout
-          </button>
-        </section>
-
-        <section>
-          <h2>WOD Mode</h2>
-          <p>Pair 2–4 HYROX stations and pick a format — AMRAP, EMOM, 21-15-9, or intervals.</p>
-          <button ref={wodTriggerRef} onClick={() => setWodModalOpen(true)}>
-            Create WOD
-          </button>
-        </section>
-
-        <p>
-          Choose your training style: race transitions, custom combinations, or format-driven WODs
-          for discipline practice.
-        </p>
+        <HyroxQuickStart />
 
         <section>
           <p>

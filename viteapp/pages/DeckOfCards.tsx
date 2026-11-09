@@ -57,14 +57,11 @@ export function DeckOfCards() {
       />
       <ToolPage>
         <Breadcrumbs items={[{ label: 'Deck of Cards Workout Generator', href: '/deckofcards' }]} />
-        <PageTitle title="Deck of Cards Workout Generator" />
-
-        <section>
-          <h2>How This Works</h2>
-          <p>Keep the defaults or hit Surprise me for a random combination.</p>
-          <p>Draw a card, do the assigned exercise for its rep count, repeat.</p>
-          <p>The workout ends when the last card is drawn.</p>
-        </section>
+        <PageTitle
+          eyebrow="Finisher · Generator"
+          title="Deck of Cards Workout Generator"
+          description="Assign an exercise to each suit, then draw cards. Face value is the rep count; the workout ends when the deck runs out."
+        />
 
         <div data-testid="tool">
           <DeckOfCardsWorkoutGenerator
