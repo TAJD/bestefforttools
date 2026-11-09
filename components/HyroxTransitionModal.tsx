@@ -65,9 +65,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
   const [percentageRaceDistance, setPercentageRaceDistance] = useState<number>(
     () => initialPercentageRaceDistance ?? 50
   )
-  const [includeRunning, setIncludeRunning] = useState<boolean>(
-    () => initialIncludeRunning ?? false
-  )
+  const [includeRunning, setIncludeRunning] = useState<boolean>(() => initialIncludeRunning ?? true)
   const [workout, setWorkout] = useState<HyroxWorkout | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
@@ -168,7 +166,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
     setSelectedExercise(HYROX_EXERCISES[0])
     setSelectedTimeBox(TIME_BOXES[0])
     setPercentageRaceDistance(50)
-    setIncludeRunning(false)
+    setIncludeRunning(true)
   }
 
   const buildShareSpec = useCallback((): ShareSpec | null => {

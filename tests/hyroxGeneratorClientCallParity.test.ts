@@ -28,16 +28,18 @@ describe('hyrox client-call parity', () => {
     })
 
     expect(workout).toEqual({
-      totalTimeRound: 16.7,
+      totalTimeRound: 17,
       exercises: [
+        { name: 'Running', amountPerRound: 500, unit: 'distance' },
         { name: 'SkiErg', amountPerRound: 500, unit: 'distance' },
-        { name: 'Wall Balls', amountPerRound: 60, unit: 'rep' },
-        { name: 'Sled Push', amountPerRound: 40, unit: 'distance' },
-        { name: 'Running', amountPerRound: 250, unit: 'distance' },
+        { name: 'Running', amountPerRound: 500, unit: 'distance' },
+        { name: 'Sled Push', amountPerRound: 10, unit: 'distance' },
+        { name: 'Running', amountPerRound: 500, unit: 'distance' },
+        { name: 'Sled Pull', amountPerRound: 10, unit: 'distance' },
       ],
       rounds: 2,
       restPeriodSeconds: 105,
-      totalTimeWithRest: 20.2,
+      totalTimeWithRest: 20.5,
     })
   })
 

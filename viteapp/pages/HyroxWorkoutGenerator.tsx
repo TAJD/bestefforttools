@@ -138,7 +138,7 @@ export function HyroxWorkoutGenerator() {
               {[
                 {
                   title: 'Transition Workouts',
-                  body: 'Drill one station with the stations either side of it, with optional running.',
+                  body: 'Drill a station with its race neighbours, with a run before each one.',
                   cta: 'Create Transition Workout',
                   ref: transitionTriggerRef,
                   open: () => setTransitionModalOpen(true),

@@ -27,6 +27,12 @@ function indexOfExerciseInRaceOrder(id: number): number {
 /**
  * Previous exercise in race order, wrapping circularly.
  */
+function raceOrderTrio(primaryId: number): HyroxExercise[] {
+  const i = indexOfExerciseInRaceOrder(primaryId)
+  const start = Math.min(Math.max(i - 1, 0), RACE_ORDERED_STATIONS.length - 3)
+  return RACE_ORDERED_STATIONS.slice(start, start + 3)
+}
+
 function getPreviousExercise(currentExerciseId: number): HyroxExercise {
   const i = indexOfExerciseInRaceOrder(currentExerciseId)
   return RACE_ORDERED_STATIONS[
@@ -225,20 +231,26 @@ export function generateHyroxTransitionWorkout(
     selectedHyroxExercise.competitionDistance *
     percentageRaceDistance
 
-  const [prevExercise, nextExercise] = strictTransitions
-    ? [getPreviousExercise(selectedHyroxExercise.id), getNextExercise(selectedHyroxExercise.id)]
-    : pickRandomTransitionPair(selectedHyroxExercise.id, rng)
+  const stations = strictTransitions
+    ? raceOrderTrio(selectedHyroxExercise.id)
+    : [selectedHyroxExercise, ...pickRandomTransitionPair(selectedHyroxExercise.id, rng)]
+  const supportingStations = stations.filter((ex) => ex.id !== selectedHyroxExercise.id)
 
-  const workoutExercises = running
-    ? [prevExercise, nextExercise, RUNNING_EXERCISE]
-    : [prevExercise, nextExercise]
+  const runMultiplier =
+    (RUNNING_EXERCISE.competitionDistance * percentageRaceDistance) /
+    RUNNING_EXERCISE.standardMeasure
+  const runSecondsPerRound = running
+    ? stations.length *
+      timePerDistance(RUNNING_EXERCISE) *
+      RUNNING_EXERCISE.competitionDistance *
+      percentageRaceDistance
+    : 0
 
-  // Fixed per-round seconds = rest + primary exercise. GA now targets the full
-  // total time, fixing the previous triple-counting of rest in the output.
-  const fixedSecondsPerRound = restPeriodRound + primaryExerciseTimePerRound
+  // Fixed per-round seconds = rest + primary station + any runs between stations.
+  const fixedSecondsPerRound = restPeriodRound + primaryExerciseTimePerRound + runSecondsPerRound
 
   const optimalSolution = solveWithGeneticAlgorithm(
-    workoutExercises,
+    supportingStations,
     selectedTimeBox.value,
     fixedSecondsPerRound,
     selectedTimeBox.max_rounds,
@@ -251,9 +263,15 @@ export function generateHyroxTransitionWorkout(
       selectedHyroxExercise.standardMeasure
   )
 
-  const dimensionedExercises = workoutExercises.map((ex, i) =>
-    dimensionWorkout(ex, optimalSolution.multipliers[i])
+  const dimensionedStations = stations.map((ex) =>
+    ex.id === selectedHyroxExercise.id
+      ? primaryExercise
+      : dimensionWorkout(ex, optimalSolution.multipliers[supportingStations.indexOf(ex)])
   )
+  const run = dimensionWorkout(RUNNING_EXERCISE, runMultiplier)
+  const orderedExercises = running
+    ? dimensionedStations.flatMap((station) => [run, station])
+    : dimensionedStations
 
   const totalWithRestSeconds = optimalSolution.totalTime
   const totalRestSeconds = restPeriodRound * optimalSolution.rounds
@@ -261,7 +279,7 @@ export function generateHyroxTransitionWorkout(
 
   return {
     totalTimeRound: roundToDecimal(totalExerciseSeconds / 60),
-    exercises: [primaryExercise, ...dimensionedExercises],
+    exercises: orderedExercises,
     rounds: optimalSolution.rounds,
     restPeriodSeconds: restPeriodRound,
     totalTimeWithRest: roundToDecimal(totalWithRestSeconds / 60),

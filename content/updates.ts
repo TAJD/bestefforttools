@@ -29,6 +29,7 @@ export const APP_UPDATES: AppUpdate[] = [
       'ATHX keeps your live scores in view at the bottom of the screen while you fill in the form.',
       'Shared workout links now include any movements you swapped.',
       'HYROX transition and generic workouts have a Start workout timer.',
+      'HYROX transition workouts follow real race order, with a run before each station.',
       'Core Activation tells you how many reps or breaths to do.',
       'New pages: this one, and a list of the open source software Iron Volume uses.',
     ],
