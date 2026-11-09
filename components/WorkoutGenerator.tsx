@@ -210,6 +210,7 @@ const WorkoutGenerator: React.FC = () => {
   const [rpeStatus, setRpeStatus] = useState<string | null>(null)
   const [generation, setGeneration] = useState(0)
   const [completion, setCompletion] = useState<string | null>(null)
+  const [workoutEdited, setWorkoutEdited] = useState(false)
   const {
     lockedIndices,
     togglePin,
@@ -236,6 +237,7 @@ const WorkoutGenerator: React.FC = () => {
         targetTime: fullWorkout.targetTime,
       }))
       setWorkout(fullWorkout.workout)
+      setWorkoutEdited(true)
     } else if (hydratedSeed && Object.keys(setupPatch).length > 0) {
       // Seed + full setup means the sender wanted to share THIS workout.
       // Auto-generate so the recipient lands on the workout, not the form.
@@ -270,9 +272,21 @@ const WorkoutGenerator: React.FC = () => {
             emomInterval,
             emomTotal,
             seed,
+            edited: workoutEdited,
           })
         : null,
-    [workout, type, focus, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal, seed]
+    [
+      workout,
+      type,
+      focus,
+      targetTime,
+      selectedEquipment,
+      emomMode,
+      emomInterval,
+      emomTotal,
+      seed,
+      workoutEdited,
+    ]
   )
 
   const share = useWorkoutShare(buildShareSpec)
@@ -328,6 +342,7 @@ const WorkoutGenerator: React.FC = () => {
           return
         }
         setWorkout(data)
+        setWorkoutEdited(false)
         if (data.seed) setSeed(data.seed)
         setPendingSeed(null) // consumed (or wasn't set) — re-roll will be fresh
         const saved = saveHistoryEntry({ type, focus, targetTime, workout: data })
@@ -423,6 +438,7 @@ const WorkoutGenerator: React.FC = () => {
             ? perRound
             : perRound * workout.rounds
       setWorkout({ ...workout, movements: newMovements, estimatedTime })
+      setWorkoutEdited(true)
       syncEntryAfterSwap(newMovements, estimatedTime)
       // Replacing a pinned movement implicitly unpins it — user clearly
       // wanted a different exercise at that slot.
@@ -466,6 +482,7 @@ const WorkoutGenerator: React.FC = () => {
     if (type === 'hyrox-wod') return
     setPrefs((p) => ({ ...p, type, focus: entry.focus, targetTime: entry.targetTime }))
     setWorkout(entry.workout)
+    setWorkoutEdited(true)
     setCurrentEntryId(entry.id)
     setRpeValues(entry.rpePerMovement ?? new Array(entry.workout.movements.length).fill(undefined))
     setRpeStatus(null)
@@ -514,6 +531,7 @@ const WorkoutGenerator: React.FC = () => {
           ? perRound
           : perRound * workout.rounds
     setWorkout({ ...workout, movements: newMovements, estimatedTime })
+    setWorkoutEdited(true)
     syncEntryAfterSwap(newMovements, estimatedTime)
     return true
   }
