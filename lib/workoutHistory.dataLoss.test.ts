@@ -85,7 +85,7 @@ describe('IV-335: malformed entries are dropped instead of crashing', () => {
     seed([null, { id: 'x', createdAt: 1, workout: {} }, entry(1, false)])
     expect(loadHistory().map((e) => e.id)).toEqual(['e1'])
     expect(() => getCurrentStreak()).not.toThrow()
-    expect(() => getExerciseFrequency()).not.toThrow()
+    expect(() => getExerciseFrequency('Squat')).not.toThrow()
   })
 
   it('import drops entries without an array workout.movements', () => {

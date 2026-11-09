@@ -3,6 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HyroxTransitionModal } from '@/components/HyroxTransitionModal'
 import { generateHyroxTransitionWorkout } from '@/lib/hyroxWorkoutGenerator'
+import type { HyroxWorkout } from '@/types/hyrox'
 
 vi.mock('@/lib/hyroxWorkoutGenerator', () => ({
   generateHyroxTransitionWorkout: vi.fn(),
@@ -17,7 +18,7 @@ const mockWorkout = {
   totalTimeRound: 20,
   restPeriodSeconds: 0,
   totalTimeWithRest: 60,
-}
+} as HyroxWorkout
 
 describe('HyroxTransitionModal', () => {
   beforeEach(() => {

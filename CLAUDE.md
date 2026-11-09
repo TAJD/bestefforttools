@@ -8,7 +8,7 @@ Guidance for Claude Code in this repository.
 - `pnpm lint` - ESLint (flat config, `eslint.config.mjs`)
 - `pnpm format` / `pnpm format:check` - Prettier write / check
 - `pnpm test` / `pnpm test:cov` - Vitest (optionally with coverage)
-- `pnpm check` - lint + format:check + test + production build (`build:vite:prod`)
+- `pnpm check` - lint + format:check + typecheck (incl. tests) + test with coverage thresholds + production build (`build:vite:prod`)
 - `pnpm seo [slug]` / `pnpm seo:live [url]` - SEO audit of local MDX posts / live pages (via sitemap). Checks live in `lib/seoAnalyzer.ts`; page keyword configs in `lib/seoConfigs.ts`; JSON-LD generators in `lib/structuredData.ts`; tag generation in `lib/seo.ts`.
 
 ## Production: Cloudflare Workers, Vite static build
@@ -77,7 +77,7 @@ Non-obvious wiring (everything else is discoverable from the tree):
 
 - **ESLint 9 flat config**: lint is `eslint .`.
 - **MDX = `@mdx-js/rollup`**, configured directly in `vite.config.ts` (remark-gfm/remark-frontmatter, rehype-slug/rehype-autolink-headings, plus the OG-image rehype plugin). Don't reintroduce `next-mdx-remote` or any Next-specific MDX pipeline.
-- **Husky pre-commit**: runs lint-staged (eslint --fix + prettier on staged files) and `pnpm typecheck` (`tsc --noEmit`). Typecheck is NOT part of `pnpm check`, so a green check can still fail at commit. The file needs `#!/usr/bin/env sh` as its first line or git fails with `Exec format error` on Windows.
+- **Husky pre-commit**: runs lint-staged (eslint --fix + prettier on staged files) and `pnpm typecheck` (`tsc --noEmit`). `pnpm check` also runs `pnpm typecheck` (`tsconfig.test.json`, test files included) and enforces the 60% coverage thresholds in `vitest.config.ts`. The file needs `#!/usr/bin/env sh` as its first line or git fails with `Exec format error` on Windows.
 - **pnpm.overrides don't reach peer-dep auto-installs** — if a vuln is only reached via `peer` edges (`pnpm why <pkg>`), add the package as a direct devDependency instead (how `esbuild` stays pinned).
 - **CI installs with a frozen lockfile** — `pr-check.yml` runs plain `pnpm install`, but pnpm turns `--frozen-lockfile` on automatically when `CI` is set (daily-wod.yml passes the flag explicitly). Run `pnpm install --frozen-lockfile` locally before pushing any deps change; an overrides entry disagreeing with a direct dep's range counts as a mismatch.
 - **Stale build caches break lint**: `eslint .` ignores `dist/`, `.next/`, `.wrangler/` and worktree dirs via `eslint.config.mjs`. If lint suddenly reports thousands of errors in generated files, a cache dir is missing from that ignore list — add it there rather than deleting the cache.
