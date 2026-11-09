@@ -1,7 +1,14 @@
 import type { ComponentType } from 'react'
 import { preloadMDXPost } from './mdxPosts'
-import { preloadDailyWod, preloadLatestDailyWod } from '@/lib/dailyWodStore'
-import { preloadDailyKettlebell, preloadLatestDailyKettlebell } from '@/lib/dailyKettlebellStore'
+
+const preloadDailyWod = (date?: string) =>
+  import('@/lib/dailyWodStore').then((m) => m.preloadDailyWod(date))
+const preloadLatestDailyWod = () =>
+  import('@/lib/dailyWodStore').then((m) => m.preloadLatestDailyWod())
+const preloadDailyKettlebell = (date?: string) =>
+  import('@/lib/dailyKettlebellStore').then((m) => m.preloadDailyKettlebell(date))
+const preloadLatestDailyKettlebell = () =>
+  import('@/lib/dailyKettlebellStore').then((m) => m.preloadLatestDailyKettlebell())
 
 export type PageProps = { params: Record<string, string> }
 export type PageLoader = (
