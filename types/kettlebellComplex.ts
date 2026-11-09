@@ -60,7 +60,7 @@ export interface ComplexMovement {
   drive: DrivePattern
   action: MovementAction
   group: MovementGroup
-  /** The one movement figurehead mode keeps from its group (per bell count). */
+  /** Kept in main-lifts mode: one per group and starting position (dead and swing clean both count). */
   figurehead?: boolean
   /** 1-3; 3 counts as high-grip for the consecutive-grip constraint. */
   gripCost: 1 | 2 | 3
