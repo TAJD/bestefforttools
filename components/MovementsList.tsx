@@ -1,7 +1,8 @@
 'use client'
 
-import React from 'react'
-import { Ban, Heart, Lock, LockOpen, RefreshCw } from 'lucide-react'
+import React, { useId, useState } from 'react'
+import { Ban, Heart, Lock, LockOpen, MoreHorizontal, RefreshCw } from 'lucide-react'
+import { chipClass } from '@/components/ui/choice-chips'
 
 import { getExerciseFrequency, type HistoryEntry } from '@/lib/workoutHistory'
 import { type UserPrefs } from '@/lib/userPrefs'
@@ -36,52 +37,13 @@ interface MovementRowProps {
   renderIcon: (iconName: string) => React.ReactNode
 }
 
-interface ToggleIconButtonProps {
-  active: boolean
-  onClick: () => void
-  ariaLabel: string
-  title: string
-  activeClassName: string
-  inactiveClassName: string
-  children: React.ReactNode
-}
-
 const PIN_SUPPORTED_TYPES: readonly string[] = ['couplet', 'triplet', '21-15-9']
 
-const TOGGLE_BUTTON_BASE =
-  'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border-2 p-1'
+const ICON_BUTTON =
+  'inline-flex h-11 w-11 shrink-0 items-center justify-center border-2 border-transparent text-fg-muted hover:border-ink hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink dark:hover:border-bone dark:focus-visible:outline-lime'
 
-// Shared shell for the favorite / banned / pin row buttons. Centralizes the
-// active vs inactive class swap so MovementRow doesn't accumulate ternaries.
-const ToggleIconButton: React.FC<ToggleIconButtonProps> = ({
-  active,
-  onClick,
-  ariaLabel,
-  title,
-  activeClassName,
-  inactiveClassName,
-  children,
-}) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-label={ariaLabel}
-    aria-pressed={active}
-    title={title}
-    className={`${TOGGLE_BUTTON_BASE} ${active ? activeClassName : inactiveClassName}`}
-  >
-    {children}
-  </button>
-)
-
-const FAVORITE_ACTIVE_CLASS = 'border-ink bg-bone text-danger-text dark:border-bone dark:bg-ink'
-const FAVORITE_INACTIVE_CLASS =
-  'border-transparent text-fg-muted hover:border-ink hover:text-danger-text dark:hover:border-bone'
-const BAN_ACTIVE_CLASS = FAVORITE_ACTIVE_CLASS
-const BAN_INACTIVE_CLASS = FAVORITE_INACTIVE_CLASS
-const PIN_ACTIVE_CLASS = 'border-ink bg-lime text-ink dark:border-bone'
-const PIN_INACTIVE_CLASS =
-  'border-transparent text-fg-muted hover:border-ink hover:text-ink dark:hover:border-bone dark:hover:text-bone'
+const STATUS_BADGE =
+  'inline-flex items-center gap-1 border border-ink px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-fg dark:border-bone'
 
 const MovementRow: React.FC<MovementRowProps> = ({
   movement,
@@ -98,8 +60,10 @@ const MovementRow: React.FC<MovementRowProps> = ({
   onReplaceMovement,
   renderIcon,
 }) => {
+  const [showActions, setShowActions] = useState(false)
+  const actionsId = useId()
   const exName = movement.exercise.name
-  const unit = movement.exercise.modality === 'calories' ? 'calories' : 'reps'
+  const unit = movement.exercise.modality === 'calories' ? 'cal' : 'reps'
   return (
     <li
       style={
@@ -108,80 +72,97 @@ const MovementRow: React.FC<MovementRowProps> = ({
           '--fade-y': '8px',
         } as React.CSSProperties
       }
-      className={`flex items-center gap-3 dark:text-bone ${
-        isLocked ? 'border-l-4 border-ink pl-2 dark:border-lime' : ''
-      }`}
+      className={`py-1 dark:text-bone ${isLocked ? 'border-l-4 border-ink pl-2 dark:border-lime' : ''}`}
     >
-      {renderIcon(movement.exercise.icon)}
-      <span className="flex-1">
-        {movement.units} {unit} {exName}
-      </span>
-      <ToggleIconButton
-        active={isFav}
-        onClick={() => onToggleFavoriteExercise(exName)}
-        ariaLabel={isFav ? `Unfavorite ${exName}` : `Favorite ${exName}`}
-        title={
-          isFav
-            ? 'Favorited — biases generation toward this exercise'
-            : 'Favorite — biases generation toward this exercise'
-        }
-        activeClassName={FAVORITE_ACTIVE_CLASS}
-        inactiveClassName={FAVORITE_INACTIVE_CLASS}
-      >
-        <Heart className={`h-4 w-4 ${isFav ? 'fill-current' : ''}`} aria-hidden="true" />
-      </ToggleIconButton>
-      <ToggleIconButton
-        active={isBanned}
-        onClick={() => onToggleBannedExercise(exName)}
-        ariaLabel={isBanned ? `Unban ${exName}` : `Ban ${exName}`}
-        title={
-          isBanned
-            ? 'Banned — excluded from future generations'
-            : 'Ban — exclude this exercise from future generations'
-        }
-        activeClassName={BAN_ACTIVE_CLASS}
-        inactiveClassName={BAN_INACTIVE_CLASS}
-      >
-        <Ban className="h-4 w-4" aria-hidden="true" />
-      </ToggleIconButton>
-      {supportsPin && (
-        <ToggleIconButton
-          active={isLocked}
-          onClick={() => onTogglePin(index)}
-          ariaLabel={isLocked ? `Unpin ${exName}` : `Pin ${exName}`}
-          title={
-            isLocked
-              ? 'Pinned — this exercise will survive the next re-roll'
-              : 'Pin this exercise so it stays through re-rolls'
-          }
-          activeClassName={PIN_ACTIVE_CLASS}
-          inactiveClassName={PIN_INACTIVE_CLASS}
-        >
-          {isLocked ? (
-            <Lock className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <LockOpen className="h-4 w-4" aria-hidden="true" />
+      <div className="flex items-center gap-2">
+        <span className="shrink-0">{renderIcon(movement.exercise.icon)}</span>
+        <div className="min-w-0 flex-1">
+          <p className="text-base text-fg">
+            <span className="font-mono font-bold">
+              {movement.units} {unit}
+            </span>{' '}
+            {exName}
+          </p>
+          {(isLocked || isFav || isBanned || recentCount >= 3) && (
+            <p className="mt-1 flex flex-wrap gap-1">
+              {isLocked && <span className={STATUS_BADGE}>Pinned</span>}
+              {isFav && <span className={STATUS_BADGE}>Favourite</span>}
+              {isBanned && <span className={STATUS_BADGE}>Won&apos;t suggest</span>}
+              {recentCount >= 3 && (
+                <span
+                  title={`Appeared in ${recentCount} of your last 4 sessions`}
+                  className={STATUS_BADGE}
+                >
+                  Repeat {recentCount}/4
+                </span>
+              )}
+            </p>
           )}
-        </ToggleIconButton>
-      )}
-      {type !== 'emom' && (
+        </div>
+        {type !== 'emom' && (
+          <button
+            type="button"
+            onClick={() => onReplaceMovement(index)}
+            aria-label={`Replace ${exName}`}
+            title="Swap this exercise — keeps the rest of the workout"
+            className={ICON_BUTTON}
+          >
+            <RefreshCw className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
         <button
           type="button"
-          onClick={() => onReplaceMovement(index)}
-          aria-label={`Replace ${exName}`}
-          title="Swap this exercise — keeps the rest of the workout"
-          className="inline-flex items-center justify-center rounded-none border-2 border-transparent p-1 text-fg-muted hover:border-ink hover:text-ink dark:hover:border-bone dark:hover:text-bone"
+          onClick={() => setShowActions((v) => !v)}
+          aria-expanded={showActions}
+          aria-controls={actionsId}
+          aria-label={`More actions for ${exName}`}
+          className={ICON_BUTTON}
         >
-          <RefreshCw className="h-4 w-4" aria-hidden="true" />
+          <MoreHorizontal className="h-5 w-5" aria-hidden="true" />
         </button>
-      )}
-      {recentCount >= 3 && (
-        <span
-          title={`Appeared in ${recentCount} of your last 4 sessions`}
-          className="ml-1 inline-flex items-center border-2 border-ink bg-bone px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-ink dark:border-bone dark:bg-ink dark:text-bone"
-        >
-          Repeat {recentCount}/4
-        </span>
+      </div>
+      {showActions && (
+        <div id={actionsId} className="mt-2 flex flex-wrap gap-2 pl-8">
+          <button
+            type="button"
+            aria-pressed={isFav}
+            onClick={() => onToggleFavoriteExercise(exName)}
+            aria-label={isFav ? `Unfavorite ${exName}` : `Favorite ${exName}`}
+            title="Favourites are suggested more often"
+            className={chipClass(isFav, 'sm')}
+          >
+            <Heart className={`mr-1 h-3 w-3 ${isFav ? 'fill-current' : ''}`} aria-hidden="true" />
+            Favourite
+          </button>
+          <button
+            type="button"
+            aria-pressed={isBanned}
+            onClick={() => onToggleBannedExercise(exName)}
+            aria-label={isBanned ? `Unban ${exName}` : `Ban ${exName}`}
+            title="Never suggest this exercise again"
+            className={chipClass(isBanned, 'sm')}
+          >
+            <Ban className="mr-1 h-3 w-3" aria-hidden="true" />
+            Don&apos;t suggest
+          </button>
+          {supportsPin && (
+            <button
+              type="button"
+              aria-pressed={isLocked}
+              onClick={() => onTogglePin(index)}
+              aria-label={isLocked ? `Unpin ${exName}` : `Pin ${exName}`}
+              title="Keep this exercise when you generate again"
+              className={chipClass(isLocked, 'sm')}
+            >
+              {isLocked ? (
+                <Lock className="mr-1 h-3 w-3" aria-hidden="true" />
+              ) : (
+                <LockOpen className="mr-1 h-3 w-3" aria-hidden="true" />
+              )}
+              Keep on re-roll
+            </button>
+          )}
+        </div>
       )}
     </li>
   )
@@ -201,7 +182,7 @@ export const MovementsList: React.FC<MovementsListProps> = ({
 }) => {
   const supportsPin = PIN_SUPPORTED_TYPES.includes(type)
   return (
-    <ul className="space-y-2">
+    <ul className="divide-y divide-ink/20 dark:divide-bone/20">
       {workout.movements.map((movement, index) => (
         <MovementRow
           key={index}

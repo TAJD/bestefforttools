@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { Button } from '@/components/ui/button'
 import { Play } from 'lucide-react'
 
 import { type UserPrefs } from '@/lib/userPrefs'
@@ -108,11 +109,11 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
       style={
         { animation: 'fade-in-up 0.25s ease-out both', '--fade-y': '10px' } as React.CSSProperties
       }
-      className="mt-4 scroll-mt-24 space-y-4 rounded-none bg-bone-2 p-4 focus:outline-none dark:bg-ink-2"
+      className="mt-4 scroll-mt-24 space-y-4 rounded-none border-2 border-ink bg-bone p-4 focus:outline-none dark:border-bone dark:bg-ink sm:p-5"
     >
       <Bookend label="Warm-up" data={bookendOn ? getWarmup(focus) : null} />
 
-      <div className="text-lg font-bold dark:text-bone">
+      <div className="font-display text-3xl tracking-wide text-fg">
         {renderHeader(workout, type, targetTime)}
       </div>
 
@@ -153,6 +154,35 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
 
       <Bookend label="Cooldown" data={bookendOn ? getCooldown() : null} />
 
+      <Button
+        type="button"
+        size="lg"
+        onClick={onStartRunner}
+        aria-label="Start active workout"
+        className="min-h-[52px] w-full"
+      >
+        <Play aria-hidden="true" />
+        Start workout
+      </Button>
+
+      <div className="flex flex-wrap items-center gap-3 text-sm text-fg-muted">
+        <span>About {Math.round(workout.estimatedTime / 60)} minutes</span>
+        {seed && (
+          <button
+            type="button"
+            onClick={share.copyLink}
+            title="Copy a link that reproduces this exact workout"
+            className="inline-flex min-h-[32px] items-center gap-1 border-2 border-ink bg-bone px-2 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+          >
+            Seed {seed}
+          </button>
+        )}
+      </div>
+
+      <div className="border-t-2 border-ink pt-4 dark:border-bone">
+        <WorkoutShareMenu controller={share} />
+      </div>
+
       <RpeLogger
         movements={workout.movements}
         rpeValues={rpeValues}
@@ -162,34 +192,6 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
         currentEntryId={currentEntryId}
         type={type}
       />
-
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-        <div className="flex flex-wrap items-center gap-3 text-sm text-fg-muted dark:text-fg-muted">
-          <span>Estimated time: {Math.round(workout.estimatedTime / 60)} minutes</span>
-          {seed && (
-            <button
-              type="button"
-              onClick={share.copyLink}
-              title="Copy a link that reproduces this exact workout"
-              className="inline-flex items-center gap-1 border-2 border-ink bg-bone px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
-            >
-              Seed {seed}
-            </button>
-          )}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={onStartRunner}
-            aria-label="Start active workout"
-            className="inline-flex min-h-[44px] items-center gap-1 rounded-none bg-lime px-3 py-2 text-sm font-semibold text-ink hover:bg-lime-2 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2"
-          >
-            <Play className="h-4 w-4" aria-hidden="true" />
-            Start
-          </button>
-          <WorkoutShareMenu controller={share} />
-        </div>
-      </div>
 
       <FeedbackWidget key={seed} sourceUrl={shareUrl} />
     </div>
