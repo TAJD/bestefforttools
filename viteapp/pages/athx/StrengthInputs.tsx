@@ -40,7 +40,7 @@ export function StrengthInputs({ lifts, onChange }: Props) {
           emptyValue={0}
           live
           placeholder="e.g. 60"
-          inputClassName="w-28"
+          inputClassName="w-32"
           value={lifts.press1RM}
           onChange={(press1RM) => onChange({ ...lifts, press1RM })}
         />
@@ -56,7 +56,7 @@ export function StrengthInputs({ lifts, onChange }: Props) {
             emptyValue={0}
             live
             placeholder={lifts.squat.asRepMax === 1 ? 'e.g. 110' : 'e.g. 100'}
-            inputClassName="w-28"
+            inputClassName="w-32"
             value={lifts.squat.value}
             onChange={(value) => onChange({ ...lifts, squat: { ...lifts.squat, value } })}
             trailing={
@@ -89,7 +89,7 @@ export function StrengthInputs({ lifts, onChange }: Props) {
             emptyValue={0}
             live
             placeholder={lifts.deadlift.asRepMax === 1 ? 'e.g. 140' : 'e.g. 120'}
-            inputClassName="w-28"
+            inputClassName="w-32"
             value={lifts.deadlift.value}
             onChange={(value) => onChange({ ...lifts, deadlift: { ...lifts.deadlift, value } })}
             trailing={
