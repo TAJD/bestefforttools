@@ -18,7 +18,7 @@ import {
   useAutogenerateFromSeed,
   useHyroxSeedState,
 } from '@/components/hyrox/useHyroxSeedAutogenerate'
-import { WodOutput } from '@/components/hyrox/WodOutput'
+import { WodOutput, wodRunnerSteps } from '@/components/hyrox/WodOutput'
 
 interface HyroxWodModalProps {
   isOpen: boolean
@@ -387,6 +387,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
         <HyroxResult
           revealKey={workout}
           announcement={isLoading ? 'Regenerating workout' : 'WOD ready.'}
+          runnerSteps={isLoading ? undefined : wodRunnerSteps(workout)}
           share={share}
           feedbackKey={seed}
           footer={
