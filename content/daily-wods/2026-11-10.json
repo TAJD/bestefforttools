@@ -1,0 +1,37 @@
+{
+  "dateKey": "2026-11-10",
+  "seed": "jeifvo",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [7, 6, 2],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "jeifvo"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Sled Push",
+        "amount": 50,
+        "unit": "distance"
+      },
+      {
+        "name": "Wall Balls",
+        "amount": 30,
+        "unit": "rep"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 37.5,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-11-10T06:43:47.352Z",
+  "generatorVersion": "3"
+}
