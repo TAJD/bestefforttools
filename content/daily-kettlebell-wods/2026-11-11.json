@@ -1,0 +1,116 @@
+{
+  "dateKey": "2026-11-11",
+  "seed": "a57ruf",
+  "setup": {
+    "bells": "single",
+    "length": 3,
+    "repScheme": "ascending",
+    "baseReps": 4,
+    "exclude": [],
+    "variations": false,
+    "seed": "a57ruf",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Keen Jasper Bluff",
+    "steps": [
+      {
+        "movement": {
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Snatch",
+        "descendTo": null,
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "swing",
+          "name": "Swing",
+          "group": "Swing",
+          "from": "hang",
+          "to": "hang",
+          "drive": "ballistic",
+          "action": "hinge",
+          "gripCost": 2,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 0.9,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Swing",
+        "descendTo": "hang",
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "bent-row",
+          "name": "Bent row",
+          "group": "Row",
+          "from": "hang",
+          "to": "hang",
+          "drive": "grind",
+          "action": "pull",
+          "gripCost": 3,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.2,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Row",
+        "descendTo": null,
+        "amount": 6
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "hang",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 1
+      },
+      {
+        "position": "hang",
+        "stepIndex": 2
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 18.9,
+      "gripIndex": 36,
+      "drivePatterns": ["ballistic", "grind"],
+      "ballisticCount": 2,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "2 ballistics land here. Swing, clean, snatch and high pull are one hip drive at different heights, so the posterior-chain cost stacks even though the movements read as varied.",
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-11-11T05:29:56.790Z",
+  "generatorVersion": "10"
+}

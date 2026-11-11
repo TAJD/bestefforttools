@@ -1,0 +1,81 @@
+{
+  "dateKey": "2026-11-11",
+  "seed": "sk3oc0",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [3, 5, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "sk3oc0"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "Wall Balls",
+            "amount": 21,
+            "unit": "rep"
+          },
+          {
+            "name": "Rowing",
+            "amount": 800,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Pull",
+            "amount": 100,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "Wall Balls",
+            "amount": 15,
+            "unit": "rep"
+          },
+          {
+            "name": "Rowing",
+            "amount": 600,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Pull",
+            "amount": 75,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "Wall Balls",
+            "amount": 9,
+            "unit": "rep"
+          },
+          {
+            "name": "Rowing",
+            "amount": 400,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Pull",
+            "amount": 50,
+            "unit": "distance"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-11-11T05:29:52.444Z",
+  "generatorVersion": "3"
+}
