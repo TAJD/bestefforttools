@@ -1,0 +1,116 @@
+{
+  "dateKey": "2026-11-12",
+  "seed": "8solli",
+  "setup": {
+    "bells": "double",
+    "length": 3,
+    "repScheme": "ascending",
+    "baseReps": 3,
+    "exclude": [],
+    "variations": false,
+    "seed": "8solli",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Clear Dusk Hilltop",
+    "steps": [
+      {
+        "movement": {
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Snatch",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "double-windmill",
+          "name": "Double windmill",
+          "group": "Windmill",
+          "from": "overhead",
+          "to": "overhead",
+          "drive": "grind",
+          "action": "core",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "figurehead": true,
+          "doublesOnly": true
+        },
+        "displayName": "Windmill",
+        "descendTo": null,
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "reverse-lunge",
+          "name": "Reverse lunge",
+          "group": "Lunge",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Lunge",
+        "descendTo": "rack",
+        "amount": 5
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 1
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 2
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 19.6,
+      "gripIndex": 19,
+      "drivePatterns": ["ballistic", "grind", "squat"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-11-12T06:35:24.445Z",
+  "generatorVersion": "10"
+}

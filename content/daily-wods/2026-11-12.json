@@ -1,0 +1,32 @@
+{
+  "dateKey": "2026-11-12",
+  "seed": "9bz65n",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [3, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "9bz65n"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Sled Pull",
+        "amount": 50,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 400,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-11-12T06:35:21.479Z",
+  "generatorVersion": "3"
+}
