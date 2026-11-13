@@ -1,0 +1,34 @@
+{
+  "dateKey": "2026-11-13",
+  "seed": "z9ve2w",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [3, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "z9ve2w"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Wall Balls",
+        "amount": 15,
+        "unit": "rep"
+      },
+      {
+        "name": "Sled Pull",
+        "amount": 15,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-11-13T05:53:41.518Z",
+  "generatorVersion": "3"
+}
