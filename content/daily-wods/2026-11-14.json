@@ -1,0 +1,66 @@
+{
+  "dateKey": "2026-11-14",
+  "seed": "j5tddz",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [1, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "j5tddz"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 400,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 21,
+            "unit": "rep"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 300,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 15,
+            "unit": "rep"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 200,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 9,
+            "unit": "rep"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-11-14T05:42:38.625Z",
+  "generatorVersion": "3"
+}
