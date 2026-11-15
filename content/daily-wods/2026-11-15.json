@@ -1,0 +1,66 @@
+{
+  "dateKey": "2026-11-15",
+  "seed": "eaef19",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [7, 4],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "eaef19"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 80,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 21,
+            "unit": "rep"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 60,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 15,
+            "unit": "rep"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 40,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 9,
+            "unit": "rep"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-11-15T05:42:00.818Z",
+  "generatorVersion": "3"
+}
