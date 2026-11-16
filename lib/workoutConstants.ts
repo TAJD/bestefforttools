@@ -12,6 +12,10 @@ export const WORKOUT_CONFIG = {
     { value: 'totalreps', label: 'Total Rep Goal' },
     { value: '21-15-9', label: '21-15-9 (Descending reps)' },
     { value: 'emom', label: 'EMOM (Every minute on the minute)' },
+    { value: 'chipper', label: 'Chipper (One long list)' },
+    { value: 'ladder', label: 'Ladder (Climbing reps)' },
+    { value: 'deathby', label: 'Death By (Add reps each minute)' },
+    { value: 'everyx', label: 'Every X (Task on a fixed clock)' },
   ],
   emomModeOptions: [
     { value: 'single', label: 'Single movement (same every round)' },

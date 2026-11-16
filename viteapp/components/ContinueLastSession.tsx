@@ -15,6 +15,10 @@ const TYPE_LABEL: Record<string, string> = {
   totalreps: 'Total Reps',
   '21-15-9': '21-15-9',
   emom: 'EMOM',
+  chipper: 'Chipper',
+  ladder: 'Ladder',
+  deathby: 'Death by',
+  everyx: 'Every X',
 }
 
 function formatRelative(ts: number): string {

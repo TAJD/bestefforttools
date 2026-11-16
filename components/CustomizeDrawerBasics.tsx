@@ -15,6 +15,22 @@ const TYPE_CHIPS: Record<WorkoutType, { label: string; hint: string }> = {
     label: 'EMOM',
     hint: 'Every minute on the minute: do the work, rest for what is left of the minute.',
   },
+  chipper: {
+    label: 'Chipper',
+    hint: 'One long list, done once in order. Chip away at big sets for time.',
+  },
+  ladder: {
+    label: 'Ladder',
+    hint: 'Two movements. Reps climb, fall, or climb then fall each round.',
+  },
+  deathby: {
+    label: 'Death by',
+    hint: 'One movement. Add reps every minute until you cannot finish inside the minute.',
+  },
+  everyx: {
+    label: 'Every X',
+    hint: 'A set task on a fixed clock, every 2 to 5 minutes. Finish early, rest until the next start.',
+  },
 }
 
 const shortTime = (label: string) => label.replace(' minutes', ' min')
@@ -41,7 +57,9 @@ export const CustomizeDrawerBasics: React.FC<CustomizeDrawerBasicsProps> = ({
       ? 'Time: as fast as you can — the rep scheme is fixed.'
       : type === 'emom'
         ? 'Time: set by the EMOM settings below.'
-        : null
+        : type === 'deathby'
+          ? 'Time: runs until you miss a minute.'
+          : null
   const targetOptions =
     type === 'totalreps' ? WORKOUT_CONFIG.totalRepsOptions : WORKOUT_CONFIG.timeOptions
 

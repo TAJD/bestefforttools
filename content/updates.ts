@@ -9,6 +9,20 @@ export interface AppUpdate {
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    date: '2026-11-17',
+    title: 'Four new workout formats',
+    summary:
+      'The workout generator now builds chippers, ladders, death-by sessions and every-X-minutes intervals.',
+    changes: [
+      'Chipper: one long list of four to seven movements, done once in order.',
+      'Ladder: two movements with reps that climb, fall, or climb then fall each round.',
+      'Death by: one movement, adding reps every minute until you cannot finish inside the minute.',
+      'Every X: a set task that restarts every 2 to 5 minutes, with rest built in.',
+      'The workout timer counts down each minute or interval for death-by and every-X sessions, and all four formats can be swapped, shared and saved to history.',
+    ],
+    links: [{ label: 'Workout Generator', href: '/workout-generator' }],
+  },
+  {
     date: '2026-11-16',
     title: 'More accurate workouts, safer history',
     summary:

@@ -6,7 +6,8 @@ import { EXERCISES } from '@/lib/workoutConstants'
 import type { GeneratedWorkout, WorkoutMovement } from '@/types/workouts'
 import type { HistoryEntry } from '@/lib/workoutHistory'
 
-vi.mock('@/lib/workoutGenerator', () => ({
+vi.mock('@/lib/workoutGenerator', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/workoutGenerator')>()),
   generateWorkout: vi.fn(),
   findSubstitute: vi.fn(),
   replaceMovement: vi.fn(),
