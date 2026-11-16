@@ -29,7 +29,7 @@ export const KETTLEBELL_COMPLEX_FAQS: Faq[] = [
   {
     question: 'How heavy should the bell be for a complex?',
     answer:
-      'Load for the weakest link. The whole complex runs at the weight of the hardest single movement in the chain, which is usually a strict press or an overhead squat rather than a swing. This is what makes complexes relatively safe to programme without supervision: if you pick a bell that is too heavy, you physically cannot complete the chain, so the mistake stops the set rather than causing an injury.',
+      'Load for the weakest link. The whole complex runs at the weight of the hardest single movement in the chain, which is usually a strict press or an overhead squat rather than a swing. A bell that is too heavy for the hardest movement makes technique break down as fatigue builds, so pick the weight you can press and hold cleanly for every rep, and stop the set when form slips.',
   },
   {
     question: 'What is the grip index?',

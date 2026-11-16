@@ -20,7 +20,7 @@ exports[`enrichDailyWod > matches a snapshot for a fixed daily WOD date 1`] = `
   "formatCue": "Go out controlled on 21 — most of this workout is won or lost holding your round-two pace, not your round-one speed.",
   "scalingNotes": [
     {
-      "note": "Shorten the jump and add a full burpee if space is tight — keep the rep count.",
+      "note": "Step back and up instead of jumping, and shorten the broad jump or walk the distance between burpees — keep the rep count.",
       "station": "Burpee Broad Jumps",
     },
     {

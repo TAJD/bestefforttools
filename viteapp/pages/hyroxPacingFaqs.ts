@@ -19,7 +19,7 @@ export const HYROX_PACING_FAQS: Faq[] = [
   {
     question: 'How reliable are the splits for each division?',
     answer:
-      'Open and Doubles splits are sourced from aggregated HYROX results data. Pro splits are partly sourced: SkiErg, Sled Push and Rowing come from results data, while the other five Pro stations are estimated from Pro’s heavier loads and longer distances. Adaptive splits are provisional estimates rather than sourced data, so treat them as a rough guide only.',
+      'Open and Doubles splits are sourced from aggregated HYROX results data. Pro splits are partly sourced: SkiErg, Sled Push and Rowing come from results data, while the other five Pro stations are estimated from Pro’s heavier loads. Adaptive splits are provisional estimates rather than sourced data, so treat them as a rough guide only.',
   },
   {
     question: 'Can I use the calculator during race week?',

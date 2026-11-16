@@ -177,6 +177,7 @@ const EXPECTED_CONTRAINDICATIONS: Record<InjuryFlag, string[]> = {
     '8 count Body Builder',
     'Push up, row, clean and press',
     'Kick through',
+    'Medicine Ball Slam',
   ],
 }
 

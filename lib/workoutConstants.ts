@@ -247,7 +247,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 5,
     maxUnits: 21,
     icon: 'dumbbell',
-    equipment: ['Dumbbell', 'Kettlebell', 'Barbell', 'Sandbag'],
+    equipment: ['Dumbbell', 'Kettlebell', 'Sandbag'],
     intensityTier: 'medium',
     contraindications: ['knee'],
   },
@@ -369,7 +369,7 @@ export const EXERCISES: Exercise[] = [
     icon: 'arrow-down-up',
     equipment: 'Medicine ball',
     intensityTier: 'medium',
-    contraindications: ['back', 'shoulder'],
+    contraindications: ['back', 'shoulder', 'wrist'],
   },
   {
     name: 'Push up, row, clean and press',
