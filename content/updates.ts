@@ -23,6 +23,7 @@ export const APP_UPDATES: AppUpdate[] = [
       'The workout timer signals when the last block ends and asks before you exit mid-workout.',
       '21-15-9 workouts have swap and pin controls. Number fields only accept whole numbers where that is all that makes sense.',
       'HYROX race facts and several training articles were corrected, and buttons and links are easier to tap on phones.',
+      'Box jumps only appear when you select a plyo box, which is now an equipment option. Bodyweight-only workouts no longer ask for one.',
     ],
     links: [{ label: 'Workout Generator', href: '/workout-generator' }],
   },

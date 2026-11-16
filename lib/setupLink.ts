@@ -29,6 +29,7 @@ const EQUIPMENT_TO_CODE: Record<Equipment, string> = {
   Roller: 'rl',
   Bands: 'bd',
   Sandbag: 'sb',
+  Box: 'bx',
 }
 
 const CODE_TO_EQUIPMENT: Record<string, Equipment> = Object.fromEntries(
