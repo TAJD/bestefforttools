@@ -119,6 +119,8 @@ export function findSubstitute(
  * supported (the schedule shape would need to be rebuilt — caller should hide
  * the Replace control in that mode).
  */
+const KEEPS_UNITS_ON_SWAP: WorkoutType[] = ['chipper', 'ladder', 'deathby', 'everyx']
+
 export function replaceMovement(
   config: WorkoutGenConfig,
   currentMovements: WorkoutMovement[],
@@ -134,8 +136,12 @@ export function replaceMovement(
   let modalityFilter: ((ex: Exercise) => boolean) | undefined
   if (targetType === '21-15-9') {
     modalityFilter = (ex) => ex.modality === 'reps' && (ex.maxUnits ?? 20) >= 21
-  } else if (targetType === 'totalreps') {
+  } else if (targetType === 'totalreps' || targetType === 'chipper' || targetType === 'everyx') {
     modalityFilter = (ex) => ex.modality === 'reps' || ex.modality === 'calories'
+  } else if (targetType === 'ladder') {
+    modalityFilter = (ex) => ex.modality === 'reps'
+  } else if (targetType === 'deathby') {
+    modalityFilter = (ex) => ex.modality === 'reps' && ex.timePerStandardMeasure <= 5
   }
 
   const next = findSubstitute(config, existingNames, modalityFilter, rng)
@@ -144,8 +150,8 @@ export function replaceMovement(
   let units: number
   if (targetType === '21-15-9') {
     units = 21
-  } else if (targetType === 'totalreps') {
-    units = currentMovements[index].units // preserve rep-count contract
+  } else if (targetType === 'totalreps' || KEEPS_UNITS_ON_SWAP.includes(targetType)) {
+    units = currentMovements[index].units
   } else {
     units = rollUnits(next, rng)
   }
@@ -525,7 +531,148 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
     return generateTotalReps(config, ctx)
   }
 
+  if (config.type === 'chipper') return generateChipper(config, ctx)
+  if (config.type === 'ladder') return generateLadder(config, ctx)
+  if (config.type === 'deathby') return generateDeathBy(ctx)
+  if (config.type === 'everyx') return generateEveryX(config, ctx)
+
   return generateCoupletOrTriplet(config, ctx)
+}
+
+const EMPTY_WORKOUT: GeneratedWorkout = { movements: [], rounds: 1, estimatedTime: 0 }
+
+const secondsOfWork = (movements: WorkoutMovement[]) =>
+  movements.reduce((total, m) => total + m.units * m.exercise.timePerStandardMeasure, 0)
+
+export function estimateSeconds(
+  type: WorkoutType,
+  workout: GeneratedWorkout,
+  movements: WorkoutMovement[]
+): number {
+  const perRound = secondsOfWork(movements)
+  if (type === '21-15-9') return Math.round((perRound * 45) / 21)
+  if (type === 'totalreps') return perRound
+  if (workout.scheme?.kind === 'ladder') {
+    const secondsPerRep = movements.reduce((t, m) => t + m.exercise.timePerStandardMeasure, 0)
+    return secondsPerRep * workout.scheme.rungs.reduce((a, b) => a + b, 0)
+  }
+  if (workout.scheme) return workout.estimatedTime
+  return perRound * workout.rounds
+}
+
+const countsReps = (ex: Exercise) => ex.modality === 'reps' || ex.modality === 'calories'
+
+function generateChipper(config: WorkoutGenConfig, ctx: WorkoutCtx): GeneratedWorkout {
+  const { rng, favorites, filterExercises } = ctx
+  const wanted =
+    config.targetTime <= 360 ? 4 : config.targetTime <= 600 ? 5 : config.targetTime <= 900 ? 6 : 7
+  const pool = filterExercises(EXERCISES.filter(countsReps), wanted)
+  const selected = selectUniqueExercises(pool, Math.min(wanted, pool.length), favorites, rng)
+  if (selected.length === 0) return EMPTY_WORKOUT
+
+  const secondsEach = config.targetTime / selected.length
+  const movements = selected.map((exercise) => ({
+    exercise,
+    units: Math.min(
+      60,
+      Math.max(5, Math.round(secondsEach / exercise.timePerStandardMeasure / 5) * 5)
+    ),
+  }))
+  return { movements, rounds: 1, estimatedTime: secondsOfWork(movements) }
+}
+
+function generateLadder(config: WorkoutGenConfig, ctx: WorkoutCtx): GeneratedWorkout {
+  const { rng, favorites, filterExercises } = ctx
+  const pool = filterExercises(
+    EXERCISES.filter((ex) => ex.modality === 'reps'),
+    2
+  )
+  const selected = selectUniqueExercises(pool, Math.min(2, pool.length), favorites, rng)
+  if (selected.length === 0) return EMPTY_WORKOUT
+
+  const shape = (['up', 'down', 'pyramid'] as const)[Math.floor(rng() * 3)]
+  const secondsPerRep = selected.reduce((total, ex) => total + ex.timePerStandardMeasure, 0)
+  const repsOfEach = config.targetTime / secondsPerRep
+  const maxTop = shape === 'pyramid' ? 6 : 10
+
+  let step = 1
+  let top = 0
+  for (; ; step++) {
+    top =
+      shape === 'pyramid'
+        ? Math.round(Math.sqrt(repsOfEach / step))
+        : Math.round((Math.sqrt(1 + (8 * repsOfEach) / step) - 1) / 2)
+    if (top <= maxTop) break
+  }
+  top = Math.max(3, top)
+
+  const up = Array.from({ length: top }, (_, i) => (i + 1) * step)
+  const rungs =
+    shape === 'up'
+      ? up
+      : shape === 'down'
+        ? [...up].reverse()
+        : [...up, ...up.slice(0, -1).reverse()]
+
+  return {
+    movements: selected.map((exercise) => ({ exercise, units: top * step })),
+    rounds: rungs.length,
+    estimatedTime: secondsPerRep * rungs.reduce((a, b) => a + b, 0),
+    scheme: { kind: 'ladder', rungs },
+  }
+}
+
+function generateDeathBy(ctx: WorkoutCtx): GeneratedWorkout {
+  const { rng, favorites, filterExercises } = ctx
+  const pool = filterExercises(
+    EXERCISES.filter((ex) => ex.modality === 'reps' && ex.timePerStandardMeasure <= 5),
+    1
+  )
+  const [exercise] = selectUniqueExercises(pool, Math.min(1, pool.length), favorites, rng)
+  if (!exercise) return EMPTY_WORKOUT
+
+  const increment = exercise.timePerStandardMeasure <= 2 ? 2 : 1
+  const lastMinute = Math.max(1, Math.floor(60 / (exercise.timePerStandardMeasure * increment)))
+  return {
+    movements: [{ exercise, units: increment }],
+    rounds: lastMinute,
+    estimatedTime: lastMinute * 60,
+    scheme: { kind: 'deathby', increment },
+  }
+}
+
+function generateEveryX(config: WorkoutGenConfig, ctx: WorkoutCtx): GeneratedWorkout {
+  const { rng, favorites, filterExercises } = ctx
+  const total = config.targetTime
+  const intervalSeconds = total <= 720 ? 120 : total <= 900 ? 180 : total <= 1200 ? 240 : 300
+  const rounds = Math.max(2, Math.floor(total / intervalSeconds))
+  const wanted = intervalSeconds <= 120 ? 2 : 3
+
+  const secondsEach = (intervalSeconds * 0.65) / wanted
+  const pool = filterExercises(EXERCISES.filter(countsReps), wanted)
+  const fitting = pool.filter((ex) => (ex.minUnits ?? 5) * ex.timePerStandardMeasure <= secondsEach)
+  const candidates = fitting.length >= wanted ? fitting : pool
+  const selected = selectUniqueExercises(
+    candidates,
+    Math.min(wanted, candidates.length),
+    favorites,
+    rng
+  )
+  if (selected.length === 0) return EMPTY_WORKOUT
+
+  const movements = selected.map((exercise) => {
+    const fits = Math.min(
+      exercise.maxUnits ?? 25,
+      Math.floor(secondsEach / exercise.timePerStandardMeasure)
+    )
+    return { exercise, units: Math.max(1, fits >= 10 ? Math.floor(fits / 5) * 5 : fits) }
+  })
+  return {
+    movements,
+    rounds,
+    estimatedTime: rounds * intervalSeconds,
+    scheme: { kind: 'everyx', intervalSeconds },
+  }
 }
 
 /**

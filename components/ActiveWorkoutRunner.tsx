@@ -53,7 +53,40 @@ function buildSteps(
     )
   }
 
-  if (type === 'totalreps') {
+  const { scheme } = workout
+  if (scheme?.kind === 'ladder') {
+    return scheme.rungs.flatMap((reps, i) =>
+      workout.movements.map((m) => ({
+        label: `Round ${i + 1} of ${scheme.rungs.length} — ${reps} ${reps === 1 ? 'rep' : 'reps'}`,
+        detail: m.exercise.name,
+      }))
+    )
+  }
+
+  if (scheme?.kind === 'deathby') {
+    const name = workout.movements[0]?.exercise.name ?? ''
+    return Array.from({ length: workout.rounds + 5 }, (_, i) => ({
+      label: `Minute ${i + 1}`,
+      detail: `${(i + 1) * scheme.increment} ${name}`,
+      durationSeconds: 60,
+    }))
+  }
+
+  if (scheme?.kind === 'everyx') {
+    const body = workout.movements
+      .map(
+        (m) =>
+          `${m.units} ${m.exercise.modality === 'calories' ? 'cal' : 'reps'} ${m.exercise.name}`
+      )
+      .join(' + ')
+    return Array.from({ length: workout.rounds }, (_, i) => ({
+      label: `Round ${i + 1} of ${workout.rounds}`,
+      detail: body,
+      durationSeconds: scheme.intervalSeconds,
+    }))
+  }
+
+  if (type === 'totalreps' || type === 'chipper') {
     return workout.movements.map((m) => ({
       label: `${m.units} ${m.exercise.modality === 'calories' ? 'cal' : 'reps'}`,
       detail: m.exercise.name,

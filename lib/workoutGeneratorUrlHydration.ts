@@ -90,6 +90,19 @@ const encodedWorkoutSchema = z.object({
     movements: z.array(movementSchema).min(1).max(10),
     rounds: z.number().int().min(1).max(100),
     estimatedTime: z.number().min(0).max(36000),
+    scheme: z
+      .discriminatedUnion('kind', [
+        z.object({
+          kind: z.literal('ladder'),
+          rungs: z.array(z.number().int().min(1).max(100)).min(1).max(40),
+        }),
+        z.object({ kind: z.literal('deathby'), increment: z.number().int().min(1).max(10) }),
+        z.object({
+          kind: z.literal('everyx'),
+          intervalSeconds: z.number().int().min(30).max(900),
+        }),
+      ])
+      .optional(),
     emom: z
       .object({
         mode: z.enum(['single', 'alternating', 'combo']),

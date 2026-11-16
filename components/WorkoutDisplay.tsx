@@ -8,6 +8,7 @@ import { type UserPrefs } from '@/lib/userPrefs'
 import type { UseWorkoutShareResult } from '@/lib/useWorkoutShare'
 import { formatBookendItem, getCooldown, getWarmup } from '@/lib/warmupCooldown'
 import type { HistoryEntry } from '@/lib/workoutHistory'
+import { schemeSummary, workoutHeading } from '@/lib/workoutScheme'
 import type { GeneratedWorkout, WorkoutFocus, WorkoutType } from '@/types/workouts'
 
 import { EmomDisplay } from '@/components/EmomDisplay'
@@ -40,18 +41,6 @@ interface WorkoutDisplayProps {
   onSaveRpe: () => void
   onStartRunner: () => void
   renderIcon: (iconName: string) => React.ReactNode
-}
-
-function renderHeader(workout: GeneratedWorkout, type: WorkoutType, targetTime: number) {
-  if (type === 'totalreps') return `Complete ${targetTime} total reps/calories:`
-  if (type === '21-15-9') return '21-15-9 For Time:'
-  if (type === 'emom' && workout.emom) {
-    const intervalMinutes = workout.emom.intervalSeconds / 60
-    const plural = workout.emom.intervalSeconds > 60 ? 's' : ''
-    const rounds = `${workout.rounds} round${workout.rounds === 1 ? '' : 's'}`
-    return `${workout.emom.totalMinutes}-min EMOM (${rounds}), every ${intervalMinutes} min${plural}:`
-  }
-  return `${workout.rounds} Rounds For Time:`
 }
 
 // Bookend short-circuits when data is null so the parent stays flat (no
@@ -114,7 +103,7 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
       <Bookend label="Warm-up" data={bookendOn ? getWarmup(focus) : null} />
 
       <div className="font-display text-3xl tracking-wide text-fg">
-        {renderHeader(workout, type, targetTime)}
+        {workoutHeading(workout, type, targetTime)}
       </div>
 
       {type === 'emom' && workout.emom ? (
@@ -129,6 +118,9 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
                 </li>
               ))}
             </ol>
+          )}
+          {schemeSummary(workout, type) && (
+            <p className="text-base text-fg">{schemeSummary(workout, type)}</p>
           )}
           <MovementsList
             workout={workout}

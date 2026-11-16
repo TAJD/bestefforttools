@@ -13,7 +13,17 @@ export interface SetupInputs {
 }
 
 const FOCUS_VALUES: WorkoutFocus[] = ['total', 'upper', 'lower']
-const TYPE_VALUES: WorkoutType[] = ['couplet', 'triplet', 'totalreps', '21-15-9', 'emom']
+const TYPE_VALUES: WorkoutType[] = [
+  'couplet',
+  'triplet',
+  'totalreps',
+  '21-15-9',
+  'emom',
+  'chipper',
+  'ladder',
+  'deathby',
+  'everyx',
+]
 const EMOM_MODE_VALUES: EmomMode[] = ['single', 'alternating', 'combo']
 
 // Short codes keep equipment lists URL-friendly (avoids %20-laden names).
@@ -64,7 +74,7 @@ export function encodeSetup(inputs: SetupInputs): string {
   const params = new URLSearchParams()
   params.set('f', inputs.focus)
   params.set('t', inputs.type)
-  if (inputs.type !== '21-15-9' && inputs.type !== 'emom') {
+  if (inputs.type !== '21-15-9' && inputs.type !== 'emom' && inputs.type !== 'deathby') {
     params.set('m', String(inputs.targetTime))
   }
   params.set('eq', encodeEquipment(inputs.equipment))

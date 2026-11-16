@@ -1,5 +1,19 @@
 export type WorkoutFocus = 'total' | 'lower' | 'upper'
-export type WorkoutType = 'couplet' | 'triplet' | 'totalreps' | '21-15-9' | 'emom'
+export type WorkoutType =
+  | 'couplet'
+  | 'triplet'
+  | 'totalreps'
+  | '21-15-9'
+  | 'emom'
+  | 'chipper'
+  | 'ladder'
+  | 'deathby'
+  | 'everyx'
+
+export type WorkoutScheme =
+  | { kind: 'ladder'; rungs: number[] }
+  | { kind: 'deathby'; increment: number }
+  | { kind: 'everyx'; intervalSeconds: number }
 export type EmomMode = 'single' | 'alternating' | 'combo'
 export type ExerciseModality = 'time' | 'reps' | 'calories'
 export type IntensityTier = 'heavy' | 'medium' | 'light'
@@ -84,6 +98,7 @@ export interface GeneratedWorkout {
   movements: WorkoutMovement[]
   rounds: number
   estimatedTime: number
+  scheme?: WorkoutScheme
   /** Present when type === 'emom'. */
   emom?: GeneratedEmom
 }

@@ -29,7 +29,12 @@ import {
   toggleFavourite,
   type HistoryEntry,
 } from '@/lib/workoutHistory'
-import { findSubstitute, generateWorkout, replaceMovement } from '@/lib/workoutGenerator'
+import {
+  estimateSeconds,
+  findSubstitute,
+  generateWorkout,
+  replaceMovement,
+} from '@/lib/workoutGenerator'
 import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
 import { encodeSetup } from '@/lib/setupLink'
 import { hydrateFromUrl } from '@/lib/workoutGeneratorUrlHydration'
@@ -425,20 +430,7 @@ const WorkoutGenerator: React.FC = () => {
         return
       }
       const newMovements = workout.movements.map((m, i) => (i === index ? next : m))
-      // Recompute estimated time using the same per-movement formula the
-      // generator uses (units × timePerStandardMeasure × rounds).
-      const perRound = newMovements.reduce(
-        (sum, m) => sum + m.units * m.exercise.timePerStandardMeasure,
-        0
-      )
-      const estimatedTime =
-        type === '21-15-9'
-          ? // 21 + 15 + 9 = 45 reps; per-round formula above used 21-rep movements,
-            // so scale to (21+15+9)/21 = 45/21
-            Math.round((perRound * 45) / 21)
-          : type === 'totalreps'
-            ? perRound
-            : perRound * workout.rounds
+      const estimatedTime = estimateSeconds(type, workout, newMovements)
       setWorkout({ ...workout, movements: newMovements, estimatedTime })
       setWorkoutEdited(true)
       syncEntryAfterSwap(newMovements, estimatedTime)
@@ -525,16 +517,7 @@ const WorkoutGenerator: React.FC = () => {
       return { exercise: next, units: m.units }
     })
     if (!mutated) return false
-    const perRound = newMovements.reduce(
-      (sum, m) => sum + m.units * m.exercise.timePerStandardMeasure,
-      0
-    )
-    const estimatedTime =
-      type === '21-15-9'
-        ? Math.round((perRound * 45) / 21)
-        : type === 'totalreps'
-          ? perRound
-          : perRound * workout.rounds
+    const estimatedTime = estimateSeconds(type, workout, newMovements)
     setWorkout({ ...workout, movements: newMovements, estimatedTime })
     setWorkoutEdited(true)
     syncEntryAfterSwap(newMovements, estimatedTime)
@@ -634,6 +617,7 @@ const WorkoutGenerator: React.FC = () => {
             {type === 'totalreps' && ` · ${targetTime} reps`}
             {type !== '21-15-9' &&
               type !== 'emom' &&
+              type !== 'deathby' &&
               type !== 'totalreps' &&
               ` · ${targetTime} min`}
           </p>

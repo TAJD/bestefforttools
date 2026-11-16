@@ -14,7 +14,7 @@ export const WOD_FAQS: Faq[] = [
   {
     question: 'What workout formats are supported?',
     answer:
-      'The generator supports couplet (two movements, AMRAP style), triplet (three movements), 21-15-9 ladders, EMOM (every minute on the minute), and total-reps challenges. Each format produces a different training stimulus — couplets favour engine work, 21-15-9 suits strength-to-conditioning transitions, and EMOMs are best for pacing practice.',
+      'The generator supports couplet (two movements, AMRAP style), triplet (three movements), 21-15-9 ladders, EMOM (every minute on the minute), total-reps challenges, chippers (one long list done once), rep ladders and pyramids, death-by (add reps every minute until you miss), and every-X-minutes intervals. Each format produces a different training stimulus — couplets favour engine work, 21-15-9 suits strength-to-conditioning transitions, and EMOMs are best for pacing practice.',
   },
   {
     question: 'Does the generator support endurance WODs?',

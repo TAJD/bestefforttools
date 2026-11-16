@@ -1,6 +1,7 @@
 import { encodeSetup } from '@/lib/setupLink'
 import type { ShareRow, ShareSpec } from '@/lib/sharePayload'
 import { WORKOUT_CONFIG, EXERCISE_LIST_VERSION } from '@/lib/workoutConstants'
+import { movementAmount, schemeSummary } from '@/lib/workoutScheme'
 import type {
   EmomMode,
   Equipment,
@@ -68,7 +69,7 @@ function textHeaderFor(
   targetTime: number,
   type: WorkoutType
 ): string {
-  if (type === 'emom') return `${typeLabel} · ${focusLabel}`
+  if (type === 'emom' || type === 'deathby') return `${typeLabel} · ${focusLabel}`
   const unit = type === 'totalreps' ? 'reps' : 'min'
   return `${typeLabel} · ${focusLabel} · ${targetTime} ${unit}`
 }
@@ -107,6 +108,7 @@ export function encodeFullWorkout(
       movements: workout.movements.map(slim),
       rounds: workout.rounds,
       estimatedTime: Math.round(workout.estimatedTime),
+      ...(workout.scheme ? { scheme: workout.scheme } : {}),
       ...(workout.emom
         ? {
             emom: {
@@ -128,7 +130,12 @@ export function buildMainShareSpec(inputs: MainShareInputs): ShareSpec {
   const fullTypeLabel = WORKOUT_CONFIG.typeOptions.find((o) => o.value === type)?.label ?? type
   const typeLabel = shortLabel(fullTypeLabel)
   const estMinutes = Math.round(workout.estimatedTime / 60)
-  const rows = workout.movements.map(rowFromMovement)
+  const summary = schemeSummary(workout, type)
+  const rows = workout.movements.map((m) =>
+    workout.scheme
+      ? { ...rowFromMovement(m), primary: movementAmount(workout, type, m) ?? '' }
+      : rowFromMovement(m)
+  )
   const setupQs = encodeSetup({
     focus,
     type,
@@ -145,12 +152,14 @@ export function buildMainShareSpec(inputs: MainShareInputs): ShareSpec {
       eyebrow: eyebrowFor(focusLabel, targetTime, type),
       headline: headlineFor(estMinutes, rows.length),
       rows,
-      footnote: workout.rounds > 1 ? `${workout.rounds} rounds` : undefined,
+      footnote: summary ?? (workout.rounds > 1 ? `${workout.rounds} rounds` : undefined),
       footerUrl: footerUrlFor(seed),
       footerPill: seed ? `Seed ${seed}` : undefined,
     },
     textHeader: textHeaderFor(typeLabel, focusLabel, targetTime, type),
-    textFooter: textFooterFor(workout.rounds, estMinutes),
+    textFooter: summary
+      ? `${summary}\nEst. ${estMinutes} min`
+      : textFooterFor(workout.rounds, estMinutes),
     buildLink: () => {
       const base = `${window.location.origin}/workout-generator`
       if (inputs.edited) {

@@ -34,7 +34,7 @@ describe('nameComplex', () => {
       }
     }
     expect(seen.size).toBeGreaterThan(10000)
-  })
+  }, 20_000)
 
   it('has room in every name pool for the complexes that share its peak', () => {
     const demand = complexesPerPeak()

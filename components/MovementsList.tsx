@@ -6,6 +6,7 @@ import { chipClass } from '@/components/ui/choice-chips'
 
 import { getExerciseFrequency, type HistoryEntry } from '@/lib/workoutHistory'
 import { type UserPrefs } from '@/lib/userPrefs'
+import { movementAmount } from '@/lib/workoutScheme'
 import type { GeneratedWorkout, WorkoutMovement, WorkoutType } from '@/types/workouts'
 
 interface MovementsListProps {
@@ -25,6 +26,7 @@ interface MovementRowProps {
   movement: WorkoutMovement
   index: number
   type: WorkoutType
+  amount: string | null
   recentCount: number
   isLocked: boolean
   supportsPin: boolean
@@ -49,6 +51,7 @@ const MovementRow: React.FC<MovementRowProps> = ({
   movement,
   index,
   type,
+  amount,
   recentCount,
   isLocked,
   supportsPin,
@@ -63,7 +66,6 @@ const MovementRow: React.FC<MovementRowProps> = ({
   const [showActions, setShowActions] = useState(false)
   const actionsId = useId()
   const exName = movement.exercise.name
-  const unit = movement.exercise.modality === 'calories' ? 'cal' : 'reps'
   return (
     <li
       style={
@@ -78,11 +80,9 @@ const MovementRow: React.FC<MovementRowProps> = ({
         <span className="shrink-0">{renderIcon(movement.exercise.icon)}</span>
         <div className="min-w-0 flex-1">
           <p className="text-base text-fg">
-            {type !== '21-15-9' && (
+            {amount && (
               <>
-                <span className="font-mono font-bold">
-                  {movement.units} {unit}
-                </span>{' '}
+                <span className="font-mono font-bold">{amount}</span>{' '}
               </>
             )}
             {exName}
@@ -193,6 +193,7 @@ export const MovementsList: React.FC<MovementsListProps> = ({
           movement={movement}
           index={index}
           type={type}
+          amount={movementAmount(workout, type, movement)}
           // History index 0 is the just-saved current workout — skip it so we
           // don't flag every movement as "Repeat".
           recentCount={getExerciseFrequency(movement.exercise.name, history.slice(1), 4)}
