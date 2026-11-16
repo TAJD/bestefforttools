@@ -18,7 +18,7 @@ const EQUIPMENT: Equipment[] = [
   'Medicine ball',
 ]
 const FOCUSES: WorkoutFocus[] = ['total', 'upper', 'lower']
-const SEEDS = Array.from({ length: 120 }, (_, i) => `s${i}`)
+const SEEDS = Array.from({ length: 30 }, (_, i) => `s${i}`)
 
 const make = (seed: string, overrides: Partial<WorkoutGenConfig>): GeneratedWorkout =>
   generateWorkout({

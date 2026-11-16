@@ -31,7 +31,7 @@ export const BLOG_POSTS: BlogPostMetadata[] = [
       {
         question: 'How many calories does a 20-minute workout burn?',
         answer:
-          'Most 20-minute mixed-modal WODs burn 200-350 calories during the workout for a 70-80kg adult, plus a smaller post-workout elevation in metabolism (the "afterburn") that adds another 50-100 calories spread across the next several hours. The number varies enormously with intensity, body weight, and movement selection. Don\'t program around calorie burn — program around the adaptation you want.',
+          'Most 20-minute mixed-modal WODs burn very roughly 200-350 calories during the workout for a 70-80kg adult, and there is also a smaller post-workout elevation in metabolism (the "afterburn"). These are rough estimates; the number varies enormously with intensity, body weight, and movement selection. Don\'t program around calorie burn — program around the adaptation you want.',
       },
       {
         question: 'What equipment do I need for a 20-minute WOD?',
@@ -88,7 +88,7 @@ export const BLOG_POSTS: BlogPostMetadata[] = [
       {
         question: 'What does EMOM mean and how does it differ from AMRAP?',
         answer:
-          'EMOM stands for "Every Minute on the Minute". You perform a prescribed amount of work at the start of each minute and rest the remainder until the next minute begins. Unlike AMRAP (where rest is self-managed), EMOM enforces a fixed work-to-rest ratio. AMRAP measures how much you can do; EMOM measures whether you can repeat a target output across many rounds without breaking down.',
+          'EMOM stands for "Every Minute on the Minute". You perform a prescribed amount of work at the start of each minute and rest the remainder until the next minute begins. Unlike AMRAP (where rest is self-managed), EMOM\'s rest is whatever is left of each minute, so faster work earns more rest. AMRAP measures how much you can do; EMOM measures whether you can repeat a target output across many rounds without breaking down.',
       },
       {
         question: 'What is a 21-15-9 workout?',
@@ -455,7 +455,7 @@ export const BLOG_POSTS: BlogPostMetadata[] = [
       {
         question: 'What are the 8 stations in HYROX order?',
         answer:
-          'In official race order — SkiErg (1000m), Sled Push (25m), Sled Pull (25m), Burpee Broad Jumps (80m), Rowing (1000m), Farmers Carry (200m), Sandbag Lunges (100m), Wall Balls (100 reps).',
+          'In official race order — SkiErg (1000m), Sled Push (50m), Sled Pull (50m), Burpee Broad Jumps (80m), Rowing (1000m), Farmers Carry (200m), Sandbag Lunges (100m), Wall Balls (100 reps).',
       },
     ],
   },
@@ -520,7 +520,7 @@ export const BLOG_POSTS: BlogPostMetadata[] = [
     slug: 'lock-base-5',
     title: 'The Lock Base 5 - 8-Minute Daily Core Routine',
     description:
-      "Dr. Aaron Horschig's research-backed 8-minute core activation routine. Wake up deep core stabilizers and glutes before training with the Lock Base 5 sequence.",
+      "Dr. Aaron Horschig's 8-minute core activation routine. Wake up deep core stabilizers and glutes before training with the Lock Base 5 sequence.",
     date: '2025-11-24T00:00:00.000Z',
     author: 'Iron Volume',
     category: 'Training Science',
@@ -626,7 +626,7 @@ export const BLOG_POSTS: BlogPostMetadata[] = [
       {
         question: 'What are the ATHX divisions?',
         answer:
-          'The verified 2026 divisions are LITE, ATHX (standard/individual), PRO, and Pairs/Teams. Within each division there are separate loads and standards for male and female athletes. Age-group rules were not publicly confirmed at the time of writing.',
+          'The verified 2026 individual divisions are ATHX (standard) and PRO. LITE is a Pairs-only division, and Pairs/Teams is its own format. Within each division there are separate loads and standards for male and female athletes. Age-group rules were not publicly confirmed at the time of writing.',
       },
       {
         question: 'When is ATHX coming to the US?',
