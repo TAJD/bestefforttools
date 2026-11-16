@@ -171,3 +171,12 @@ describe('two-movement complexes', () => {
     )
   })
 })
+
+describe('somersault squat cue (IV-413)', () => {
+  it('describes a standing squat, not a floor roll', () => {
+    const cue = byId('somersault-squat').cue ?? ''
+    expect(cue).toMatch(/between the thighs/)
+    expect(cue).toMatch(/Stay on your feet/)
+    expect(cue).not.toMatch(/\broll/i)
+  })
+})
