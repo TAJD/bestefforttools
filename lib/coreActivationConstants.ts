@@ -40,7 +40,7 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
       name: 'Plank Pose',
       modality: 'Anti-Rotation',
       type: 'yoga',
-      yogaLink: 'https://en.wikipedia.org/wiki/Chaturanga_Dandasana',
+      yogaLink: 'https://en.wikipedia.org/wiki/Phalakasana',
     },
     {
       name: 'Side Plank',
@@ -133,7 +133,7 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
       name: 'Upward Facing Dog',
       modality: 'Extension',
       type: 'yoga',
-      yogaLink: 'https://en.wikipedia.org/wiki/Cobra_pose',
+      yogaLink: 'https://en.wikipedia.org/wiki/Urdhva_Mukha_Svanasana',
     },
     {
       name: 'Bow Pose',
@@ -162,12 +162,6 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
       type: 'yoga',
       yogaLink: 'https://en.wikipedia.org/wiki/Downward_Dog_Pose',
     },
-    {
-      name: 'Cat Pose',
-      modality: 'Anti-Extension',
-      type: 'yoga',
-      yogaLink: 'https://en.wikipedia.org/wiki/Bidalasana',
-    },
   ],
 
   Flexion: [
@@ -195,6 +189,12 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
       modality: 'Flexion',
       type: 'yoga',
       yogaLink: 'https://en.wikipedia.org/wiki/Janusirsasana',
+    },
+    {
+      name: 'Cat Pose',
+      modality: 'Flexion',
+      type: 'yoga',
+      yogaLink: 'https://en.wikipedia.org/wiki/Bidalasana',
     },
   ],
 
@@ -239,7 +239,6 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
       name: 'Thread the Needle',
       modality: 'Thoracic Mobility',
       type: 'yoga',
-      yogaLink: 'https://en.wikipedia.org/wiki/Balasana',
     },
     {
       name: "Child's Pose",
@@ -274,12 +273,6 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
       modality: 'Bridge Work',
       type: 'yoga',
       yogaLink: 'https://en.wikipedia.org/wiki/Setu_Bandha_Sarvangasana',
-    },
-    {
-      name: 'Camel Pose',
-      modality: 'Bridge Work',
-      type: 'yoga',
-      yogaLink: 'https://en.wikipedia.org/wiki/Ustrasana',
     },
   ],
 }

@@ -299,7 +299,7 @@ export const COMPLEX_MOVEMENTS: readonly ComplexMovement[] = [
     1.6,
     {
       ...SINGLE_ONLY,
-      cue: 'Bell held at the chest. Squat, roll back onto the upper back, roll forward into the bottom of the squat and stand.',
+      cue: 'Advanced floor-rolling movement: use a light bell. Squat, roll back onto the rounded upper back (never the neck), roll forward into the bottom of the squat and stand. Skip it with any neck or back issue.',
     }
   ),
   move('b-stance-squat', 'B-stance squat', 'Squat', 'rack', 'rack', 'squat', 'squat', 1, 1, 1.4, {
