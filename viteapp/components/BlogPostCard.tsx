@@ -72,7 +72,7 @@ export function BlogPostCard({ post, linkCategory, activeTag }: BlogPostCardProp
               <Link
                 key={postTag}
                 href={`/blog/tag/${slugify(postTag)}`}
-                className={`flex min-h-[24px] items-center gap-1 px-1 py-1 text-xs transition-colors hover:text-brand ${
+                className={`flex min-h-11 items-center gap-1 px-1 py-1 text-xs transition-colors hover:text-brand ${
                   postTag === activeTag
                     ? 'font-semibold text-brand'
                     : 'text-fg-muted dark:text-fg-muted'

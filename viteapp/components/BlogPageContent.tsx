@@ -56,7 +56,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                 <Link
                   key={category}
                   href={`/blog/category/${slugify(category)}`}
-                  className="border-2 border-ink bg-transparent px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-ink no-underline transition-colors hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+                  className="inline-flex min-h-11 items-center border-2 border-ink bg-transparent px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-ink no-underline transition-colors hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
                 >
                   {category}
                 </Link>
@@ -147,7 +147,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
                           key={tag}
                           href={`/blog/tag/${slugify(tag)}`}
                           className={
-                            'flex min-h-[24px] items-center gap-1 px-2 py-2 font-mono text-[10px]' +
+                            'flex min-h-11 items-center gap-1 px-2 py-2 font-mono text-[10px]' +
                             ' uppercase tracking-widest text-inherit no-underline' +
                             ' opacity-60 hover:text-inherit hover:opacity-100'
                           }

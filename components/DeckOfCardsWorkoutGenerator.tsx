@@ -195,7 +195,7 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
                 <Input
                   id={`exercise-${index}`}
                   list={exerciseListId}
-                  placeholder="Enter exercise"
+                  placeholder="e.g. Burpees"
                   value={exercises[index]}
                   onChange={(e) => handleExerciseChange(index, e.target.value)}
                 />

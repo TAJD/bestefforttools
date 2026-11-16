@@ -155,7 +155,7 @@ export function Profile() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Button onClick={handleSave}>{saved ? 'Saved ✓' : 'Save'}</Button>
-            <Button variant="outline" onClick={handleClear}>
+            <Button variant="ghost" onClick={handleClear} className="ml-auto text-fg-muted">
               Clear all
             </Button>
             <Button asChild variant="ghost">

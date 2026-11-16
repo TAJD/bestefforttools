@@ -24,10 +24,10 @@ const buttonVariants = cva(
           'rounded-none bg-ink text-bone hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 dark:focus-visible:ring-lime',
       },
       size: {
-        default: 'h-10 px-4 py-2',
-        sm: 'h-8 px-3 text-[10px]',
+        default: 'h-11 px-4 py-2',
+        sm: 'h-11 px-3 text-[10px] md:h-8',
         lg: 'h-12 px-6 text-sm',
-        icon: 'h-10 w-10',
+        icon: 'h-11 w-11',
       },
     },
     defaultVariants: {

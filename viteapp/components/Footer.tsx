@@ -1,5 +1,8 @@
 import { Link } from '@/components/Link'
 
+const FOOTER_LINK =
+  'inline-flex min-h-11 items-center text-sm text-fg no-underline transition-colors hover:underline dark:hover:text-lime'
+
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
@@ -57,14 +60,11 @@ export function Footer() {
               <h4 className="mb-4 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted">
                 / {section.title}
               </h4>
-              <ul className="space-y-2">
+              <ul>
                 {section.links.map((link) =>
                   link.href.startsWith('mailto:') ? (
                     <li key={link.label}>
-                      <a
-                        href={link.href}
-                        className="text-sm text-fg no-underline transition-colors hover:underline dark:hover:text-lime"
-                      >
+                      <a href={link.href} className={FOOTER_LINK}>
                         {link.label}
                       </a>
                     </li>
@@ -74,17 +74,14 @@ export function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-fg no-underline transition-colors hover:underline dark:hover:text-lime"
+                        className={FOOTER_LINK}
                       >
                         {link.label} <span aria-hidden="true">↗</span>
                       </a>
                     </li>
                   ) : (
                     <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-fg no-underline transition-colors hover:underline dark:hover:text-lime"
-                      >
+                      <Link href={link.href} className={FOOTER_LINK}>
                         {link.label}
                       </Link>
                     </li>
@@ -104,7 +101,7 @@ export function Footer() {
                 href="https://verdient.co.uk/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-fg no-underline transition-colors hover:underline dark:hover:text-lime"
+                className="inline-flex min-h-11 items-center text-fg no-underline transition-colors hover:underline dark:hover:text-lime"
               >
                 Verdient <span aria-hidden="true">↗</span>
               </a>

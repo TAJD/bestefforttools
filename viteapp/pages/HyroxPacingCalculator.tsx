@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
 import { Button } from '@/components/ui/button'
-import { ToolPanel, FIELD_LABEL } from '@/components/ui/tool-panel'
+import { ToolPanel, FIELD_LABEL, LINK_LIST } from '@/components/ui/tool-panel'
 import { ChoiceChips } from '@/components/ui/choice-chips'
 import { NumberField } from '@/components/ui/number-field'
 import { MoreOptions } from '@/components/ui/more-options'
@@ -372,7 +372,7 @@ export function HyroxPacingCalculator() {
 
         <FaqSection faqs={HYROX_PACING_FAQS} headingId="pacing-faq-heading" />
 
-        <nav aria-labelledby="pacing-related-heading">
+        <nav aria-labelledby="pacing-related-heading" className={LINK_LIST}>
           <h2 id="pacing-related-heading">Related tools</h2>
           <ul>
             <li>
