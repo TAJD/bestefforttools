@@ -243,16 +243,17 @@ function fitToTimeBudget(
     Math.max(15, Math.ceil(targetTime / (minPossibleTimePerRound * 0.5)))
   )
 
-  let bestRounds = 3
+  const minRounds = minPossibleTotalTime > targetTime ? 1 : 3
+  let bestRounds = minRounds
   let bestMovements = movements
   let bestTimeDiff = Infinity
 
-  for (let tryRounds = 3; tryRounds <= maxRounds; tryRounds++) {
+  for (let tryRounds = minRounds; tryRounds <= maxRounds; tryRounds++) {
     const targetTimePerRound = targetTime / tryRounds
     if (targetTimePerRound < minPossibleTimePerRound * 0.8) continue
 
     const scaleFactor = targetTimePerRound / timePerRound
-    const clampedScaleFactor = Math.max(0.3, Math.min(3.0, scaleFactor))
+    const clampedScaleFactor = Math.min(3.0, scaleFactor)
 
     const adjusted = movements.map((m, i) => {
       if (locks[i]) return m
@@ -265,13 +266,23 @@ function fitToTimeBudget(
       }
     })
 
-    const adjustedTimePerRound = adjusted.reduce(
-      (total, m) => total + m.units * m.exercise.timePerStandardMeasure,
-      0
-    )
+    const secondsOf = (ms: WorkoutMovement[]) =>
+      ms.reduce((total, m) => total + m.units * m.exercise.timePerStandardMeasure, 0)
+    for (;;) {
+      const excess = secondsOf(adjusted) * tryRounds - targetTime
+      const trimmable = adjusted
+        .map((m, i) => ({ m, i }))
+        .filter(({ m, i }) => !locks[i] && m.units > (m.exercise.minUnits ?? 5))
+        .sort((a, b) => b.m.units - a.m.units)[0]
+      if (!trimmable) break
+      if (excess <= (trimmable.m.exercise.timePerStandardMeasure * tryRounds) / 2) break
+      adjusted[trimmable.i] = { exercise: trimmable.m.exercise, units: trimmable.m.units - 1 }
+    }
+
+    const adjustedTimePerRound = secondsOf(adjusted)
     const timeDiff = Math.abs(adjustedTimePerRound * tryRounds - targetTime)
 
-    if (timeDiff < bestTimeDiff) {
+    if (timeDiff < bestTimeDiff - targetTime * 0.03) {
       bestTimeDiff = timeDiff
       bestRounds = tryRounds
       bestMovements = adjusted
@@ -304,9 +315,9 @@ function fitToTimeBudget(
 function applyOverload(units: number, ex: Exercise, overload: number): number {
   if (overload === 0) return units
   if (ex.modality === 'time') return units
-  const max = ex.maxUnits ?? 25
-  const bumped = Math.round(units * (1 + overload))
-  return Math.min(max, bumped)
+  const ceiling = Math.max(units, ex.maxUnits ?? 25)
+  const bump = Math.max(1, Math.round(units * overload))
+  return Math.min(ceiling, units + bump)
 }
 
 /** Pick `count` exercises without replacement, honoring favorites (2× weight). */
@@ -330,7 +341,7 @@ function generateTwentyOneFifteenNine(
   _config: WorkoutGenConfig,
   ctx: WorkoutCtx
 ): GeneratedWorkout {
-  const { rng, favorites, overload, filterExercises, locks, lockedCount, excludingLocked } = ctx
+  const { rng, favorites, filterExercises, locks, lockedCount, excludingLocked } = ctx
 
   const availableExercises = excludingLocked(
     filterExercises(
@@ -355,7 +366,7 @@ function generateTwentyOneFifteenNine(
 
   const newMovements: WorkoutMovement[] = newExercises.map((exercise) => ({
     exercise,
-    units: applyOverload(21, exercise, overload), // Start with 21 reps per exercise (bumped if overload)
+    units: 21,
   }))
 
   const movements = spliceLockedIntoMovements(slotCount, locks, newMovements)
@@ -437,46 +448,36 @@ function generateCoupletOrTriplet(config: WorkoutGenConfig, ctx: WorkoutCtx): Ge
     rng
   )
 
-  // Build random-units movements for the unlocked slots; insert locks at
-  // their original indices so user-pinned reps survive verbatim.
+  // Locks go in at their original indices so user-pinned reps survive verbatim.
   const newMovements: WorkoutMovement[] = newExercises.map((exercise) => ({
     exercise,
-    units: applyOverload(
-      Math.floor(
-        rng() * ((exercise.maxUnits ?? 20) - (exercise.minUnits ?? 5) + 1) +
-          (exercise.minUnits ?? 5)
-      ),
-      exercise,
-      overload
-    ),
+    units: rollUnits(exercise, rng),
   }))
   let movements: WorkoutMovement[] = spliceLockedIntoMovements(numExercises, locks, newMovements)
 
-  // Iterative optimization: scale reps across candidate round counts to best
-  // match targetTime while honoring locked rows.
   const best = fitToTimeBudget(movements, locks, config.targetTime)
   movements = best.movements
   let rounds = best.rounds
 
-  // Calculate final time
-  const timePerRound = movements.reduce(
-    (total, movement) => total + movement.units * movement.exercise.timePerStandardMeasure,
-    0
-  )
-  let estimatedTime = timePerRound * rounds
+  const secondsPerRound = (ms: WorkoutMovement[]) =>
+    ms.reduce((total, m) => total + m.units * m.exercise.timePerStandardMeasure, 0)
 
-  // Final safety check: ensure couplet/triplet workouts meet 4-minute minimum
-  if (estimatedTime < 240) {
-    // Add an extra round to meet minimum time requirement
-    const additionalRounds = Math.ceil((240 - estimatedTime) / timePerRound)
-    rounds = rounds + additionalRounds
-    estimatedTime = timePerRound * rounds
+  const perRound = secondsPerRound(movements)
+  while (Math.abs(perRound * (rounds + 1) - 240) < Math.abs(perRound * rounds - 240)) {
+    if (perRound * rounds >= 240) break
+    rounds++
+  }
+
+  if (overload > 0) {
+    movements = movements.map((m, i) =>
+      locks[i] ? m : { exercise: m.exercise, units: applyOverload(m.units, m.exercise, overload) }
+    )
   }
 
   return {
     movements,
     rounds,
-    estimatedTime,
+    estimatedTime: secondsPerRound(movements) * rounds,
   }
 }
 
@@ -559,16 +560,20 @@ function generateEmom(
       emom: { mode, intervalSeconds, totalMinutes, schedule: [] },
     }
   }
-  const selected = selectUniqueExercises(pool, Math.min(movementsPerRound, pool.length))
-
-  // Target: each round of work fills ~60% of the interval, leaving ~40% rest.
   const workBudget = intervalSeconds * 0.6
+  const budgetPerMovement = mode === 'combo' ? workBudget / 2 : workBudget
+  const fitting = pool.filter(
+    (ex) => (ex.minUnits ?? 5) * ex.timePerStandardMeasure <= budgetPerMovement
+  )
+  const candidates = fitting.length >= movementsPerRound ? fitting : pool
+  const selected = selectUniqueExercises(candidates, Math.min(movementsPerRound, candidates.length))
 
   const sizeUnits = (exercise: Exercise, budget: number): number => {
     const raw = Math.round(budget / exercise.timePerStandardMeasure)
     const min = exercise.minUnits ?? 5
     const max = exercise.maxUnits ?? 25
-    return Math.max(min, Math.min(max, raw))
+    const mostThatFit = Math.max(1, Math.floor(budget / exercise.timePerStandardMeasure))
+    return Math.min(Math.max(min, Math.min(max, raw)), mostThatFit)
   }
 
   let schedule: WorkoutMovement[][]

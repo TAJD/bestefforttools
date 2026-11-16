@@ -375,7 +375,27 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
           share={share}
           feedbackKey={seed}
         >
+          {generatedWith &&
+            (generatedWith.exercise.id !== selectedExercise.id ||
+              generatedWith.timeBoxValue !== selectedTimeBox.value ||
+              generatedWith.percentageRaceDistance !== percentageRaceDistance ||
+              generatedWith.includeRunning !== includeRunning) && (
+              <p role="status" className="border-l-4 border-ink pl-3 text-sm dark:border-lime">
+                Settings changed. Generate again to update this workout.
+              </p>
+            )}
           <HyroxRounds rounds={workout.rounds} exercises={workout.exercises} />
+          <p className="text-sm text-fg-muted">
+            About {Math.round(workout.totalTimeWithRest)} minutes in total, with{' '}
+            {workout.restPeriodSeconds} seconds rest between rounds.
+            {generatedWith && workout.totalTimeWithRest > generatedWith.timeBoxValue * 1.1 && (
+              <>
+                {' '}
+                That is longer than your {generatedWith.timeBoxValue}-minute time box: at this race
+                distance one round does not fit. Lower the race distance or turn off running.
+              </>
+            )}
+          </p>
         </HyroxResult>
       )}
     </HyroxModalShell>

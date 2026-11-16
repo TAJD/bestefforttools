@@ -78,9 +78,13 @@ const MovementRow: React.FC<MovementRowProps> = ({
         <span className="shrink-0">{renderIcon(movement.exercise.icon)}</span>
         <div className="min-w-0 flex-1">
           <p className="text-base text-fg">
-            <span className="font-mono font-bold">
-              {movement.units} {unit}
-            </span>{' '}
+            {type !== '21-15-9' && (
+              <>
+                <span className="font-mono font-bold">
+                  {movement.units} {unit}
+                </span>{' '}
+              </>
+            )}
             {exName}
           </p>
           {(isLocked || isFav || isBanned || recentCount >= 3) && (

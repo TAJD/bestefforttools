@@ -84,11 +84,15 @@ export function recordSession(ts: number = Date.now()): void {
   writeActivity(days)
 }
 
-export function markEntryCompleted(id: string, ts: number = Date.now()): boolean {
+export function markEntryCompleted(
+  id: string,
+  ts: number = Date.now(),
+  opts: { repeat?: boolean } = {}
+): boolean {
   const days = readActivity()
   const entries = read()
   const entry = entries.find((e) => e.id === id)
-  if (!entry || entry.completedAt) return false
+  if (!entry || (entry.completedAt && !opts.repeat)) return false
   write(entries.map((e) => (e.id === id ? { ...e, completedAt: ts } : e)))
   const key = isoDay(ts)
   days[key] = (days[key] ?? 0) + 1
@@ -142,12 +146,35 @@ function withCanonicalNames(entry: HistoryEntry): HistoryEntry {
 function isValidEntry(e: unknown): e is HistoryEntry {
   if (!e || typeof e !== 'object') return false
   const entry = e as Partial<HistoryEntry>
+  if (
+    typeof entry.id !== 'string' ||
+    typeof entry.createdAt !== 'number' ||
+    !entry.workout ||
+    !Array.isArray(entry.workout.movements)
+  ) {
+    return false
+  }
+  if (entry.type === 'hyrox-wod' || entry.source === 'hyrox-wod') return true
+  return entry.workout.movements.every(isValidMovement)
+}
+
+function isValidMovement(m: unknown): boolean {
+  if (!m || typeof m !== 'object') return false
+  const movement = m as { exercise?: { name?: unknown }; units?: unknown }
   return (
-    typeof entry.id === 'string' &&
-    typeof entry.createdAt === 'number' &&
-    !!entry.workout &&
-    Array.isArray(entry.workout.movements)
+    typeof movement.exercise?.name === 'string' &&
+    typeof movement.units === 'number' &&
+    Number.isFinite(movement.units)
   )
+}
+
+function countCompletedSessions(days: ActivityDays, entries: HistoryEntry[]) {
+  for (const e of entries) {
+    if (typeof e.completedAt !== 'number') continue
+    const key = isoDay(e.completedAt)
+    days[key] = (days[key] ?? 0) + 1
+  }
+  writeActivity(days)
 }
 
 function write(entries: HistoryEntry[]) {
@@ -385,38 +412,48 @@ export function importHistoryFromJson(json: string, mode: ImportMode = 'merge'):
   }
   const incoming = envelope.entries.filter(isValidEntry)
 
+  const rejected = envelope.entries.length - incoming.length
+  const days = readActivity()
+  const existing = read()
+  const seen = new Set(existing.map((e) => e.id))
+
   if (mode === 'replace') {
-    const trimmed = incoming.slice(0, MAX_ENTRIES)
-    write(trimmed.sort((a, b) => b.createdAt - a.createdAt))
+    const trimmed = [...incoming].sort((a, b) => b.createdAt - a.createdAt).slice(0, MAX_ENTRIES)
+    write(trimmed)
+    countCompletedSessions(
+      days,
+      trimmed.filter((e) => !seen.has(e.id))
+    )
     return {
       imported: trimmed.length,
-      skipped: incoming.length - trimmed.length,
+      skipped: rejected + incoming.length - trimmed.length,
       total: trimmed.length,
     }
   }
 
   // merge
-  const existing = read()
-  const seen = new Set(existing.map((e) => e.id))
-  let imported = 0
-  let skipped = 0
+  const added = new Set<string>()
   const merged = [...existing]
   for (const entry of incoming) {
-    if (seen.has(entry.id)) {
-      skipped++
-      continue
-    }
+    if (seen.has(entry.id)) continue
     seen.add(entry.id)
+    added.add(entry.id)
     merged.push(entry)
-    imported++
   }
   // Trim using the same favorite-preserving rules as saveHistoryEntry.
   const sorted = merged.sort((a, b) => b.createdAt - a.createdAt)
   const favourites = sorted.filter((e) => e.favourite)
   const others = sorted.filter((e) => !e.favourite)
   const trimmedOthers = others.slice(0, Math.max(0, MAX_ENTRIES - favourites.length))
-  write([...favourites, ...trimmedOthers].sort((a, b) => b.createdAt - a.createdAt))
-  return { imported, skipped, total: merged.length }
+  const kept = [...favourites, ...trimmedOthers].sort((a, b) => b.createdAt - a.createdAt)
+  write(kept)
+  const keptNew = kept.filter((e) => added.has(e.id))
+  countCompletedSessions(days, keptNew)
+  return {
+    imported: keptNew.length,
+    skipped: envelope.entries.length - keptNew.length,
+    total: kept.length,
+  }
 }
 
 /**

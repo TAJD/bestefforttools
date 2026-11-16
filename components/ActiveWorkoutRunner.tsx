@@ -123,6 +123,9 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
   const prevRunningRef = useRef(true)
   const accumulatedMsRef = useRef(0)
   const segmentStartRef = useRef(0)
+  const [confirmExit, setConfirmExit] = useState(false)
+  const nextButtonRef = useRef<HTMLButtonElement>(null)
+  const timeUpRef = useRef(false)
 
   // Reset when opening with a fresh workout — bridging dialog-open state into internal progress.
   useEffect(() => {
@@ -133,6 +136,8 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
       setIndex(0)
       setElapsed(0)
       setStepStart(0)
+      setConfirmExit(false)
+      timeUpRef.current = false
       setRunning(true)
       /* eslint-enable react-hooks/set-state-in-effect */
     }
@@ -176,8 +181,13 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
       }
     }
     acquire()
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') acquire()
+    }
+    document.addEventListener('visibilitychange', onVisible)
     return () => {
       cancelled = true
+      document.removeEventListener('visibilitychange', onVisible)
       wakeLockRef.current?.release().catch(() => {})
       wakeLockRef.current = null
     }
@@ -195,19 +205,18 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
 
   const next = useCallback(
     (at?: number) => {
+      if (index >= steps.length - 1) return
       setStepStart(at ?? elapsed)
+      vibrate(30)
       withStepTransition(() => {
-        setIndex((i) => {
-          const n = Math.min(i + 1, steps.length - 1)
-          if (n !== i) vibrate(30)
-          return n
-        })
+        setIndex((i) => Math.min(i + 1, steps.length - 1))
       })
     },
-    [steps.length, vibrate, elapsed]
+    [steps.length, vibrate, elapsed, index]
   )
 
   const prev = useCallback(() => {
+    timeUpRef.current = false
     setStepStart(elapsed)
     withStepTransition(() => {
       setIndex((i) => Math.max(i - 1, 0))
@@ -221,11 +230,16 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
   useEffect(() => {
     tickRef.current = (sec: number) => {
       const duration = steps[index]?.durationSeconds
-      if (duration !== undefined && sec - stepStart >= duration && index < steps.length - 1) {
+      if (duration === undefined || sec - stepStart < duration) return
+      if (index < steps.length - 1) {
         next(sec)
+      } else if (!timeUpRef.current) {
+        timeUpRef.current = true
+        vibrate([200, 100, 200])
+        setLiveAnnouncement('Time is up. Press Done to finish.')
       }
     }
-  }, [steps, index, stepStart, next])
+  }, [steps, index, stepStart, next, vibrate])
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -266,17 +280,25 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
   const secs = elapsed % 60
   const progress = steps.length > 1 ? (index / (steps.length - 1)) * 100 : 100
   const isLast = index === steps.length - 1
+  const requestExit = () => {
+    if (elapsed === 0 || confirmExit) onClose()
+    else setConfirmExit(true)
+  }
 
   return (
-    <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
+    <Dialog open={isOpen} onOpenChange={(o) => !o && requestExit()}>
       <DialogContent
         aria-label="Active workout"
         showClose={false}
+        onOpenAutoFocus={(e) => {
+          e.preventDefault()
+          nextButtonRef.current?.focus()
+        }}
         className="flex h-[100dvh] max-h-[100dvh] w-full max-w-none flex-col justify-between gap-6 border-bone bg-ink p-6 text-bone dark:bg-ink sm:h-[80vh] sm:max-h-[80vh]"
       >
         <div className="flex items-center justify-between text-sm">
           <button
-            onClick={onClose}
+            onClick={requestExit}
             aria-label="Exit workout"
             className="inline-flex min-h-[44px] items-center gap-1 border-2 border-bone/40 px-3 font-mono text-xs font-bold uppercase tracking-widest text-bone hover:border-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
@@ -313,12 +335,38 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
               {Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, '0')}
             </div>
           )}
+          {remaining === 0 && isLast && (
+            <div className="font-mono text-sm font-bold uppercase tracking-widest text-lime">
+              Time is up — press Done
+            </div>
+          )}
           <div className="font-display text-5xl leading-tight tracking-wide sm:text-6xl">
             {step?.detail ?? '—'}
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2">
+        {confirmExit && (
+          <div role="alertdialog" aria-label="End workout?" className="border-2 border-bone p-4">
+            <p className="text-base">End this workout? It will not be saved as completed.</p>
+            <div className="mt-3 flex gap-2">
+              <button
+                autoFocus
+                onClick={() => setConfirmExit(false)}
+                className="flex h-14 flex-1 items-center justify-center border-2 border-lime bg-lime px-4 font-mono text-sm font-bold uppercase tracking-widest text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+              >
+                Keep going
+              </button>
+              <button
+                onClick={onClose}
+                className="flex h-14 flex-1 items-center justify-center border-2 border-bone px-4 font-mono text-sm font-bold uppercase tracking-widest text-bone hover:bg-bone hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+              >
+                End workout
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className={confirmExit ? 'hidden' : 'flex items-center justify-between gap-2'}>
           <button
             onClick={prev}
             disabled={index === 0}
@@ -341,6 +389,7 @@ const ActiveWorkoutRunner: React.FC<Props> = ({
           </button>
 
           <button
+            ref={nextButtonRef}
             onClick={
               isLast
                 ? () => {

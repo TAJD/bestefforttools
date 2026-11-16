@@ -107,8 +107,9 @@ describe('21-15-9 UI Behavior', () => {
     await waitFor(() => {
       const thrusterElements = screen.getAllByText('Thruster')
       const burpeeElements = screen.getAllByText('Burpee')
-      expect(thrusterElements).toHaveLength(3)
-      expect(burpeeElements).toHaveLength(3)
+      expect(thrusterElements).toHaveLength(1)
+      expect(burpeeElements).toHaveLength(1)
+      expect(screen.getByRole('button', { name: 'Replace Thruster' })).toBeInTheDocument()
 
       expect(screen.queryByText('21 reps Thrusters')).not.toBeInTheDocument()
       expect(screen.queryByText('15 reps Thrusters')).not.toBeInTheDocument()

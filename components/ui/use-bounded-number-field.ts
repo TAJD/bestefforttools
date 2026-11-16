@@ -8,6 +8,7 @@ interface UseBoundedNumberFieldOptions {
   emptyValue?: number
   live?: boolean
   pad?: number
+  integer?: boolean
 }
 
 interface BoundedNumberField {
@@ -27,6 +28,7 @@ export function useBoundedNumberField({
   emptyValue,
   live = false,
   pad,
+  integer = false,
 }: UseBoundedNumberFieldOptions): BoundedNumberField {
   const display = (n: number) =>
     emptyValue !== undefined && n === emptyValue ? '' : String(n).padStart(pad ?? 0, '0')
@@ -37,7 +39,8 @@ export function useBoundedNumberField({
     const blank = raw.trim() === ''
     if (blank && emptyValue !== undefined) return { parsed: emptyValue, valid: true }
     const parsed = blank ? NaN : Number(raw)
-    return { parsed, valid: Number.isFinite(parsed) && parsed >= min && parsed <= max }
+    const whole = !integer || Number.isInteger(parsed)
+    return { parsed, valid: Number.isFinite(parsed) && whole && parsed >= min && parsed <= max }
   }
 
   if (value !== syncedValue) {
@@ -53,7 +56,8 @@ export function useBoundedNumberField({
       setText(display(parsed))
       return
     }
-    const clamped = Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : value
+    const rounded = integer ? Math.round(parsed) : parsed
+    const clamped = Number.isFinite(parsed) ? Math.min(max, Math.max(min, rounded)) : value
     onChange(clamped)
     setText(display(clamped))
   }
@@ -72,7 +76,9 @@ export function useBoundedNumberField({
   return {
     text,
     isValid,
-    errorMessage: isValid ? null : `Enter a value between ${min} and ${max}`,
+    errorMessage: isValid
+      ? null
+      : `Enter a ${integer ? 'whole number' : 'value'} between ${min} and ${max}`,
     onTextChange,
     onBlur: commit,
     onKeyDown,

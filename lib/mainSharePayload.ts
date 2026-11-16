@@ -6,6 +6,7 @@ import type {
   Equipment,
   GeneratedWorkout,
   WorkoutFocus,
+  WorkoutGenConfig,
   WorkoutType,
 } from '@/types/workouts'
 
@@ -20,6 +21,17 @@ export interface MainShareInputs {
   emomTotal: number
   seed: string | null
   edited?: boolean
+}
+
+export function seedCannotReproduce(config: Partial<WorkoutGenConfig>): boolean {
+  return Boolean(
+    config.lockedMovements?.some(Boolean) ||
+    config.favoriteNames?.length ||
+    config.bannedNames?.length ||
+    config.injuryFlags?.length ||
+    config.intensityTier ||
+    config.overloadFactor
+  )
 }
 
 const UNIT_SUFFIX: Record<string, string> = {

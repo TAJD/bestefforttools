@@ -111,7 +111,7 @@ export function History() {
       setImportMessage(
         mode === 'replace'
           ? `Replaced. ${result.imported} session${result.imported === 1 ? '' : 's'} imported.`
-          : `Merged. ${result.imported} added, ${result.skipped} duplicate${result.skipped === 1 ? '' : 's'} skipped.`
+          : `Merged. ${result.imported} added, ${result.skipped} skipped (duplicates, unreadable entries or over the ${result.total}-session limit).`
       )
     } catch (err) {
       setImportMessage(`Import failed: ${err instanceof Error ? err.message : 'unknown error'}`)

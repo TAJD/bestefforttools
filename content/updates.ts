@@ -9,6 +9,24 @@ export interface AppUpdate {
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    date: '2026-11-16',
+    title: 'More accurate workouts, safer history',
+    summary:
+      'A round of fixes from a full review of the site: workouts now fit the time you pick, and your history is harder to lose.',
+    changes: [
+      'EMOM work always fits inside the minute, with rest left over.',
+      'Couplets and triplets land within about 10% of your chosen time, including 4 and 5 minute sessions.',
+      'Progressive overload always adds work. It no longer shrinks a session or changes 21-15-9.',
+      'Importing a damaged history file skips the bad entries instead of wiping your history.',
+      'Repeating a finished workout counts as a new session.',
+      'Shared workout links reproduce the exact movements, even with favourites, pins or injury settings.',
+      'The workout timer signals when the last block ends and asks before you exit mid-workout.',
+      '21-15-9 workouts have swap and pin controls. Number fields only accept whole numbers where that is all that makes sense.',
+      'HYROX race facts and several training articles were corrected, and buttons and links are easier to tap on phones.',
+    ],
+    links: [{ label: 'Workout Generator', href: '/workout-generator' }],
+  },
+  {
     date: '2026-11-09',
     title: 'Timers for HYROX WODs',
     summary: 'Every HYROX WOD format now has a Start workout timer.',

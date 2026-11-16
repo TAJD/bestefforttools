@@ -58,6 +58,7 @@ export function NumberField({
     emptyValue,
     live,
     pad,
+    integer: Number.isInteger(step),
   })
   const describedBy = [
     hint ? `${inputId}-hint` : null,
