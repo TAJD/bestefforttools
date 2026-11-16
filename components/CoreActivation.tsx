@@ -90,6 +90,7 @@ const CoreActivation: React.FC = () => {
                 ? 'Hold for 5 slow breaths'
                 : '8–10 slow reps or a 30 s hold'}
             </p>
+            {exercise.scaling && <p className="mt-2 text-sm text-fg">{exercise.scaling}</p>}
             {exercise.type === 'yoga' && exercise.yogaLink && (
               <a
                 href={exercise.yogaLink}
