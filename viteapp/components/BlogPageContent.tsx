@@ -48,7 +48,7 @@ export function BlogPageContent({ posts, categories }: BlogPageContentProps) {
             <div className="mb-10 flex flex-wrap gap-2">
               <Link
                 href="/blog"
-                className="border-2 border-ink bg-ink px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-bone no-underline dark:border-bone dark:bg-lime dark:text-ink"
+                className="inline-flex min-h-11 items-center border-2 border-ink bg-ink px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-bone no-underline dark:border-bone dark:bg-lime dark:text-ink"
               >
                 All Posts
               </Link>

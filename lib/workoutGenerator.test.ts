@@ -138,6 +138,7 @@ const EXPECTED_CONTRAINDICATIONS: Record<InjuryFlag, string[]> = {
     'Somersault Squat',
   ],
   back: [
+    'Burpee',
     'Rower',
     'Kettlebell Swing',
     'Snatch',
@@ -179,6 +180,7 @@ const EXPECTED_CONTRAINDICATIONS: Record<InjuryFlag, string[]> = {
     'Kick through',
     'Medicine Ball Slam',
   ],
+  ankle: ['Box Jump', 'Wall Ball'],
 }
 
 describe('IV-330: exercise data carries tier and contraindication tags', () => {

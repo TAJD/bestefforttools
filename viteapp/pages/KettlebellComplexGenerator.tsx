@@ -135,9 +135,9 @@ export function KettlebellComplexGenerator() {
           </p>
           <p>
             Load for the weakest link. The whole complex runs at the weight of the hardest single
-            movement in it, which is usually a press rather than a swing — and that is what makes
-            complexes comparatively safe to programme blind. Pick a bell that is too heavy and the
-            chain simply stops, rather than breaking down under you.
+            movement in it, which is usually a press rather than a swing. A bell that is too heavy
+            for that movement makes technique break down as fatigue builds, so pick the weight you
+            can press cleanly for every rep, and stop the set when form slips.
           </p>
           <p>
             Rounds, rest and bell weight are left to you. See{' '}
