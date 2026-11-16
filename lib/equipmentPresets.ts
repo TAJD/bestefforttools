@@ -43,6 +43,7 @@ export const EQUIPMENT_PRESETS: EquipmentPreset[] = [
       'Medicine ball',
       'Bands',
       'Sandbag',
+      'Box',
     ],
   },
   {
@@ -61,6 +62,7 @@ export const EQUIPMENT_PRESETS: EquipmentPreset[] = [
       'Roller',
       'Bands',
       'Sandbag',
+      'Box',
     ],
   },
 ]

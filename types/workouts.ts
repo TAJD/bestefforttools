@@ -16,6 +16,7 @@ export type Equipment =
   | 'Roller'
   | 'Bands'
   | 'Sandbag'
+  | 'Box'
 
 export interface Exercise {
   name: string
