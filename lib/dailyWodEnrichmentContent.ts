@@ -1,14 +1,15 @@
 import type { HyroxWodFormat } from '@/types/hyrox'
 
 export const STATION_SCALING_NOTES: Record<string, string> = {
-  SkiErg: 'No SkiErg? Sub an air bike or 25% more calories on a rower to match the effort.',
+  SkiErg:
+    'No SkiErg? Sub an air bike, or the same time on a rower or another erg, to match the effort.',
   'Sled Push':
     'No sled? Load a loaded carry (heavy front-rack or zercher) for the same distance instead.',
   'Sled Pull':
     'No sled? Use a rope/band pull-through or a weighted backward drag for the same distance.',
   'Burpee Broad Jumps':
-    'Shorten the jump and add a full burpee if space is tight — keep the rep count.',
-  Rowing: 'No rower? Sub an air bike for calories, or run double the distance at an easy pace.',
+    'Step back and up instead of jumping, and shorten the broad jump or walk the distance between burpees — keep the rep count.',
+  Rowing: 'No rower? Sub an air bike for calories, or run at an easy pace for about the same time.',
   'Sandbag Lunges':
     'No sandbag? A loaded backpack or a pair of dumbbells held at the shoulders works.',
   'Wall Balls': 'Lighter ball or a lower target height is fine — keep the rep count as prescribed.',
