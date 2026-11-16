@@ -52,7 +52,7 @@ export const HYROX_EXERCISES: HyroxExercise[] = [
     id: 5,
     name: 'Rowing',
     raceOrder: 5,
-    timePerStandardMeasure: 45,
+    timePerStandardMeasure: 30,
     unit: 'distance',
     standardMeasure: 100,
     competitionDistance: 1000,
@@ -103,7 +103,7 @@ export const RUNNING_EXERCISE: HyroxExercise = {
   id: 9,
   name: 'Running',
   raceOrder: 0, // 0 = not a numbered race station
-  timePerStandardMeasure: 10,
+  timePerStandardMeasure: 15,
   unit: 'distance',
   standardMeasure: 50, // 50m increments
   competitionDistance: 1000,

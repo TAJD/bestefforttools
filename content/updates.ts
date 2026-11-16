@@ -41,6 +41,8 @@ export const APP_UPDATES: AppUpdate[] = [
       'You can flag an ankle injury to skip box jumps and wall balls, and a back injury now skips burpees.',
       'Wheel and Camel poses in the core routine come with an easier option and a note on when to skip them.',
       'The kettlebell somersault squat instruction now describes the right movement, and the ATHX MetCon X station list matches the official 2026 workout page.',
+      'HYROX sessions are sized on a 5:00/km run and a 2:30/500 m row, so the stated session length is closer to what most athletes will take.',
+      'Finishing a timed workout shows your time, rounds and movements. Changing injury, intensity or overload settings clears the old workout so you never train from a stale one.',
     ],
     links: [{ label: 'Workout Generator', href: '/workout-generator' }],
   },
