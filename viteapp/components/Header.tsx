@@ -53,7 +53,7 @@ export function Header({ path }: { path: string }) {
   return (
     <header className="sticky top-0 z-40 border-b-2 border-ink bg-bone dark:border-ink-3 dark:bg-ink">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="group flex items-center gap-2 no-underline">
+        <Link href="/" className="group flex min-h-11 items-center gap-2 no-underline">
           <span
             aria-hidden="true"
             className="inline-block h-6 w-2 bg-ink transition-colors group-hover:bg-lime dark:bg-bone dark:group-hover:bg-lime"

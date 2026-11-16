@@ -1,6 +1,7 @@
 import { PageTitle } from '@/components/ui/page-title'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/components/Link'
+import { LINK_LIST } from '@/components/ui/tool-panel'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
@@ -103,7 +104,7 @@ export function KettlebellWod() {
         )}
 
         {previousDates.length > 0 && (
-          <nav aria-labelledby="kettlebell-previous-heading">
+          <nav aria-labelledby="kettlebell-previous-heading" className={LINK_LIST}>
             <h2 id="kettlebell-previous-heading">Previous complexes</h2>
             <ul className="!ml-0 flex !list-none flex-wrap gap-2">
               {previousDates.map((dateKey) => (

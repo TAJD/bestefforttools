@@ -165,7 +165,7 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
             type="button"
             onClick={share.copyLink}
             title="Copy a link that reproduces this exact workout"
-            className="inline-flex min-h-[32px] items-center gap-1 border-2 border-ink bg-bone px-2 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+            className="inline-flex min-h-[44px] items-center gap-1 border-2 border-ink bg-bone px-2 font-mono text-xs font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:bg-ink dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
           >
             Seed {seed}
           </button>

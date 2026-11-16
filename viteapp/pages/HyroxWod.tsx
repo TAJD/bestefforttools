@@ -1,6 +1,7 @@
 import { PageTitle } from '@/components/ui/page-title'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/components/Link'
+import { LINK_LIST } from '@/components/ui/tool-panel'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { WodOutput } from '@/components/hyrox/WodOutput'
@@ -103,7 +104,7 @@ export function HyroxWod() {
         )}
 
         {previousDates.length > 0 && (
-          <nav aria-labelledby="hyrox-previous-heading">
+          <nav aria-labelledby="hyrox-previous-heading" className={LINK_LIST}>
             <h2 id="hyrox-previous-heading">Previous WODs</h2>
             <ul className="!ml-0 flex !list-none flex-wrap gap-2">
               {previousDates.map((dateKey) => (

@@ -272,7 +272,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
             type="button"
             variant="outline"
             onClick={handleEditSetup}
-            className="h-9 shrink-0 px-3 py-1 text-sm"
+            className="h-11 shrink-0 px-3 py-1 text-sm"
           >
             Edit setup
           </Button>

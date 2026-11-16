@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
-import { ToolPanel } from '@/components/ui/tool-panel'
+import { ToolPanel, LINK_LIST } from '@/components/ui/tool-panel'
 import { MoreOptions } from '@/components/ui/more-options'
 import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
@@ -315,7 +315,7 @@ export function AthxBenchmarkCalculator() {
 
         <FaqSection faqs={ATHX_FAQS} headingId="athx-faq-heading" />
 
-        <nav aria-labelledby="athx-related-heading">
+        <nav aria-labelledby="athx-related-heading" className={LINK_LIST}>
           <h2 id="athx-related-heading">Related tools</h2>
           <ul>
             <li>
