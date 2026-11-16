@@ -134,7 +134,7 @@ export const EXERCISES: Exercise[] = [
     icon: 'arrow-down-up',
     equipment: 'Body weight',
     intensityTier: 'medium',
-    contraindications: ['knee', 'shoulder', 'wrist'],
+    contraindications: ['knee', 'shoulder', 'wrist', 'back'],
   },
   {
     name: 'Rower',
@@ -194,7 +194,7 @@ export const EXERCISES: Exercise[] = [
     icon: 'arrow-down-up',
     equipment: 'Box',
     intensityTier: 'medium',
-    contraindications: ['knee'],
+    contraindications: ['knee', 'ankle'],
   },
   {
     name: 'Wall Ball',
@@ -206,7 +206,7 @@ export const EXERCISES: Exercise[] = [
     icon: 'arrow-down-up',
     equipment: 'Medicine ball',
     intensityTier: 'heavy',
-    contraindications: ['knee', 'shoulder'],
+    contraindications: ['knee', 'shoulder', 'ankle'],
   },
   {
     name: 'Snatch',

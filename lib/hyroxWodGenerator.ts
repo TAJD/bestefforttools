@@ -204,7 +204,7 @@ export function generateHyroxWod(
 }
 
 /** Bump whenever prescription rules change — snapshots record the version that produced them. */
-export const HYROX_WOD_GENERATOR_VERSION = '3'
+export const HYROX_WOD_GENERATOR_VERSION = '4'
 
 export const HYROX_WOD_DEFAULTS = {
   durationMinutes: DEFAULT_DURATION_MINUTES,

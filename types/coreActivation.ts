@@ -18,6 +18,7 @@ export interface CoreExercise {
   name: string
   modality: ModalityCategory
   type: ExerciseType
+  scaling?: string
   yogaLink?: string // Optional link for yoga poses
 }
 

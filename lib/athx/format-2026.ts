@@ -31,8 +31,6 @@ export const SCORING_MODE = 'rank_sum' as const
 export const SKI_CALS: Record<'M' | 'F', number> = { M: 45, F: 30 }
 
 // Number of MetCon-X stations (includes closing ski erg)
-// ⚠️  The closing 45-cal ski erg (station 7) is in the design spec but has NOT been
-//     independently verified for the individual division. Labeled estimate.
 export const METCON_STATION_COUNT = 7
 
 // G2OH rep count (30 single-arm alternating DB) — confirmed for individual
@@ -44,8 +42,8 @@ export const BOX_REPS = 30
 export const DEFAULT_METCON_RATES = {
   skiCalPerMin: 16,
   gtohRepsPerMin: 12,
-  sandbagSec: 60, // estimated: 30m sandbag carry (reps/distance not independently verified)
+  sandbagSec: 60,
   boxRepsPerMin: 20,
-  lungeSec: 90, // estimated: 30m DB walking lunge (reps/distance not independently verified)
-  burpeeSec: 90, // estimated: 30m burpee broad jump (reps/distance not independently verified)
+  lungeSec: 90,
+  burpeeSec: 90,
 } as const

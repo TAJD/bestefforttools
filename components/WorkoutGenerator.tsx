@@ -215,7 +215,10 @@ const WorkoutGenerator: React.FC = () => {
   const [rpeValues, setRpeValues] = useState<(number | undefined)[]>([])
   const [rpeStatus, setRpeStatus] = useState<string | null>(null)
   const [generation, setGeneration] = useState(0)
-  const [completion, setCompletion] = useState<string | null>(null)
+  const [completion, setCompletion] = useState<{
+    stats: [string, string][]
+    saved: string
+  } | null>(null)
   const [workoutEdited, setWorkoutEdited] = useState(false)
   const {
     lockedIndices,
@@ -693,9 +696,18 @@ const WorkoutGenerator: React.FC = () => {
             onChangeEmomTotal={handleChangeEmomTotal}
             onApplyPreset={applyPreset}
             onToggleEquipment={handleToggleEquipment}
-            onSetIntensityTier={handleSetIntensityTier}
-            onToggleInjury={handleToggleInjury}
-            onChangeOverload={setOverloadOn}
+            onSetIntensityTier={(tier) => {
+              handleSetIntensityTier(tier)
+              setWorkout(null)
+            }}
+            onToggleInjury={(flag) => {
+              handleToggleInjury(flag)
+              setWorkout(null)
+            }}
+            onChangeOverload={(on) => {
+              setOverloadOn(on)
+              setWorkout(null)
+            }}
             onChangeBookend={setBookendOn}
             onCopySetupLink={copySetupLink}
           />
@@ -742,8 +754,16 @@ const WorkoutGenerator: React.FC = () => {
           className="mt-4 border-2 border-ink bg-surface-2 p-4 text-fg dark:border-lime dark:bg-ink"
         >
           <p className="font-display text-2xl tracking-wide">Workout complete</p>
-          <p className="mt-1 text-sm font-medium">
-            {completion} How hard did it feel? Log it below.
+          <dl className="mt-2 grid grid-cols-3 gap-2 text-sm">
+            {completion.stats.map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-fg-muted">{label}</dt>
+                <dd className="font-display text-xl tracking-wide">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-2 text-sm font-medium">
+            {completion.saved} How hard did it feel? Log it below.
           </p>
         </div>
       )}
@@ -789,9 +809,14 @@ const WorkoutGenerator: React.FC = () => {
               else recordSession()
               const m = Math.floor(elapsedSeconds / 60)
               const sec = String(elapsedSeconds % 60).padStart(2, '0')
-              setCompletion(
-                `Workout complete in ${m}:${sec}. ${saved ? 'Saved to your history.' : 'Counted towards your streak.'}`
-              )
+              setCompletion({
+                stats: [
+                  ['Time', `${m}:${sec}`],
+                  ['Rounds', workout.rounds > 0 ? String(workout.rounds) : '—'],
+                  ['Movements', String(workout.movements.length)],
+                ],
+                saved: saved ? 'Saved to your history.' : 'Counted towards your streak.',
+              })
             }}
             workout={workout}
             type={type}

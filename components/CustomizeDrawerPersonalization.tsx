@@ -20,7 +20,7 @@ const OVERLOAD_HELP =
   'Adds at least one rep or calorie to each movement in couplets and triplets. Other formats keep their fixed schemes.'
 const BOOKEND_HELP = 'Adds a warm-up before and a cooldown after, matched to your focus.'
 
-const INJURY_FLAGS: readonly InjuryFlag[] = ['knee', 'back', 'shoulder', 'wrist']
+const INJURY_FLAGS: readonly InjuryFlag[] = ['knee', 'back', 'shoulder', 'wrist', 'ankle']
 
 interface CustomizeDrawerPersonalizationProps {
   userPrefs: UserPrefs | null

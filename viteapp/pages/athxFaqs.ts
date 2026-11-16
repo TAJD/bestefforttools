@@ -24,7 +24,7 @@ export const ATHX_FAQS: Faq[] = [
   {
     question: 'What are the MetCon X stations?',
     answer:
-      'Based on public sources: ski erg, 30 alternating DB ground-to-overhead, 30m sandbag carry, 30 box jump-overs, DB walking lunge, burpee broad jump, and a closing ski erg. The closing ski erg and the exact lunge / burpee distances for the individual division are not independently verified. Check athxgames.com/workouts/2026 before competing.',
+      'Per the official 2026 workout page: ski erg (45 cal men, 30 cal women), 30 single-arm alternating DB ground-to-overhead, 30m sandbag carry, 30 box jump-overs, 30m dual DB walking lunge, 30m burpee broad jump, and a closing ski erg for the same calories, inside a 25-minute cap. Formats can change, so check athxgames.com/workouts/2026 before competing.',
   },
   {
     question: 'What does the MetCon X time represent?',

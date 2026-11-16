@@ -28,18 +28,18 @@ describe('hyrox client-call parity', () => {
     })
 
     expect(workout).toEqual({
-      totalTimeRound: 17,
+      totalTimeRound: 18,
       exercises: [
         { name: 'Running', amountPerRound: 500, unit: 'distance' },
         { name: 'SkiErg', amountPerRound: 500, unit: 'distance' },
         { name: 'Running', amountPerRound: 500, unit: 'distance' },
-        { name: 'Sled Push', amountPerRound: 10, unit: 'distance' },
+        { name: 'Sled Push', amountPerRound: 80, unit: 'distance' },
         { name: 'Running', amountPerRound: 500, unit: 'distance' },
-        { name: 'Sled Pull', amountPerRound: 10, unit: 'distance' },
+        { name: 'Sled Pull', amountPerRound: 80, unit: 'distance' },
       ],
-      rounds: 2,
+      rounds: 1,
       restPeriodSeconds: 105,
-      totalTimeWithRest: 20.5,
+      totalTimeWithRest: 19.8,
     })
   })
 
@@ -54,17 +54,17 @@ describe('hyrox client-call parity', () => {
     )
 
     expect(workout).toEqual({
-      totalTimeRound: 16.1,
+      totalTimeRound: 16,
       exercises: [
-        { name: 'Farmers Carry', amountPerRound: 10, unit: 'distance' },
-        { name: 'Wall Balls', amountPerRound: 40, unit: 'rep' },
-        { name: 'Rowing', amountPerRound: 600, unit: 'distance' },
-        { name: 'Sandbag Lunges', amountPerRound: 10, unit: 'distance' },
-        { name: 'Running', amountPerRound: 300, unit: 'distance' },
+        { name: 'Farmers Carry', amountPerRound: 50, unit: 'distance' },
+        { name: 'Wall Balls', amountPerRound: 20, unit: 'rep' },
+        { name: 'Rowing', amountPerRound: 400, unit: 'distance' },
+        { name: 'Sandbag Lunges', amountPerRound: 90, unit: 'distance' },
+        { name: 'Running', amountPerRound: 200, unit: 'distance' },
       ],
       rounds: 2,
       restPeriodSeconds: 120,
-      totalTimeWithRest: 20.1,
+      totalTimeWithRest: 20,
     })
   })
 

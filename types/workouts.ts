@@ -17,7 +17,7 @@ export type WorkoutScheme =
 export type EmomMode = 'single' | 'alternating' | 'combo'
 export type ExerciseModality = 'time' | 'reps' | 'calories'
 export type IntensityTier = 'heavy' | 'medium' | 'light'
-export type InjuryFlag = 'knee' | 'back' | 'shoulder' | 'wrist'
+export type InjuryFlag = 'knee' | 'back' | 'shoulder' | 'wrist' | 'ankle'
 export type Equipment =
   | 'Dumbbell'
   | 'Kettlebell'

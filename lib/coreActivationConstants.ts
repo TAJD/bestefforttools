@@ -224,6 +224,8 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
       modality: 'Anti-Flexion',
       type: 'yoga',
       yogaLink: 'https://en.wikipedia.org/wiki/Ustrasana',
+      scaling:
+        'Deep backbend. Easier: keep your hands on your lower back and lean back only as far as is comfortable. Skip it with neck or lower-back pain.',
     },
   ],
 
@@ -267,6 +269,8 @@ export const CORE_EXERCISES: Record<ModalityCategory, CoreExercise[]> = {
       modality: 'Bridge Work',
       type: 'yoga',
       yogaLink: 'https://en.wikipedia.org/wiki/Chakrasana',
+      scaling:
+        'Advanced backbend. Easier: do Bridge Pose instead, shoulders on the floor. Skip it with wrist, shoulder or lower-back pain.',
     },
     {
       name: 'Bridge Pose',

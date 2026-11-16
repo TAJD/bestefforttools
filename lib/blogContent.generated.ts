@@ -664,7 +664,7 @@ export const BLOG_POSTS: BlogPostMetadata[] = [
       {
         question: 'What is work capacity in fitness training?',
         answer:
-          'Work capacity is the ability to perform extended bouts of cardiorespiratory and muscular stress at high, submaximal levels. It is gym-based, single or multi-modal, anaerobic effort that typically lasts up to about 30 minutes and trains you to tolerate lactic-acid buildup while sustaining output.',
+          'Work capacity is the ability to perform extended bouts of cardiorespiratory and muscular stress at high, submaximal levels. It is gym-based, single or multi-modal, high-intensity effort that typically lasts up to about 30 minutes. Shorter efforts lean on anaerobic energy and longer ones are mostly aerobic, and the training teaches you to sustain output as fatigue builds.',
       },
       {
         question: 'How is work capacity different from cardio or strength training?',

@@ -25,6 +25,7 @@ const INJURY_LABEL: Record<InjuryFlag, string> = {
   back: 'No back moves',
   shoulder: 'No shoulder moves',
   wrist: 'No wrist moves',
+  ankle: 'No ankle moves',
 }
 
 function buildEmomChip(mode: EmomMode, interval: number, total: number): string {

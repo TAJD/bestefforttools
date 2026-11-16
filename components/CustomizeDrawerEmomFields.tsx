@@ -64,6 +64,11 @@ export const CustomizeDrawerEmomFields: React.FC<CustomizeDrawerEmomFieldsProps>
         }))}
         value={emomTotal}
         onChange={onChangeEmomTotal}
+        hint={
+          emomTotal % emomInterval === 0
+            ? undefined
+            : `Runs for ${Math.floor(emomTotal / emomInterval) * emomInterval} min: ${Math.floor(emomTotal / emomInterval)} rounds of ${emomInterval} min.`
+        }
       />
     </div>
   )

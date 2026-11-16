@@ -5,6 +5,12 @@ import type { RunnerStep } from '@/components/ActiveWorkoutRunner'
 const formatAmount = (amount: number, unit: 'distance' | 'rep') =>
   unit === 'distance' ? `${amount}m` : `${amount} reps`
 
+const emomIntervals = (totalMinutes: number, intervalSeconds: number) =>
+  Math.max(1, Math.floor((totalMinutes * 60) / intervalSeconds))
+
+const emomMinutes = (totalMinutes: number, intervalSeconds: number) =>
+  Number(((emomIntervals(totalMinutes, intervalSeconds) * intervalSeconds) / 60).toFixed(1))
+
 export const WodOutput: React.FC<{ workout: HyroxWodWorkout }> = ({ workout }) => {
   if (workout.format === 'amrap') {
     return (
@@ -24,7 +30,8 @@ export const WodOutput: React.FC<{ workout: HyroxWodWorkout }> = ({ workout }) =
     return (
       <div className="space-y-2">
         <p className="font-semibold">
-          EMOM — {workout.totalMinutes} min, every {workout.intervalSeconds}s
+          EMOM — {emomMinutes(workout.totalMinutes, workout.intervalSeconds)} min, every{' '}
+          {workout.intervalSeconds}s
         </p>
         <ol className="list-decimal pl-5">
           {workout.rotation.map((p, i) => (
@@ -90,7 +97,7 @@ export function wodRunnerSteps(workout: HyroxWodWorkout): RunnerStep[] {
     ]
   }
   if (workout.format === 'emom') {
-    const count = Math.max(1, Math.floor((workout.totalMinutes * 60) / workout.intervalSeconds))
+    const count = emomIntervals(workout.totalMinutes, workout.intervalSeconds)
     return Array.from({ length: count }, (_, i) => ({
       label: `Interval ${i + 1} of ${count}`,
       detail: prescriptionText(workout.rotation[i % workout.rotation.length]),
