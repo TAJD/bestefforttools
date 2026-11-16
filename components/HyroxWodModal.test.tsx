@@ -54,7 +54,7 @@ describe('HyroxWodModal — bounded number inputs', () => {
     await user.type(minutesInput, '0')
 
     expect(generateButton).toBeDisabled()
-    expect(screen.getByText('Enter a value between 1 and 60')).toBeInTheDocument()
+    expect(screen.getByText('Enter a whole number between 1 and 60')).toBeInTheDocument()
 
     await user.tab()
     expect(generateButton).toBeEnabled()

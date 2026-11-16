@@ -10,6 +10,8 @@ export const OPTION_CHECKBOX =
 export const FIELD_LABEL =
   'mb-2 block font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted'
 
+export const LINK_LIST = '[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center'
+
 interface ToolPanelProps {
   title: string
   children: ReactNode

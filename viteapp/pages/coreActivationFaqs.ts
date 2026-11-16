@@ -19,7 +19,7 @@ export const CORE_FAQS: Faq[] = [
   {
     question: 'Can I choose yoga poses instead of gym exercises?',
     answer:
-      'Yes. The tool includes yoga-based alternatives for each movement modality. Toggle the yoga option to get poses like bird-dog, boat pose, or supine twist instead of loaded exercises — useful on rest days, when gym access is limited, or when you prefer a movement-quality focus.',
+      'Yes. The tool includes yoga-based alternatives for each movement modality. Toggle the yoga option to get poses like side plank, boat pose, or supine twist instead of loaded exercises — useful on rest days, when gym access is limited, or when you prefer a movement-quality focus.',
   },
   {
     question: 'Is daily core activation safe to do every day?',

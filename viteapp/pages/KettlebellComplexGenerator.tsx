@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { PageTitle } from '@/components/ui/page-title'
 import { FaqSection } from '@/components/FaqSection'
 import { Link } from '@/components/Link'
+import { LINK_LIST } from '@/components/ui/tool-panel'
 import KettlebellComplexGeneratorTool from '@/components/KettlebellComplexGenerator'
 import { decodeComplexSetup } from '@/lib/kettlebellComplex/shareLink'
 import { makeSeed } from '@/lib/seededRng'
@@ -168,7 +169,7 @@ export function KettlebellComplexGenerator() {
 
         <FaqSection faqs={KETTLEBELL_COMPLEX_FAQS} headingId="complex-faq-heading" />
 
-        <nav aria-labelledby="complex-related-heading">
+        <nav aria-labelledby="complex-related-heading" className={LINK_LIST}>
           <h2 id="complex-related-heading">Related tools</h2>
           <ul>
             <li>

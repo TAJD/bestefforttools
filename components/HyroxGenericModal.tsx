@@ -40,6 +40,9 @@ interface HyroxGenericModalProps {
   triggerRef?: React.RefObject<HTMLElement | null>
 }
 
+const restNote = (workout: HyroxWorkout) =>
+  `Rest ${workout.restPeriodSeconds} seconds between rounds`
+
 export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
   isOpen,
   onClose,
@@ -180,12 +183,12 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
         headline,
         rows,
         // Headline already mentions rounds — footnote adds non-redundant rest info.
-        footnote: 'Rest 1–2 min between rounds',
+        footnote: restNote(workout),
         footerUrl,
         footerPill: seed ? `Seed ${seed}` : undefined,
       },
       textHeader: `HYROX Generic · ${eyebrow}`,
-      textFooter: 'Rest 1–2 min between rounds',
+      textFooter: restNote(workout),
       buildLink: () => `${window.location.origin}/hyrox-workout-generator?${setupQs}`,
       fileStem: `ironvolume-hyrox-generic-${seed ?? Date.now()}`,
     }
@@ -310,9 +313,18 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
           share={share}
           feedbackKey={seed}
         >
+          {generatedWith &&
+            (generatedWith.timeBoxValue !== selectedTimeBox.value ||
+              generatedWith.exerciseCount !== exerciseCount ||
+              generatedWith.includeRunning !== includeRunning) && (
+              <p role="status" className="border-l-4 border-ink pl-3 text-sm dark:border-lime">
+                Settings changed. Generate again to update this workout.
+              </p>
+            )}
           <HyroxRounds rounds={workout.rounds} exercises={workout.exercises} />
           <p className="text-sm text-fg-muted">
-            Rest 1–2 minutes between rounds. Cut it shorter as you get fitter.
+            {restNote(workout)}. About {Math.round(workout.totalTimeWithRest)} minutes in total. Cut
+            the rest shorter as you get fitter.
           </p>
         </HyroxResult>
       )}

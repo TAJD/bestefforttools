@@ -68,7 +68,7 @@ export const WORKOUT_CONFIG = {
  * instead of silently showing a different workout. Version 1 is implicit:
  * links made before stamping carry no `v`.
  */
-export const EXERCISE_LIST_VERSION = 3
+export const EXERCISE_LIST_VERSION = 4
 
 export const EXERCISES: Exercise[] = [
   {
@@ -247,7 +247,7 @@ export const EXERCISES: Exercise[] = [
     minUnits: 5,
     maxUnits: 21,
     icon: 'dumbbell',
-    equipment: ['Dumbbell', 'Kettlebell', 'Barbell', 'Sandbag'],
+    equipment: ['Dumbbell', 'Kettlebell', 'Sandbag'],
     intensityTier: 'medium',
     contraindications: ['knee'],
   },
@@ -369,7 +369,7 @@ export const EXERCISES: Exercise[] = [
     icon: 'arrow-down-up',
     equipment: 'Medicine ball',
     intensityTier: 'medium',
-    contraindications: ['back', 'shoulder'],
+    contraindications: ['back', 'shoulder', 'wrist'],
   },
   {
     name: 'Push up, row, clean and press',

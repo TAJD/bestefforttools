@@ -38,5 +38,7 @@ export function useMovementLocks(
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [focus, type, targetTime, selectedEquipment])
 
-  return { lockedIndices, togglePin, unpin }
+  const clearPins = useCallback(() => setLockedIndices(new Set()), [])
+
+  return { lockedIndices, togglePin, unpin, clearPins }
 }

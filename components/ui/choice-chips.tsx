@@ -29,7 +29,7 @@ const CHIP_SELECTED = 'border-ink bg-ink text-bone dark:border-lime dark:bg-lime
 
 const SIZES = {
   default: 'min-h-[44px] px-3 text-[11px]',
-  sm: 'min-h-[32px] px-2 text-[10px]',
+  sm: 'min-h-[44px] px-2 text-[10px] md:min-h-[32px]',
 }
 
 const FOCUS_VISIBLE =

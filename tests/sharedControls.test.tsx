@@ -49,7 +49,7 @@ describe('NumberField', () => {
     expect(input.value).toBe('')
 
     await user.type(input, '99')
-    expect(screen.getByRole('alert')).toHaveTextContent('Enter a value between 1 and 20')
+    expect(screen.getByRole('alert')).toHaveTextContent('Enter a whole number between 1 and 20')
 
     await user.tab()
     expect(onChange).toHaveBeenLastCalledWith(20)

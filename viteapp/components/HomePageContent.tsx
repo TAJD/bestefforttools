@@ -107,7 +107,7 @@ export function HomePageContent({ dailyWodSlot }: HomePageContentProps) {
           type="button"
           onClick={() => setIsMarqueePaused((paused) => !paused)}
           aria-label={isMarqueePaused ? 'Resume scrolling ticker' : 'Pause scrolling ticker'}
-          className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center border-2 border-ink bg-bone text-ink"
+          className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border-2 border-ink bg-bone text-ink"
         >
           {isMarqueePaused ? (
             <Play className="h-3 w-3" aria-hidden="true" />

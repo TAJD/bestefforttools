@@ -84,7 +84,7 @@ function PackageTable({ packages, caption }: { packages: OpenSourcePackage[]; ca
                   href={pkg.homepage}
                   rel="noopener noreferrer"
                   target="_blank"
-                  className="break-all"
+                  className="inline-flex min-h-11 items-center break-all"
                 >
                   {pkg.name}
                 </a>

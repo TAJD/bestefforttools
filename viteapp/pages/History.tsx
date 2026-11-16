@@ -111,7 +111,7 @@ export function History() {
       setImportMessage(
         mode === 'replace'
           ? `Replaced. ${result.imported} session${result.imported === 1 ? '' : 's'} imported.`
-          : `Merged. ${result.imported} added, ${result.skipped} duplicate${result.skipped === 1 ? '' : 's'} skipped.`
+          : `Merged. ${result.imported} added, ${result.skipped} skipped (duplicates, unreadable entries or over the ${result.total}-session limit).`
       )
     } catch (err) {
       setImportMessage(`Import failed: ${err instanceof Error ? err.message : 'unknown error'}`)
@@ -152,14 +152,14 @@ export function History() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/workout-generator"
-              className="inline-block border-2 border-ink bg-lime px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-ink no-underline hover:bg-ink hover:text-bone dark:border-bone"
+              className="inline-flex min-h-11 items-center border-2 border-ink bg-lime px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-ink no-underline hover:bg-ink hover:text-bone dark:border-bone"
             >
               Generate one →
             </Link>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1 border-2 border-ink px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+              className="inline-flex min-h-11 items-center gap-1 border-2 border-ink px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
             >
               <Upload className="h-3.5 w-3.5" aria-hidden="true" /> Import JSON
             </button>
@@ -281,21 +281,21 @@ export function History() {
                 <button
                   type="button"
                   onClick={handleExport}
-                  className="inline-flex min-h-[36px] items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" /> CSV
                 </button>
                 <button
                   type="button"
                   onClick={handleExportJson}
-                  className="inline-flex min-h-[36px] items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
                 >
                   <FileJson className="h-3.5 w-3.5" aria-hidden="true" /> JSON
                 </button>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex min-h-[36px] items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
                 >
                   <Upload className="h-3.5 w-3.5" aria-hidden="true" /> Import
                 </button>
@@ -313,7 +313,7 @@ export function History() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex min-h-[36px] items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted hover:border-danger hover:text-danger-text dark:border-bone"
+                  className="inline-flex min-h-11 items-center gap-1 border-2 border-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted hover:border-danger hover:text-danger-text dark:border-bone"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Clear all
                 </button>
@@ -370,7 +370,7 @@ export function History() {
                       {seed && (
                         <Link
                           href={`/workout-generator?seed=${seed}`}
-                          className="inline-flex items-center gap-1 border-2 border-ink px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink no-underline hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+                          className="inline-flex min-h-11 items-center gap-1 border-2 border-ink px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink no-underline hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
                         >
                           Replay {seed}
                         </Link>

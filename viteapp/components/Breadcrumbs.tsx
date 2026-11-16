@@ -22,7 +22,7 @@ export const Breadcrumbs: FC<BreadcrumbsProps> = ({ items, className = '' }) => 
         <li>
           <Link
             href="/"
-            className="flex items-center transition-colors hover:text-fg dark:hover:text-bone"
+            className="-m-3.5 flex items-center p-3.5 transition-colors hover:text-fg dark:hover:text-bone"
             aria-label="Home"
           >
             <Home className="h-4 w-4" aria-hidden="true" />

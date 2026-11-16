@@ -15,6 +15,11 @@ const GOLDEN: Record<number, string[]> = {
     'zz9yx8 Cleanx7, Thrusterx5, Deadliftx9 / 11',
     'golden Goblet Squat Heartbeatx7, Deadliftx25, 4 count flutter kickx21 / 5',
   ],
+  4: [
+    'a1b2c3 Goblet Squat Heartbeatx12, Squatx16, Cleanx19 / 6',
+    'zz9yx8 Cleanx20, Thrusterx14, Deadliftx24 / 4',
+    'golden Goblet Squat Heartbeatx7, Deadliftx25, 4 count flutter kickx21 / 5',
+  ],
 }
 
 const fingerprint = (seed: string) => {

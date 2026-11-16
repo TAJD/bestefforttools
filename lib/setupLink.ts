@@ -99,6 +99,7 @@ export function decodeSetup(params: URLSearchParams): DecodedSetup {
   if (targetTime != null) out.targetTime = targetTime
 
   const eq = params.get('eq')
+  if (eq === '') out.equipment = []
   if (eq) {
     const decoded = decodeEquipment(eq)
     if (decoded) out.equipment = decoded
