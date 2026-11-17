@@ -22,8 +22,7 @@ describe('rankerFor', () => {
             expect(sequenceKey(ranker.unrank(rank!))).toBe(sequenceKey(sequence))
           })
       }
-    },
-    20_000
+    }
   )
 
   it('refuses to rank a sequence outside the block', () => {

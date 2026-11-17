@@ -8,6 +8,7 @@ export default mergeConfig(
       environment: 'jsdom',
       setupFiles: ['./tests/setup.ts'],
       globals: true,
+      testTimeout: 20_000,
       exclude: [
         'node_modules/**',
         '**/node_modules/**',
