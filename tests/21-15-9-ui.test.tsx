@@ -3,6 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import WorkoutGenerator from '@/components/WorkoutGenerator'
 import { generateWorkout } from '@/lib/workoutGenerator'
 import type { GeneratedWorkout } from '@/types/workouts'
+import { openCustomize } from './workoutGeneratorHarness'
 
 // Mock the workout generator
 vi.mock('@/lib/workoutGenerator', () => ({
@@ -10,11 +11,6 @@ vi.mock('@/lib/workoutGenerator', () => ({
   findSubstitute: vi.fn(),
   replaceMovement: vi.fn(),
 }))
-
-const openCustomize = async () => {
-  fireEvent.click(screen.getByRole('button', { name: /customize workout/i }))
-  await screen.findByRole('radio', { name: 'Couplet' })
-}
 
 describe('21-15-9 UI Behavior', () => {
   const mockWorkout = {

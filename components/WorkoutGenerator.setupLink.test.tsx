@@ -1,8 +1,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import WorkoutGenerator from './WorkoutGenerator'
 import type { GeneratedWorkout } from '@/types/workouts'
+import {
+  clickCopySetupLink,
+  openAdvancedSettings,
+  openCustomize,
+} from '@/tests/workoutGeneratorHarness'
 
 function setUrl(search: string) {
   window.history.replaceState({}, '', `/${search}`)
@@ -78,10 +82,9 @@ describe('WorkoutGenerator — setup-link URL hydration', () => {
 
   it('expands a preset id (eq=bodyweight) into the equipment list', async () => {
     setUrl('?eq=bodyweight')
-    const user = userEvent.setup()
     render(<WorkoutGenerator />)
 
-    await user.click(screen.getByRole('button', { name: /customize workout/i }))
+    await openCustomize()
     await waitFor(() => {
       const bw = screen.getByRole('radio', { name: 'Bodyweight', checked: true })
       expect(bw).toBeInTheDocument()
@@ -111,14 +114,10 @@ describe('WorkoutGenerator — setup-link URL hydration', () => {
     // EMOM hydration by round-tripping through Copy Setup Link and asserting
     // the reproduced URL carries the same em/ei/et values.
     setUrl('?t=emom&em=alternating&ei=2&et=16&f=lower')
-    const user = userEvent.setup()
     render(<WorkoutGenerator />)
 
-    await user.click(screen.getByRole('button', { name: /customize workout/i }))
-    const setupBtn = await screen.findByRole('button', {
-      name: /copy settings(-only)? (share )?link/i,
-    })
-    await user.click(setupBtn)
+    await openCustomize()
+    await clickCopySetupLink()
 
     await waitFor(() => expect(writeTextSpy).toHaveBeenCalled())
     const url = writeTextSpy.mock.calls[0][0] as string
@@ -159,15 +158,10 @@ describe('WorkoutGenerator — setup-link URL hydration', () => {
   })
 
   it('produces a setup-link URL from the current default inputs (encode round-trip)', async () => {
-    const user = userEvent.setup()
     render(<WorkoutGenerator />)
 
-    await user.click(screen.getByRole('button', { name: /customize workout/i }))
-    await user.click(screen.getByRole('button', { name: /advanced settings/i }))
-    const setupBtn = await screen.findByRole('button', {
-      name: /copy settings(-only)? (share )?link/i,
-    })
-    await user.click(setupBtn)
+    await openAdvancedSettings()
+    await clickCopySetupLink()
 
     await waitFor(() => expect(writeTextSpy).toHaveBeenCalledTimes(1))
     const url = writeTextSpy.mock.calls[0][0] as string
