@@ -4,6 +4,7 @@ import React from 'react'
 import { MoreOptions } from '@/components/ui/more-options'
 
 import { type EquipmentPresetId } from '@/lib/equipmentPresets'
+import { formatOptionLabel } from '@/lib/formatOptions'
 import { type UserPrefs } from '@/lib/userPrefs'
 import { CustomizeDrawerBasics } from '@/components/CustomizeDrawerBasics'
 import { CustomizeDrawerAdvanced } from '@/components/CustomizeDrawerAdvanced'
@@ -11,6 +12,7 @@ import { CustomizeDrawerEquipment } from '@/components/CustomizeDrawerEquipment'
 import type {
   EmomMode,
   Equipment,
+  FormatOptions,
   InjuryFlag,
   IntensityTier,
   WorkoutFocus,
@@ -25,6 +27,8 @@ interface CustomizeDrawerProps {
   emomMode: EmomMode
   emomInterval: number
   emomTotal: number
+  formatOptions?: FormatOptions
+  onChangeFormatOptions: (patch: FormatOptions) => void
   userPrefs: UserPrefs | null
   overloadOn: boolean
   bookendOn: boolean
@@ -52,6 +56,8 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
   emomMode,
   emomInterval,
   emomTotal,
+  formatOptions,
+  onChangeFormatOptions,
   userPrefs,
   overloadOn,
   bookendOn,
@@ -70,6 +76,7 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
   onChangeBookend,
   onCopySetupLink,
 }) => {
+  const formatLabel = formatOptionLabel(type, formatOptions)
   return (
     <div className="mt-4 space-y-4 rounded-none border border-ink bg-bone-2 p-4 dark:border-bone dark:bg-ink-2/50">
       <CustomizeDrawerBasics
@@ -91,10 +98,17 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
         label="Advanced settings"
         defaultOpen={type === 'emom'}
         changed={[
+          ...(formatLabel ? [formatLabel] : []),
           ...(overloadOn ? ['Progressive overload'] : []),
           ...(bookendOn ? ['Warm-up & cool-down'] : []),
         ]}
         onReset={() => {
+          if (formatLabel)
+            onChangeFormatOptions({
+              ladderShape: undefined,
+              deathByIncrement: undefined,
+              everyXMinutes: undefined,
+            })
           onChangeOverload(false)
           onChangeBookend(false)
         }}
@@ -104,6 +118,8 @@ export const CustomizeDrawer: React.FC<CustomizeDrawerProps> = ({
           emomMode={emomMode}
           emomInterval={emomInterval}
           emomTotal={emomTotal}
+          formatOptions={formatOptions}
+          onChangeFormatOptions={onChangeFormatOptions}
           userPrefs={userPrefs}
           overloadOn={overloadOn}
           bookendOn={bookendOn}

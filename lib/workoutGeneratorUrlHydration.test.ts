@@ -74,7 +74,7 @@ describe('IV-334: stored generator prefs tolerate invalid fields', () => {
       { type: undefined, focus: 'sideways', targetTime: -5, equipment: 'Rower', emomTotal: 20 },
       DEFAULTS
     )
-    expect(out).toEqual({ ...DEFAULTS, emomTotal: 20 })
+    expect(out).toEqual({ ...DEFAULTS, emomTotal: 20, formatOptions: {} })
   })
 
   it('keeps valid stored values', () => {
@@ -86,6 +86,7 @@ describe('IV-334: stored generator prefs tolerate invalid fields', () => {
       emomMode: 'combo',
       emomInterval: 2,
       emomTotal: 12,
+      formatOptions: { ladderShape: 'down' },
     }
     expect(sanitizeGeneratorPrefs(stored, DEFAULTS)).toEqual(stored)
   })

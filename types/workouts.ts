@@ -14,6 +14,12 @@ export type WorkoutScheme =
   | { kind: 'ladder'; rungs: number[] }
   | { kind: 'deathby'; increment: number }
   | { kind: 'everyx'; intervalSeconds: number }
+export type LadderShape = 'up' | 'down' | 'pyramid'
+export interface FormatOptions {
+  ladderShape?: LadderShape
+  deathByIncrement?: number
+  everyXMinutes?: number
+}
 export type EmomMode = 'single' | 'alternating' | 'combo'
 export type ExerciseModality = 'time' | 'reps' | 'calories'
 export type IntensityTier = 'heavy' | 'medium' | 'light'
@@ -58,6 +64,7 @@ export interface WorkoutGenConfig {
   targetTime: number // in seconds
   type: WorkoutType
   availableEquipment: Equipment[]
+  formatOptions?: FormatOptions
   /** EMOM-only: how pairs/single movements are arranged across minutes. */
   emomMode?: EmomMode
   /** EMOM-only: minutes per round (1, 2, or 3). Defaults to 1. */

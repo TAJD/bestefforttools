@@ -533,7 +533,7 @@ export function generateWorkout(config: WorkoutGenConfig): GeneratedWorkout {
 
   if (config.type === 'chipper') return generateChipper(config, ctx)
   if (config.type === 'ladder') return generateLadder(config, ctx)
-  if (config.type === 'deathby') return generateDeathBy(ctx)
+  if (config.type === 'deathby') return generateDeathBy(config, ctx)
   if (config.type === 'everyx') return generateEveryX(config, ctx)
 
   return generateCoupletOrTriplet(config, ctx)
@@ -590,7 +590,8 @@ function generateLadder(config: WorkoutGenConfig, ctx: WorkoutCtx): GeneratedWor
   const selected = selectUniqueExercises(pool, Math.min(2, pool.length), favorites, rng)
   if (selected.length === 0) return EMPTY_WORKOUT
 
-  const shape = (['up', 'down', 'pyramid'] as const)[Math.floor(rng() * 3)]
+  const rolled = (['up', 'down', 'pyramid'] as const)[Math.floor(rng() * 3)]
+  const shape = config.formatOptions?.ladderShape ?? rolled
   const secondsPerRep = selected.reduce((total, ex) => total + ex.timePerStandardMeasure, 0)
   const repsOfEach = config.targetTime / secondsPerRep
   const maxTop = shape === 'pyramid' ? 6 : 10
@@ -622,7 +623,7 @@ function generateLadder(config: WorkoutGenConfig, ctx: WorkoutCtx): GeneratedWor
   }
 }
 
-function generateDeathBy(ctx: WorkoutCtx): GeneratedWorkout {
+function generateDeathBy(config: WorkoutGenConfig, ctx: WorkoutCtx): GeneratedWorkout {
   const { rng, favorites, filterExercises } = ctx
   const pool = filterExercises(
     EXERCISES.filter((ex) => ex.modality === 'reps' && ex.timePerStandardMeasure <= 5),
@@ -631,7 +632,8 @@ function generateDeathBy(ctx: WorkoutCtx): GeneratedWorkout {
   const [exercise] = selectUniqueExercises(pool, Math.min(1, pool.length), favorites, rng)
   if (!exercise) return EMPTY_WORKOUT
 
-  const increment = exercise.timePerStandardMeasure <= 2 ? 2 : 1
+  const increment =
+    config.formatOptions?.deathByIncrement ?? (exercise.timePerStandardMeasure <= 2 ? 2 : 1)
   const lastMinute = Math.max(1, Math.floor(60 / (exercise.timePerStandardMeasure * increment)))
   return {
     movements: [{ exercise, units: increment }],
@@ -644,7 +646,16 @@ function generateDeathBy(ctx: WorkoutCtx): GeneratedWorkout {
 function generateEveryX(config: WorkoutGenConfig, ctx: WorkoutCtx): GeneratedWorkout {
   const { rng, favorites, filterExercises } = ctx
   const total = config.targetTime
-  const intervalSeconds = total <= 720 ? 120 : total <= 900 ? 180 : total <= 1200 ? 240 : 300
+  const chosenMinutes = config.formatOptions?.everyXMinutes
+  const intervalSeconds = chosenMinutes
+    ? chosenMinutes * 60
+    : total <= 720
+      ? 120
+      : total <= 900
+        ? 180
+        : total <= 1200
+          ? 240
+          : 300
   const rounds = Math.max(2, Math.floor(total / intervalSeconds))
   const wanted = intervalSeconds <= 120 ? 2 : 3
 

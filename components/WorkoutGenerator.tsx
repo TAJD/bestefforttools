@@ -36,6 +36,7 @@ import {
   replaceMovement,
 } from '@/lib/workoutGenerator'
 import { isValidSeed, makeSeed, rngFromSeed } from '@/lib/seededRng'
+import { activeFormatOptions } from '@/lib/formatOptions'
 import { encodeSetup } from '@/lib/setupLink'
 import { hydrateFromUrl } from '@/lib/workoutGeneratorUrlHydration'
 import { useMovementLocks } from '@/lib/useMovementLocks'
@@ -49,6 +50,7 @@ import type {
   EmomMode,
   Equipment,
   Exercise,
+  FormatOptions,
   GeneratedWorkout,
   WorkoutFocus,
   WorkoutMovement,
@@ -59,6 +61,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ActiveSettingsChips } from '@/components/ActiveSettingsChips'
 import { HistoryPanel } from '@/components/HistoryPanel'
+import { formatElapsed, WorkoutCompleteCard } from '@/components/WorkoutCompleteCard'
 import { WorkoutDisplay } from '@/components/WorkoutDisplay'
 import { useRevealResult } from '@/lib/useRevealResult'
 
@@ -105,6 +108,7 @@ interface BuildWorkoutConfigOpts {
   emomMode: EmomMode
   emomInterval: number
   emomTotal: number
+  formatOptions?: FormatOptions
   pendingSeed: string | null
   lockedMovements:
     | GeneratedWorkout['movements']
@@ -126,6 +130,7 @@ function buildWorkoutConfig(opts: BuildWorkoutConfigOpts) {
     emomMode,
     emomInterval,
     emomTotal,
+    formatOptions,
     pendingSeed,
     lockedMovements,
     userPrefs,
@@ -136,6 +141,7 @@ function buildWorkoutConfig(opts: BuildWorkoutConfigOpts) {
     type,
     targetTime: type === 'totalreps' ? targetTime : targetTime * 60,
     availableEquipment: selectedEquipment,
+    formatOptions: activeFormatOptions(type, formatOptions),
     ...(type === 'emom' && {
       emomMode,
       emomIntervalMinutes: emomInterval,
@@ -168,6 +174,7 @@ const WorkoutGenerator: React.FC = () => {
     emomMode,
     emomInterval,
     emomTotal,
+    formatOptions,
   } = prefs
 
   const setFocus = (v: WorkoutFocus) => setPrefs((p) => ({ ...p, focus: v }))
@@ -281,6 +288,7 @@ const WorkoutGenerator: React.FC = () => {
             emomMode,
             emomInterval,
             emomTotal,
+            formatOptions,
             seed,
             edited: workoutEdited,
           })
@@ -294,6 +302,7 @@ const WorkoutGenerator: React.FC = () => {
       emomMode,
       emomInterval,
       emomTotal,
+      formatOptions,
       seed,
       workoutEdited,
     ]
@@ -330,6 +339,7 @@ const WorkoutGenerator: React.FC = () => {
         emomMode,
         emomInterval,
         emomTotal,
+        formatOptions,
         pendingSeed,
         lockedMovements,
         userPrefs: userPrefsState,
@@ -375,6 +385,7 @@ const WorkoutGenerator: React.FC = () => {
       emomMode,
       emomInterval,
       emomTotal,
+      formatOptions,
       pendingSeed,
       workout,
       lockedIndices,
@@ -463,6 +474,7 @@ const WorkoutGenerator: React.FC = () => {
       emomMode,
       emomInterval,
       emomTotal,
+      formatOptions,
     })
     const url = `${window.location.origin}${window.location.pathname}?${qs}`
     try {
@@ -472,7 +484,7 @@ const WorkoutGenerator: React.FC = () => {
       setSetupLinkStatus(url)
     }
     window.setTimeout(() => setSetupLinkStatus(null), 3000)
-  }, [focus, type, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal])
+  }, [focus, type, targetTime, selectedEquipment, emomMode, emomInterval, emomTotal, formatOptions])
 
   const loadFromHistory = (entry: HistoryEntry) => {
     const type = entry.type
@@ -559,6 +571,10 @@ const WorkoutGenerator: React.FC = () => {
   }
   const handleChangeEmomTotal = (v: number) => {
     setEmomTotal(v)
+    setWorkout(null)
+  }
+  const handleChangeFormatOptions = (patch: FormatOptions) => {
+    setPrefs((p) => ({ ...p, formatOptions: { ...p.formatOptions, ...patch } }))
     setWorkout(null)
   }
   const handleSaveRpe = () => {
@@ -655,6 +671,7 @@ const WorkoutGenerator: React.FC = () => {
         emomMode={emomMode}
         emomInterval={emomInterval}
         emomTotal={emomTotal}
+        formatOptions={formatOptions}
         userPrefs={userPrefsState}
         overloadOn={overloadOn}
         bookendOn={bookendOn}
@@ -684,6 +701,8 @@ const WorkoutGenerator: React.FC = () => {
             emomMode={emomMode}
             emomInterval={emomInterval}
             emomTotal={emomTotal}
+            formatOptions={formatOptions}
+            onChangeFormatOptions={handleChangeFormatOptions}
             userPrefs={userPrefsState}
             overloadOn={overloadOn}
             bookendOn={bookendOn}
@@ -749,23 +768,9 @@ const WorkoutGenerator: React.FC = () => {
       )}
 
       {completion && (
-        <div
-          role="status"
-          className="mt-4 border-2 border-ink bg-surface-2 p-4 text-fg dark:border-lime dark:bg-ink"
-        >
-          <p className="font-display text-2xl tracking-wide">Workout complete</p>
-          <dl className="mt-2 grid grid-cols-3 gap-2 text-sm">
-            {completion.stats.map(([label, value]) => (
-              <div key={label}>
-                <dt className="text-fg-muted">{label}</dt>
-                <dd className="font-display text-xl tracking-wide">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-2 text-sm font-medium">
-            {completion.saved} How hard did it feel? Log it below.
-          </p>
-        </div>
+        <WorkoutCompleteCard stats={completion.stats}>
+          {completion.saved} How hard did it feel? Log it below.
+        </WorkoutCompleteCard>
       )}
 
       {!isLoading && workout && (
@@ -807,11 +812,9 @@ const WorkoutGenerator: React.FC = () => {
                 !!currentEntryId && markEntryCompleted(currentEntryId, Date.now(), { repeat: true })
               if (saved) setHistory(loadHistory())
               else recordSession()
-              const m = Math.floor(elapsedSeconds / 60)
-              const sec = String(elapsedSeconds % 60).padStart(2, '0')
               setCompletion({
                 stats: [
-                  ['Time', `${m}:${sec}`],
+                  ['Time', formatElapsed(elapsedSeconds)],
                   ['Rounds', workout.rounds > 0 ? String(workout.rounds) : '—'],
                   ['Movements', String(workout.movements.length)],
                 ],

@@ -33,6 +33,8 @@ const TYPE_CHIPS: Record<WorkoutType, { label: string; hint: string }> = {
   },
 }
 
+const ON_THE_CLOCK: WorkoutType[] = ['emom', 'deathby', 'everyx']
+
 const shortTime = (label: string) => label.replace(' minutes', ' min')
 
 interface CustomizeDrawerBasicsProps {
@@ -76,6 +78,7 @@ export const CustomizeDrawerBasics: React.FC<CustomizeDrawerBasicsProps> = ({
         options={WORKOUT_CONFIG.typeOptions.map((o) => ({
           value: o.value,
           label: TYPE_CHIPS[o.value as WorkoutType]?.label ?? o.label,
+          group: ON_THE_CLOCK.includes(o.value as WorkoutType) ? 'On the clock' : 'For time',
         }))}
         value={type}
         onChange={(v) => onChangeType(v as WorkoutType)}
