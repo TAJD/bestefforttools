@@ -3,6 +3,7 @@ import { Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { RunnerStep } from '@/components/ActiveWorkoutRunner'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
+import { formatElapsed, WorkoutCompleteCard } from '@/components/WorkoutCompleteCard'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import type { UseWorkoutShareResult } from '@/lib/useWorkoutShare'
 import { useRevealResult } from '@/lib/useRevealResult'
@@ -31,7 +32,7 @@ export function HyroxResult({
 }: HyroxResultProps) {
   const ref = useRevealResult<HTMLElement>(revealKey, { onMount: true })
   const [runnerOpen, setRunnerOpen] = useState(false)
-  const [finished, setFinished] = useState<string | null>(null)
+  const [finished, setFinished] = useState<number | null>(null)
   return (
     <section
       ref={ref}
@@ -60,21 +61,22 @@ export function HyroxResult({
           Start workout
         </Button>
       )}
-      {finished && (
-        <p role="status" className="text-sm font-medium text-fg">
-          {finished}
-        </p>
+      {finished !== null && runnerSteps && (
+        <WorkoutCompleteCard
+          stats={[
+            ['Time', formatElapsed(finished)],
+            ['Steps', String(runnerSteps.length)],
+          ]}
+        >
+          Share it or rate the session below.
+        </WorkoutCompleteCard>
       )}
       {runnerOpen && runnerSteps && (
         <Suspense fallback={null}>
           <ActiveWorkoutRunner
             isOpen={runnerOpen}
             onClose={() => setRunnerOpen(false)}
-            onComplete={(seconds) =>
-              setFinished(
-                `Workout complete in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}.`
-              )
-            }
+            onComplete={setFinished}
             steps={runnerSteps}
           />
         </Suspense>

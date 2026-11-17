@@ -5,8 +5,15 @@ import { Share2 } from 'lucide-react'
 
 import { type UserPrefs } from '@/lib/userPrefs'
 import { CustomizeDrawerEmomFields } from '@/components/CustomizeDrawerEmomFields'
+import { CustomizeDrawerFormatFields } from '@/components/CustomizeDrawerFormatFields'
 import { CustomizeDrawerPersonalization } from '@/components/CustomizeDrawerPersonalization'
-import type { EmomMode, InjuryFlag, IntensityTier, WorkoutType } from '@/types/workouts'
+import type {
+  EmomMode,
+  FormatOptions,
+  InjuryFlag,
+  IntensityTier,
+  WorkoutType,
+} from '@/types/workouts'
 import { Button } from '@/components/ui/button'
 
 interface CustomizeDrawerAdvancedProps {
@@ -14,6 +21,8 @@ interface CustomizeDrawerAdvancedProps {
   emomMode: EmomMode
   emomInterval: number
   emomTotal: number
+  formatOptions?: FormatOptions
+  onChangeFormatOptions: (patch: FormatOptions) => void
   userPrefs: UserPrefs | null
   overloadOn: boolean
   bookendOn: boolean
@@ -36,6 +45,8 @@ export const CustomizeDrawerAdvanced: React.FC<CustomizeDrawerAdvancedProps> = (
   emomMode,
   emomInterval,
   emomTotal,
+  formatOptions,
+  onChangeFormatOptions,
   userPrefs,
   overloadOn,
   bookendOn,
@@ -61,6 +72,12 @@ export const CustomizeDrawerAdvanced: React.FC<CustomizeDrawerAdvancedProps> = (
           onChangeEmomTotal={onChangeEmomTotal}
         />
       )}
+
+      <CustomizeDrawerFormatFields
+        type={type}
+        formatOptions={formatOptions}
+        onChange={onChangeFormatOptions}
+      />
 
       <CustomizeDrawerPersonalization
         userPrefs={userPrefs}

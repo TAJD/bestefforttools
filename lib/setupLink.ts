@@ -1,6 +1,14 @@
 import { EQUIPMENT_PRESETS, detectPreset, type EquipmentPresetId } from '@/lib/equipmentPresets'
+import { activeFormatOptions, LADDER_SHAPES } from '@/lib/formatOptions'
 import { readBoundedInt } from '@/lib/searchParamReader'
-import type { EmomMode, Equipment, WorkoutFocus, WorkoutType } from '@/types/workouts'
+import type {
+  EmomMode,
+  Equipment,
+  FormatOptions,
+  LadderShape,
+  WorkoutFocus,
+  WorkoutType,
+} from '@/types/workouts'
 
 export interface SetupInputs {
   focus: WorkoutFocus
@@ -10,6 +18,7 @@ export interface SetupInputs {
   emomMode: EmomMode
   emomInterval: number
   emomTotal: number
+  formatOptions?: FormatOptions
 }
 
 const FOCUS_VALUES: WorkoutFocus[] = ['total', 'upper', 'lower']
@@ -83,6 +92,10 @@ export function encodeSetup(inputs: SetupInputs): string {
     params.set('ei', String(inputs.emomInterval))
     params.set('et', String(inputs.emomTotal))
   }
+  const format = activeFormatOptions(inputs.type, inputs.formatOptions)
+  if (format.ladderShape) params.set('ls', format.ladderShape)
+  if (format.deathByIncrement) params.set('di', String(format.deathByIncrement))
+  if (format.everyXMinutes) params.set('xi', String(format.everyXMinutes))
   return params.toString()
 }
 
@@ -94,11 +107,12 @@ export interface DecodedSetup {
   emomMode?: EmomMode
   emomInterval?: number
   emomTotal?: number
+  formatOptions: FormatOptions
 }
 
 /** Parse a URL's search params into a partial setup. Unknown values are dropped. */
 export function decodeSetup(params: URLSearchParams): DecodedSetup {
-  const out: DecodedSetup = {}
+  const out: DecodedSetup = { formatOptions: {} }
 
   const f = params.get('f')
   if (f && (FOCUS_VALUES as string[]).includes(f)) out.focus = f as WorkoutFocus
@@ -125,10 +139,18 @@ export function decodeSetup(params: URLSearchParams): DecodedSetup {
   const emomTotal = readBoundedInt(params, 'et', 1, 60)
   if (emomTotal != null) out.emomTotal = emomTotal
 
+  const ls = params.get('ls')
+  if (ls && (LADDER_SHAPES as string[]).includes(ls))
+    out.formatOptions.ladderShape = ls as LadderShape
+  const deathByIncrement = readBoundedInt(params, 'di', 1, 3)
+  if (deathByIncrement != null) out.formatOptions.deathByIncrement = deathByIncrement
+  const everyXMinutes = readBoundedInt(params, 'xi', 2, 5)
+  if (everyXMinutes != null) out.formatOptions.everyXMinutes = everyXMinutes
+
   return out
 }
 
 /** True if any of the recognized setup params are present in the URL. */
 export function hasSetupParams(params: URLSearchParams): boolean {
-  return ['f', 't', 'm', 'eq', 'em', 'ei', 'et'].some((k) => params.has(k))
+  return ['f', 't', 'm', 'eq', 'em', 'ei', 'et', 'ls', 'di', 'xi'].some((k) => params.has(k))
 }

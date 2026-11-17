@@ -12,6 +12,7 @@ import type {
   Equipment,
   Exercise,
   GeneratedWorkout,
+  FormatOptions,
   WorkoutFocus,
   WorkoutType,
 } from '@/types/workouts'
@@ -28,6 +29,7 @@ export interface UrlHydration {
     emomMode?: EmomMode
     emomInterval?: number
     emomTotal?: number
+    formatOptions?: FormatOptions
   }
   fullWorkout: {
     type: WorkoutType
@@ -57,6 +59,7 @@ function readSetupPatch(params: URLSearchParams): UrlHydration['setupPatch'] {
     ...(setup.emomMode ? { emomMode: setup.emomMode } : {}),
     ...(setup.emomInterval ? { emomInterval: setup.emomInterval } : {}),
     ...(setup.emomTotal ? { emomTotal: setup.emomTotal } : {}),
+    formatOptions: setup.formatOptions,
   }
 }
 

@@ -6,7 +6,8 @@ import { WORKOUT_CONFIG } from '@/lib/workoutConstants'
 import { detectPreset } from '@/lib/equipmentPresets'
 import { type UserPrefs } from '@/lib/userPrefs'
 import { Badge } from '@/components/ui/badge'
-import type { EmomMode, Equipment, InjuryFlag, WorkoutType } from '@/types/workouts'
+import { formatOptionLabel } from '@/lib/formatOptions'
+import type { EmomMode, Equipment, FormatOptions, InjuryFlag, WorkoutType } from '@/types/workouts'
 
 interface ActiveSettingsChipsProps {
   type: WorkoutType
@@ -14,6 +15,7 @@ interface ActiveSettingsChipsProps {
   emomMode: EmomMode
   emomInterval: number
   emomTotal: number
+  formatOptions?: FormatOptions
   userPrefs: UserPrefs | null
   overloadOn: boolean
   bookendOn: boolean
@@ -58,6 +60,9 @@ function buildChips(props: ActiveSettingsChipsProps): string[] {
   const chips: string[] = []
 
   if (type === 'emom') chips.push(buildEmomChip(emomMode, emomInterval, emomTotal))
+
+  const formatChip = formatOptionLabel(type, props.formatOptions)
+  if (formatChip) chips.push(formatChip)
 
   const equipmentChip = buildEquipmentChip(selectedEquipment)
   if (equipmentChip) chips.push(equipmentChip)

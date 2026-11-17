@@ -10,6 +10,21 @@ export interface AppUpdate {
 export const APP_UPDATES: AppUpdate[] = [
   {
     date: '2026-11-17',
+    title: 'Choose your ladder, death-by and every-X settings',
+    summary:
+      'Workout types are easier to scan, the newer formats have their own settings, and HYROX sessions end with a proper summary.',
+    changes: [
+      'Workout types are split into two rows: For time, and On the clock.',
+      'Ladder: choose climb, descend or pyramid under Advanced settings.',
+      'Death by: choose how many reps are added each minute.',
+      'Every X: choose a 2, 3, 4 or 5 minute interval.',
+      'Leave any of them on Auto and the generator picks, as before. Your choice travels with share links.',
+      'Finishing a HYROX session in the timer shows your time and steps completed.',
+    ],
+    links: [{ label: 'Workout Generator', href: '/workout-generator' }],
+  },
+  {
+    date: '2026-11-17',
     title: 'Four new workout formats',
     summary:
       'The workout generator now builds chippers, ladders, death-by sessions and every-X-minutes intervals.',

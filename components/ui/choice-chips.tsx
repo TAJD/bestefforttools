@@ -5,6 +5,7 @@ import { FIELD_LABEL } from './tool-panel'
 export interface ChoiceOption<T extends string | number> {
   value: T
   label: string
+  group?: string
 }
 
 interface ChoiceChipsProps<T extends string | number> {
@@ -50,28 +51,38 @@ export function ChoiceChips<T extends string | number>({
   className,
 }: ChoiceChipsProps<T>) {
   const name = useId()
+  const groups = [...new Set(options.map((option) => option.group))]
   return (
     <fieldset className={className}>
       <legend className={hideLegend ? 'sr-only' : FIELD_LABEL}>{legend}</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((option) => {
-          const selected = option.value === value
-          return (
-            <label
-              key={String(option.value)}
-              className={cn(CHIP_BASE, SIZES[size], selected ? CHIP_SELECTED : CHIP_IDLE)}
-            >
-              <input
-                type="radio"
-                name={name}
-                className="sr-only"
-                checked={selected}
-                onChange={() => onChange(option.value)}
-              />
-              {option.label}
-            </label>
-          )
-        })}
+      <div className="space-y-2">
+        {groups.map((group) => (
+          <div key={group ?? ''}>
+            {group && <p className="mb-1 text-xs text-fg-muted">{group}</p>}
+            <div className="flex flex-wrap gap-2">
+              {options
+                .filter((option) => option.group === group)
+                .map((option) => {
+                  const selected = option.value === value
+                  return (
+                    <label
+                      key={String(option.value)}
+                      className={cn(CHIP_BASE, SIZES[size], selected ? CHIP_SELECTED : CHIP_IDLE)}
+                    >
+                      <input
+                        type="radio"
+                        name={name}
+                        className="sr-only"
+                        checked={selected}
+                        onChange={() => onChange(option.value)}
+                      />
+                      {option.label}
+                    </label>
+                  )
+                })}
+            </div>
+          </div>
+        ))}
       </div>
       {hint && <p className="mt-1 text-xs text-fg-muted">{hint}</p>}
     </fieldset>

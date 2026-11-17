@@ -5,6 +5,7 @@ import { ALL_STORAGE_KEYS, STORAGE_KEYS } from '@/lib/storageKeys'
 import type {
   EmomMode,
   Equipment,
+  FormatOptions,
   InjuryFlag,
   IntensityTier,
   WorkoutFocus,
@@ -152,6 +153,7 @@ export interface GeneratorPrefs {
   emomMode: EmomMode
   emomInterval: number
   emomTotal: number
+  formatOptions?: FormatOptions
 }
 
 const oneOf =
@@ -165,6 +167,21 @@ const isEmomMode = oneOf(WORKOUT_CONFIG.emomModeOptions)
 const isEquipment = oneOf(WORKOUT_CONFIG.equipmentOptions)
 const isPositiveInt = (v: unknown): v is number =>
   typeof v === 'number' && Number.isInteger(v) && v > 0 && v <= 7200
+
+const intIn = (v: unknown, min: number, max: number): v is number =>
+  isPositiveInt(v) && v >= min && v <= max
+
+function sanitizeFormatOptions(raw: unknown): FormatOptions {
+  if (!raw || typeof raw !== 'object') return {}
+  const r = raw as Record<string, unknown>
+  return {
+    ...(r.ladderShape === 'up' || r.ladderShape === 'down' || r.ladderShape === 'pyramid'
+      ? { ladderShape: r.ladderShape }
+      : {}),
+    ...(intIn(r.deathByIncrement, 1, 3) ? { deathByIncrement: r.deathByIncrement } : {}),
+    ...(intIn(r.everyXMinutes, 2, 5) ? { everyXMinutes: r.everyXMinutes } : {}),
+  }
+}
 
 export function sanitizeGeneratorPrefs(raw: unknown, defaults: GeneratorPrefs): GeneratorPrefs {
   if (!raw || typeof raw !== 'object') return { ...defaults }
@@ -180,5 +197,6 @@ export function sanitizeGeneratorPrefs(raw: unknown, defaults: GeneratorPrefs): 
     emomMode: isEmomMode(r.emomMode) ? r.emomMode : defaults.emomMode,
     emomInterval: isPositiveInt(r.emomInterval) ? r.emomInterval : defaults.emomInterval,
     emomTotal: isPositiveInt(r.emomTotal) ? r.emomTotal : defaults.emomTotal,
+    formatOptions: sanitizeFormatOptions(r.formatOptions),
   }
 }

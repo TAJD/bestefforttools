@@ -5,6 +5,7 @@ import { movementAmount, schemeSummary } from '@/lib/workoutScheme'
 import type {
   EmomMode,
   Equipment,
+  FormatOptions,
   GeneratedWorkout,
   WorkoutFocus,
   WorkoutGenConfig,
@@ -20,6 +21,7 @@ export interface MainShareInputs {
   emomMode: EmomMode
   emomInterval: number
   emomTotal: number
+  formatOptions?: FormatOptions
   seed: string | null
   edited?: boolean
 }
@@ -144,6 +146,7 @@ export function buildMainShareSpec(inputs: MainShareInputs): ShareSpec {
     emomMode: inputs.emomMode,
     emomInterval: inputs.emomInterval,
     emomTotal: inputs.emomTotal,
+    formatOptions: inputs.formatOptions,
   })
 
   return {
