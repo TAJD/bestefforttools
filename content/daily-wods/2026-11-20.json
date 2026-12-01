@@ -1,0 +1,33 @@
+{
+  "dateKey": "2026-11-20",
+  "seed": "gv5evg",
+  "setup": {
+    "format": "emom",
+    "exerciseIds": [4, 1],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "gv5evg"
+  },
+  "workout": {
+    "format": "emom",
+    "totalMinutes": 12,
+    "intervalSeconds": 60,
+    "rotation": [
+      {
+        "name": "SkiErg",
+        "amount": 150,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 15,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-01T15:12:56.143Z",
+  "generatorVersion": "4"
+}

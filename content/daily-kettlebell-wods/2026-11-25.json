@@ -1,0 +1,92 @@
+{
+  "dateKey": "2026-11-25",
+  "seed": "wwwwd3",
+  "setup": {
+    "bells": "single",
+    "length": 2,
+    "repScheme": "ascending",
+    "baseReps": 3,
+    "exclude": [],
+    "variations": false,
+    "seed": "wwwwd3",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Bleak Jasper Tableland",
+    "steps": [
+      {
+        "movement": {
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Snatch",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "halo",
+          "name": "Halo",
+          "group": "Halo",
+          "from": "rack",
+          "to": "rack",
+          "drive": "grind",
+          "action": "rotation",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 0.8,
+          "doublesCompatible": false,
+          "figurehead": true
+        },
+        "displayName": "Halo",
+        "descendTo": "rack",
+        "amount": 4
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 8.6,
+      "gripIndex": 10,
+      "drivePatterns": ["ballistic", "grind"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-12-01T15:13:01.187Z",
+  "generatorVersion": "10"
+}

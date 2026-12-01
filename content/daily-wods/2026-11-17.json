@@ -1,0 +1,37 @@
+{
+  "dateKey": "2026-11-17",
+  "seed": "0lo7j9",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [3, 1, 2],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "0lo7j9"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Sled Push",
+        "amount": 25,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Pull",
+        "amount": 25,
+        "unit": "distance"
+      },
+      {
+        "name": "SkiErg",
+        "amount": 400,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-01T15:12:56.127Z",
+  "generatorVersion": "4"
+}

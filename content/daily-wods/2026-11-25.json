@@ -1,0 +1,34 @@
+{
+  "dateKey": "2026-11-25",
+  "seed": "knd4hp",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [3, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "knd4hp"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "Sled Pull",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 150,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-01T15:12:56.166Z",
+  "generatorVersion": "4"
+}

@@ -1,0 +1,138 @@
+{
+  "dateKey": "2026-11-17",
+  "seed": "ei47kj",
+  "setup": {
+    "bells": "double",
+    "length": 4,
+    "repScheme": "flat",
+    "baseReps": 5,
+    "exclude": [],
+    "variations": false,
+    "seed": "ei47kj",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Old River Eyrie",
+    "steps": [
+      {
+        "movement": {
+          "id": "deadlift",
+          "name": "Deadlift",
+          "group": "Deadlift",
+          "from": "ground",
+          "to": "hang",
+          "drive": "grind",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 0,
+          "relativeCostPerUnit": 1,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Deadlift",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "swing-snatch",
+          "name": "Swing snatch",
+          "group": "Snatch",
+          "from": "hang",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 3,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.7,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Snatch",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "good-morning",
+          "name": "Good morning",
+          "group": "Good morning",
+          "from": "rack",
+          "to": "rack",
+          "drive": "grind",
+          "action": "hinge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.1,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Good morning",
+        "descendTo": "rack",
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "thruster",
+          "name": "Thruster",
+          "group": "Thruster",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "squat",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.7,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Thruster",
+        "descendTo": null,
+        "amount": 5
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 0
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 1
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 2
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 3
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 27.5,
+      "gripIndex": 35,
+      "drivePatterns": ["grind", "ballistic", "squat"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-12-01T15:13:01.080Z",
+  "generatorVersion": "10"
+}

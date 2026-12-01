@@ -1,0 +1,139 @@
+{
+  "dateKey": "2026-11-22",
+  "seed": "jtec8g",
+  "setup": {
+    "bells": "double",
+    "length": 4,
+    "repScheme": "ascending",
+    "baseReps": 3,
+    "exclude": [],
+    "variations": false,
+    "seed": "jtec8g",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Humble Prairie Ladder",
+    "steps": [
+      {
+        "movement": {
+          "id": "deadlift",
+          "name": "Deadlift",
+          "group": "Deadlift",
+          "from": "ground",
+          "to": "hang",
+          "drive": "grind",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 0,
+          "relativeCostPerUnit": 1,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Deadlift",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "swing-snatch",
+          "name": "Swing snatch",
+          "group": "Snatch",
+          "from": "hang",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 3,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.7,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Snatch",
+        "descendTo": null,
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "double-windmill",
+          "name": "Double windmill",
+          "group": "Windmill",
+          "from": "overhead",
+          "to": "overhead",
+          "drive": "grind",
+          "action": "core",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "figurehead": true,
+          "doublesOnly": true
+        },
+        "displayName": "Windmill",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "strict-press",
+          "name": "Strict press",
+          "group": "Press",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "press",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Press",
+        "descendTo": "rack",
+        "amount": 6
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 0
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 1
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 2
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 3
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 27.8,
+      "gripIndex": 34,
+      "drivePatterns": ["grind", "ballistic", "press"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-12-01T15:13:01.157Z",
+  "generatorVersion": "10"
+}

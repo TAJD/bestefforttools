@@ -1,0 +1,37 @@
+{
+  "dateKey": "2026-11-16",
+  "seed": "so8dha",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [3, 4, 2],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "so8dha"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Sled Pull",
+        "amount": 25,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 40,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 37.5,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-01T15:12:55.884Z",
+  "generatorVersion": "4"
+}
