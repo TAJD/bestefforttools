@@ -1,0 +1,111 @@
+{
+  "dateKey": "2026-12-02",
+  "seed": "74mtx6",
+  "setup": {
+    "bells": "double",
+    "length": 3,
+    "repScheme": "flat",
+    "baseReps": 3,
+    "exclude": [],
+    "variations": false,
+    "seed": "74mtx6",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Idle Hearth Aurora",
+    "steps": [
+      {
+        "movement": {
+          "id": "dead-clean",
+          "name": "Dead clean",
+          "group": "Clean",
+          "from": "ground",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Clean",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "strict-press",
+          "name": "Strict press",
+          "group": "Press",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "press",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Press",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "overhead-squat",
+          "name": "Overhead squat",
+          "group": "Overhead squat",
+          "from": "overhead",
+          "to": "overhead",
+          "drive": "squat",
+          "action": "squat",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.9,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Overhead squat",
+        "descendTo": null,
+        "amount": 3
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 0
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 1
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 2
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 14.4,
+      "gripIndex": 15,
+      "drivePatterns": ["ballistic", "press", "squat"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-12-02T20:55:14.216Z",
+  "generatorVersion": "10"
+}
