@@ -1,0 +1,44 @@
+{
+  "dateKey": "2026-12-03",
+  "seed": "ng3sn6",
+  "setup": {
+    "format": "intervals",
+    "exerciseIds": [4, 2, 1, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "ng3sn6"
+  },
+  "workout": {
+    "format": "intervals",
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "rotation": [
+      {
+        "name": "SkiErg",
+        "amount": 150,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 15,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 150,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-04T00:32:50.046Z",
+  "generatorVersion": "4"
+}

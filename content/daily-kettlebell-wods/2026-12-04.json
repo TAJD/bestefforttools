@@ -1,0 +1,142 @@
+{
+  "dateKey": "2026-12-04",
+  "seed": "jwqvgr",
+  "setup": {
+    "bells": "double",
+    "length": 4,
+    "repScheme": "ascending",
+    "baseReps": 3,
+    "exclude": [],
+    "variations": false,
+    "seed": "jwqvgr",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Humbler Brass Cairnstone",
+    "steps": [
+      {
+        "movement": {
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Snatch",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "thruster",
+          "name": "Thruster",
+          "group": "Thruster",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "squat",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.7,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Thruster",
+        "descendTo": "rack",
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "overhead-squat",
+          "name": "Overhead squat",
+          "group": "Overhead squat",
+          "from": "overhead",
+          "to": "overhead",
+          "drive": "squat",
+          "action": "squat",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.9,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Overhead squat",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "bent-row",
+          "name": "Bent row",
+          "group": "Row",
+          "from": "hang",
+          "to": "hang",
+          "drive": "grind",
+          "action": "pull",
+          "gripCost": 3,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.2,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Row",
+        "descendTo": "hang",
+        "amount": 6
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 1
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 2
+      },
+      {
+        "position": "hang",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 3
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 28.9,
+      "gripIndex": 38,
+      "drivePatterns": ["ballistic", "squat", "grind"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-12-04T00:32:54.799Z",
+  "generatorVersion": "10"
+}
