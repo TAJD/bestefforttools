@@ -1,0 +1,81 @@
+{
+  "dateKey": "2026-12-05",
+  "seed": "g4ni8m",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [6, 3, 1],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "g4ni8m"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 600,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Pull",
+            "amount": 75,
+            "unit": "distance"
+          },
+          {
+            "name": "Sandbag Lunges",
+            "amount": 50,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 500,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Pull",
+            "amount": 62.5,
+            "unit": "distance"
+          },
+          {
+            "name": "Sandbag Lunges",
+            "amount": 37.5,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 300,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Pull",
+            "amount": 37.5,
+            "unit": "distance"
+          },
+          {
+            "name": "Sandbag Lunges",
+            "amount": 25,
+            "unit": "distance"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-12-05T06:54:57.737Z",
+  "generatorVersion": "4"
+}
