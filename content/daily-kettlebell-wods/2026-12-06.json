@@ -1,0 +1,160 @@
+{
+  "dateKey": "2026-12-06",
+  "seed": "iv6074",
+  "setup": {
+    "bells": "single",
+    "length": 5,
+    "repScheme": "descending",
+    "baseReps": 8,
+    "exclude": [],
+    "variations": false,
+    "seed": "iv6074",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Fair North Lookout",
+    "steps": [
+      {
+        "movement": {
+          "id": "dead-clean",
+          "name": "Dead clean",
+          "group": "Clean",
+          "from": "ground",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Clean",
+        "descendTo": null,
+        "amount": 8
+      },
+      {
+        "movement": {
+          "id": "front-squat",
+          "name": "Front squat",
+          "group": "Squat",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "squat",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Squat",
+        "descendTo": null,
+        "amount": 7
+      },
+      {
+        "movement": {
+          "id": "thruster",
+          "name": "Thruster",
+          "group": "Thruster",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "squat",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.7,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Thruster",
+        "descendTo": null,
+        "amount": 6
+      },
+      {
+        "movement": {
+          "id": "halo",
+          "name": "Halo",
+          "group": "Halo",
+          "from": "rack",
+          "to": "rack",
+          "drive": "grind",
+          "action": "rotation",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 0.8,
+          "doublesCompatible": false,
+          "figurehead": true
+        },
+        "displayName": "Halo",
+        "descendTo": "rack",
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "reverse-lunge",
+          "name": "Reverse lunge",
+          "group": "Lunge",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Lunge",
+        "descendTo": null,
+        "amount": 4
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 2
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 3
+      },
+      {
+        "position": "rack",
+        "stepIndex": 4
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 41.5,
+      "gripIndex": 38,
+      "drivePatterns": ["ballistic", "squat", "grind"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-12-06T06:44:00.819Z",
+  "generatorVersion": "10"
+}
