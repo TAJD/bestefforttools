@@ -126,21 +126,15 @@ export default function DifficultyPrompt({ generatorId, seed, sourceUrl }: Diffi
     )
   } else {
     body = (
-      <Fragment key="idle">
-        <div className="flex min-h-[44px] items-center justify-between gap-2">
-          <span id={labelId} className={LABEL_CLASSES}>
-            How was the difficulty?
-          </span>
-          <button
-            type="button"
-            aria-disabled={sending || undefined}
-            onClick={skip}
-            className={COMMENT_TOGGLE_CLASSES}
-          >
-            Not now
-          </button>
-        </div>
-        <div role="group" aria-labelledby={labelId} className="mt-2 grid grid-cols-3 gap-2">
+      <div key="idle" className="grid grid-cols-[1fr_auto] gap-x-2">
+        <span id={labelId} className={cn(LABEL_CLASSES, 'col-start-1 row-start-1 self-center')}>
+          How was the difficulty?
+        </span>
+        <div
+          role="group"
+          aria-labelledby={labelId}
+          className="col-span-2 row-start-2 mt-2 grid grid-cols-3 gap-2"
+        >
           {OPTIONS.map(([value, label]) => (
             <button
               key={value}
@@ -153,8 +147,16 @@ export default function DifficultyPrompt({ generatorId, seed, sourceUrl }: Diffi
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          aria-disabled={sending || undefined}
+          onClick={skip}
+          className={cn(COMMENT_TOGGLE_CLASSES, 'col-start-2 row-start-1 justify-self-end')}
+        >
+          Not now
+        </button>
         {sendingStatus}
-      </Fragment>
+      </div>
     )
   }
 

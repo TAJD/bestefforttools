@@ -130,9 +130,9 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
           </div>
         ) : (
           <>
-            <div className="flex min-h-[80px] flex-wrap items-center justify-between gap-x-2">
+            <div className="grid grid-cols-[1fr_auto] grid-rows-[minmax(80px,auto)_auto] gap-x-2">
               {failed ? (
-                <>
+                <div className="col-start-1 row-start-1 flex flex-wrap items-center gap-x-2 self-center">
                   <span key={failures} role="alert" className={cn(LABEL_CLASSES, 'w-full')}>
                     Couldn’t send. Your note is still here.
                   </span>
@@ -145,25 +145,38 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
                   >
                     {sending ? 'Sending…' : 'Retry'}
                   </button>
-                </>
+                </div>
               ) : (
-                <span aria-hidden="true" className={LABEL_CLASSES}>
+                <span
+                  aria-hidden="true"
+                  className={cn(LABEL_CLASSES, 'col-start-1 row-start-1 self-center')}
+                >
                   {"What's missing?"}
                 </span>
               )}
-              <button type="button" onClick={skip} className={COMMENT_TOGGLE_CLASSES}>
+              <div className="col-span-2 row-start-2">
+                <FeedbackCommentPanel
+                  comment={text}
+                  onChangeComment={setText}
+                  onSend={() => void send()}
+                  canSend={!!body && !sending}
+                  placeholder="A tool, option or workout you'd like next"
+                  ariaLabel="What's missing?"
+                  autoFocus={false}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={skip}
+                className={cn(
+                  COMMENT_TOGGLE_CLASSES,
+                  'col-start-2 row-start-1 justify-self-end',
+                  failed ? 'self-end' : 'self-center'
+                )}
+              >
                 Not now
               </button>
             </div>
-            <FeedbackCommentPanel
-              comment={text}
-              onChangeComment={setText}
-              onSend={() => void send()}
-              canSend={!!body && !sending}
-              placeholder="A tool, option or workout you'd like next"
-              ariaLabel="What's missing?"
-              autoFocus={false}
-            />
           </>
         )}
       </div>

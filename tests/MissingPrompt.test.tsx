@@ -30,6 +30,17 @@ describe('MissingPrompt', () => {
     storage.setItem.mockReset()
   })
 
+  it('tabs textarea, Send, then Not now', async () => {
+    const user = userEvent.setup()
+    render(<MissingPrompt pageId="updates" />)
+    await user.tab()
+    expect(screen.getByRole('textbox', { name: "What's missing?" })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Send' })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Not now' })).toHaveFocus()
+  })
+
   it('renders the region, textarea and Not now, with Send disabled when empty', () => {
     const { container } = render(<MissingPrompt pageId="updates" />)
     expect(screen.getByRole('region', { name: "What's missing?" })).toBeInTheDocument()

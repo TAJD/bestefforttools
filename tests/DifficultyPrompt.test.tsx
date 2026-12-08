@@ -42,6 +42,18 @@ describe('DifficultyPrompt', () => {
     }
   })
 
+  it('tabs through the options before Not now, keeping the row layout classes', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<DifficultyPrompt {...props} />)
+    await user.tab()
+    for (const n of ['Too easy', 'About right', 'Too hard', 'Not now']) {
+      expect(screen.getByRole('button', { name: n })).toHaveFocus()
+      await user.tab()
+    }
+    expect(screen.getByRole('button', { name: 'Not now' }).className).toContain('row-start-1')
+    expect(container.querySelector('[data-difficulty-prompt] > div')).toHaveClass(PROMPT_MIN_HEIGHT)
+  })
+
   it('renders nothing when not eligible', () => {
     store.set(
       FEEDBACK_PROMPTS_KEY,
