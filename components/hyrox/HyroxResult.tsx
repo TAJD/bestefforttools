@@ -69,6 +69,7 @@ export function HyroxResult({
             ['Time', formatElapsed(finished)],
             ['Steps', String(runnerSteps.length)],
           ]}
+          difficulty={{ generatorId, seed: feedbackKey, sourceUrl: share.getLink() ?? undefined }}
         >
           Share it or rate the session below.
         </WorkoutCompleteCard>

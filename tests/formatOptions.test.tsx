@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import WorkoutGenerator from '@/components/WorkoutGenerator'
 import { WorkoutCompleteCard, formatElapsed } from '@/components/WorkoutCompleteCard'
@@ -185,5 +185,49 @@ describe('WorkoutCompleteCard', () => {
     expect(within(card).getByText('Workout complete')).toBeInTheDocument()
     expect(within(card).getByText('10:05')).toBeInTheDocument()
     expect(within(card).getByText('12')).toBeInTheDocument()
+  })
+
+  describe('difficulty prompt', () => {
+    const difficulty = { generatorId: 'gen-card', seed: 'card-seed' }
+    const stats: [string, string][] = [['Time', '1:00']]
+
+    beforeEach(() => {
+      vi.stubEnv(
+        'NEXT_PUBLIC_FEEDBACK_ENDPOINT',
+        'https://projektor.example.com/api/feedback/submit'
+      )
+      vi.stubEnv('NEXT_PUBLIC_FEEDBACK_TOKEN', 'fs_test_token')
+    })
+    afterEach(() => vi.unstubAllEnvs())
+
+    it('keeps the prompt out of the status region and holds its space while loading', async () => {
+      render(
+        <WorkoutCompleteCard stats={stats} difficulty={difficulty}>
+          Nice.
+        </WorkoutCompleteCard>
+      )
+      const status = screen.getByRole('status')
+      expect(within(status).queryByText('How was the difficulty?')).not.toBeInTheDocument()
+      expect(await screen.findByText('How was the difficulty?')).toBeInTheDocument()
+      expect(status).not.toContainElement(screen.getByText('How was the difficulty?'))
+    })
+
+    it('renders a placeholder before the chunk resolves', () => {
+      const { container } = render(<WorkoutCompleteCard stats={stats} difficulty={difficulty} />)
+      expect(container.querySelector('.min-h-\\[44px\\]')).not.toBeNull()
+    })
+
+    it('renders no prompt without the prop', async () => {
+      render(<WorkoutCompleteCard stats={stats} />)
+      await new Promise((r) => setTimeout(r, 50))
+      expect(screen.queryByText('How was the difficulty?')).not.toBeInTheDocument()
+    })
+
+    it('renders no prompt when feedback is disabled', async () => {
+      vi.stubEnv('NEXT_PUBLIC_FEEDBACK_ENDPOINT', '')
+      render(<WorkoutCompleteCard stats={stats} difficulty={difficulty} />)
+      await new Promise((r) => setTimeout(r, 50))
+      expect(screen.queryByText('How was the difficulty?')).not.toBeInTheDocument()
+    })
   })
 })

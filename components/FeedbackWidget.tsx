@@ -11,24 +11,10 @@ import {
 } from '@/components/feedbackStyles'
 import { isFeedbackEnabled, submitFeedback, type FeedbackTrigger } from '@/lib/feedbackClient'
 
+import { ChunkBoundary } from '@/components/ChunkBoundary'
 import { FeedbackCommentPanel } from '@/components/FeedbackCommentPanel'
 
 const ReasonPanel = lazy(() => import('@/components/FeedbackReasonPanel'))
-
-class ChunkBoundary extends React.Component<
-  { fallback: React.ReactNode; children: React.ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false }
-
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-
-  render() {
-    return this.state.failed ? this.props.fallback : this.props.children
-  }
-}
 
 interface FeedbackWidgetProps {
   /** Stable id of the generator/page; ends up in the body prefix as [gen:<id>]. */
