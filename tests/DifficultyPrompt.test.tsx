@@ -117,6 +117,35 @@ describe('DifficultyPrompt', () => {
     expect(mocked.mock.calls[1][0].difficulty).toBe('right')
   })
 
+  it('keeps Retry mounted and focused while resending, with the alert on the text only', async () => {
+    const user = userEvent.setup()
+    mocked.mockResolvedValueOnce(false)
+    render(<DifficultyPrompt {...props} />)
+    await user.click(screen.getByRole('button', { name: 'Too easy' }))
+    const alert = await screen.findByRole('alert')
+    expect(alert).not.toContainElement(screen.getByRole('button', { name: 'Retry' }))
+
+    let resolve!: (v: boolean) => void
+    mocked.mockReturnValueOnce(new Promise<boolean>((r) => (resolve = r)))
+    const retry = screen.getByRole('button', { name: 'Retry' })
+    await user.click(retry)
+    expect(screen.getByRole('button', { name: 'Retry' })).toBe(retry)
+    expect(retry).toHaveFocus()
+    expect(retry).toHaveAttribute('aria-disabled', 'true')
+    expect(screen.getByRole('status')).toHaveTextContent('Sending')
+    await act(async () => resolve(true))
+    expect(await screen.findByText('Thanks, noted.')).toHaveFocus()
+  })
+
+  it('announces sending while the first send is in flight', async () => {
+    let resolve!: (v: boolean) => void
+    mocked.mockReturnValue(new Promise<boolean>((r) => (resolve = r)))
+    render(<DifficultyPrompt {...props} />)
+    await act(async () => screen.getByRole('button', { name: 'Too easy' }).click())
+    expect(screen.getByRole('status')).toHaveTextContent('Sending')
+    await act(async () => resolve(true))
+  })
+
   it('two Not-now across two seeds pause the prompt', async () => {
     const user = userEvent.setup()
     const a = render(<DifficultyPrompt {...props} seed="a" />)

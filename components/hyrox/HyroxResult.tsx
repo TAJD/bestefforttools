@@ -34,7 +34,8 @@ export function HyroxResult({
 }: HyroxResultProps) {
   const ref = useRevealResult<HTMLElement>(revealKey, { onMount: true })
   const [runnerOpen, setRunnerOpen] = useState(false)
-  const [finished, setFinished] = useState<number | null>(null)
+  const [finishedRun, setFinishedRun] = useState<{ elapsed: number; key: unknown } | null>(null)
+  const finished = finishedRun && finishedRun.key === revealKey ? finishedRun.elapsed : null
   return (
     <section
       ref={ref}
@@ -54,7 +55,7 @@ export function HyroxResult({
           type="button"
           size="lg"
           onClick={() => {
-            setFinished(null)
+            setFinishedRun(null)
             setRunnerOpen(true)
           }}
           className="min-h-[52px] w-full"
@@ -79,7 +80,7 @@ export function HyroxResult({
           <ActiveWorkoutRunner
             isOpen={runnerOpen}
             onClose={() => setRunnerOpen(false)}
-            onComplete={setFinished}
+            onComplete={(elapsed) => setFinishedRun({ elapsed, key: revealKey })}
             steps={runnerSteps}
           />
         </Suspense>

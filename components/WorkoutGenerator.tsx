@@ -63,6 +63,7 @@ import { ActiveSettingsChips } from '@/components/ActiveSettingsChips'
 import { HistoryPanel } from '@/components/HistoryPanel'
 import { formatElapsed, WorkoutCompleteCard } from '@/components/WorkoutCompleteCard'
 import { WorkoutDisplay } from '@/components/WorkoutDisplay'
+import { isFeedbackEnabled } from '@/lib/feedbackClient'
 import { useRevealResult } from '@/lib/useRevealResult'
 
 const ActiveWorkoutRunner = lazy(() => import('@/components/ActiveWorkoutRunner'))
@@ -773,6 +774,7 @@ const WorkoutGenerator: React.FC = () => {
           difficulty={{ generatorId: 'workout-generator', seed, sourceUrl: feedbackSourceUrl }}
         >
           {completion.saved}
+          {!isFeedbackEnabled() && ' How hard did it feel? Log it below.'}
         </WorkoutCompleteCard>
       )}
 

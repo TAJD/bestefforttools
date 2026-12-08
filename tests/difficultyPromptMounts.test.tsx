@@ -70,6 +70,31 @@ describe('difficulty prompt mounts', () => {
     expect(screen.queryByText(PROMPT)).not.toBeInTheDocument()
   })
 
+  it('hyrox: regenerating clears the old completion card and prompt', async () => {
+    vi.mocked(lookupSeedTable).mockReturnValue(null)
+    vi.mocked(generateHyroxGenericWorkout).mockReturnValue(mockWorkout)
+    render(<HyroxGenericModal isOpen={true} onClose={() => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: /Generate Workout/i }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Start workout' }))
+    await finishRunner()
+    expect(await screen.findByText('Workout complete')).toBeInTheDocument()
+
+    vi.mocked(generateHyroxGenericWorkout).mockReturnValue({ ...mockWorkout })
+    fireEvent.click(screen.getByRole('button', { name: /Generate Workout/i }))
+    await vi.waitFor(() => expect(generateHyroxGenericWorkout).toHaveBeenCalledTimes(2))
+    await vi.waitFor(() => expect(screen.queryByText('Workout complete')).not.toBeInTheDocument())
+    expect(screen.queryByText(PROMPT)).not.toBeInTheDocument()
+  })
+
+  it('workout generator keeps the log hint when feedback is disabled', async () => {
+    vi.stubEnv('NEXT_PUBLIC_FEEDBACK_ENDPOINT', '')
+    window.history.replaceState(null, '', '/workout-generator?seed=abc123&f=total&t=couplet&m=10')
+    render(<WorkoutGenerator />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Start active workout' }))
+    await finishRunner()
+    expect(await screen.findByText(/How hard did it feel\? Log it below\./)).toBeInTheDocument()
+  })
+
   it('hyrox finish shows the prompt with the modal generatorId', async () => {
     vi.mocked(lookupSeedTable).mockReturnValue(null)
     vi.mocked(generateHyroxGenericWorkout).mockReturnValue(mockWorkout)

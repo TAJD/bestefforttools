@@ -1,7 +1,9 @@
-import { Suspense, lazy, type ReactNode } from 'react'
+import { Suspense, lazy, useId, useState, type ReactNode } from 'react'
 
 import { ChunkBoundary } from '@/components/ChunkBoundary'
+import { PROMPT_MIN_HEIGHT, PROMPT_SLOT_CLASSES } from '@/components/feedbackStyles'
 import { isFeedbackEnabled } from '@/lib/feedbackClient'
+import { canPrompt, promptSeedKey } from '@/lib/feedbackPrompts'
 
 const DifficultyPrompt = lazy(() => import('@/components/DifficultyPrompt'))
 
@@ -17,10 +19,12 @@ export function WorkoutCompleteCard({
   children?: ReactNode
   difficulty?: { generatorId: string; seed: string | number | null; sourceUrl?: string }
 }) {
-  const seedKey =
-    difficulty && difficulty.seed != null
-      ? `${difficulty.generatorId}:${difficulty.seed}`
-      : undefined
+  const completionId = useId()
+  const seed = difficulty ? (difficulty.seed ?? completionId) : null
+  const seedKey = difficulty ? promptSeedKey(difficulty.generatorId, seed) : undefined
+  const [showPrompt] = useState(
+    () => !!difficulty && isFeedbackEnabled() && canPrompt('difficulty', seedKey)
+  )
   return (
     <div className="mt-4 border-2 border-ink bg-surface-2 p-4 text-fg dark:border-lime dark:bg-ink">
       <div role="status">
@@ -35,19 +39,23 @@ export function WorkoutCompleteCard({
         </dl>
         {children && <p className="mt-2 text-sm font-medium">{children}</p>}
       </div>
-      {difficulty && isFeedbackEnabled() && (
-        <div className="mt-3 border-t-2 border-ink pt-3 dark:border-bone">
-          <ChunkBoundary fallback={null}>
-            <Suspense fallback={<div className="min-h-[44px]" />}>
-              <DifficultyPrompt
-                key={seedKey}
-                generatorId={difficulty.generatorId}
-                seed={difficulty.seed}
-                sourceUrl={difficulty.sourceUrl}
-              />
-            </Suspense>
-          </ChunkBoundary>
-        </div>
+      {difficulty && showPrompt && (
+        <ChunkBoundary fallback={null}>
+          <Suspense
+            fallback={
+              <div className={PROMPT_SLOT_CLASSES}>
+                <div className={PROMPT_MIN_HEIGHT} />
+              </div>
+            }
+          >
+            <DifficultyPrompt
+              key={seedKey}
+              generatorId={difficulty.generatorId}
+              seed={seed}
+              sourceUrl={difficulty.sourceUrl}
+            />
+          </Suspense>
+        </ChunkBoundary>
       )}
     </div>
   )

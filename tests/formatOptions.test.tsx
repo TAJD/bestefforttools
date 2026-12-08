@@ -214,20 +214,37 @@ describe('WorkoutCompleteCard', () => {
 
     it('renders a placeholder before the chunk resolves', () => {
       const { container } = render(<WorkoutCompleteCard stats={stats} difficulty={difficulty} />)
-      expect(container.querySelector('.min-h-\\[44px\\]')).not.toBeNull()
+      expect(container.querySelector('.border-t-2 .min-h-\\[96px\\]')).not.toBeNull()
     })
 
-    it('renders no prompt without the prop', async () => {
-      render(<WorkoutCompleteCard stats={stats} />)
-      await new Promise((r) => setTimeout(r, 50))
-      expect(screen.queryByText('How was the difficulty?')).not.toBeInTheDocument()
+    it('renders no prompt or divider without the prop', () => {
+      const { container } = render(<WorkoutCompleteCard stats={stats} />)
+      expect(container.querySelector('.border-t-2')).toBeNull()
     })
 
-    it('renders no prompt when feedback is disabled', async () => {
+    it('renders no prompt or divider when feedback is disabled', () => {
       vi.stubEnv('NEXT_PUBLIC_FEEDBACK_ENDPOINT', '')
-      render(<WorkoutCompleteCard stats={stats} difficulty={difficulty} />)
-      await new Promise((r) => setTimeout(r, 50))
-      expect(screen.queryByText('How was the difficulty?')).not.toBeInTheDocument()
+      const { container } = render(<WorkoutCompleteCard stats={stats} difficulty={difficulty} />)
+      expect(container.querySelector('.border-t-2')).toBeNull()
+    })
+
+    it('renders no divider when the prompt is not eligible', () => {
+      vi.mocked(window.localStorage.getItem).mockReturnValue(
+        JSON.stringify({
+          difficulty: { seeds: [], dismissals: 0, pausedUntil: Date.now() + 1e6, lastShown: 1 },
+        })
+      )
+      const { container } = render(<WorkoutCompleteCard stats={stats} difficulty={difficulty} />)
+      expect(container.querySelector('.border-t-2')).toBeNull()
+      vi.mocked(window.localStorage.getItem).mockReset()
+    })
+
+    it('prompts an unseeded completion once and keeps it across re-renders', async () => {
+      const unseeded = { generatorId: 'gen-card', seed: null }
+      const { rerender } = render(<WorkoutCompleteCard stats={stats} difficulty={unseeded} />)
+      expect(await screen.findByText('How was the difficulty?')).toBeInTheDocument()
+      rerender(<WorkoutCompleteCard stats={stats} difficulty={unseeded} />)
+      expect(screen.getByText('How was the difficulty?')).toBeInTheDocument()
     })
   })
 })
