@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   progressiveOverload: 'ironvolume.progressiveOverload.v1',
   bookend: 'ironvolume.bookend.v1',
   hyroxTemplates: 'ironvolume.hyroxTemplates.v1',
+  feedbackPrompts: 'ironvolume.feedbackPrompts.v1',
   athxQuickStart: 'athx-quick-start-dismissed',
   hyroxQuickStart: 'hyrox-quick-start-dismissed',
   workoutQuickStart: 'workout-quick-start-expanded',
