@@ -10,4 +10,4 @@ export const COMMENT_TOGGLE_CLASSES = [
 ].join(' ')
 export const LABEL_CLASSES = 'font-mono text-[10px] uppercase tracking-widest text-fg-muted'
 export const PROMPT_SLOT_CLASSES = 'mt-3 border-t-2 border-ink pt-3 dark:border-bone'
-export const PROMPT_MIN_HEIGHT = 'min-h-[96px] sm:min-h-[44px]'
+export const PROMPT_MIN_HEIGHT = 'min-h-[96px]'

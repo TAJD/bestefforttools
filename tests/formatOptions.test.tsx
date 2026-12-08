@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import WorkoutGenerator from '@/components/WorkoutGenerator'
 import { WorkoutCompleteCard, formatElapsed } from '@/components/WorkoutCompleteCard'
+import { PROMPT_MIN_HEIGHT } from '@/components/feedbackStyles'
 import { formatOptionLabel } from '@/lib/formatOptions'
 import { rngFromSeed } from '@/lib/seededRng'
 import { decodeSetup, encodeSetup, type SetupInputs } from '@/lib/setupLink'
@@ -198,7 +199,11 @@ describe('WorkoutCompleteCard', () => {
       )
       vi.stubEnv('NEXT_PUBLIC_FEEDBACK_TOKEN', 'fs_test_token')
     })
-    afterEach(() => vi.unstubAllEnvs())
+    afterEach(() => {
+      vi.unstubAllEnvs()
+      vi.mocked(window.localStorage.getItem).mockReset()
+      vi.mocked(window.localStorage.setItem).mockReset()
+    })
 
     it('keeps the prompt out of the status region and holds its space while loading', async () => {
       render(
@@ -214,7 +219,7 @@ describe('WorkoutCompleteCard', () => {
 
     it('renders a placeholder before the chunk resolves', () => {
       const { container } = render(<WorkoutCompleteCard stats={stats} difficulty={difficulty} />)
-      expect(container.querySelector('.border-t-2 .min-h-\\[96px\\]')).not.toBeNull()
+      expect(container.querySelector('.border-t-2 > div')).not.toBeNull()
     })
 
     it('renders no prompt or divider without the prop', () => {
@@ -236,15 +241,46 @@ describe('WorkoutCompleteCard', () => {
       )
       const { container } = render(<WorkoutCompleteCard stats={stats} difficulty={difficulty} />)
       expect(container.querySelector('.border-t-2')).toBeNull()
-      vi.mocked(window.localStorage.getItem).mockReset()
     })
 
-    it('prompts an unseeded completion once and keeps it across re-renders', async () => {
+    it('shows the fallback hint only when the prompt is not shown', async () => {
+      vi.mocked(window.localStorage.getItem).mockReturnValue(
+        JSON.stringify({
+          difficulty: { seeds: [], dismissals: 0, pausedUntil: Date.now() + 1e6, lastShown: 1 },
+        })
+      )
+      const first = render(
+        <WorkoutCompleteCard stats={stats} difficulty={difficulty} hint="Log it below.">
+          Nice.
+        </WorkoutCompleteCard>
+      )
+      expect(screen.getByText(/Log it below\./)).toBeInTheDocument()
+      first.unmount()
+      vi.mocked(window.localStorage.getItem).mockReset()
+      render(
+        <WorkoutCompleteCard stats={stats} difficulty={difficulty} hint="Log it below.">
+          Nice.
+        </WorkoutCompleteCard>
+      )
+      expect(screen.queryByText(/Log it below\./)).not.toBeInTheDocument()
+    })
+
+    it('placeholder reserves the same height as the prompt root', async () => {
+      const { container } = render(<WorkoutCompleteCard stats={stats} difficulty={difficulty} />)
+      const placeholder = container.querySelector('.border-t-2 > div')
+      expect(placeholder).toHaveClass(PROMPT_MIN_HEIGHT)
+      await screen.findByText('How was the difficulty?')
+      expect(container.querySelector('.border-t-2 > div')).toHaveClass(PROMPT_MIN_HEIGHT)
+    })
+
+    it('prompts an unseeded completion once, without storing a seed', async () => {
       const unseeded = { generatorId: 'gen-card', seed: null }
       const { rerender } = render(<WorkoutCompleteCard stats={stats} difficulty={unseeded} />)
       expect(await screen.findByText('How was the difficulty?')).toBeInTheDocument()
       rerender(<WorkoutCompleteCard stats={stats} difficulty={unseeded} />)
       expect(screen.getByText('How was the difficulty?')).toBeInTheDocument()
+      const calls = vi.mocked(window.localStorage.setItem).mock.calls
+      expect(JSON.parse(calls[calls.length - 1][1]).difficulty.seeds).toEqual([])
     })
   })
 })

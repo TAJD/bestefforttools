@@ -71,8 +71,9 @@ export function HyroxResult({
             ['Steps', String(runnerSteps.length)],
           ]}
           difficulty={{ generatorId, seed: feedbackKey, sourceUrl: share.getLink() ?? undefined }}
+          hint=" Rate the session below."
         >
-          Share it or rate the session below.
+          Share it below.
         </WorkoutCompleteCard>
       )}
       {runnerOpen && runnerSteps && (

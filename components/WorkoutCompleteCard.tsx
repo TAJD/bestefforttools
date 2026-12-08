@@ -1,4 +1,4 @@
-import { Suspense, lazy, useId, useState, type ReactNode } from 'react'
+import { Suspense, lazy, useState, type ReactNode } from 'react'
 
 import { ChunkBoundary } from '@/components/ChunkBoundary'
 import { PROMPT_MIN_HEIGHT, PROMPT_SLOT_CLASSES } from '@/components/feedbackStyles'
@@ -14,14 +14,14 @@ export function WorkoutCompleteCard({
   stats,
   children,
   difficulty,
+  hint,
 }: {
+  hint?: ReactNode
   stats: [string, string][]
   children?: ReactNode
   difficulty?: { generatorId: string; seed: string | number | null; sourceUrl?: string }
 }) {
-  const completionId = useId()
-  const seed = difficulty ? (difficulty.seed ?? completionId) : null
-  const seedKey = difficulty ? promptSeedKey(difficulty.generatorId, seed) : undefined
+  const seedKey = difficulty ? promptSeedKey(difficulty.generatorId, difficulty.seed) : undefined
   const [showPrompt] = useState(
     () => !!difficulty && isFeedbackEnabled() && canPrompt('difficulty', seedKey)
   )
@@ -37,7 +37,12 @@ export function WorkoutCompleteCard({
             </div>
           ))}
         </dl>
-        {children && <p className="mt-2 text-sm font-medium">{children}</p>}
+        {(children || (!showPrompt && hint)) && (
+          <p className="mt-2 text-sm font-medium">
+            {children}
+            {!showPrompt && hint}
+          </p>
+        )}
       </div>
       {difficulty && showPrompt && (
         <ChunkBoundary fallback={null}>
@@ -51,7 +56,7 @@ export function WorkoutCompleteCard({
             <DifficultyPrompt
               key={seedKey}
               generatorId={difficulty.generatorId}
-              seed={seed}
+              seed={difficulty.seed}
               sourceUrl={difficulty.sourceUrl}
             />
           </Suspense>

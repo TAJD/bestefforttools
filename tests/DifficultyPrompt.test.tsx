@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import DifficultyPrompt from '@/components/DifficultyPrompt'
 import { submitFeedback } from '@/lib/feedbackClient'
+import { PROMPT_MIN_HEIGHT } from '@/components/feedbackStyles'
 import { FEEDBACK_PROMPTS_KEY } from '@/lib/feedbackPrompts'
 
 vi.mock('@/lib/feedbackClient', async (orig) => ({
@@ -129,12 +130,67 @@ describe('DifficultyPrompt', () => {
     mocked.mockReturnValueOnce(new Promise<boolean>((r) => (resolve = r)))
     const retry = screen.getByRole('button', { name: 'Retry' })
     await user.click(retry)
-    expect(screen.getByRole('button', { name: 'Retry' })).toBe(retry)
+    expect(retry).toHaveTextContent('Sending…')
+    expect(retry).toBeInTheDocument()
     expect(retry).toHaveFocus()
     expect(retry).toHaveAttribute('aria-disabled', 'true')
     expect(screen.getByRole('status')).toHaveTextContent('Sending')
     await act(async () => resolve(true))
     expect(await screen.findByText('Thanks, noted.')).toHaveFocus()
+  })
+
+  it('re-announces a second failure with a fresh alert', async () => {
+    const user = userEvent.setup()
+    mocked.mockResolvedValue(false)
+    render(<DifficultyPrompt {...props} />)
+    await user.click(screen.getByRole('button', { name: 'Too easy' }))
+    const first = await screen.findByRole('alert')
+    await user.click(screen.getByRole('button', { name: 'Retry' }))
+    await waitFor(() => expect(mocked).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument())
+    const second = screen.getByRole('alert')
+    expect(second).not.toBe(first)
+    expect(screen.getByRole('button', { name: 'Retry' })).toHaveFocus()
+  })
+
+  it('does not steal focus when the prompt appears or a slow send finishes elsewhere', async () => {
+    const user = userEvent.setup()
+    let resolve!: (v: boolean) => void
+    mocked.mockReturnValue(new Promise<boolean>((r) => (resolve = r)))
+    render(
+      <>
+        <button type="button">outside</button>
+        <DifficultyPrompt {...props} />
+      </>
+    )
+    const outside = screen.getByRole('button', { name: 'outside' })
+    outside.focus()
+    expect(outside).toHaveFocus()
+    await user.click(screen.getByRole('button', { name: 'Too easy' }))
+    outside.focus()
+    await act(async () => resolve(true))
+    expect(await screen.findByText('Thanks, noted.')).toBeInTheDocument()
+    expect(outside).toHaveFocus()
+  })
+
+  it('ignoring the prompt leaves the dismissal count unchanged', () => {
+    render(<DifficultyPrompt {...props} />).unmount()
+    expect(promptState().difficulty.dismissals).toBe(0)
+  })
+
+  it('does not store a seed for an unseeded prompt', () => {
+    const { rerender } = render(<DifficultyPrompt {...props} seed={null} />)
+    rerender(<DifficultyPrompt {...props} seed={null} />)
+    expect(screen.getByRole('button', { name: 'Too hard' })).toBeInTheDocument()
+    expect(promptState().difficulty.seeds).toEqual([])
+  })
+
+  it('uses the same height class for the idle and answered states', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<DifficultyPrompt {...props} />)
+    expect(container.querySelector('.border-t-2 > div')).toHaveClass(PROMPT_MIN_HEIGHT)
+    await user.click(screen.getByRole('button', { name: 'Not now' }))
+    expect(container.querySelector('.border-t-2 > div')).toHaveClass(PROMPT_MIN_HEIGHT)
   })
 
   it('announces sending while the first send is in flight', async () => {
