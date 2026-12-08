@@ -20,7 +20,11 @@ export function Feedback() {
         </a>
         <div className="mt-6 border-t border-ink pt-6 dark:border-bone">
           <p className="mb-3 text-sm text-fg-muted">Or leave a quick note here instead:</p>
-          <FeedbackWidget mode="comment-only" sourceUrl="https://www.ironvolume.com/feedback" />
+          <FeedbackWidget
+            generatorId="feedback-page"
+            mode="comment-only"
+            sourceUrl="https://www.ironvolume.com/feedback"
+          />
         </div>
       </section>
     </div>

@@ -8,6 +8,7 @@ import { MoreOptions } from '@/components/ui/more-options'
 import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { useRevealResult } from '@/lib/useRevealResult'
@@ -369,6 +370,8 @@ export function HyroxPacingCalculator() {
           Pacing benchmarks based on aggregated HYROX results data — treat as targets, not
           guarantees.
         </p>
+
+        <FeedbackWidget generatorId="hyrox-pacing-calculator" label="Rate this pacing plan" />
 
         <FaqSection faqs={HYROX_PACING_FAQS} headingId="pacing-faq-heading" />
 

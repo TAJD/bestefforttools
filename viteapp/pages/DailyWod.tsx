@@ -5,6 +5,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { DatedWodShare } from '../components/DatedWodShare'
 import { PageTitle } from '@/components/ui/page-title'
 import { FaqSection } from '@/components/FaqSection'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { WodOutput } from '@/components/hyrox/WodOutput'
 import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodStore'
 import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
@@ -133,6 +134,8 @@ export function DailyWod({ params }: { params: Record<string, string> }) {
         <div className="rounded-none border-2 border-ink bg-surface-2 p-5 dark:border-bone dark:bg-ink-2">
           <WodOutput workout={snapshot.workout} />
         </div>
+
+        <FeedbackWidget generatorId="hyrox-wod-dated" label="Rate this WOD" />
 
         <div className="rounded-none border border-ink bg-bone p-5 dark:border-bone dark:bg-ink-2/50">
           <h2 className="mb-3 text-lg font-semibold text-fg">

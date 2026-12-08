@@ -1,5 +1,6 @@
 import { PageTitle } from '@/components/ui/page-title'
 import { FaqSection } from '@/components/FaqSection'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import CoreActivation from '@/components/CoreActivation'
 import {
   howToStructuredData,
@@ -138,6 +139,8 @@ export function CoreActivationPage() {
             <strong>Bridge Work:</strong> Hip extension and posterior chain activation
           </p>
         </section>
+
+        <FeedbackWidget generatorId="core-activation" label="Rate this routine" />
 
         <FaqSection faqs={CORE_FAQS} headingId="core-faq-heading" />
       </ToolPage>

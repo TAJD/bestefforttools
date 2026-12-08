@@ -255,7 +255,11 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
           </Button>
         </CardFooter>
         <div className="px-6 pb-6">
-          <FeedbackWidget key={workoutId} sourceUrl={buildShareSpec()?.buildLink()} />
+          <FeedbackWidget
+            key={workoutId}
+            generatorId="deck-of-cards"
+            sourceUrl={buildShareSpec()?.buildLink()}
+          />
         </div>
       </Card>
     )
@@ -348,7 +352,11 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
         )}
       </CardFooter>
       <div className="px-6 pb-6">
-        <FeedbackWidget key={workoutId} sourceUrl={buildShareSpec()?.buildLink()} />
+        <FeedbackWidget
+          key={workoutId}
+          generatorId="deck-of-cards"
+          sourceUrl={buildShareSpec()?.buildLink()}
+        />
       </div>
     </Card>
   )

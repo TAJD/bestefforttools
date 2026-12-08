@@ -374,6 +374,7 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
           runnerSteps={hyroxRoundsSteps(workout.rounds, workout.exercises)}
           share={share}
           feedbackKey={seed}
+          generatorId="hyrox-transition-modal"
         >
           {generatedWith &&
             (generatedWith.exercise.id !== selectedExercise.id ||

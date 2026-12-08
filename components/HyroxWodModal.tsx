@@ -390,6 +390,7 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
           runnerSteps={isLoading ? undefined : wodRunnerSteps(workout)}
           share={share}
           feedbackKey={seed}
+          generatorId="hyrox-wod-modal"
           footer={
             isSetupCollapsed && (
               <div className="border-t-2 border-ink pt-4 dark:border-bone">

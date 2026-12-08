@@ -4,6 +4,7 @@ import { Link } from '@/components/Link'
 import { LINK_LIST } from '@/components/ui/tool-panel'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { WodOutput } from '@/components/hyrox/WodOutput'
 import { listDailyWodDates } from '@/lib/dailyWodStore'
 import { useCurrentDailyWod } from '@/lib/useCurrentDailyWod'
@@ -98,6 +99,12 @@ export function HyroxWod() {
                 </Button>
               )}
             </div>
+            <FeedbackWidget
+              key={daily.dateKey}
+              generatorId="hyrox-wod"
+              label="Rate today's WOD"
+              className="mt-5"
+            />
           </div>
         ) : (
           <p>No WOD available for today.</p>

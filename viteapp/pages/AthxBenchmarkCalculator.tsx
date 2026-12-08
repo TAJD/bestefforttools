@@ -5,6 +5,7 @@ import { MoreOptions } from '@/components/ui/more-options'
 import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import {
   strengthTotal,
   enduranceDistance,
@@ -312,6 +313,8 @@ export function AthxBenchmarkCalculator() {
             <strong>Tiebreak</strong> — Officially unpublished. Not displayed.
           </p>
         </section>
+
+        <FeedbackWidget generatorId="athx-benchmark-calculator" label="Rate this calculator" />
 
         <FaqSection faqs={ATHX_FAQS} headingId="athx-faq-heading" />
 
