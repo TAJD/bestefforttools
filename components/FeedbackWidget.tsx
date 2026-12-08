@@ -100,7 +100,11 @@ const CommentOnlyBody: React.FC<{
         sendDisabled={sendDisabled}
       />
     )}
-    {stage === 'done' && <span className={LABEL_CLASSES}>Sent — thanks!</span>}
+    {stage === 'done' && (
+      <span role="status" className={LABEL_CLASSES}>
+        Sent — thanks!
+      </span>
+    )}
   </>
 )
 
@@ -131,7 +135,9 @@ const RateModeBody: React.FC<{
         <RatedThumb rating={rating} />
         {stage === 'rated' && (
           <>
-            <span className={LABEL_CLASSES}>Thanks!</span>
+            <span role="status" className={LABEL_CLASSES}>
+              Thanks!
+            </span>
             <button type="button" onClick={onStartComment} className={COMMENT_TOGGLE_CLASSES}>
               Add a comment
             </button>
@@ -145,7 +151,11 @@ const RateModeBody: React.FC<{
             sendDisabled={sendDisabled}
           />
         )}
-        {stage === 'done' && <span className={LABEL_CLASSES}>Sent — thanks!</span>}
+        {stage === 'done' && (
+          <span role="status" className={LABEL_CLASSES}>
+            Sent — thanks!
+          </span>
+        )}
       </>
     )}
   </>
@@ -160,26 +170,43 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
   const [rating, setRating] = useState<-1 | 1 | null>(null)
   const [comment, setComment] = useState('')
   const [sendDisabled, setSendDisabled] = useState(false)
+  const [failed, setFailed] = useState<'rating' | 'comment' | null>(null)
 
   if (!isFeedbackEnabled()) return null
 
   const resolvedSourceUrl =
     sourceUrl ?? (typeof window !== 'undefined' ? window.location.href : undefined)
 
-  const handleRate = (value: -1 | 1) => {
+  const handleRate = async (value: -1 | 1) => {
     setRating(value)
+    setFailed(null)
+    const ok = await submitFeedback({ rating: value, sourceUrl: resolvedSourceUrl })
+    if (!ok) {
+      setFailed('rating')
+      return
+    }
     setStage('rated')
-    void submitFeedback({ rating: value, sourceUrl: resolvedSourceUrl })
   }
 
   const handleSendComment = async () => {
     setSendDisabled(true)
-    const ok = await submitFeedback({ body: comment, sourceUrl: resolvedSourceUrl })
+    setFailed(null)
+    const ok = await submitFeedback({
+      body: comment,
+      sourceUrl: resolvedSourceUrl,
+      ...(rating !== null ? { rating } : {}),
+    })
+    setSendDisabled(false)
     if (!ok) {
-      setSendDisabled(false)
+      setFailed('comment')
       return
     }
     setStage('done')
+  }
+
+  const handleRetry = () => {
+    if (failed === 'rating' && rating !== null) void handleRate(rating)
+    else void handleSendComment()
   }
 
   return (
@@ -196,13 +223,26 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
         <RateModeBody
           stage={stage}
           rating={rating}
-          onRate={handleRate}
+          onRate={(value) => void handleRate(value)}
           onStartComment={() => setStage('commenting')}
           comment={comment}
           onChangeComment={setComment}
           onSend={() => void handleSendComment()}
           sendDisabled={sendDisabled}
         />
+      )}
+      {failed && (
+        <div role="alert" className="flex items-center gap-2">
+          <span className={LABEL_CLASSES}>Couldn’t send.</span>
+          <button
+            type="button"
+            onClick={handleRetry}
+            disabled={sendDisabled}
+            className={`${THUMB_CLASSES} px-3`}
+          >
+            Retry
+          </button>
+        </div>
       )}
     </div>
   )
