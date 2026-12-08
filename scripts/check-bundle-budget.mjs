@@ -15,6 +15,7 @@ const outDir = path.join(root, 'dist')
 const BUDGETS_KB = {
   '/': 115,
   '/about/': 95,
+  '/feedback/': 90,
   '/blog/': 105,
   '/hyrox-pacing-calculator/': 130,
   '/workout-generator/': 150,
