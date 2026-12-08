@@ -1,0 +1,32 @@
+{
+  "dateKey": "2026-12-08",
+  "seed": "3ksudq",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [4, 8],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "3ksudq"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Farmers Carry",
+        "amount": 100,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 30,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-08T10:27:30.371Z",
+  "generatorVersion": "4"
+}
