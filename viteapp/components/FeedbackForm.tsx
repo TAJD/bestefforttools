@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type FormEvent, type MouseEvent } from 'react'
 
 import { THUMB_CLASSES, LABEL_CLASSES } from '@/components/feedbackStyles'
+import { Link } from '@/components/Link'
 import { ChoiceChips } from '@/components/ui/choice-chips'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -66,6 +67,12 @@ export function FeedbackForm() {
         >
           Sent, thanks!
         </p>
+        <Link
+          href="/updates"
+          className="inline-flex min-h-[44px] items-center font-mono text-sm font-bold text-fg-muted underline hover:text-ink dark:hover:text-bone"
+        >
+          See what&apos;s new <span aria-hidden="true">→</span>
+        </Link>
       </div>
     )
   }

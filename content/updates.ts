@@ -5,6 +5,7 @@ export interface AppUpdate {
   summary: string
   changes: string[]
   links?: { label: string; href: string }[]
+  fromFeedback?: true
 }
 
 export const APP_UPDATES: AppUpdate[] = [

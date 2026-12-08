@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderToString } from 'react-dom/server'
+import { axe } from 'vitest-axe'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 
 const ENDPOINT = 'https://projektor.example.com/api/feedback/submit'
@@ -258,6 +259,23 @@ describe('FeedbackWidget', () => {
     await user.click(screen.getByRole('button', { name: /send/i }))
     const sent = await screen.findByText(/sent/i)
     await waitFor(() => expect(sent).toHaveFocus())
+    const link = screen.getByRole('link', { name: /see what's new/i })
+    expect(link).toHaveAttribute('href', '/updates')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(link).toHaveTextContent('(opens in new tab)')
+    expect(link).toHaveClass('min-h-[44px]')
+    await user.tab()
+    expect(link).toHaveFocus()
+  })
+
+  it('has no axe violations in the sent state', async () => {
+    const { container } = render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout down/i))
+    await user.type(await screen.findByRole('textbox'), 'meh')
+    await user.click(screen.getByRole('button', { name: /send/i }))
+    await screen.findByRole('link', { name: /see what's new/i })
+    expect((await axe(container)).violations).toEqual([])
   })
 
   it('scrolls the comment row (textarea and Send) into view smoothly after thumbs-down', async () => {
@@ -363,7 +381,24 @@ describe('FeedbackWidget', () => {
       resolvers[1](new Response(null, { status: 201 }))
       const sent = await screen.findByText(/sent/i)
       await waitFor(() => expect(sent).toHaveFocus())
+      const link = screen.getByRole('link', { name: /see what's new/i })
+      expect(link).toHaveAttribute('href', '/updates')
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+      expect(link).toHaveClass('min-h-[44px]')
       expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+      await user.tab()
+      expect(link).toHaveFocus()
+    })
+
+    it('has no axe violations in the sent state', async () => {
+      const { container } = render(
+        <FeedbackWidget generatorId="feedback-page" mode="comment-only" />
+      )
+      await user.type(await screen.findByRole('textbox'), 'hello')
+      await user.click(screen.getByRole('button', { name: /send/i }))
+      await screen.findByRole('link', { name: /see what's new/i })
+      expect((await axe(container)).violations).toEqual([])
     })
 
     it('makes no request when Send is pressed with an empty comment', async () => {
