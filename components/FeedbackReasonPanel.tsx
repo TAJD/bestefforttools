@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useEffect, useRef } from 'react'
+import React, { useLayoutEffect, useRef } from 'react'
 
 import { chipClass } from '@/components/ui/choice-chips'
 import { LABEL_CLASSES } from '@/components/feedbackStyles'
+import { revealNearest } from '@/lib/revealNearest'
 import { cn } from '@/lib/utils'
 
 export const FEEDBACK_REASONS = [
@@ -23,10 +24,9 @@ const FeedbackReasonPanel: React.FC<{
 }> = ({ reasons, onToggle, children }) => {
   const rootRef = useRef<HTMLDivElement>(null)
   const fieldsetRef = useRef<HTMLFieldSetElement>(null)
-  useEffect(() => {
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    rootRef.current?.scrollIntoView?.({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' })
+  useLayoutEffect(() => {
     fieldsetRef.current?.querySelector('button')?.focus({ preventScroll: true })
+    return revealNearest(rootRef.current?.lastElementChild)
   }, [])
   return (
     <div ref={rootRef} className="flex w-full flex-col gap-3">

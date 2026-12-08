@@ -260,13 +260,41 @@ describe('FeedbackWidget', () => {
     await waitFor(() => expect(sent).toHaveFocus())
   })
 
-  it('scrolls the reason panel into view smoothly and focuses without scrolling', async () => {
+  it('scrolls the comment row (textarea and Send) into view smoothly after thumbs-down', async () => {
     const scrollIntoView = vi.fn()
     Element.prototype.scrollIntoView = scrollIntoView
     render(<FeedbackWidget generatorId="test-gen" />)
     await user.click(screen.getByLabelText(/rate this workout down/i))
-    await screen.findByRole('group', { name: /what went wrong/i })
-    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', behavior: 'smooth' })
+    const group = await screen.findByRole('group', { name: /what went wrong/i })
+    await waitFor(() =>
+      expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', behavior: 'smooth' })
+    )
+    const target = scrollIntoView.mock.contexts.at(-1) as HTMLElement
+    expect(target.contains(screen.getByRole('textbox'))).toBe(true)
+    expect(target.contains(screen.getByRole('button', { name: /send/i }))).toBe(true)
+    expect(target.contains(group)).toBe(false)
+  })
+
+  it('scrolls the comment row into view after "What worked?"', async () => {
+    const scrollIntoView = vi.fn()
+    Element.prototype.scrollIntoView = scrollIntoView
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout up/i))
+    await user.click(await screen.findByRole('button', { name: /what worked/i }))
+    const textarea = await screen.findByRole('textbox')
+    await waitFor(() => expect(scrollIntoView).toHaveBeenCalled())
+    const target = scrollIntoView.mock.contexts.at(-1) as HTMLElement
+    expect(target.contains(textarea)).toBe(true)
+    expect(target.contains(screen.getByRole('button', { name: /send/i }))).toBe(true)
+  })
+
+  it('never drops focus to the body while the reason panel loads', async () => {
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout down/i))
+    expect(document.activeElement).not.toBe(document.body)
+    await waitFor(async () =>
+      expect(await screen.findByRole('button', { name: 'Too hard' })).toHaveFocus()
+    )
   })
 
   it('uses instant scrolling under reduced motion', async () => {
@@ -281,7 +309,9 @@ describe('FeedbackWidget', () => {
     render(<FeedbackWidget generatorId="test-gen" />)
     await user.click(screen.getByLabelText(/rate this workout down/i))
     await screen.findByRole('group', { name: /what went wrong/i })
-    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', behavior: 'auto' })
+    await waitFor(() =>
+      expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', behavior: 'auto' })
+    )
   })
 
   it('does not show reason chips on thumbs-up', async () => {

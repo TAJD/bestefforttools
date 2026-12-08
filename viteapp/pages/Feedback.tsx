@@ -22,6 +22,7 @@ export function Feedback() {
           <p className="mb-3 text-sm text-fg-muted">Or leave a quick note here instead:</p>
           <FeedbackWidget
             generatorId="feedback-page"
+            trigger="page"
             mode="comment-only"
             sourceUrl="https://www.ironvolume.com/feedback"
           />

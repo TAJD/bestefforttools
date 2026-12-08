@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react'
 
 import { THUMB_CLASSES } from '@/components/feedbackStyles'
+import { revealNearest } from '@/lib/revealNearest'
 
 export const FeedbackCommentPanel: React.FC<{
   comment: string
@@ -13,11 +14,14 @@ export const FeedbackCommentPanel: React.FC<{
   autoFocus: boolean
 }> = ({ comment, onChangeComment, onSend, canSend, placeholder, autoFocus }) => {
   const ref = useRef<HTMLTextAreaElement>(null)
+  const rowRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (autoFocus) ref.current?.focus()
+    if (!autoFocus) return
+    ref.current?.focus({ preventScroll: true })
+    return revealNearest(rowRef.current)
   }, [autoFocus])
   return (
-    <div className="flex w-full flex-row items-center gap-2">
+    <div ref={rowRef} className="flex w-full flex-row items-center gap-2">
       <textarea
         ref={ref}
         value={comment}

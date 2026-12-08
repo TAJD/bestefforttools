@@ -12,7 +12,7 @@ export function isFeedbackEnabled(): boolean {
   )
 }
 
-export type FeedbackTrigger = 'result' | 'completed'
+export type FeedbackTrigger = 'result' | 'completed' | 'page'
 
 export interface SubmitFeedbackInput {
   rating?: -1 | 1

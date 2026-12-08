@@ -214,7 +214,9 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
             <>
               <Thanks>Thanks!</Thanks>
               <ChunkBoundary fallback={renderCommentPanel(true)}>
-                <Suspense fallback={null}>
+                <Suspense
+                  fallback={<span tabIndex={-1} ref={focusOnMount} className="outline-none" />}
+                >
                   <ReasonPanel reasons={reasons} onToggle={toggleReason}>
                     {renderCommentPanel(false)}
                   </ReasonPanel>
