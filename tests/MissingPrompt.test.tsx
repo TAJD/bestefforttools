@@ -30,6 +30,17 @@ describe('MissingPrompt', () => {
     storage.setItem.mockReset()
   })
 
+  it('tabs textarea, Send, then Not now', async () => {
+    const user = userEvent.setup()
+    render(<MissingPrompt pageId="updates" />)
+    await user.tab()
+    expect(screen.getByRole('textbox', { name: "What's missing?" })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Send' })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Not now' })).toHaveFocus()
+  })
+
   it('renders the region, textarea and Not now, with Send disabled when empty', () => {
     const { container } = render(<MissingPrompt pageId="updates" />)
     expect(screen.getByRole('region', { name: "What's missing?" })).toBeInTheDocument()
@@ -136,6 +147,33 @@ describe('MissingPrompt', () => {
     await user.click(screen.getByRole('button', { name: 'Retry' }))
     expect(mocked).toHaveBeenCalledTimes(2)
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, noted.'))
+  })
+
+  it('keeps textarea, Send, Retry, Not now tab order when failed and while retrying', async () => {
+    const user = userEvent.setup()
+    mocked.mockResolvedValueOnce(false)
+    render(<MissingPrompt pageId="updates" />)
+    await user.type(screen.getByRole('textbox'), 'a thing')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByRole('alert')
+    const order = ['textbox', 'Send', 'Retry', 'Not now']
+    const focusedName = () => {
+      const el = document.activeElement as HTMLElement
+      return el.tagName === 'TEXTAREA' ? 'textbox' : el.textContent
+    }
+    screen.getByRole('textbox').focus()
+    for (const [i, name] of order.entries()) {
+      expect(focusedName()).toBe(name)
+      if (i < order.length - 1) await user.tab()
+    }
+    mocked.mockReturnValueOnce(new Promise(() => {}))
+    await user.click(screen.getByRole('button', { name: 'Retry' }))
+    screen.getByRole('textbox').focus()
+    await user.tab()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Sending…' })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Not now' })).toHaveFocus()
   })
 
   it('Not now after a failure records a dismissal', async () => {
@@ -307,10 +345,13 @@ describe('MissingPrompt', () => {
     const { container } = render(<MissingPrompt pageId="updates" />)
     const inner = () => container.querySelector('[data-missing-prompt] > div')
     expect(inner()).toHaveClass(PROMPT_INNER_HEIGHT)
+    expect(inner()!.querySelector('.grid')).toHaveClass('grid-rows-[80px_auto]')
     await user.type(screen.getByRole('textbox'), 'x')
     await user.click(screen.getByRole('button', { name: 'Send' }))
-    await screen.findByRole('alert')
+    const alert = await screen.findByRole('alert')
     expect(inner()).toHaveClass(PROMPT_INNER_HEIGHT)
+    expect(inner()!.querySelector('.grid')).toHaveClass('grid-rows-[minmax(36px,auto)_44px_auto]')
+    expect(alert).toHaveClass('pb-2')
     await user.click(screen.getByRole('button', { name: 'Retry' }))
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, noted.'))
     expect(inner()).toHaveClass(PROMPT_INNER_HEIGHT)

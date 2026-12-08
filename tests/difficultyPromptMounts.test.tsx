@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 import WorkoutGenerator from '@/components/WorkoutGenerator'
 import { HyroxGenericModal } from '@/components/HyroxGenericModal'
@@ -39,6 +40,7 @@ async function finishRunner() {
 describe('difficulty prompt mounts', () => {
   beforeEach(() => {
     store.clear()
+    vi.mocked(generateHyroxGenericWorkout).mockClear()
     vi.mocked(window.localStorage.getItem).mockImplementation((k) => store.get(k) ?? null)
     vi.mocked(window.localStorage.setItem).mockImplementation((k, v) => {
       store.set(k, String(v))
@@ -68,6 +70,31 @@ describe('difficulty prompt mounts', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Start active workout' }))
     expect(screen.queryByText('Workout complete')).not.toBeInTheDocument()
     expect(screen.queryByText(PROMPT)).not.toBeInTheDocument()
+  })
+
+  it('workout generator: focus lands on the named complete card and the first Tab reaches an answer', async () => {
+    window.history.replaceState(null, '', '/workout-generator?seed=abc123&f=total&t=couplet&m=10')
+    render(<WorkoutGenerator />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Start active workout' }))
+    await finishRunner()
+    await screen.findByText(PROMPT)
+    const card = screen.getByText('Workout complete').closest('[tabindex="-1"]')
+    expect(card).toHaveFocus()
+    expect(screen.getByRole('group', { name: 'Workout complete' })).toBe(card)
+    const user = userEvent.setup()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Too easy' })).toHaveFocus()
+  })
+
+  it('hyrox: focus lands on the complete card after finishing', async () => {
+    vi.mocked(lookupSeedTable).mockReturnValue(null)
+    vi.mocked(generateHyroxGenericWorkout).mockReturnValue(mockWorkout)
+    render(<HyroxGenericModal isOpen={true} onClose={() => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: /Generate Workout/i }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Start workout' }))
+    await finishRunner()
+    await screen.findByText(PROMPT)
+    expect(screen.getByText('Workout complete').closest('[tabindex="-1"]')).toHaveFocus()
   })
 
   it('hyrox: regenerating clears the old completion card and prompt', async () => {

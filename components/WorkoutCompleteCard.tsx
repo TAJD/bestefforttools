@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
 import { ChunkBoundary } from '@/components/ChunkBoundary'
 import { PROMPT_MIN_HEIGHT, PROMPT_SLOT_CLASSES } from '@/components/feedbackStyles'
@@ -25,10 +25,24 @@ export function WorkoutCompleteCard({
   const [showPrompt] = useState(
     () => !!difficulty && isFeedbackEnabled() && canPrompt('difficulty', seedKey)
   )
+  const titleId = useId()
+  const cardRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const active = document.activeElement
+    if (!active || active === document.body) cardRef.current?.focus()
+  }, [])
   return (
-    <div className="mt-4 border-2 border-ink bg-surface-2 p-4 text-fg dark:border-lime dark:bg-ink">
+    <div
+      ref={cardRef}
+      tabIndex={-1}
+      role="group"
+      aria-labelledby={titleId}
+      className="mt-4 border-2 border-ink bg-surface-2 p-4 text-fg focus:outline-none dark:border-lime dark:bg-ink"
+    >
       <div role="status">
-        <p className="font-display text-2xl tracking-wide">Workout complete</p>
+        <p id={titleId} className="font-display text-2xl tracking-wide">
+          Workout complete
+        </p>
         <dl className="mt-2 flex flex-wrap gap-x-8 gap-y-2 text-sm">
           {stats.map(([label, value]) => (
             <div key={label}>
