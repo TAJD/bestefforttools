@@ -59,6 +59,13 @@ function update(kind: PromptKind, change: (s: KindState) => void): void {
   write({ ...state, [kind]: s })
 }
 
+export function promptSeedKey(
+  generatorId: string,
+  seed: string | number | null
+): string | undefined {
+  return seed != null ? `${generatorId}:${seed}` : undefined
+}
+
 export function canPrompt(kind: PromptKind, seed: string | undefined, now = Date.now()): boolean {
   const state = read()
   if (!state) return false

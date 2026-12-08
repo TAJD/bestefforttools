@@ -768,8 +768,12 @@ const WorkoutGenerator: React.FC = () => {
       )}
 
       {completion && (
-        <WorkoutCompleteCard stats={completion.stats}>
-          {completion.saved} How hard did it feel? Log it below.
+        <WorkoutCompleteCard
+          stats={completion.stats}
+          difficulty={{ generatorId: 'workout-generator', seed, sourceUrl: feedbackSourceUrl }}
+          hint=" How hard did it feel? Log it below."
+        >
+          {completion.saved}
         </WorkoutCompleteCard>
       )}
 
@@ -797,7 +801,10 @@ const WorkoutGenerator: React.FC = () => {
           onReplaceMovement={handleReplaceMovement}
           onChangeRpe={setRpeValues}
           onSaveRpe={handleSaveRpe}
-          onStartRunner={() => setRunnerOpen(true)}
+          onStartRunner={() => {
+            setCompletion(null)
+            setRunnerOpen(true)
+          }}
           renderIcon={(iconName) => <IconComponent iconName={iconName} />}
         />
       )}

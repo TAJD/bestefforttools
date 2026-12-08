@@ -10,6 +10,15 @@ export interface AppUpdate {
 export const APP_UPDATES: AppUpdate[] = [
   {
     date: '2026-12-08',
+    title: 'Tell us how hard it was',
+    summary: 'After you finish a workout, one tap lets us know if it was the right level.',
+    changes: [
+      'When you finish a workout, choose Too easy, About right or Too hard.',
+      'It asks once per workout, and goes quiet for a week after you answer or skip twice.',
+    ],
+  },
+  {
+    date: '2026-12-08',
     title: 'Send feedback from the menu',
     summary: 'Tell us what to improve without hunting for an email address.',
     changes: [
