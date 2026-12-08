@@ -1,5 +1,6 @@
 import { PageTitle } from '@/components/ui/page-title'
 import { Link } from '@/components/Link'
+import MissingPromptSlot from '@/components/MissingPromptSlot'
 import { APP_UPDATES } from '@/content/updates'
 import { breadcrumbStructuredData } from '@/lib/structuredData'
 import config from '@/config'
@@ -75,6 +76,8 @@ export function Updates() {
             </li>
           ))}
         </ol>
+
+        <MissingPromptSlot pageId="updates" />
 
         <p className="text-sm text-fg-muted">
           Spotted something broken or want a feature? <Link href="/feedback">Send feedback</Link>.

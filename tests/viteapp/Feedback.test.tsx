@@ -137,6 +137,7 @@ describe('Feedback', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Send' }))
     const alert = await screen.findByRole('alert')
     expect(alert).toHaveTextContent("Couldn't send. Your message is still here.")
+    expect(alert.closest('[aria-live]')).toBeNull()
     expect(screen.getByRole('textbox', { name: 'Your message' })).toHaveValue('keep me')
     await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
     expect(await screen.findByRole('status')).toHaveTextContent('Sent, thanks!')

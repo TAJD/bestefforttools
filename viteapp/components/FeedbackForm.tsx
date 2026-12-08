@@ -219,7 +219,7 @@ export function FeedbackForm() {
         >
           {sending ? 'Sending…' : 'Send'}
         </button>
-        <div aria-live="polite" className="mt-2 min-h-[96px]">
+        <div aria-live={failed ? undefined : 'polite'} className="mt-2 min-h-[96px]">
           {emailInvalid && (
             <span id={errorId} className={LABEL_CLASSES}>
               {EMAIL_ERROR}

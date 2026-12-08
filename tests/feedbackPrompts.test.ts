@@ -68,6 +68,30 @@ describe('feedbackPrompts', () => {
     expect(canPrompt('missing', undefined, T0 + 30 * DAY)).toBe(true)
   })
 
+  it('pauses missing for 7 days after two dismissals', () => {
+    recordDismiss('missing', T0)
+    recordDismiss('missing', T0)
+    expect(canPrompt('missing', undefined, T0 + 7 * DAY - 1)).toBe(false)
+    expect(canPrompt('missing', undefined, T0 + 7 * DAY)).toBe(true)
+  })
+
+  it('pauses missing for 7 days after a reply', () => {
+    recordReply('missing', T0)
+    expect(canPrompt('missing', undefined, T0 + 7 * DAY - 1)).toBe(false)
+    expect(canPrompt('missing', undefined, T0 + 7 * DAY)).toBe(true)
+  })
+
+  it('ignores seeds for missing', () => {
+    recordShown('missing', undefined, T0)
+    expect(JSON.parse(store.get(FEEDBACK_PROMPTS_KEY)!).missing.seeds).toEqual([])
+    expect(canPrompt('missing', 'anything', T0 + 30 * DAY)).toBe(true)
+  })
+
+  it('shows missing again at exactly lastShown + 30 days', () => {
+    recordShown('missing', undefined, T0)
+    expect(canPrompt('missing', undefined, T0 + 30 * DAY)).toBe(true)
+  })
+
   it('persists under the versioned key', () => {
     recordShown('difficulty', 'seed-a', T0)
     expect(FEEDBACK_PROMPTS_KEY).toBe('ironvolume.feedbackPrompts.v1')
