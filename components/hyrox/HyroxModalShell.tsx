@@ -33,7 +33,7 @@ export const HyroxModalShell: React.FC<HyroxModalShellProps> = ({
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent
-        className={`max-h-[90vh] sm:w-[95vw] ${maxWidth} h-[90vh] overflow-y-auto overscroll-contain p-4 sm:top-[5vh] sm:h-auto sm:translate-y-0 sm:p-6`}
+        className={`max-h-[90vh] sm:w-[95vw] ${maxWidth} h-[90dvh] content-start overflow-y-auto overscroll-contain p-4 sm:top-[5vh] sm:h-auto sm:translate-y-0 sm:p-6 sm:data-[state=closed]:!slide-out-to-top-[2%] sm:data-[state=open]:!slide-in-from-top-[2%]`}
         onCloseAutoFocus={(e) => {
           if (triggerRef?.current) {
             e.preventDefault()

@@ -128,7 +128,7 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
   const handleRate = async (value: -1 | 1) => {
     if (sendingRef.current) return
     setRating(value)
-    if (value === -1) void import('@/components/FeedbackReasonPanel')
+    if (value === -1) void import('@/components/FeedbackReasonPanel').catch(() => {})
     const ok = await send({ rating: value })
     if (!ok) {
       setFailed('rating')
@@ -163,16 +163,17 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
       prev.includes(value) ? prev.filter((r) => r !== value) : [...prev, value]
     )
 
-  const commentPanel = (
+  const renderCommentPanel = (autoFocus: boolean) => (
     <FeedbackCommentPanel
       comment={comment}
       onChangeComment={setComment}
       onSend={() => void handleSendComment()}
       canSend={!sending && (comment.trim().length > 0 || reasons.length > 0)}
       placeholder={rating === 1 ? 'What worked?' : 'Tell us more…'}
-      autoFocus={userOpenedComment}
+      autoFocus={autoFocus}
     />
   )
+  const commentPanel = renderCommentPanel(userOpenedComment)
 
   const sent = (
     <span
@@ -212,10 +213,10 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
           {stage === 'reasons' && (
             <>
               <Thanks>Thanks!</Thanks>
-              <ChunkBoundary fallback={commentPanel}>
+              <ChunkBoundary fallback={renderCommentPanel(true)}>
                 <Suspense fallback={null}>
                   <ReasonPanel reasons={reasons} onToggle={toggleReason}>
-                    {commentPanel}
+                    {renderCommentPanel(false)}
                   </ReasonPanel>
                 </Suspense>
               </ChunkBoundary>
