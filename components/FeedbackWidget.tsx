@@ -11,12 +11,24 @@ import {
 } from '@/components/feedbackStyles'
 import { isFeedbackEnabled, submitFeedback, type FeedbackTrigger } from '@/lib/feedbackClient'
 
-const ReasonPanel = lazy(() =>
-  import('@/components/FeedbackPanels').then((m) => ({ default: m.ReasonPanel }))
-)
-const CommentPanel = lazy(() =>
-  import('@/components/FeedbackPanels').then((m) => ({ default: m.CommentPanel }))
-)
+import { FeedbackCommentPanel } from '@/components/FeedbackCommentPanel'
+
+const ReasonPanel = lazy(() => import('@/components/FeedbackReasonPanel'))
+
+class ChunkBoundary extends React.Component<
+  { fallback: React.ReactNode; children: React.ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
+  }
+}
 
 interface FeedbackWidgetProps {
   /** Stable id of the generator/page; ends up in the body prefix as [gen:<id>]. */
@@ -41,7 +53,7 @@ const IdleRow: React.FC<{ label: string; onRate: (value: -1 | 1) => void }> = ({
     <span className={LABEL_CLASSES}>{label}</span>
     <button
       type="button"
-      aria-label="Rate this workout up"
+      aria-label={`${label} up`}
       onClick={() => onRate(1)}
       className={THUMB_CLASSES}
     >
@@ -49,7 +61,7 @@ const IdleRow: React.FC<{ label: string; onRate: (value: -1 | 1) => void }> = ({
     </button>
     <button
       type="button"
-      aria-label="Rate this workout down"
+      aria-label={`${label} down`}
       onClick={() => onRate(-1)}
       className={THUMB_CLASSES}
     >
@@ -120,7 +132,6 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
       generatorId,
       trigger,
       reasons,
-      ...(rating !== null ? { rating } : {}),
     })
     setSendDisabled(false)
     if (!ok) {
@@ -146,16 +157,14 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
     )
 
   const commentPanel = (
-    <Suspense fallback={null}>
-      <CommentPanel
-        comment={comment}
-        onChangeComment={setComment}
-        onSend={() => void handleSendComment()}
-        canSend={!sendDisabled && (comment.trim().length > 0 || reasons.length > 0)}
-        placeholder={rating === 1 ? 'What worked?' : 'Tell us more…'}
-        autoFocus={userOpenedComment}
-      />
-    </Suspense>
+    <FeedbackCommentPanel
+      comment={comment}
+      onChangeComment={setComment}
+      onSend={() => void handleSendComment()}
+      canSend={!sendDisabled && (comment.trim().length > 0 || reasons.length > 0)}
+      placeholder={rating === 1 ? 'What worked?' : 'Tell us more…'}
+      autoFocus={userOpenedComment}
+    />
   )
 
   const sent = <Thanks>Sent — thanks!</Thanks>
@@ -174,7 +183,12 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
           {stage === 'rated' && (
             <>
               <Thanks>Thanks!</Thanks>
-              <button type="button" onClick={openComment} className={COMMENT_TOGGLE_CLASSES}>
+              <button
+                type="button"
+                ref={(el) => el?.focus()}
+                onClick={openComment}
+                className={COMMENT_TOGGLE_CLASSES}
+              >
                 What worked?
               </button>
             </>
@@ -182,9 +196,17 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
           {stage === 'reasons' && (
             <>
               <Thanks>Thanks!</Thanks>
-              <Suspense fallback={null}>
-                <ReasonPanel reasons={reasons} onToggle={toggleReason} onContinue={openComment} />
-              </Suspense>
+              <ChunkBoundary
+                fallback={
+                  <button type="button" onClick={openComment} className={COMMENT_TOGGLE_CLASSES}>
+                    Add a comment
+                  </button>
+                }
+              >
+                <Suspense fallback={null}>
+                  <ReasonPanel reasons={reasons} onToggle={toggleReason} onContinue={openComment} />
+                </Suspense>
+              </ChunkBoundary>
             </>
           )}
           {stage === 'commenting' && commentPanel}

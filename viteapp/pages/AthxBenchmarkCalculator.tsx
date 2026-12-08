@@ -314,7 +314,9 @@ export function AthxBenchmarkCalculator() {
           </p>
         </section>
 
-        <FeedbackWidget generatorId="athx-benchmark-calculator" label="Rate this calculator" />
+        {hasAnyScore && (
+          <FeedbackWidget generatorId="athx-benchmark-calculator" label="Rate this calculator" />
+        )}
 
         <FaqSection faqs={ATHX_FAQS} headingId="athx-faq-heading" />
 

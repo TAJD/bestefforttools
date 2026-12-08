@@ -32,7 +32,8 @@ function withContextPrefix(input: SubmitFeedbackInput): string | undefined {
   if (!input.generatorId) return input.body
   const reasons = input.reasons?.length ? `[reason:${input.reasons.join(',')}]` : ''
   const prefix = `[gen:${input.generatorId}][vp:${currentViewport()}][trigger:${input.trigger ?? 'result'}]${reasons}`
-  return input.body ? `${prefix} ${input.body}` : prefix
+  const text = input.body?.startsWith('[') ? `\\${input.body}` : input.body
+  return text ? `${prefix} ${text}` : prefix
 }
 
 /** Posts one feedback row. Never throws — returns false on any failure. */

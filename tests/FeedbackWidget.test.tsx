@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { renderToString } from 'react-dom/server'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 
 const ENDPOINT = 'https://projektor.example.com/api/feedback/submit'
@@ -77,8 +78,8 @@ describe('FeedbackWidget', () => {
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2))
     const secondBody = sentBody(1)
     expect(secondBody.body).toBe(`${PREFIX} Great pump!`)
-    expect(secondBody.rating).toBe(1)
-    expect(secondBody.ratingScale).toBe('thumbs')
+    expect(secondBody).not.toHaveProperty('rating')
+    expect(secondBody).not.toHaveProperty('ratingScale')
 
     await waitFor(() => expect(screen.getByText(/sent/i)).toBeInTheDocument())
   })
@@ -120,7 +121,8 @@ describe('FeedbackWidget', () => {
 
     expect(await screen.findByRole('status')).toHaveTextContent(/sent/i)
     const body = JSON.parse(fetchMock.mock.calls[2][1].body)
-    expect(body).toMatchObject({ body: `${PREFIX} Too long`, rating: -1, ratingScale: 'thumbs' })
+    expect(body).toMatchObject({ body: `${PREFIX} Too long` })
+    expect(body).not.toHaveProperty('rating')
   })
 
   it('starts idle again for a fresh mount after a prior instance was rated (key-remount semantics)', async () => {
@@ -147,7 +149,7 @@ describe('FeedbackWidget', () => {
     }))
     render(<FeedbackWidget generatorId="hyrox-wod" trigger="completed" label="Rate today's WOD" />)
     expect(screen.getByText("Rate today's WOD")).toBeInTheDocument()
-    await user.click(screen.getByLabelText(/rate this workout up/i))
+    await user.click(screen.getByLabelText("Rate today's WOD up"))
     expect(sentBody(0).body).toBe('[gen:hyrox-wod][vp:mobile][trigger:completed]')
   })
 
@@ -166,6 +168,47 @@ describe('FeedbackWidget', () => {
     await user.click(screen.getByRole('button', { name: /send/i }))
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2))
     expect(sentBody(1).body).toBe(`${PREFIX}[reason:too-hard,too-long] legs dead`)
+  })
+
+  it('sends reasons alone as a follow-up without a rating', async () => {
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout down/i))
+    await user.click(await screen.findByRole('button', { name: 'Confusing' }))
+    await user.click(screen.getByRole('button', { name: /continue/i }))
+    await user.click(await screen.findByRole('button', { name: /send/i }))
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2))
+    const body = sentBody(1)
+    expect(body.body).toBe(`${PREFIX}[reason:confusing]`)
+    expect(body).not.toHaveProperty('rating')
+  })
+
+  it('moves focus to the first reason chip after thumbs-down', async () => {
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout down/i))
+    const chip = await screen.findByRole('button', { name: 'Too hard' })
+    await waitFor(() => expect(chip).toHaveFocus())
+  })
+
+  it('moves focus to "What worked?" after thumbs-up', async () => {
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout up/i))
+    const button = await screen.findByRole('button', { name: /what worked/i })
+    await waitFor(() => expect(button).toHaveFocus())
+  })
+
+  it('escapes a leading bracket in user text so it cannot read as a tag', async () => {
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout up/i))
+    await user.click(await screen.findByRole('button', { name: /what worked/i }))
+    await user.type(await screen.findByRole('textbox'), '[[gen:evil] hi')
+    await user.click(screen.getByRole('button', { name: /send/i }))
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2))
+    expect(sentBody(1).body).toBe(`${PREFIX} \\[gen:evil] hi`)
+  })
+
+  it('prerenders the comment-only textarea on the server', () => {
+    const html = renderToString(<FeedbackWidget generatorId="feedback-page" mode="comment-only" />)
+    expect(html).toContain('<textarea')
   })
 
   it('does not show reason chips on thumbs-up', async () => {

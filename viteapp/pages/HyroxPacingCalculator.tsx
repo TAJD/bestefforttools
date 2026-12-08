@@ -336,6 +336,13 @@ export function HyroxPacingCalculator() {
               <p className="mt-2 text-xs text-fg-muted">
                 Share link encodes your goal, division, and bias — recipients see the same splits.
               </p>
+
+              <FeedbackWidget
+                generatorId="hyrox-pacing-calculator"
+                label="Rate this pacing plan"
+                sourceUrl={share.getLink() ?? undefined}
+                className="mt-4"
+              />
             </section>
           )}
         </div>
@@ -370,8 +377,6 @@ export function HyroxPacingCalculator() {
           Pacing benchmarks based on aggregated HYROX results data — treat as targets, not
           guarantees.
         </p>
-
-        <FeedbackWidget generatorId="hyrox-pacing-calculator" label="Rate this pacing plan" />
 
         <FaqSection faqs={HYROX_PACING_FAQS} headingId="pacing-faq-heading" />
 
