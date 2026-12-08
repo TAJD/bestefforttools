@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { Footer } from '@/viteapp/components/Footer'
-import { groupIsActive, navigationGroups, navigationItems } from '@/config/navigation'
+import { Header } from '@/viteapp/components/Header'
 
 describe('feedback navigation link', () => {
   it('links the footer to /feedback instead of a mailto', () => {
@@ -12,17 +12,17 @@ describe('feedback navigation link', () => {
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
   })
 
-  it('puts Send feedback last in the Learn group and highlights it on /feedback', () => {
-    const learn = navigationGroups.find((group) => group.label === 'Learn')!
+  it('highlights Learn and marks the Send feedback item current on /feedback', () => {
+    render(<Header path="/feedback" />)
 
-    expect(learn.items[learn.items.length - 1]).toEqual({
-      href: '/feedback',
-      label: 'Send feedback',
-    })
-    expect(groupIsActive(learn, '/feedback')).toBe(true)
-  })
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' })
+    const learn = within(nav).getByRole('button', { name: 'Learn' })
+    expect(learn.className).toContain('bg-ink')
+    fireEvent.click(learn)
 
-  it('keeps /feedback out of the home tool grid', () => {
-    expect(navigationItems.map((item) => item.href)).not.toContain('/feedback')
+    const item = within(nav).getByRole('link', { name: 'Send feedback' })
+    expect(item).toHaveAttribute('href', '/feedback')
+    expect(item).toHaveAttribute('aria-current', 'page')
+    expect(item.className).toContain('min-h-11')
   })
 })

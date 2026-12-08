@@ -9,6 +9,16 @@ export interface AppUpdate {
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    date: '2026-12-08',
+    title: 'Send feedback from the menu',
+    summary: 'Tell us what to improve without hunting for an email address.',
+    changes: [
+      'A Send feedback link now sits in the Learn menu, including on mobile.',
+      'The footer link opens the same feedback page instead of your email app.',
+    ],
+    links: [{ label: 'Send feedback', href: '/feedback' }],
+  },
+  {
     date: '2026-11-17',
     title: 'Choose your ladder, death-by and every-X settings',
     summary:
