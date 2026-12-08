@@ -10,6 +10,16 @@ export interface AppUpdate {
 export const APP_UPDATES: AppUpdate[] = [
   {
     date: '2026-12-08',
+    title: 'A better feedback form',
+    summary: 'The feedback page now lets you say what kind of note it is and ask for a reply.',
+    changes: [
+      "Pick Bug, Idea, Something's missing or Praise before you write.",
+      'Tick Email me a reply to leave your address. We use it only to answer you.',
+    ],
+    links: [{ label: 'Send feedback', href: '/feedback' }],
+  },
+  {
+    date: '2026-12-08',
     title: 'Tell us how hard it was',
     summary: 'After you finish a workout, one tap lets us know if it was the right level.',
     changes: [
