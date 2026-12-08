@@ -149,6 +149,33 @@ describe('MissingPrompt', () => {
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, noted.'))
   })
 
+  it('keeps textarea, Send, Retry, Not now tab order when failed and while retrying', async () => {
+    const user = userEvent.setup()
+    mocked.mockResolvedValueOnce(false)
+    render(<MissingPrompt pageId="updates" />)
+    await user.type(screen.getByRole('textbox'), 'a thing')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByRole('alert')
+    const order = ['textbox', 'Send', 'Retry', 'Not now']
+    const focusedName = () => {
+      const el = document.activeElement as HTMLElement
+      return el.tagName === 'TEXTAREA' ? 'textbox' : el.textContent
+    }
+    screen.getByRole('textbox').focus()
+    for (const [i, name] of order.entries()) {
+      expect(focusedName()).toBe(name)
+      if (i < order.length - 1) await user.tab()
+    }
+    mocked.mockReturnValueOnce(new Promise(() => {}))
+    await user.click(screen.getByRole('button', { name: 'Retry' }))
+    screen.getByRole('textbox').focus()
+    await user.tab()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Sending…' })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Not now' })).toHaveFocus()
+  })
+
   it('Not now after a failure records a dismissal', async () => {
     const user = userEvent.setup()
     mocked.mockResolvedValueOnce(false)

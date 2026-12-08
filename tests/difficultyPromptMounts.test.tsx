@@ -72,7 +72,7 @@ describe('difficulty prompt mounts', () => {
     expect(screen.queryByText(PROMPT)).not.toBeInTheDocument()
   })
 
-  it('workout generator: focus lands on the complete card and reaches an answer within 3 tabs', async () => {
+  it('workout generator: focus lands on the named complete card and the first Tab reaches an answer', async () => {
     window.history.replaceState(null, '', '/workout-generator?seed=abc123&f=total&t=couplet&m=10')
     render(<WorkoutGenerator />)
     fireEvent.click(await screen.findByRole('button', { name: 'Start active workout' }))
@@ -80,6 +80,7 @@ describe('difficulty prompt mounts', () => {
     await screen.findByText(PROMPT)
     const card = screen.getByText('Workout complete').closest('[tabindex="-1"]')
     expect(card).toHaveFocus()
+    expect(screen.getByRole('group', { name: 'Workout complete' })).toBe(card)
     const user = userEvent.setup()
     await user.tab()
     expect(screen.getByRole('button', { name: 'Too easy' })).toHaveFocus()

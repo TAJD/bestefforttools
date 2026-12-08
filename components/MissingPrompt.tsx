@@ -129,55 +129,65 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
             </span>
           </div>
         ) : (
-          <>
-            <div className="grid grid-cols-[1fr_auto] grid-rows-[minmax(80px,auto)_auto] gap-x-2">
-              {failed ? (
-                <div className="col-start-1 row-start-1 flex flex-wrap items-center gap-x-2 self-center">
-                  <span key={failures} role="alert" className={cn(LABEL_CLASSES, 'w-full')}>
-                    Couldn’t send. Your note is still here.
-                  </span>
-                  <button
-                    type="button"
-                    ref={retryRef}
-                    aria-disabled={sending || !body || undefined}
-                    onClick={() => void send()}
-                    className={cn(chipClass(sending), 'aria-disabled:opacity-50')}
-                  >
-                    {sending ? 'Sending…' : 'Retry'}
-                  </button>
-                </div>
-              ) : (
-                <span
-                  aria-hidden="true"
-                  className={cn(LABEL_CLASSES, 'col-start-1 row-start-1 self-center')}
-                >
-                  {"What's missing?"}
-                </span>
-              )}
-              <div className="col-span-2 row-start-2">
-                <FeedbackCommentPanel
-                  comment={text}
-                  onChangeComment={setText}
-                  onSend={() => void send()}
-                  canSend={!!body && !sending}
-                  placeholder="A tool, option or workout you'd like next"
-                  ariaLabel="What's missing?"
-                  autoFocus={false}
-                />
-              </div>
+          <div
+            className={cn(
+              'grid grid-cols-[1fr_auto] gap-x-2',
+              failed ? 'grid-rows-[minmax(36px,auto)_44px_auto]' : 'grid-rows-[80px_auto]'
+            )}
+          >
+            {failed ? (
+              <span
+                key={failures}
+                role="alert"
+                className={cn(LABEL_CLASSES, 'col-span-2 row-start-1 self-end')}
+              >
+                Couldn’t send. Your note is still here.
+              </span>
+            ) : (
+              <span
+                aria-hidden="true"
+                className={cn(LABEL_CLASSES, 'col-start-1 row-start-1 self-center')}
+              >
+                {"What's missing?"}
+              </span>
+            )}
+            <div className={cn('col-span-2', failed ? 'row-start-3' : 'row-start-2')}>
+              <FeedbackCommentPanel
+                comment={text}
+                onChangeComment={setText}
+                onSend={() => void send()}
+                canSend={!!body && !sending}
+                placeholder="A tool, option or workout you'd like next"
+                ariaLabel="What's missing?"
+                autoFocus={false}
+              />
+            </div>
+            {failed && (
               <button
                 type="button"
-                onClick={skip}
+                ref={retryRef}
+                aria-disabled={sending || !body || undefined}
+                onClick={() => void send()}
                 className={cn(
-                  COMMENT_TOGGLE_CLASSES,
-                  'col-start-2 row-start-1 justify-self-end',
-                  failed ? 'self-end' : 'self-center'
+                  chipClass(sending),
+                  'col-start-1 row-start-2 items-center justify-self-start aria-disabled:opacity-50'
                 )}
               >
-                Not now
+                {sending ? 'Sending…' : 'Retry'}
               </button>
-            </div>
-          </>
+            )}
+            <button
+              type="button"
+              onClick={skip}
+              className={cn(
+                COMMENT_TOGGLE_CLASSES,
+                'col-start-2 justify-self-end',
+                failed ? 'row-start-2 self-center' : 'row-start-1 self-center'
+              )}
+            >
+              Not now
+            </button>
+          </div>
         )}
       </div>
     </section>

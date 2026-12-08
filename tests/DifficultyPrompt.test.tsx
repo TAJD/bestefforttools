@@ -3,6 +3,7 @@ import { render, screen, waitFor, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import DifficultyPrompt from '@/components/DifficultyPrompt'
+import { WorkoutCompleteCard } from '@/components/WorkoutCompleteCard'
 import { submitFeedback } from '@/lib/feedbackClient'
 import { PROMPT_MIN_HEIGHT } from '@/components/feedbackStyles'
 import { FEEDBACK_PROMPTS_KEY } from '@/lib/feedbackPrompts'
@@ -52,6 +53,15 @@ describe('DifficultyPrompt', () => {
     }
     expect(screen.getByRole('button', { name: 'Not now' }).className).toContain('row-start-1')
     expect(container.querySelector('[data-difficulty-prompt] > div')).toHaveClass(PROMPT_MIN_HEIGHT)
+  })
+
+  it('complete card does not steal focus from another focused element', () => {
+    const outside = document.createElement('button')
+    document.body.appendChild(outside)
+    outside.focus()
+    render(<WorkoutCompleteCard stats={[['Time', '1:00']]} />)
+    expect(outside).toHaveFocus()
+    outside.remove()
   })
 
   it('renders nothing when not eligible', () => {
