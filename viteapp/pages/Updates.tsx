@@ -49,6 +49,11 @@ export function Updates() {
                       Latest
                     </span>
                   )}
+                  {update.fromFeedback && (
+                    <span className="border-2 border-ink px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-fg dark:border-bone">
+                      You asked, we shipped
+                    </span>
+                  )}
                 </div>
                 <h2 className="mb-2 text-2xl text-fg">{update.title}</h2>
                 <p className="text-fg">{update.summary}</p>

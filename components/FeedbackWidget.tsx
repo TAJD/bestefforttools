@@ -17,6 +17,7 @@ import {
 } from '@/lib/feedbackClient'
 
 import { ChunkBoundary } from '@/components/ChunkBoundary'
+import { Link } from '@/components/Link'
 import { FeedbackCommentPanel } from '@/components/FeedbackCommentPanel'
 
 const ReasonPanel = lazy(() => import('@/components/FeedbackReasonPanel'))
@@ -167,14 +168,19 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
   const commentPanel = renderCommentPanel(userOpenedComment)
 
   const sent = (
-    <span
-      role="status"
-      tabIndex={-1}
-      ref={focusOnMount}
-      className={`${LABEL_CLASSES} outline-none`}
-    >
-      Sent — thanks!
-    </span>
+    <>
+      <span
+        role="status"
+        tabIndex={-1}
+        ref={focusOnMount}
+        className={`${LABEL_CLASSES} outline-none`}
+      >
+        Sent — thanks!
+      </span>
+      <Link href="/updates" className={COMMENT_TOGGLE_CLASSES}>
+        See what&apos;s new <span aria-hidden="true">→</span>
+      </Link>
+    </>
   )
 
   return (

@@ -65,6 +65,10 @@ describe('Feedback', () => {
     expect(payload.sourceUrl).toBe('https://www.ironvolume.com/feedback')
     expect('submitterLabel' in payload).toBe(false)
     expect(await screen.findByRole('status')).toHaveTextContent('Sent, thanks!')
+    expect(screen.getByRole('link', { name: /see what's new/i })).toHaveAttribute(
+      'href',
+      '/updates'
+    )
     expect(screen.queryByRole('button', { name: 'Send' })).toBeNull()
     expect(setItem).not.toHaveBeenCalled()
   })

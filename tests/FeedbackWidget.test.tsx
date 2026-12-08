@@ -258,6 +258,11 @@ describe('FeedbackWidget', () => {
     await user.click(screen.getByRole('button', { name: /send/i }))
     const sent = await screen.findByText(/sent/i)
     await waitFor(() => expect(sent).toHaveFocus())
+    expect(screen.getByRole('link', { name: /see what's new/i })).toHaveAttribute(
+      'href',
+      '/updates'
+    )
+    expect(sent).toHaveFocus()
   })
 
   it('scrolls the comment row (textarea and Send) into view smoothly after thumbs-down', async () => {
@@ -363,6 +368,10 @@ describe('FeedbackWidget', () => {
       resolvers[1](new Response(null, { status: 201 }))
       const sent = await screen.findByText(/sent/i)
       await waitFor(() => expect(sent).toHaveFocus())
+      expect(screen.getByRole('link', { name: /see what's new/i })).toHaveAttribute(
+        'href',
+        '/updates'
+      )
       expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     })
 
