@@ -5,7 +5,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { groupIsActive, navigationGroups } from '@/config/navigation'
 
 const ITEM =
-  'block w-full px-4 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-ink no-underline hover:bg-ink hover:text-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink'
+  'flex min-h-11 w-full items-center px-4 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-ink no-underline hover:bg-ink hover:text-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink'
 const ITEM_CURRENT = 'bg-ink text-bone dark:bg-lime dark:text-ink'
 
 function useDismiss(

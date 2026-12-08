@@ -31,7 +31,7 @@ export function Footer() {
     {
       title: 'Company',
       links: [
-        { label: 'Email feedback', href: 'mailto:feedback@ironvolume.com' },
+        { label: 'Send feedback', href: '/feedback' },
         {
           label: 'Verdient',
           href: 'https://verdient.co.uk/',
@@ -62,13 +62,7 @@ export function Footer() {
               </h4>
               <ul>
                 {section.links.map((link) =>
-                  link.href.startsWith('mailto:') ? (
-                    <li key={link.label}>
-                      <a href={link.href} className={FOOTER_LINK}>
-                        {link.label}
-                      </a>
-                    </li>
-                  ) : link.external ? (
+                  link.external ? (
                     <li key={link.label}>
                       <a
                         href={link.href}
