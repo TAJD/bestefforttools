@@ -1,6 +1,6 @@
 'use client'
 
-import React, { Suspense, lazy, useState } from 'react'
+import React, { Suspense, lazy, useRef, useState } from 'react'
 import { ThumbsUp, ThumbsDown } from 'lucide-react'
 
 import {
@@ -44,6 +44,8 @@ interface FeedbackWidgetProps {
 type Stage = 'idle' | 'rated' | 'reasons' | 'commenting' | 'done'
 
 const DEFAULT_LABEL = 'Rate this workout'
+
+const focusOnMount = (el: HTMLElement | null) => el?.focus()
 
 const IdleRow: React.FC<{ label: string; onRate: (value: -1 | 1) => void }> = ({
   label,
@@ -99,7 +101,8 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
   const [reasons, setReasons] = useState<string[]>([])
   const [comment, setComment] = useState('')
   const [userOpenedComment, setUserOpenedComment] = useState(false)
-  const [sendDisabled, setSendDisabled] = useState(false)
+  const [sending, setSending] = useState(false)
+  const sendingRef = useRef(false)
   const [failed, setFailed] = useState<'rating' | 'comment' | null>(null)
 
   if (!isFeedbackEnabled()) return null
@@ -107,15 +110,26 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
   const resolvedSourceUrl =
     sourceUrl ?? (typeof window !== 'undefined' ? window.location.href : undefined)
 
-  const handleRate = async (value: -1 | 1) => {
-    setRating(value)
-    setFailed(null)
+  const send = async (input: Parameters<typeof submitFeedback>[0]) => {
+    sendingRef.current = true
+    setSending(true)
     const ok = await submitFeedback({
-      rating: value,
       sourceUrl: resolvedSourceUrl,
       generatorId,
       trigger,
+      ...input,
     })
+    sendingRef.current = false
+    setSending(false)
+    if (ok) setFailed(null)
+    return ok
+  }
+
+  const handleRate = async (value: -1 | 1) => {
+    if (sendingRef.current) return
+    setRating(value)
+    if (value === -1) void import('@/components/FeedbackReasonPanel')
+    const ok = await send({ rating: value })
     if (!ok) {
       setFailed('rating')
       return
@@ -124,16 +138,8 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
   }
 
   const handleSendComment = async () => {
-    setSendDisabled(true)
-    setFailed(null)
-    const ok = await submitFeedback({
-      body: comment.trim(),
-      sourceUrl: resolvedSourceUrl,
-      generatorId,
-      trigger,
-      reasons,
-    })
-    setSendDisabled(false)
+    if (sendingRef.current) return
+    const ok = await send({ body: comment.trim(), reasons })
     if (!ok) {
       setFailed('comment')
       return
@@ -142,6 +148,7 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
   }
 
   const handleRetry = () => {
+    if (sending) return
     if (failed === 'rating' && rating !== null) void handleRate(rating)
     else void handleSendComment()
   }
@@ -161,13 +168,22 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
       comment={comment}
       onChangeComment={setComment}
       onSend={() => void handleSendComment()}
-      canSend={!sendDisabled && (comment.trim().length > 0 || reasons.length > 0)}
+      canSend={!sending && (comment.trim().length > 0 || reasons.length > 0)}
       placeholder={rating === 1 ? 'What worked?' : 'Tell us more…'}
       autoFocus={userOpenedComment}
     />
   )
 
-  const sent = <Thanks>Sent — thanks!</Thanks>
+  const sent = (
+    <span
+      role="status"
+      tabIndex={-1}
+      ref={focusOnMount}
+      className={`${LABEL_CLASSES} outline-none`}
+    >
+      Sent — thanks!
+    </span>
+  )
 
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className ?? ''}`}>
@@ -185,7 +201,7 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
               <Thanks>Thanks!</Thanks>
               <button
                 type="button"
-                ref={(el) => el?.focus()}
+                ref={focusOnMount}
                 onClick={openComment}
                 className={COMMENT_TOGGLE_CLASSES}
               >
@@ -196,15 +212,11 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
           {stage === 'reasons' && (
             <>
               <Thanks>Thanks!</Thanks>
-              <ChunkBoundary
-                fallback={
-                  <button type="button" onClick={openComment} className={COMMENT_TOGGLE_CLASSES}>
-                    Add a comment
-                  </button>
-                }
-              >
+              <ChunkBoundary fallback={commentPanel}>
                 <Suspense fallback={null}>
-                  <ReasonPanel reasons={reasons} onToggle={toggleReason} onContinue={openComment} />
+                  <ReasonPanel reasons={reasons} onToggle={toggleReason}>
+                    {commentPanel}
+                  </ReasonPanel>
                 </Suspense>
               </ChunkBoundary>
             </>
@@ -218,11 +230,11 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
           <span className={LABEL_CLASSES}>Couldn’t send.</span>
           <button
             type="button"
+            aria-disabled={sending}
             onClick={handleRetry}
-            disabled={sendDisabled}
-            className={`${THUMB_CLASSES} px-3`}
+            className={`${THUMB_CLASSES} px-3 aria-disabled:opacity-50`}
           >
-            Retry
+            {sending ? 'Sending…' : 'Retry'}
           </button>
         </div>
       )}

@@ -17,7 +17,7 @@ export const FeedbackCommentPanel: React.FC<{
     if (autoFocus) ref.current?.focus()
   }, [autoFocus])
   return (
-    <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center">
+    <div className="flex w-full flex-row items-center gap-2">
       <textarea
         ref={ref}
         value={comment}
@@ -25,13 +25,15 @@ export const FeedbackCommentPanel: React.FC<{
         maxLength={2000}
         placeholder={placeholder}
         aria-label="Feedback comment"
-        className="h-10 min-h-[44px] flex-1 border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
+        className="h-10 min-h-[44px] min-w-0 flex-1 border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
       />
       <button
         type="button"
-        onClick={onSend}
-        disabled={!canSend}
-        className={`${THUMB_CLASSES} px-3`}
+        aria-disabled={!canSend}
+        onClick={() => {
+          if (canSend) onSend()
+        }}
+        className={`${THUMB_CLASSES} shrink-0 px-3 aria-disabled:opacity-50`}
       >
         Send
       </button>

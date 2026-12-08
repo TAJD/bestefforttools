@@ -14,6 +14,7 @@ const sentBody = (n: number) =>
 describe('FeedbackWidget', () => {
   let user: ReturnType<typeof userEvent.setup>
   const originalMatchMedia = window.matchMedia
+  const originalScrollIntoView = Element.prototype.scrollIntoView
 
   beforeEach(() => {
     user = userEvent.setup()
@@ -24,6 +25,7 @@ describe('FeedbackWidget', () => {
 
   afterEach(() => {
     window.matchMedia = originalMatchMedia
+    Element.prototype.scrollIntoView = originalScrollIntoView
     vi.unstubAllEnvs()
     vi.unstubAllGlobals()
     vi.restoreAllMocks()
@@ -111,7 +113,6 @@ describe('FeedbackWidget', () => {
     vi.stubGlobal('fetch', fetchMock)
     render(<FeedbackWidget generatorId="test-gen" sourceUrl="https://ironvolume.com/x" />)
     await user.click(screen.getByLabelText(/rate this workout down/i))
-    await user.click(await screen.findByRole('button', { name: /continue/i }))
     await user.type(await screen.findByRole('textbox'), 'Too long')
     await user.click(screen.getByRole('button', { name: /send/i }))
 
@@ -153,17 +154,16 @@ describe('FeedbackWidget', () => {
     expect(sentBody(0).body).toBe('[gen:hyrox-wod][vp:mobile][trigger:completed]')
   })
 
-  it('thumbs-down shows reason chips, then a focused comment box; reasons go in the prefix', async () => {
+  it('thumbs-down shows reason chips and the comment box together; reasons go in the prefix', async () => {
     render(<FeedbackWidget generatorId="test-gen" />)
     await user.click(screen.getByLabelText(/rate this workout down/i))
     const group = await screen.findByRole('group', { name: /what went wrong/i })
     expect(group.tagName).toBe('FIELDSET')
+    expect(screen.queryByRole('button', { name: /continue/i })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Too hard' }))
     await user.click(screen.getByRole('button', { name: 'Too long' }))
     expect(screen.getByRole('button', { name: 'Too hard' })).toHaveAttribute('aria-pressed', 'true')
-    await user.click(screen.getByRole('button', { name: /continue/i }))
-    const textarea = await screen.findByRole('textbox')
-    await waitFor(() => expect(textarea).toHaveFocus())
+    const textarea = screen.getByRole('textbox')
     await user.type(textarea, 'legs dead')
     await user.click(screen.getByRole('button', { name: /send/i }))
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2))
@@ -174,8 +174,7 @@ describe('FeedbackWidget', () => {
     render(<FeedbackWidget generatorId="test-gen" />)
     await user.click(screen.getByLabelText(/rate this workout down/i))
     await user.click(await screen.findByRole('button', { name: 'Confusing' }))
-    await user.click(screen.getByRole('button', { name: /continue/i }))
-    await user.click(await screen.findByRole('button', { name: /send/i }))
+    await user.click(screen.getByRole('button', { name: /send/i }))
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2))
     const body = sentBody(1)
     expect(body.body).toBe(`${PREFIX}[reason:confusing]`)
@@ -187,6 +186,7 @@ describe('FeedbackWidget', () => {
     await user.click(screen.getByLabelText(/rate this workout down/i))
     const chip = await screen.findByRole('button', { name: 'Too hard' })
     await waitFor(() => expect(chip).toHaveFocus())
+    expect(screen.getByRole('textbox')).not.toHaveFocus()
   })
 
   it('moves focus to "What worked?" after thumbs-up', async () => {
@@ -211,6 +211,79 @@ describe('FeedbackWidget', () => {
     expect(html).toContain('<textarea')
   })
 
+  it('shows short visible chip labels', async () => {
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout down/i))
+    expect(await screen.findByRole('button', { name: 'Wrong kit' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: "Can't do a move" })).toBeInTheDocument()
+  })
+
+  it('keeps the payload value for shortened labels', async () => {
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout down/i))
+    await user.click(await screen.findByRole('button', { name: 'Wrong kit' }))
+    await user.click(screen.getByRole('button', { name: /send/i }))
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2))
+    expect(sentBody(1).body).toBe(`${PREFIX}[reason:wrong-equipment]`)
+  })
+
+  it('leaves Send aria-disabled and sends nothing when there is no input', async () => {
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout down/i))
+    const send = await screen.findByRole('button', { name: /send/i })
+    expect(send).toHaveAttribute('aria-disabled', 'true')
+    await user.click(send)
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('sends one POST when thumbs-down is tapped twice', async () => {
+    const resolvers: Array<(r: Response) => void> = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockImplementation(() => new Promise<Response>((res) => resolvers.push(res)))
+    )
+    render(<FeedbackWidget generatorId="test-gen" />)
+    const down = screen.getByLabelText(/rate this workout down/i)
+    await user.click(down)
+    await user.click(down)
+    expect(fetch).toHaveBeenCalledTimes(1)
+    resolvers[0](new Response(null, { status: 201 }))
+    await screen.findByRole('group', { name: /what went wrong/i })
+  })
+
+  it('focuses the Sent status after a rated comment is sent', async () => {
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout down/i))
+    await user.type(await screen.findByRole('textbox'), 'meh')
+    await user.click(screen.getByRole('button', { name: /send/i }))
+    const sent = await screen.findByText(/sent/i)
+    await waitFor(() => expect(sent).toHaveFocus())
+  })
+
+  it('scrolls the reason panel into view smoothly and focuses without scrolling', async () => {
+    const scrollIntoView = vi.fn()
+    Element.prototype.scrollIntoView = scrollIntoView
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout down/i))
+    await screen.findByRole('group', { name: /what went wrong/i })
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', behavior: 'smooth' })
+  })
+
+  it('uses instant scrolling under reduced motion', async () => {
+    const scrollIntoView = vi.fn()
+    Element.prototype.scrollIntoView = scrollIntoView
+    window.matchMedia = vi.fn().mockImplementation((q: string) => ({
+      matches: q === '(prefers-reduced-motion: reduce)',
+      media: q,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }))
+    render(<FeedbackWidget generatorId="test-gen" />)
+    await user.click(screen.getByLabelText(/rate this workout down/i))
+    await screen.findByRole('group', { name: /what went wrong/i })
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', behavior: 'auto' })
+  })
+
   it('does not show reason chips on thumbs-up', async () => {
     render(<FeedbackWidget generatorId="test-gen" />)
     await user.click(screen.getByLabelText(/rate this workout up/i))
@@ -230,6 +303,41 @@ describe('FeedbackWidget', () => {
       expect(await screen.findByRole('textbox')).toBeInTheDocument()
       expect(screen.queryByLabelText(/rate this workout up/i)).not.toBeInTheDocument()
       expect(screen.queryByLabelText(/rate this workout down/i)).not.toBeInTheDocument()
+    })
+
+    it('keeps focus on Send through pending, failure and retry, then focuses the status', async () => {
+      const resolvers: Array<(r: Response) => void> = []
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockImplementation(() => new Promise<Response>((res) => resolvers.push(res)))
+      )
+      render(<FeedbackWidget generatorId="feedback-page" mode="comment-only" />)
+      await user.type(await screen.findByRole('textbox'), 'hello')
+      const send = screen.getByRole('button', { name: /send/i })
+      await user.click(send)
+      expect(send).toHaveFocus()
+      expect(send).toHaveAttribute('aria-disabled', 'true')
+
+      resolvers[0](new Response(null, { status: 500 }))
+      expect(await screen.findByRole('alert')).toBeInTheDocument()
+      expect(send).toHaveFocus()
+
+      const retry = screen.getByRole('button', { name: /retry/i })
+      await user.click(retry)
+      expect(retry).toHaveFocus()
+      expect(retry).toHaveTextContent('Sending…')
+      expect(retry).toHaveAttribute('aria-disabled', 'true')
+
+      resolvers[1](new Response(null, { status: 201 }))
+      const sent = await screen.findByText(/sent/i)
+      await waitFor(() => expect(sent).toHaveFocus())
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    })
+
+    it('makes no request when Send is pressed with an empty comment', async () => {
+      render(<FeedbackWidget generatorId="feedback-page" mode="comment-only" />)
+      await user.click(await screen.findByRole('button', { name: /send/i }))
+      expect(fetch).not.toHaveBeenCalled()
     })
 
     it('sends a prefixed body-only post with no rating field', async () => {
