@@ -12,7 +12,16 @@ export const FeedbackCommentPanel: React.FC<{
   canSend: boolean
   placeholder: string
   autoFocus: boolean
-}> = ({ comment, onChangeComment, onSend, canSend, placeholder, autoFocus }) => {
+  ariaLabel?: string
+}> = ({
+  comment,
+  onChangeComment,
+  onSend,
+  canSend,
+  placeholder,
+  autoFocus,
+  ariaLabel = 'Feedback comment',
+}) => {
   const ref = useRef<HTMLTextAreaElement>(null)
   const rowRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -28,7 +37,7 @@ export const FeedbackCommentPanel: React.FC<{
         onChange={(e) => onChangeComment(e.target.value)}
         maxLength={2000}
         placeholder={placeholder}
-        aria-label="Feedback comment"
+        aria-label={ariaLabel}
         className="h-10 min-h-[44px] min-w-0 flex-1 border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
       />
       <button

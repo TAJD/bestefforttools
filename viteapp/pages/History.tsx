@@ -3,6 +3,7 @@ import { Download, FileJson, Flame, Trash2, Upload } from 'lucide-react'
 
 import { PageTitle } from '@/components/ui/page-title'
 import { Link } from '@/components/Link'
+import MissingPromptSlot from '@/components/MissingPromptSlot'
 import {
   clearHistory,
   getCurrentStreak,
@@ -385,6 +386,8 @@ export function History() {
               })}
             </ul>
           </section>
+
+          <MissingPromptSlot pageId="history" when={entries.length >= 3} />
         </>
       )}
     </div>

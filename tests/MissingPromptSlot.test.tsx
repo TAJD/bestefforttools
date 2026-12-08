@@ -1,0 +1,100 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { renderToString } from 'react-dom/server'
+import MissingPromptSlot from '@/components/MissingPromptSlot'
+import { Updates } from '@/viteapp/pages/Updates'
+import { History } from '@/viteapp/pages/History'
+import { FEEDBACK_PROMPTS_KEY } from '@/lib/feedbackPrompts'
+
+const history = vi.hoisted(() => ({ count: 0 }))
+vi.mock('@/lib/workoutHistory', () => ({
+  loadHistory: () =>
+    Array.from({ length: history.count }, (_, i) => ({
+      id: `e${i}`,
+      createdAt: 1_800_000_000_000 + i,
+      favourite: false,
+      type: 'amrap',
+      focus: 'full-body',
+      targetTime: 10,
+      workout: { movements: [], rounds: 1, estimatedTime: 600 },
+    })),
+  clearHistory: vi.fn(),
+  getCurrentStreak: () => 0,
+  getLongestStreak: () => 0,
+  getDailyWorkoutCounts: () => [],
+  getTotalSessions: () => 0,
+  historyToCsv: () => '',
+  historyToJson: () => '{}',
+  importHistoryFromJson: () => ({ imported: 0, skipped: 0 }),
+}))
+
+const store = new Map<string, string>()
+const storage = window.localStorage as unknown as Record<string, ReturnType<typeof vi.fn>>
+const PROMPT = "What's missing?"
+
+describe('MissingPromptSlot', () => {
+  beforeEach(() => {
+    store.clear()
+    storage.getItem.mockImplementation((k: string) => store.get(k) ?? null)
+    storage.setItem.mockImplementation((k: string, v: string) => void store.set(k, v))
+    vi.stubEnv('NEXT_PUBLIC_FEEDBACK_ENDPOINT', 'https://projektor.example.com/api/feedback/submit')
+    vi.stubEnv('NEXT_PUBLIC_FEEDBACK_TOKEN', 'fs_test_token')
+    history.count = 0
+  })
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    storage.getItem.mockReset()
+    storage.setItem.mockReset()
+  })
+
+  it('renders the prompt when eligible', async () => {
+    render(<MissingPromptSlot pageId="updates" />)
+    expect(await screen.findByRole('region', { name: PROMPT })).toBeInTheDocument()
+  })
+
+  it('renders nothing when feedback is not configured', () => {
+    vi.stubEnv('NEXT_PUBLIC_FEEDBACK_ENDPOINT', '')
+    const { container } = render(<MissingPromptSlot pageId="updates" />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  it('renders nothing when when={false}', () => {
+    const { container } = render(<MissingPromptSlot pageId="updates" when={false} />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  it('renders nothing when shown within 30 days', () => {
+    store.set(
+      FEEDBACK_PROMPTS_KEY,
+      JSON.stringify({
+        missing: { seeds: [], dismissals: 0, pausedUntil: 0, lastShown: Date.now() - 1000 },
+      })
+    )
+    const { container } = render(<MissingPromptSlot pageId="updates" />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  it('keeps the prompt on screen after it records itself as shown', async () => {
+    const { rerender } = render(<MissingPromptSlot pageId="updates" />)
+    await screen.findByRole('region', { name: PROMPT })
+    rerender(<MissingPromptSlot pageId="updates" />)
+    expect(screen.getByRole('region', { name: PROMPT })).toBeInTheDocument()
+  })
+
+  it('prerenders /updates without the prompt', () => {
+    expect(renderToString(<Updates />)).not.toMatch(/What(&#x27;|')s missing/)
+  })
+
+  it('History shows no prompt with 2 entries', async () => {
+    history.count = 2
+    render(<History />)
+    expect(await screen.findAllByText(/0 movements/)).toHaveLength(2)
+    expect(screen.queryByRole('region', { name: PROMPT })).not.toBeInTheDocument()
+  })
+
+  it('History shows the prompt with 3 entries', async () => {
+    history.count = 3
+    render(<History />)
+    expect(await screen.findByRole('region', { name: PROMPT })).toBeInTheDocument()
+  })
+})

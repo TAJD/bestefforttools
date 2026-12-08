@@ -11,6 +11,15 @@ export interface AppUpdate {
 export const APP_UPDATES: AppUpdate[] = [
   {
     date: '2026-12-08',
+    title: "Tell us what's missing",
+    summary: "At most once a month, What's new and History ask what you'd like us to add.",
+    changes: [
+      'It sits at the bottom of the page and never appears during a workout.',
+      'Tap Not now to skip it. It stays quiet after you answer or skip.',
+    ],
+  },
+  {
+    date: '2026-12-08',
     title: 'A better feedback form',
     summary: 'The feedback page now lets you say what kind of note it is and ask for a reply.',
     changes: [
