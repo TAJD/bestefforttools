@@ -19,9 +19,14 @@ interface KindState {
 
 type State = Partial<Record<PromptKind, KindState>>
 
-function read(): State {
+function read(): State | null {
+  let raw: string | null
   try {
-    const raw = window.localStorage.getItem(FEEDBACK_PROMPTS_KEY)
+    raw = window.localStorage.getItem(FEEDBACK_PROMPTS_KEY)
+  } catch {
+    return null
+  }
+  try {
     const parsed: unknown = raw ? JSON.parse(raw) : null
     return parsed && typeof parsed === 'object' ? (parsed as State) : {}
   } catch {
@@ -48,14 +53,16 @@ function kindState(state: State, kind: PromptKind): KindState {
 }
 
 function update(kind: PromptKind, change: (s: KindState) => void): void {
-  const state = read()
+  const state = read() ?? {}
   const s = kindState(state, kind)
   change(s)
   write({ ...state, [kind]: s })
 }
 
 export function canPrompt(kind: PromptKind, seed: string | undefined, now = Date.now()): boolean {
-  const s = kindState(read(), kind)
+  const state = read()
+  if (!state) return false
+  const s = kindState(state, kind)
   if (now < s.pausedUntil) return false
   if (seed !== undefined && s.seeds.includes(seed)) return false
   if (kind === 'missing' && s.lastShown && now - s.lastShown < MISSING_CADENCE_MS) return false
@@ -80,7 +87,6 @@ export function recordReply(kind: PromptKind, now = Date.now()): void {
 
 export function recordDismiss(kind: PromptKind, now = Date.now()): void {
   update(kind, (s) => {
-    if (s.pausedUntil && now >= s.pausedUntil) s.dismissals = 0
     s.dismissals += 1
     if (s.dismissals >= DISMISSALS_BEFORE_PAUSE) {
       s.dismissals = 0

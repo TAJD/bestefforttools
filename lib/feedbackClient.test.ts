@@ -189,3 +189,36 @@ describe('submitFeedback tags and submitterLabel', () => {
     expect(p.submitterLabel).toHaveLength(200)
   })
 })
+
+describe('submitFeedback prefix edge cases', () => {
+  beforeEach(() => {
+    vi.stubEnv('NEXT_PUBLIC_FEEDBACK_ENDPOINT', ENDPOINT)
+    vi.stubEnv('NEXT_PUBLIC_FEEDBACK_TOKEN', TOKEN)
+  })
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.unstubAllGlobals()
+  })
+
+  async function bodyOf(input: Parameters<typeof submitFeedback>[0]) {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 201 }))
+    vi.stubGlobal('fetch', fetchMock)
+    await submitFeedback(input)
+    return JSON.parse(fetchMock.mock.calls[0][1].body).body
+  }
+
+  it('escapes a leading bracket even when no tags are emitted', async () => {
+    expect(await bodyOf({ body: '[gen:x] spoof' })).toBe('\\[gen:x] spoof')
+  })
+
+  it('sends a prefix-only body for a type-only submission', async () => {
+    expect(await bodyOf({ type: 'praise' })).toBe('[vp:desktop][trigger:page][type:praise]')
+  })
+
+  it('places reason after type', async () => {
+    expect(await bodyOf({ type: 'idea', reasons: ['a', 'b'], body: 'x' })).toBe(
+      '[vp:desktop][trigger:page][type:idea][reason:a,b] x'
+    )
+  })
+})

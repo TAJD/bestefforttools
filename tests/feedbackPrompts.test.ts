@@ -87,7 +87,7 @@ describe('feedbackPrompts', () => {
     storage.setItem.mockImplementation(() => {
       throw new Error('quota')
     })
-    expect(canPrompt('difficulty', 'seed-a', T0)).toBe(true)
+    expect(canPrompt('difficulty', 'seed-a', T0)).toBe(false)
     expect(() => recordReply('difficulty', T0)).not.toThrow()
     expect(() => recordDismiss('difficulty', T0)).not.toThrow()
     expect(() => recordShown('difficulty', 'seed-a', T0)).not.toThrow()
@@ -95,7 +95,17 @@ describe('feedbackPrompts', () => {
 
   it('is safe without window', () => {
     vi.stubGlobal('window', undefined)
-    expect(canPrompt('difficulty', 'seed-a', T0)).toBe(true)
+    expect(canPrompt('difficulty', 'seed-a', T0)).toBe(false)
     expect(() => recordReply('difficulty', T0)).not.toThrow()
+  })
+
+  it('pauses again after two dismissals once an earlier pause expired', () => {
+    recordDismiss('difficulty', T0)
+    recordDismiss('difficulty', T0)
+    const later = T0 + 8 * DAY
+    expect(canPrompt('difficulty', 'seed-x', later)).toBe(true)
+    recordDismiss('difficulty', later)
+    recordDismiss('difficulty', later)
+    expect(canPrompt('difficulty', 'seed-y', later + 1)).toBe(false)
   })
 })

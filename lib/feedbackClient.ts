@@ -38,14 +38,14 @@ function currentViewport(): 'mobile' | 'desktop' {
 }
 
 function withContextPrefix(input: SubmitFeedbackInput): string | undefined {
-  if (!input.generatorId && !input.type && !input.difficulty) return input.body
+  const text = input.body?.startsWith('[') ? `\\${input.body}` : input.body
+  if (!input.generatorId && !input.type && !input.difficulty) return text
   const gen = input.generatorId ? `[gen:${input.generatorId}]` : ''
   const trigger = input.trigger ?? (input.generatorId ? 'result' : 'page')
   const difficulty = input.difficulty ? `[difficulty:${input.difficulty}]` : ''
   const type = input.type ? `[type:${input.type}]` : ''
   const reasons = input.reasons?.length ? `[reason:${input.reasons.join(',')}]` : ''
   const prefix = `${gen}[vp:${currentViewport()}][trigger:${trigger}]${difficulty}${type}${reasons}`
-  const text = input.body?.startsWith('[') ? `\\${input.body}` : input.body
   return text ? `${prefix} ${text}` : prefix
 }
 
