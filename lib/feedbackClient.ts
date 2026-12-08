@@ -21,6 +21,15 @@ export interface SubmitFeedbackInput {
   generatorId?: string
   trigger?: FeedbackTrigger
   reasons?: readonly string[]
+  difficulty?: 'easy' | 'right' | 'hard'
+  type?: 'bug' | 'idea' | 'missing' | 'praise'
+  submitterLabel?: string
+}
+
+const SUBMITTER_LABEL_MAX = 200
+
+export function stripQuery(url: string): string {
+  return url.replace(/[?#].*$/s, '')
 }
 
 function currentViewport(): 'mobile' | 'desktop' {
@@ -29,9 +38,13 @@ function currentViewport(): 'mobile' | 'desktop' {
 }
 
 function withContextPrefix(input: SubmitFeedbackInput): string | undefined {
-  if (!input.generatorId) return input.body
+  if (!input.generatorId && !input.type && !input.difficulty) return input.body
+  const gen = input.generatorId ? `[gen:${input.generatorId}]` : ''
+  const trigger = input.trigger ?? (input.generatorId ? 'result' : 'page')
+  const difficulty = input.difficulty ? `[difficulty:${input.difficulty}]` : ''
+  const type = input.type ? `[type:${input.type}]` : ''
   const reasons = input.reasons?.length ? `[reason:${input.reasons.join(',')}]` : ''
-  const prefix = `[gen:${input.generatorId}][vp:${currentViewport()}][trigger:${input.trigger ?? 'result'}]${reasons}`
+  const prefix = `${gen}[vp:${currentViewport()}][trigger:${trigger}]${difficulty}${type}${reasons}`
   const text = input.body?.startsWith('[') ? `\\${input.body}` : input.body
   return text ? `${prefix} ${text}` : prefix
 }
@@ -45,7 +58,9 @@ export async function submitFeedback(input: SubmitFeedbackInput): Promise<boolea
   const appVersion = process.env.NEXT_PUBLIC_COMMIT_SHA?.slice(0, 7)
 
   const body = withContextPrefix(input)
+  const submitterLabel = input.submitterLabel?.trim().slice(0, SUBMITTER_LABEL_MAX)
   const payload = {
+    ...(submitterLabel ? { submitterLabel } : {}),
     ...(input.rating !== undefined ? { rating: input.rating, ratingScale: 'thumbs' as const } : {}),
     ...(body !== undefined ? { body } : {}),
     ...(input.sourceUrl !== undefined ? { sourceUrl: input.sourceUrl } : {}),

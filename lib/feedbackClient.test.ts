@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { isFeedbackEnabled, submitFeedback } from './feedbackClient'
+import { isFeedbackEnabled, stripQuery, submitFeedback } from './feedbackClient'
 
 const ENDPOINT = 'https://projektor.example.com/api/feedback/submit'
 const TOKEN = 'fs_test_token'
@@ -135,5 +135,57 @@ describe('submitFeedback', () => {
     const result = await submitFeedback({ rating: 1 })
 
     expect(result).toBe(false)
+  })
+})
+
+describe('stripQuery', () => {
+  it('drops query and hash', () => {
+    expect(stripQuery('https://ironvolume.com/tools/x?seed=1#top')).toBe(
+      'https://ironvolume.com/tools/x'
+    )
+  })
+
+  it('leaves clean urls alone and handles relative paths', () => {
+    expect(stripQuery('https://ironvolume.com/feedback')).toBe('https://ironvolume.com/feedback')
+    expect(stripQuery('/feedback?a=1')).toBe('/feedback')
+    expect(stripQuery('')).toBe('')
+  })
+})
+
+describe('submitFeedback tags and submitterLabel', () => {
+  beforeEach(() => {
+    vi.stubEnv('NEXT_PUBLIC_FEEDBACK_ENDPOINT', ENDPOINT)
+    vi.stubEnv('NEXT_PUBLIC_FEEDBACK_TOKEN', TOKEN)
+  })
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.unstubAllGlobals()
+  })
+
+  async function send(input: Parameters<typeof submitFeedback>[0]) {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 201 }))
+    vi.stubGlobal('fetch', fetchMock)
+    await submitFeedback(input)
+    return JSON.parse(fetchMock.mock.calls[0][1].body)
+  }
+
+  it('adds difficulty and type tags after the trigger', async () => {
+    const p = await send({ generatorId: 'g', difficulty: 'hard', type: 'idea', body: 'hi' })
+    expect(p.body).toMatch(
+      /^\[gen:g\]\[vp:\w+\]\[trigger:result\]\[difficulty:hard\]\[type:idea\] hi$/
+    )
+  })
+
+  it('tags without a generatorId and escapes a bracketed body', async () => {
+    const p = await send({ type: 'bug', body: '[x] y' })
+    expect(p.body).toBe('[vp:desktop][trigger:page][type:bug] \\[x] y')
+  })
+
+  it('sends submitterLabel only when present, capped at 200 chars', async () => {
+    expect(await send({ rating: 1 })).not.toHaveProperty('submitterLabel')
+    expect(await send({ rating: 1, submitterLabel: '   ' })).not.toHaveProperty('submitterLabel')
+    const p = await send({ rating: 1, submitterLabel: 'a'.repeat(300) })
+    expect(p.submitterLabel).toHaveLength(200)
   })
 })

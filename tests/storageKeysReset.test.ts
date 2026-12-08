@@ -28,6 +28,7 @@ const REAL_KEYS = [
   'ironvolume.progressiveOverload.v1',
   'ironvolume.bookend.v1',
   'ironvolume.hyroxTemplates.v1',
+  'ironvolume.feedbackPrompts.v1',
   'athx-quick-start-dismissed',
   'hyrox-quick-start-dismissed',
   'workout-quick-start-expanded',
