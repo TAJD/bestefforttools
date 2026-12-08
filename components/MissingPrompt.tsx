@@ -6,6 +6,7 @@ import { FeedbackCommentPanel } from '@/components/FeedbackCommentPanel'
 import {
   COMMENT_TOGGLE_CLASSES,
   LABEL_CLASSES,
+  PROMPT_CARD_CLASSES,
   PROMPT_MIN_HEIGHT,
 } from '@/components/feedbackStyles'
 import { chipClass } from '@/components/ui/choice-chips'
@@ -15,26 +16,55 @@ import { cn } from '@/lib/utils'
 
 type Stage = 'idle' | 'sending' | 'sent' | 'failed' | 'skipped'
 
-const focusIfFree = (el: HTMLElement | null) => {
-  if (!el) return
-  const active = document.activeElement
-  if (!active || active === document.body || el.closest('[data-missing-prompt]')?.contains(active))
-    el.focus()
-}
-
 export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history' }) {
   const labelId = useId()
   const [stage, setStage] = useState<Stage>('idle')
   const [text, setText] = useState('')
   const [failures, setFailures] = useState(0)
+  const sectionRef = useRef<HTMLElement>(null)
+  const statusRef = useRef<HTMLSpanElement>(null)
+  const retryRef = useRef<HTMLButtonElement>(null)
   const sendingRef = useRef(false)
+  const shownRef = useRef(false)
+  const focusOkRef = useRef(false)
+
+  const markShown = () => {
+    if (shownRef.current) return
+    shownRef.current = true
+    recordShown('missing', undefined)
+  }
 
   useEffect(() => {
-    recordShown('missing', undefined)
+    const el = sectionRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      markShown()
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.5)) {
+          markShown()
+          observer.disconnect()
+        }
+      },
+      { threshold: [0.5] }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
   }, [])
+
+  useEffect(() => {
+    if (!focusOkRef.current) return
+    if (stage === 'sent' || stage === 'skipped') statusRef.current?.focus({ preventScroll: true })
+    else if (stage === 'failed') retryRef.current?.focus({ preventScroll: true })
+  }, [stage, failures])
 
   const body = text.trim()
   const sending = stage === 'sending'
+  const done = stage === 'sent' || stage === 'skipped'
+  const failed = stage === 'failed' || (sending && failures > 0)
+
+  const insidePrompt = () => !!sectionRef.current?.contains(document.activeElement)
 
   const send = async () => {
     if (sendingRef.current || !body) return
@@ -48,6 +78,8 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
       sourceUrl: stripQuery(window.location.href),
     })
     sendingRef.current = false
+    focusOkRef.current = insidePrompt()
+    markShown()
     if (ok) recordReply('missing')
     else setFailures((n) => n + 1)
     setStage(ok ? 'sent' : 'failed')
@@ -55,49 +87,64 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
 
   const skip = () => {
     if (sendingRef.current) return
+    focusOkRef.current = insidePrompt()
+    markShown()
     recordDismiss('missing')
     setStage('skipped')
   }
 
-  let content
-  if (stage === 'sent' || stage === 'skipped') {
-    content = (
-      <div className="flex min-h-[44px] items-center">
-        <span
-          role="status"
-          tabIndex={-1}
-          ref={focusIfFree}
-          className={cn(LABEL_CLASSES, 'outline-none')}
-        >
-          {stage === 'sent' ? 'Thanks, noted.' : 'No problem.'}
-        </span>
-      </div>
-    )
-  } else {
-    const failed = stage === 'failed' || (sending && failures > 0)
-    content = (
-      <>
-        <div className="flex min-h-[44px] items-center justify-between gap-2">
-          {failed ? (
-            <>
-              <span key={failures} role="alert" className={LABEL_CLASSES}>
-                Couldn’t send. Your note is still here.
-              </span>
-              <button
-                type="button"
-                ref={focusIfFree}
-                aria-disabled={sending || undefined}
-                onClick={() => void send()}
-                className={chipClass(sending)}
-              >
-                {sending ? 'Sending…' : 'Retry'}
-              </button>
-            </>
-          ) : (
-            <>
-              <span id={labelId} className={LABEL_CLASSES}>
-                {"What's missing?"}
-              </span>
+  const message = sending
+    ? 'Sending'
+    : stage === 'sent'
+      ? 'Thanks, noted.'
+      : done
+        ? 'No problem.'
+        : ''
+
+  return (
+    <section
+      ref={sectionRef}
+      data-missing-prompt
+      aria-labelledby={labelId}
+      className={PROMPT_CARD_CLASSES}
+    >
+      <span id={labelId} className="sr-only">
+        {"What's missing?"}
+      </span>
+      <div className={PROMPT_MIN_HEIGHT}>
+        <div className={cn(done && 'flex min-h-[132px] items-center')}>
+          <span
+            role="status"
+            tabIndex={-1}
+            ref={statusRef}
+            className={cn(done ? [LABEL_CLASSES, 'outline-none'] : 'sr-only')}
+          >
+            {message}
+          </span>
+        </div>
+        {!done && (
+          <>
+            <div className="flex min-h-[80px] flex-wrap items-center justify-between gap-x-2">
+              {failed ? (
+                <>
+                  <span key={failures} role="alert" className={cn(LABEL_CLASSES, 'w-full')}>
+                    Couldn’t send. Your note is still here.
+                  </span>
+                  <button
+                    type="button"
+                    ref={retryRef}
+                    aria-disabled={sending || !body || undefined}
+                    onClick={() => void send()}
+                    className={chipClass(sending)}
+                  >
+                    {sending ? 'Sending…' : 'Retry'}
+                  </button>
+                </>
+              ) : (
+                <span aria-hidden="true" className={LABEL_CLASSES}>
+                  {"What's missing?"}
+                </span>
+              )}
               <button
                 type="button"
                 aria-disabled={sending || undefined}
@@ -106,30 +153,19 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
               >
                 Not now
               </button>
-            </>
-          )}
-        </div>
-        <div className="mt-2">
-          <FeedbackCommentPanel
-            comment={text}
-            onChangeComment={setText}
-            onSend={() => void send()}
-            canSend={!!body && !sending}
-            placeholder="A tool, option or workout you'd like next"
-            ariaLabel="What's missing?"
-            autoFocus={false}
-          />
-        </div>
-        <span role="status" className="sr-only">
-          {sending ? 'Sending' : ''}
-        </span>
-      </>
-    )
-  }
-
-  return (
-    <section data-missing-prompt aria-labelledby={labelId}>
-      <div className={PROMPT_MIN_HEIGHT}>{content}</div>
+            </div>
+            <FeedbackCommentPanel
+              comment={text}
+              onChangeComment={setText}
+              onSend={() => void send()}
+              canSend={!!body && !sending}
+              placeholder="A tool, option or workout you'd like next"
+              ariaLabel="What's missing?"
+              autoFocus={false}
+            />
+          </>
+        )}
+      </div>
     </section>
   )
 }

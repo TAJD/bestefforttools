@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
+import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import MissingPromptSlot from '@/components/MissingPromptSlot'
 import { Updates } from '@/viteapp/pages/Updates'
@@ -81,8 +82,44 @@ describe('MissingPromptSlot', () => {
     expect(screen.getByRole('region', { name: PROMPT })).toBeInTheDocument()
   })
 
-  it('prerenders /updates without the prompt', () => {
+  it('prerenders /updates and /history without the prompt', () => {
     expect(renderToString(<Updates />)).not.toMatch(/What(&#x27;|')s missing/)
+    history.count = 5
+    expect(renderToString(<History />)).not.toMatch(/What(&#x27;|')s missing/)
+  })
+
+  it('hydrates over server HTML without warnings, then shows the prompt', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const el = document.createElement('div')
+    el.innerHTML = renderToString(<MissingPromptSlot pageId="updates" />)
+    document.body.appendChild(el)
+    await act(async () => {
+      hydrateRoot(el, <MissingPromptSlot pageId="updates" />)
+    })
+    expect(await screen.findByRole('region', { name: PROMPT })).toBeInTheDocument()
+    expect(error).not.toHaveBeenCalled()
+    error.mockRestore()
+    el.remove()
+  })
+
+  it('hides again when when flips to false', async () => {
+    const { rerender, container } = render(<MissingPromptSlot pageId="history" when />)
+    await screen.findByRole('region', { name: PROMPT })
+    rerender(<MissingPromptSlot pageId="history" when={false} />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  it('leaves nothing visible when the chunk fails to load', async () => {
+    vi.resetModules()
+    vi.doMock('@/components/MissingPrompt', () => {
+      throw new Error('chunk failed')
+    })
+    const { default: Slot } = await import('@/components/MissingPromptSlot')
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const { container } = render(<Slot pageId="updates" />)
+    await waitFor(() => expect(container).toBeEmptyDOMElement())
+    error.mockRestore()
+    vi.doUnmock('@/components/MissingPrompt')
   })
 
   it('History shows no prompt with 2 entries', async () => {

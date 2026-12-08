@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
+import { render, screen, act, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import MissingPrompt from '@/components/MissingPrompt'
@@ -44,9 +44,50 @@ describe('MissingPrompt', () => {
     expect(document.body).toHaveFocus()
   })
 
-  it('records lastShown on mount', () => {
+  it('records lastShown on mount when IntersectionObserver is unavailable', () => {
     render(<MissingPrompt pageId="updates" />)
     expect(promptState().missing.lastShown).toBeGreaterThan(0)
+  })
+
+  describe('with IntersectionObserver', () => {
+    let trigger: (ratio: number, isIntersecting?: boolean) => void
+    beforeEach(() => {
+      class FakeIO {
+        constructor(cb: (e: Partial<IntersectionObserverEntry>[]) => void) {
+          trigger = (ratio, isIntersecting = ratio > 0) =>
+            cb([{ intersectionRatio: ratio, isIntersecting }])
+        }
+        observe() {}
+        disconnect() {}
+        unobserve() {}
+      }
+      vi.stubGlobal('IntersectionObserver', FakeIO)
+    })
+    afterEach(() => vi.unstubAllGlobals())
+
+    it('records lastShown only once the prompt is at least half visible', () => {
+      render(<MissingPrompt pageId="updates" />)
+      expect(store.get(FEEDBACK_PROMPTS_KEY)).toBeUndefined()
+      act(() => trigger(0.3))
+      expect(store.get(FEEDBACK_PROMPTS_KEY)).toBeUndefined()
+      act(() => trigger(0.5))
+      const first = promptState().missing.lastShown
+      expect(first).toBeGreaterThan(0)
+      act(() => trigger(1))
+      expect(promptState().missing.lastShown).toBe(first)
+    })
+
+    it('still records when answered before it was ever seen', async () => {
+      const user = userEvent.setup()
+      render(<MissingPrompt pageId="updates" />)
+      await user.click(screen.getByRole('button', { name: 'Not now' }))
+      expect(promptState().missing.lastShown).toBeGreaterThan(0)
+    })
+  })
+
+  it('has a status live region in the DOM from mount', () => {
+    render(<MissingPrompt pageId="updates" />)
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
   })
 
   it('posts the exact payload and records the reply', async () => {
@@ -90,10 +131,66 @@ describe('MissingPrompt', () => {
     const alert = await screen.findByRole('alert')
     expect(alert).toHaveTextContent('Couldn’t send. Your note is still here.')
     expect(screen.getByRole('textbox')).toHaveValue('a thing')
-    expect(screen.queryByRole('button', { name: 'Not now' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Not now' })).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Retry' }))
     expect(mocked).toHaveBeenCalledTimes(2)
-    expect(await screen.findByRole('status')).toHaveTextContent('Thanks, noted.')
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, noted.'))
+  })
+
+  it('Not now after a failure records a dismissal', async () => {
+    const user = userEvent.setup()
+    mocked.mockResolvedValueOnce(false)
+    render(<MissingPrompt pageId="updates" />)
+    await user.type(screen.getByRole('textbox'), 'a thing')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByRole('alert')
+    await user.click(screen.getByRole('button', { name: 'Not now' }))
+    expect(promptState().missing.dismissals).toBe(1)
+    expect(screen.getByRole('status')).toHaveTextContent('No problem.')
+  })
+
+  it('Retry is disabled and a no-op when the text is cleared', async () => {
+    const user = userEvent.setup()
+    mocked.mockResolvedValueOnce(false)
+    render(<MissingPrompt pageId="updates" />)
+    await user.type(screen.getByRole('textbox'), 'a')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByRole('alert')
+    await user.clear(screen.getByRole('textbox'))
+    const retry = screen.getByRole('button', { name: 'Retry' })
+    expect(retry).toHaveAttribute('aria-disabled', 'true')
+    await user.click(retry)
+    expect(mocked).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([
+    ['success', true],
+    ['failure', false],
+  ])('does not move focus after %s when the user clicked away', async (_n, ok) => {
+    const user = userEvent.setup()
+    let resolve!: (v: boolean) => void
+    mocked.mockReturnValue(new Promise<boolean>((r) => (resolve = r)))
+    render(<MissingPrompt pageId="updates" />)
+    await user.type(screen.getByRole('textbox'), 'x')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await user.click(document.body)
+    expect(document.body).toHaveFocus()
+    const focus = vi.spyOn(HTMLElement.prototype, 'focus')
+    await act(async () => resolve(ok))
+    expect(focus).not.toHaveBeenCalled()
+    expect(document.body).toHaveFocus()
+    focus.mockRestore()
+  })
+
+  it('focuses without scrolling', async () => {
+    const user = userEvent.setup()
+    const focus = vi.spyOn(HTMLElement.prototype, 'focus')
+    render(<MissingPrompt pageId="updates" />)
+    await user.type(screen.getByRole('textbox'), 'x')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByText('Thanks, noted.')
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true })
+    focus.mockRestore()
   })
 
   it('sends once on a double click', async () => {
@@ -140,6 +237,21 @@ describe('MissingPrompt', () => {
 
   it('has no axe violations', async () => {
     const { container } = render(<MissingPrompt pageId="updates" />)
+    expect((await axe(container)).violations).toEqual([])
+  })
+
+  it('stays named and axe-clean in the failed and sent states', async () => {
+    const user = userEvent.setup()
+    mocked.mockResolvedValueOnce(false)
+    const { container } = render(<MissingPrompt pageId="updates" />)
+    await user.type(screen.getByRole('textbox'), 'x')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByRole('alert')
+    expect(screen.getByRole('region', { name: "What's missing?" })).toBeInTheDocument()
+    expect((await axe(container)).violations).toEqual([])
+    await user.click(screen.getByRole('button', { name: 'Retry' }))
+    await screen.findByText('Thanks, noted.')
+    expect(screen.getByRole('region', { name: "What's missing?" })).toBeInTheDocument()
     expect((await axe(container)).violations).toEqual([])
   })
 })

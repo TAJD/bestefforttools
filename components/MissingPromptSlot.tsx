@@ -3,9 +3,10 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 
 import { ChunkBoundary } from '@/components/ChunkBoundary'
-import { PROMPT_MIN_HEIGHT } from '@/components/feedbackStyles'
+import { PROMPT_CARD_CLASSES, PROMPT_MIN_HEIGHT } from '@/components/feedbackStyles'
 import { isFeedbackEnabled } from '@/lib/feedbackClient'
 import { canPrompt } from '@/lib/feedbackPrompts'
+import { cn } from '@/lib/utils'
 
 const MissingPrompt = lazy(() => import('@/components/MissingPrompt'))
 
@@ -24,15 +25,13 @@ export default function MissingPromptSlot({ pageId, when = true }: MissingPrompt
     }
   }, [when])
 
-  if (!eligible) return null
+  if (!eligible || !when) return null
 
   return (
-    <div className="border-2 border-ink bg-surface-2 p-5 dark:border-bone dark:bg-ink-2">
-      <ChunkBoundary fallback={null}>
-        <Suspense fallback={<div className={PROMPT_MIN_HEIGHT} />}>
-          <MissingPrompt pageId={pageId} />
-        </Suspense>
-      </ChunkBoundary>
-    </div>
+    <ChunkBoundary fallback={null}>
+      <Suspense fallback={<div className={cn(PROMPT_CARD_CLASSES, PROMPT_MIN_HEIGHT)} />}>
+        <MissingPrompt pageId={pageId} />
+      </Suspense>
+    </ChunkBoundary>
   )
 }
