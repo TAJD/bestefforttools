@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import MissingPrompt from '@/components/MissingPrompt'
 import { submitFeedback } from '@/lib/feedbackClient'
-import { PROMPT_MIN_HEIGHT } from '@/components/feedbackStyles'
+import { PROMPT_CARD_CLASSES, PROMPT_INNER_HEIGHT } from '@/components/feedbackStyles'
 import { FEEDBACK_PROMPTS_KEY } from '@/lib/feedbackPrompts'
 
 vi.mock('@/lib/feedbackClient', async (orig) => ({
@@ -36,7 +36,8 @@ describe('MissingPrompt', () => {
     expect(screen.getByRole('textbox', { name: "What's missing?" })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Not now' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Send' })).toHaveAttribute('aria-disabled', 'true')
-    expect(container.querySelector('[data-missing-prompt] > div')).toHaveClass(PROMPT_MIN_HEIGHT)
+    expect(container.querySelector('[data-missing-prompt]')!.className).toBe(PROMPT_CARD_CLASSES)
+    expect(container.querySelector('[data-missing-prompt] > div')).toHaveClass(PROMPT_INNER_HEIGHT)
   })
 
   it('does not focus anything on mount', () => {
@@ -188,7 +189,7 @@ describe('MissingPrompt', () => {
     render(<MissingPrompt pageId="updates" />)
     await user.type(screen.getByRole('textbox'), 'x')
     await user.click(screen.getByRole('button', { name: 'Send' }))
-    await screen.findByText('Thanks, noted.')
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, noted.'))
     expect(focus).toHaveBeenCalledWith({ preventScroll: true })
     focus.mockRestore()
   })
@@ -213,7 +214,12 @@ describe('MissingPrompt', () => {
     render(<MissingPrompt pageId="updates" />)
     await user.type(screen.getByRole('textbox'), 'x')
     await user.click(screen.getByRole('button', { name: 'Send' }))
-    expect(await screen.findByText('Thanks, noted.')).toHaveFocus()
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, noted.'))
+    const wrapper = document.querySelector('[data-missing-done]')
+    expect(wrapper).toHaveFocus()
+    expect(screen.getByRole('status')).not.toHaveFocus()
+    expect(wrapper).not.toHaveAttribute('role')
+    expect(wrapper!.querySelector('[aria-hidden="true"]')).toHaveTextContent('Thanks, noted.')
   })
 
   it('does not steal focus from elsewhere when a slow send finishes', async () => {
@@ -231,7 +237,7 @@ describe('MissingPrompt', () => {
     const outside = screen.getByRole('button', { name: 'outside' })
     outside.focus()
     await act(async () => resolve(true))
-    expect(await screen.findByText('Thanks, noted.')).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, noted.'))
     expect(outside).toHaveFocus()
   })
 
@@ -250,8 +256,82 @@ describe('MissingPrompt', () => {
     expect(screen.getByRole('region', { name: "What's missing?" })).toBeInTheDocument()
     expect((await axe(container)).violations).toEqual([])
     await user.click(screen.getByRole('button', { name: 'Retry' }))
-    await screen.findByText('Thanks, noted.')
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, noted.'))
     expect(screen.getByRole('region', { name: "What's missing?" })).toBeInTheDocument()
     expect((await axe(container)).violations).toEqual([])
+  })
+
+  it('Not now works while a send is in flight, and a later success still records the reply', async () => {
+    const user = userEvent.setup()
+    let resolve!: (v: boolean) => void
+    mocked.mockReturnValue(new Promise<boolean>((r) => (resolve = r)))
+    render(<MissingPrompt pageId="updates" />)
+    await user.type(screen.getByRole('textbox'), 'x')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    const notNow = screen.getByRole('button', { name: 'Not now' })
+    expect(notNow).not.toHaveAttribute('aria-disabled')
+    await user.click(notNow)
+    expect(screen.getByRole('status')).toHaveTextContent('No problem.')
+    expect(promptState().missing.dismissals).toBe(1)
+    await act(async () => resolve(true))
+    expect(screen.getByRole('status')).toHaveTextContent('No problem.')
+    expect(promptState().missing.pausedUntil).toBeGreaterThan(Date.now())
+  })
+
+  it('ignores a failed send that lands after Not now', async () => {
+    const user = userEvent.setup()
+    let resolve!: (v: boolean) => void
+    mocked.mockReturnValue(new Promise<boolean>((r) => (resolve = r)))
+    render(<MissingPrompt pageId="updates" />)
+    await user.type(screen.getByRole('textbox'), 'x')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await user.click(screen.getByRole('button', { name: 'Not now' }))
+    await act(async () => resolve(false))
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('No problem.')
+  })
+
+  it('styles a disabled Retry like Send', async () => {
+    const user = userEvent.setup()
+    mocked.mockResolvedValueOnce(false)
+    render(<MissingPrompt pageId="updates" />)
+    await user.type(screen.getByRole('textbox'), 'x')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByRole('alert')
+    expect(screen.getByRole('button', { name: 'Retry' })).toHaveClass('aria-disabled:opacity-50')
+  })
+
+  it('keeps the same total height class in every state', async () => {
+    const user = userEvent.setup()
+    mocked.mockResolvedValueOnce(false)
+    const { container } = render(<MissingPrompt pageId="updates" />)
+    const inner = () => container.querySelector('[data-missing-prompt] > div')
+    expect(inner()).toHaveClass(PROMPT_INNER_HEIGHT)
+    await user.type(screen.getByRole('textbox'), 'x')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByRole('alert')
+    expect(inner()).toHaveClass(PROMPT_INNER_HEIGHT)
+    await user.click(screen.getByRole('button', { name: 'Retry' }))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, noted.'))
+    expect(inner()).toHaveClass(PROMPT_INNER_HEIGHT)
+    expect(document.querySelector('[data-missing-done]')).toHaveClass(PROMPT_INNER_HEIGHT)
+  })
+
+  it('observes with thresholds 0.5 and 1 and disconnects on unmount', () => {
+    const disconnect = vi.fn()
+    const seen: IntersectionObserverInit[] = []
+    class FakeIO {
+      constructor(_cb: unknown, opts: IntersectionObserverInit) {
+        seen.push(opts)
+      }
+      observe() {}
+      disconnect = disconnect
+    }
+    vi.stubGlobal('IntersectionObserver', FakeIO)
+    const { unmount } = render(<MissingPrompt pageId="updates" />)
+    expect(seen[0].threshold).toEqual([0.5, 1])
+    unmount()
+    expect(disconnect).toHaveBeenCalled()
+    vi.unstubAllGlobals()
   })
 })

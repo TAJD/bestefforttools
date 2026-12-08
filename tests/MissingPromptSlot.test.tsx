@@ -5,6 +5,7 @@ import { renderToString } from 'react-dom/server'
 import MissingPromptSlot from '@/components/MissingPromptSlot'
 import { Updates } from '@/viteapp/pages/Updates'
 import { History } from '@/viteapp/pages/History'
+import { PROMPT_CARD_CLASSES, PROMPT_INNER_HEIGHT } from '@/components/feedbackStyles'
 import { FEEDBACK_PROMPTS_KEY } from '@/lib/feedbackPrompts'
 
 const history = vi.hoisted(() => ({ count: 0 }))
@@ -75,11 +76,31 @@ describe('MissingPromptSlot', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('keeps the prompt on screen after it records itself as shown', async () => {
-    const { rerender } = render(<MissingPromptSlot pageId="updates" />)
+  it('re-checks eligibility when when goes true, false, true', async () => {
+    const { rerender, container } = render(<MissingPromptSlot pageId="history" when />)
     await screen.findByRole('region', { name: PROMPT })
-    rerender(<MissingPromptSlot pageId="updates" />)
-    expect(screen.getByRole('region', { name: PROMPT })).toBeInTheDocument()
+    rerender(<MissingPromptSlot pageId="history" when={false} />)
+    expect(container).toBeEmptyDOMElement()
+    rerender(<MissingPromptSlot pageId="history" when />)
+    expect(container).toBeEmptyDOMElement()
+    expect(JSON.parse(store.get(FEEDBACK_PROMPTS_KEY)!).missing.lastShown).toBeGreaterThan(0)
+  })
+
+  it('shows again when when returns to true and nothing was recorded', async () => {
+    const { rerender } = render(<MissingPromptSlot pageId="history" when={false} />)
+    rerender(<MissingPromptSlot pageId="history" when />)
+    expect(await screen.findByRole('region', { name: PROMPT })).toBeInTheDocument()
+  })
+
+  it('shows a placeholder with the same box classes as the loaded prompt', async () => {
+    vi.resetModules()
+    vi.doMock('@/components/MissingPrompt', () => new Promise(() => {}))
+    const { default: Slot } = await import('@/components/MissingPromptSlot')
+    const { container } = render(<Slot pageId="updates" />)
+    const placeholder = container.firstElementChild as HTMLElement
+    expect(placeholder.className).toBe(PROMPT_CARD_CLASSES)
+    expect(placeholder.firstElementChild!.className).toBe(PROMPT_INNER_HEIGHT)
+    vi.doUnmock('@/components/MissingPrompt')
   })
 
   it('prerenders /updates and /history without the prompt', () => {

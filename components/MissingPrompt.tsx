@@ -7,7 +7,7 @@ import {
   COMMENT_TOGGLE_CLASSES,
   LABEL_CLASSES,
   PROMPT_CARD_CLASSES,
-  PROMPT_MIN_HEIGHT,
+  PROMPT_INNER_HEIGHT,
 } from '@/components/feedbackStyles'
 import { chipClass } from '@/components/ui/choice-chips'
 import { stripQuery, submitFeedback } from '@/lib/feedbackClient'
@@ -22,10 +22,11 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
   const [text, setText] = useState('')
   const [failures, setFailures] = useState(0)
   const sectionRef = useRef<HTMLElement>(null)
-  const statusRef = useRef<HTMLSpanElement>(null)
+  const doneRef = useRef<HTMLDivElement>(null)
   const retryRef = useRef<HTMLButtonElement>(null)
   const sendingRef = useRef(false)
   const shownRef = useRef(false)
+  const skippedRef = useRef(false)
   const focusOkRef = useRef(false)
 
   const markShown = () => {
@@ -42,12 +43,12 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.5)) {
+        if (entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.49)) {
           markShown()
           observer.disconnect()
         }
       },
-      { threshold: [0.5] }
+      { threshold: [0.5, 1] }
     )
     observer.observe(el)
     return () => observer.disconnect()
@@ -55,7 +56,7 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
 
   useEffect(() => {
     if (!focusOkRef.current) return
-    if (stage === 'sent' || stage === 'skipped') statusRef.current?.focus({ preventScroll: true })
+    if (stage === 'sent' || stage === 'skipped') doneRef.current?.focus({ preventScroll: true })
     else if (stage === 'failed') retryRef.current?.focus({ preventScroll: true })
   }, [stage, failures])
 
@@ -78,15 +79,16 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
       sourceUrl: stripQuery(window.location.href),
     })
     sendingRef.current = false
+    if (ok) recordReply('missing')
+    if (skippedRef.current) return
     focusOkRef.current = insidePrompt()
     markShown()
-    if (ok) recordReply('missing')
-    else setFailures((n) => n + 1)
+    if (!ok) setFailures((n) => n + 1)
     setStage(ok ? 'sent' : 'failed')
   }
 
   const skip = () => {
-    if (sendingRef.current) return
+    skippedRef.current = true
     focusOkRef.current = insidePrompt()
     markShown()
     recordDismiss('missing')
@@ -111,18 +113,22 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
       <span id={labelId} className="sr-only">
         {"What's missing?"}
       </span>
-      <div className={PROMPT_MIN_HEIGHT}>
-        <div className={cn(done && 'flex min-h-[132px] items-center')}>
-          <span
-            role="status"
+      <div className={PROMPT_INNER_HEIGHT}>
+        <span role="status" className="sr-only">
+          {message}
+        </span>
+        {done ? (
+          <div
+            data-missing-done
             tabIndex={-1}
-            ref={statusRef}
-            className={cn(done ? [LABEL_CLASSES, 'outline-none'] : 'sr-only')}
+            ref={doneRef}
+            className={cn(PROMPT_INNER_HEIGHT, 'flex items-center outline-none')}
           >
-            {message}
-          </span>
-        </div>
-        {!done && (
+            <span aria-hidden="true" className={LABEL_CLASSES}>
+              {message}
+            </span>
+          </div>
+        ) : (
           <>
             <div className="flex min-h-[80px] flex-wrap items-center justify-between gap-x-2">
               {failed ? (
@@ -135,7 +141,7 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
                     ref={retryRef}
                     aria-disabled={sending || !body || undefined}
                     onClick={() => void send()}
-                    className={chipClass(sending)}
+                    className={cn(chipClass(sending), 'aria-disabled:opacity-50')}
                   >
                     {sending ? 'Sending…' : 'Retry'}
                   </button>
@@ -145,12 +151,7 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
                   {"What's missing?"}
                 </span>
               )}
-              <button
-                type="button"
-                aria-disabled={sending || undefined}
-                onClick={skip}
-                className={COMMENT_TOGGLE_CLASSES}
-              >
+              <button type="button" onClick={skip} className={COMMENT_TOGGLE_CLASSES}>
                 Not now
               </button>
             </div>
