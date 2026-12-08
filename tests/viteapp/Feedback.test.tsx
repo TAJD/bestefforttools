@@ -30,7 +30,9 @@ describe('Feedback', () => {
     const html = renderToString(<Feedback />)
     expect(html).toContain('<textarea')
     expect(html.match(/type="radio"/g)).toHaveLength(4)
-    expect(html).toContain('name="website"')
+    expect(html).toContain('name="hp_contact_url"')
+    expect(html).not.toContain('name="website"')
+    expect(html).toContain('type="submit"')
     expect(html).toContain('Send')
     expect(html).toContain('mailto:feedback@ironvolume.com')
   })
@@ -39,6 +41,7 @@ describe('Feedback', () => {
     const html = renderToString(<Feedback />)
     expect(html).not.toContain('<textarea')
     expect(html).toContain('mailto:feedback@ironvolume.com')
+    expect(html).not.toContain('Prefer your email app?')
   })
 
   it('links to the feedback mailto address', () => {
@@ -111,7 +114,7 @@ describe('Feedback', () => {
   it('skips the request but looks successful when the honeypot is filled', async () => {
     const f = enable()
     const { container } = render(<Feedback />)
-    const trap = container.querySelector('input[name="website"]') as HTMLInputElement
+    const trap = container.querySelector('input[name="hp_contact_url"]') as HTMLInputElement
     expect(trap).toHaveAttribute('tabindex', '-1')
     expect(trap.closest('[aria-hidden="true"]')).not.toBeNull()
     expect(screen.getAllByRole('textbox')).toHaveLength(1)
@@ -136,9 +139,88 @@ describe('Feedback', () => {
     expect(f).toHaveBeenCalledTimes(2)
   })
 
+  it('moves focus to Retry on failure and to the success message on success', async () => {
+    const f = enable(vi.fn().mockResolvedValue(new Response(null, { status: 500 })))
+    render(<Feedback />)
+    await userEvent.type(screen.getByRole('textbox', { name: 'Your message' }), 'x')
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+    const retry = await screen.findByRole('button', { name: 'Retry' })
+    await waitFor(() => expect(retry).toHaveFocus())
+    f.mockResolvedValue(new Response(null, { status: 201 }))
+    await userEvent.click(retry)
+    const status = await screen.findByRole('status')
+    expect(status).toHaveFocus()
+  })
+
+  it('does not steal focus on success when the user moved it elsewhere', async () => {
+    let resolve!: (r: Response) => void
+    enable(vi.fn().mockReturnValue(new Promise<Response>((r) => (resolve = r))))
+    render(<Feedback />)
+    await userEvent.type(screen.getByRole('textbox', { name: 'Your message' }), 'x')
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+    const outside = screen.getByRole('link', { name: 'Email feedback' })
+    outside.focus()
+    resolve(new Response(null, { status: 201 }))
+    const status = await screen.findByRole('status')
+    expect(status).not.toHaveFocus()
+    expect(outside).toHaveFocus()
+  })
+
+  it('announces a second failure again and keeps Retry disabled for an empty message', async () => {
+    enable(vi.fn().mockResolvedValue(new Response(null, { status: 500 })))
+    render(<Feedback />)
+    const box = screen.getByRole('textbox', { name: 'Your message' })
+    await userEvent.type(box, 'x')
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+    const first = await screen.findByRole('alert')
+    await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
+    await waitFor(() => expect(screen.getByRole('alert')).not.toBe(first))
+    expect(screen.getByRole('alert')).toHaveTextContent("Couldn't send")
+    await userEvent.clear(box)
+    expect(screen.getByRole('button', { name: 'Retry' })).toHaveAttribute('aria-disabled', 'true')
+    expect(fetch).toHaveBeenCalledTimes(2)
+    await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
+    expect(fetch).toHaveBeenCalledTimes(2)
+  })
+
+  it('lets a selected type be cleared by clicking it again', async () => {
+    const f = enable()
+    render(<Feedback />)
+    const bug = screen.getByRole('radio', { name: 'Bug' })
+    await userEvent.click(bug)
+    expect(bug).toBeChecked()
+    await userEvent.click(bug)
+    expect(bug).not.toBeChecked()
+    await userEvent.type(screen.getByRole('textbox', { name: 'Your message' }), 'x')
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+    await waitFor(() => expect(f).toHaveBeenCalled())
+    expect(sentPayload(f).body).not.toContain('[type:')
+  })
+
+  it('never logs to the console', async () => {
+    const spies = (['log', 'debug', 'warn', 'error'] as const).map((m) =>
+      vi.spyOn(console, m).mockImplementation(() => {})
+    )
+    enable()
+    render(<Feedback />)
+    await userEvent.type(screen.getByRole('textbox', { name: 'Your message' }), 'x')
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByRole('status')
+    spies.forEach((s) => expect(s).not.toHaveBeenCalled())
+  })
+
   it('has no axe violations', async () => {
     enable()
     const { container } = render(<Feedback />)
+    await waitFor(async () => expect((await axe(container)).violations).toEqual([]))
+  })
+
+  it('has no axe violations in the failure state', async () => {
+    enable(vi.fn().mockResolvedValue(new Response(null, { status: 500 })))
+    const { container } = render(<Feedback />)
+    await userEvent.type(screen.getByRole('textbox', { name: 'Your message' }), 'x')
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByRole('alert')
     await waitFor(async () => expect((await axe(container)).violations).toEqual([]))
   })
 })

@@ -1,8 +1,10 @@
 import { PageTitle } from '@/components/ui/page-title'
+import { isFeedbackEnabled } from '@/lib/feedbackClient'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FeedbackForm } from '../components/FeedbackForm'
 
 export function Feedback() {
+  const formEnabled = isFeedbackEnabled()
   return (
     <div className="mx-auto max-w-[95%] space-y-6 py-8 sm:max-w-2xl">
       <Breadcrumbs items={[{ label: 'Feedback', href: '/feedback' }]} />
@@ -13,8 +15,8 @@ export function Feedback() {
           you.
         </p>
         <FeedbackForm />
-        <div className="border-t border-ink pt-6 dark:border-bone">
-          <p className="mb-3 text-sm text-fg-muted">Prefer your email app?</p>
+        <div className={formEnabled ? 'border-t border-ink pt-6 dark:border-bone' : undefined}>
+          {formEnabled && <p className="mb-3 text-sm text-fg-muted">Prefer your email app?</p>}
           <a
             href="mailto:feedback@ironvolume.com"
             className="inline-block rounded-none bg-ink px-6 py-3 text-bone no-underline transition-colors hover:bg-ink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink dark:focus-visible:outline-lime"

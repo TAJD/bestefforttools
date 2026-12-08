@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type FormEvent, type MouseEvent } from 'react'
 
 import { THUMB_CLASSES, LABEL_CLASSES } from '@/components/feedbackStyles'
 import { ChoiceChips } from '@/components/ui/choice-chips'
@@ -23,47 +23,61 @@ const PLACEHOLDERS: Record<FeedbackType | '', string> = {
   '': 'Tell us anything.',
 }
 
-const focusOnMount = (el: HTMLElement | null) => el?.focus()
-
 export function FeedbackForm() {
   const messageId = useId()
   const trapId = useId()
   const retryRef = useRef<HTMLButtonElement>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const sendingRef = useRef(false)
+  const focusSuccessRef = useRef(false)
   const [type, setType] = useState<FeedbackType | ''>('')
   const [message, setMessage] = useState('')
   const [trap, setTrap] = useState('')
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState(false)
-  const [done, setDone] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  const [doneHeight, setDoneHeight] = useState<number | null>(null)
 
   if (!isFeedbackEnabled()) return null
-  if (done) {
+  if (doneHeight !== null) {
     return (
-      <p
-        role="status"
-        tabIndex={-1}
-        ref={focusOnMount}
-        className="min-h-[44px] font-mono text-sm font-bold text-fg outline-none"
-      >
-        Sent, thanks!
-      </p>
+      <div style={{ minHeight: doneHeight }}>
+        <p
+          role="status"
+          tabIndex={-1}
+          ref={(el) => {
+            if (el && focusSuccessRef.current) el.focus()
+          }}
+          className="font-mono text-sm font-bold text-fg outline-none"
+        >
+          Sent, thanks!
+        </p>
+      </div>
     )
   }
 
   const canSend = message.trim().length > 0 && !sending
 
+  const focusIsFree = () => {
+    const active = document.activeElement
+    return !active || active === document.body || (formRef.current?.contains(active) ?? false)
+  }
+
+  const finish = () => {
+    focusSuccessRef.current = focusIsFree()
+    setDoneHeight(formRef.current?.offsetHeight ?? 0)
+  }
+
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
     if (sendingRef.current || message.trim().length === 0) return
     if (trap) {
-      setDone(true)
+      finish()
       return
     }
     sendingRef.current = true
     setSending(true)
-    const focusWasInForm = formRef.current?.contains(document.activeElement) ?? false
+    setFailed(false)
     const ok = await submitFeedback({
       generatorId: 'feedback-page',
       trigger: 'page',
@@ -74,22 +88,35 @@ export function FeedbackForm() {
     sendingRef.current = false
     setSending(false)
     if (ok) {
-      setFailed(false)
-      setDone(true)
+      finish()
       return
     }
+    setAttempt((n) => n + 1)
     setFailed(true)
-    if (focusWasInForm) setTimeout(() => retryRef.current?.focus(), 0)
+    if (focusIsFree()) setTimeout(() => retryRef.current?.focus(), 0)
+  }
+
+  const clearSelectedType = (event: MouseEvent) => {
+    const target = event.target
+    if (!(target instanceof HTMLInputElement) || target.type !== 'radio') return
+    const label = target.closest('label')?.textContent
+    if (TYPE_OPTIONS.find((o) => o.label === label)?.value === type) setType('')
+  }
+
+  const blockWhenDisabled = (event: MouseEvent) => {
+    if (!canSend) event.preventDefault()
   }
 
   return (
     <form ref={formRef} noValidate onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
-      <ChoiceChips<FeedbackType | ''>
-        legend="What's this about?"
-        options={TYPE_OPTIONS}
-        value={type}
-        onChange={setType}
-      />
+      <div onClick={clearSelectedType}>
+        <ChoiceChips<FeedbackType | ''>
+          legend="What's this about?"
+          options={TYPE_OPTIONS}
+          value={type}
+          onChange={setType}
+        />
+      </div>
       <div>
         <label htmlFor={messageId} className={FIELD_LABEL}>
           Your message
@@ -109,41 +136,36 @@ export function FeedbackForm() {
         <input
           id={trapId}
           type="text"
-          name="website"
+          name="hp_contact_url"
           tabIndex={-1}
           autoComplete="off"
           value={trap}
           onChange={(e) => setTrap(e.target.value)}
         />
       </div>
-      <div className="flex flex-wrap items-center gap-3">
+      <div>
         <button
           type="submit"
           aria-disabled={!canSend}
-          onClick={(e) => {
-            if (!canSend) e.preventDefault()
-          }}
+          onClick={blockWhenDisabled}
           className={`${THUMB_CLASSES} px-4 aria-disabled:opacity-50`}
         >
           {sending ? 'Sending…' : 'Send'}
         </button>
-        <div
-          aria-live="polite"
-          role={failed ? 'alert' : undefined}
-          className="flex min-h-[44px] items-center gap-2"
-        >
+        <div aria-live="polite" className="mt-2 min-h-[96px]">
           {failed && (
-            <>
+            <div key={attempt} role="alert" className="flex flex-wrap items-center gap-2">
               <span className={LABEL_CLASSES}>Couldn&apos;t send. Your message is still here.</span>
               <button
                 ref={retryRef}
                 type="submit"
-                aria-disabled={sending}
+                aria-disabled={!canSend}
+                onClick={blockWhenDisabled}
                 className={`${THUMB_CLASSES} px-3 aria-disabled:opacity-50`}
               >
-                Retry
+                {sending ? 'Sending…' : 'Retry'}
               </button>
-            </>
+            </div>
           )}
         </div>
       </div>
