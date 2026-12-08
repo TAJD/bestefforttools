@@ -2,8 +2,9 @@ import { useId, useRef, useState, type FormEvent, type MouseEvent } from 'react'
 
 import { THUMB_CLASSES, LABEL_CLASSES } from '@/components/feedbackStyles'
 import { ChoiceChips } from '@/components/ui/choice-chips'
+import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { FIELD_LABEL } from '@/components/ui/tool-panel'
+import { FIELD_LABEL, OPTION_CARD, OPTION_CHECKBOX } from '@/components/ui/tool-panel'
 import { isFeedbackEnabled, submitFeedback, type SubmitFeedbackInput } from '@/lib/feedbackClient'
 
 type FeedbackType = NonNullable<SubmitFeedbackInput['type']>
@@ -23,9 +24,19 @@ const PLACEHOLDERS: Record<FeedbackType | '', string> = {
   '': 'Tell us anything.',
 }
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/
+const EMAIL_MAX = 200
+const CONSENT =
+  "We'll use this address only to reply to this message. It's stored with your feedback, never added to a mailing list, and we'll delete it if you ask in your reply."
+const EMAIL_ERROR = 'Enter an email like name@example.com, or untick Email me a reply.'
+
 export function FeedbackForm() {
   const messageId = useId()
   const trapId = useId()
+  const emailId = useId()
+  const consentId = useId()
+  const errorId = useId()
+  const emailRef = useRef<HTMLInputElement>(null)
   const retryRef = useRef<HTMLButtonElement>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const sendingRef = useRef(false)
@@ -33,6 +44,9 @@ export function FeedbackForm() {
   const [type, setType] = useState<FeedbackType | ''>('')
   const [message, setMessage] = useState('')
   const [trap, setTrap] = useState('')
+  const [wantsReply, setWantsReply] = useState(false)
+  const [email, setEmail] = useState('')
+  const [emailInvalid, setEmailInvalid] = useState(false)
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -75,6 +89,13 @@ export function FeedbackForm() {
       finish()
       return
     }
+    const address = email.trim()
+    if (wantsReply && (address.length > EMAIL_MAX || !EMAIL_PATTERN.test(address))) {
+      setEmailInvalid(true)
+      emailRef.current?.focus()
+      return
+    }
+    setEmailInvalid(false)
     sendingRef.current = true
     setSending(true)
     setFailed(false)
@@ -84,6 +105,7 @@ export function FeedbackForm() {
       sourceUrl: 'https://www.ironvolume.com/feedback',
       body: message.trim(),
       type: type || undefined,
+      submitterLabel: wantsReply ? address : undefined,
     })
     sendingRef.current = false
     setSending(false)
@@ -131,6 +153,44 @@ export function FeedbackForm() {
           className="w-full"
         />
       </div>
+      <label className={OPTION_CARD}>
+        <input
+          type="checkbox"
+          className={OPTION_CHECKBOX}
+          checked={wantsReply}
+          onChange={(e) => {
+            setWantsReply(e.target.checked)
+            setEmailInvalid(false)
+          }}
+        />
+        Email me a reply
+      </label>
+      {wantsReply && (
+        <div>
+          <label htmlFor={emailId} className={FIELD_LABEL}>
+            Your email
+          </label>
+          <Input
+            id={emailId}
+            ref={emailRef}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            spellCheck={false}
+            maxLength={EMAIL_MAX}
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              setEmailInvalid(false)
+            }}
+            aria-invalid={emailInvalid || undefined}
+            aria-describedby={emailInvalid ? `${consentId} ${errorId}` : consentId}
+          />
+          <p id={consentId} className="mt-2 text-xs text-fg-muted">
+            {CONSENT}
+          </p>
+        </div>
+      )}
       <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
         <label htmlFor={trapId}>Leave this empty</label>
         <input
@@ -153,6 +213,11 @@ export function FeedbackForm() {
           {sending ? 'Sending…' : 'Send'}
         </button>
         <div aria-live="polite" className="mt-2 min-h-[96px]">
+          {emailInvalid && (
+            <span id={errorId} className={LABEL_CLASSES}>
+              {EMAIL_ERROR}
+            </span>
+          )}
           {failed && (
             <div key={attempt} role="alert" className="flex flex-wrap items-center gap-2">
               <span className={LABEL_CLASSES}>Couldn&apos;t send. Your message is still here.</span>
