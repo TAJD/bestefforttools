@@ -9,7 +9,12 @@ import {
   THUMB_CLASSES,
   THUMB_SELECTED_CLASSES,
 } from '@/components/feedbackStyles'
-import { isFeedbackEnabled, submitFeedback, type FeedbackTrigger } from '@/lib/feedbackClient'
+import {
+  isFeedbackEnabled,
+  stripQuery,
+  submitFeedback,
+  type FeedbackTrigger,
+} from '@/lib/feedbackClient'
 
 import { ChunkBoundary } from '@/components/ChunkBoundary'
 import { FeedbackCommentPanel } from '@/components/FeedbackCommentPanel'
@@ -94,7 +99,7 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
   if (!isFeedbackEnabled()) return null
 
   const resolvedSourceUrl =
-    sourceUrl ?? (typeof window !== 'undefined' ? window.location.href : undefined)
+    sourceUrl ?? (typeof window !== 'undefined' ? stripQuery(window.location.href) : undefined)
 
   const send = async (input: Parameters<typeof submitFeedback>[0]) => {
     sendingRef.current = true
