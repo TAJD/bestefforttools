@@ -74,6 +74,19 @@ describe('submitFeedback', () => {
     })
   })
 
+  it('sends rating, ratingScale and body together in one row', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 201 }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await submitFeedback({ rating: -1, body: 'Too hard' })
+
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
+      rating: -1,
+      ratingScale: 'thumbs',
+      body: 'Too hard',
+    })
+  })
+
   it('body-only submission omits rating and ratingScale', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 201 }))
     vi.stubGlobal('fetch', fetchMock)

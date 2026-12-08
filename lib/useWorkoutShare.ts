@@ -16,6 +16,8 @@ export interface UseWorkoutShareResult {
   shareAsText: () => Promise<void>
   shareAsImage: () => Promise<void>
   copyLink: () => Promise<void>
+  /** Share URL of the current workout, null when nothing is shareable yet. */
+  getLink: () => string | null
 }
 
 const STATUS_TIMEOUT_MS = 3000
@@ -62,6 +64,11 @@ export function useWorkoutShare(buildSpec: () => ShareSpec | null): UseWorkoutSh
     }
   }, [buildSpec, flashStatus])
 
+  const getLink = useCallback(
+    () => (typeof window === 'undefined' ? null : (buildSpec()?.buildLink() ?? null)),
+    [buildSpec]
+  )
+
   const shareAsImage = useCallback(async () => {
     const spec = buildSpec()
     if (!spec) return
@@ -99,5 +106,6 @@ export function useWorkoutShare(buildSpec: () => ShareSpec | null): UseWorkoutSh
     shareAsText,
     shareAsImage,
     copyLink,
+    getLink,
   }
 }

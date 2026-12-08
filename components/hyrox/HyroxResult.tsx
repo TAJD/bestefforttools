@@ -84,7 +84,7 @@ export function HyroxResult({
       <div className="border-t-2 border-ink pt-4 dark:border-bone">
         <WorkoutShareMenu controller={share} variant="solid" />
       </div>
-      <FeedbackWidget key={feedbackKey ?? undefined} />
+      <FeedbackWidget key={feedbackKey ?? undefined} sourceUrl={share.getLink() ?? undefined} />
       {footer}
     </section>
   )

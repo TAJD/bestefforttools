@@ -72,18 +72,50 @@ describe('FeedbackWidget', () => {
     const [, secondInit] = (fetch as ReturnType<typeof vi.fn>).mock.calls[1]
     const secondBody = JSON.parse(secondInit.body)
     expect(secondBody.body).toBe('Great pump!')
-    expect(secondBody).not.toHaveProperty('rating')
+    expect(secondBody.rating).toBe(1)
+    expect(secondBody.ratingScale).toBe('thumbs')
 
     await waitFor(() => expect(screen.getByText(/sent/i)).toBeInTheDocument())
   })
 
-  it('still shows the rated/thanks state when the fetch rejects', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('network error')))
+  it('shows an inline error with retry when the rating fails, then recovers', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError('network error'))
+      .mockResolvedValue(new Response(null, { status: 201 }))
+    vi.stubGlobal('fetch', fetchMock)
     render(<FeedbackWidget sourceUrl="https://ironvolume.com/x" />)
 
     await user.click(screen.getByLabelText(/rate this workout up/i))
 
-    await waitFor(() => expect(screen.getByText(/thanks/i)).toBeInTheDocument())
+    expect(await screen.findByRole('alert')).toHaveTextContent(/couldn.t send/i)
+    await user.click(screen.getByRole('button', { name: /retry/i }))
+
+    expect(await screen.findByRole('status')).toHaveTextContent(/thanks/i)
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('shows an inline error with retry when the comment fails, keeping the text', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(null, { status: 201 }))
+      .mockResolvedValueOnce(new Response(null, { status: 500 }))
+      .mockResolvedValue(new Response(null, { status: 201 }))
+    vi.stubGlobal('fetch', fetchMock)
+    render(<FeedbackWidget sourceUrl="https://ironvolume.com/x" />)
+    await user.click(screen.getByLabelText(/rate this workout down/i))
+    await user.click(await screen.findByRole('button', { name: /add a comment/i }))
+    await user.type(screen.getByRole('textbox'), 'Too long')
+    await user.click(screen.getByRole('button', { name: /send/i }))
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    expect(screen.getByRole('textbox')).toHaveValue('Too long')
+    await user.click(screen.getByRole('button', { name: /retry/i }))
+
+    expect(await screen.findByRole('status')).toHaveTextContent(/sent/i)
+    const body = JSON.parse(fetchMock.mock.calls[2][1].body)
+    expect(body).toMatchObject({ body: 'Too long', rating: -1, ratingScale: 'thumbs' })
   })
 
   it('starts idle again for a fresh mount after a prior instance was rated (key-remount semantics)', async () => {
