@@ -177,8 +177,14 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
       >
         Sent — thanks!
       </span>
-      <Link href="/updates" className={COMMENT_TOGGLE_CLASSES}>
+      <Link
+        href="/updates"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={COMMENT_TOGGLE_CLASSES}
+      >
         See what&apos;s new <span aria-hidden="true">→</span>
+        <span className="sr-only"> (opens in new tab)</span>
       </Link>
     </>
   )

@@ -65,10 +65,10 @@ describe('Feedback', () => {
     expect(payload.sourceUrl).toBe('https://www.ironvolume.com/feedback')
     expect('submitterLabel' in payload).toBe(false)
     expect(await screen.findByRole('status')).toHaveTextContent('Sent, thanks!')
-    expect(screen.getByRole('link', { name: /see what's new/i })).toHaveAttribute(
-      'href',
-      '/updates'
-    )
+    const link = screen.getByRole('link', { name: /see what's new/i })
+    expect(link).toHaveAttribute('href', '/updates')
+    expect(link).not.toHaveAttribute('target')
+    expect(link).toHaveClass('min-h-[44px]')
     expect(screen.queryByRole('button', { name: 'Send' })).toBeNull()
     expect(setItem).not.toHaveBeenCalled()
   })
@@ -216,6 +216,15 @@ describe('Feedback', () => {
   it('has no axe violations', async () => {
     enable()
     const { container } = render(<Feedback />)
+    await waitFor(async () => expect((await axe(container)).violations).toEqual([]))
+  })
+
+  it('has no axe violations in the success state', async () => {
+    enable()
+    const { container } = render(<Feedback />)
+    await userEvent.type(screen.getByRole('textbox', { name: 'Your message' }), 'x')
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByRole('link', { name: /see what's new/i })
     await waitFor(async () => expect((await axe(container)).violations).toEqual([]))
   })
 
