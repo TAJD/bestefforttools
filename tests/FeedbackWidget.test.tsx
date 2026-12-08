@@ -289,9 +289,11 @@ describe('FeedbackWidget', () => {
   })
 
   it('never drops focus to the body while the reason panel loads', async () => {
-    render(<FeedbackWidget generatorId="test-gen" />)
+    const { container } = render(<FeedbackWidget generatorId="test-gen" />)
     await user.click(screen.getByLabelText(/rate this workout down/i))
+    await waitFor(() => expect(screen.queryByLabelText(/rate this workout down/i)).toBeNull())
     expect(document.activeElement).not.toBe(document.body)
+    expect(container.contains(document.activeElement)).toBe(true)
     await waitFor(async () =>
       expect(await screen.findByRole('button', { name: 'Too hard' })).toHaveFocus()
     )

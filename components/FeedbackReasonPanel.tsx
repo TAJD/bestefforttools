@@ -25,7 +25,10 @@ const FeedbackReasonPanel: React.FC<{
   const rootRef = useRef<HTMLDivElement>(null)
   const fieldsetRef = useRef<HTMLFieldSetElement>(null)
   useLayoutEffect(() => {
-    fieldsetRef.current?.querySelector('button')?.focus({ preventScroll: true })
+    const active = document.activeElement
+    if (active === document.body || rootRef.current?.parentElement?.contains(active)) {
+      fieldsetRef.current?.querySelector('button')?.focus({ preventScroll: true })
+    }
     return revealNearest(rootRef.current?.lastElementChild)
   }, [])
   return (
