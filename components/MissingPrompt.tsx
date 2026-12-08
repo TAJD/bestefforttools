@@ -139,7 +139,7 @@ export default function MissingPrompt({ pageId }: { pageId: 'updates' | 'history
               <span
                 key={failures}
                 role="alert"
-                className={cn(LABEL_CLASSES, 'col-span-2 row-start-1 self-end')}
+                className={cn(LABEL_CLASSES, 'col-span-2 row-start-1 self-end pb-2')}
               >
                 Couldn’t send. Your note is still here.
               </span>
