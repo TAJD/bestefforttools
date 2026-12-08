@@ -17,6 +17,7 @@ interface HyroxResultProps {
   announcement: string
   share: UseWorkoutShareResult
   feedbackKey: string | number | null
+  generatorId: string
   children: ReactNode
   footer?: ReactNode
 }
@@ -26,6 +27,7 @@ export function HyroxResult({
   announcement,
   share,
   feedbackKey,
+  generatorId,
   children,
   footer,
   runnerSteps,
@@ -84,7 +86,11 @@ export function HyroxResult({
       <div className="border-t-2 border-ink pt-4 dark:border-bone">
         <WorkoutShareMenu controller={share} variant="solid" />
       </div>
-      <FeedbackWidget key={feedbackKey ?? undefined} sourceUrl={share.getLink() ?? undefined} />
+      <FeedbackWidget
+        key={feedbackKey ?? undefined}
+        generatorId={generatorId}
+        sourceUrl={share.getLink() ?? undefined}
+      />
       {footer}
     </section>
   )

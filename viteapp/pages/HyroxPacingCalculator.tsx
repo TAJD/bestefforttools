@@ -8,6 +8,7 @@ import { MoreOptions } from '@/components/ui/more-options'
 import { Link } from '@/components/Link'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import { useWorkoutShare } from '@/lib/useWorkoutShare'
 import { useRevealResult } from '@/lib/useRevealResult'
@@ -335,6 +336,13 @@ export function HyroxPacingCalculator() {
               <p className="mt-2 text-xs text-fg-muted">
                 Share link encodes your goal, division, and bias — recipients see the same splits.
               </p>
+
+              <FeedbackWidget
+                generatorId="hyrox-pacing-calculator"
+                label="Rate this pacing plan"
+                sourceUrl={share.getLink() ?? undefined}
+                className="mt-4"
+              />
             </section>
           )}
         </div>

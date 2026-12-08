@@ -178,7 +178,7 @@ export const WorkoutDisplay: React.FC<WorkoutDisplayProps> = ({
         type={type}
       />
 
-      <FeedbackWidget key={seed} sourceUrl={shareUrl} />
+      <FeedbackWidget key={seed} generatorId="workout-generator" sourceUrl={shareUrl} />
     </div>
   )
 }

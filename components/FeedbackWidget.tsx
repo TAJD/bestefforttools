@@ -1,37 +1,61 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { Suspense, lazy, useRef, useState } from 'react'
 import { ThumbsUp, ThumbsDown } from 'lucide-react'
 
-import { isFeedbackEnabled, submitFeedback } from '@/lib/feedbackClient'
+import {
+  COMMENT_TOGGLE_CLASSES,
+  LABEL_CLASSES,
+  THUMB_CLASSES,
+  THUMB_SELECTED_CLASSES,
+} from '@/components/feedbackStyles'
+import { isFeedbackEnabled, submitFeedback, type FeedbackTrigger } from '@/lib/feedbackClient'
+
+import { FeedbackCommentPanel } from '@/components/FeedbackCommentPanel'
+
+const ReasonPanel = lazy(() => import('@/components/FeedbackReasonPanel'))
+
+class ChunkBoundary extends React.Component<
+  { fallback: React.ReactNode; children: React.ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
+  }
+}
 
 interface FeedbackWidgetProps {
+  /** Stable id of the generator/page; ends up in the body prefix as [gen:<id>]. */
+  generatorId: string
+  trigger?: FeedbackTrigger
+  label?: string
   sourceUrl?: string
   className?: string
   /** 'rate' (default): thumbs + optional comment. 'comment-only': no rating, just a comment box. */
   mode?: 'rate' | 'comment-only'
 }
 
-type Stage = 'idle' | 'rated' | 'commenting' | 'done'
+type Stage = 'idle' | 'rated' | 'reasons' | 'commenting' | 'done'
 
-const THUMB_CLASSES = [
-  'inline-flex min-h-[44px] min-w-[44px] items-center justify-center border-2 border-ink',
-  'font-mono text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-bone',
-  'dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink',
-].join(' ')
-const THUMB_SELECTED_CLASSES = 'bg-lime text-ink dark:bg-lime dark:text-ink'
-const COMMENT_TOGGLE_CLASSES = [
-  'font-mono text-[10px] font-bold uppercase tracking-widest text-fg-muted underline',
-  'hover:text-ink dark:hover:text-bone',
-].join(' ')
-const LABEL_CLASSES = 'font-mono text-[10px] uppercase tracking-widest text-fg-muted'
+const DEFAULT_LABEL = 'Rate this workout'
 
-const IdleRow: React.FC<{ onRate: (value: -1 | 1) => void }> = ({ onRate }) => (
+const focusOnMount = (el: HTMLElement | null) => el?.focus()
+
+const IdleRow: React.FC<{ label: string; onRate: (value: -1 | 1) => void }> = ({
+  label,
+  onRate,
+}) => (
   <>
-    <span className={LABEL_CLASSES}>Rate this workout</span>
+    <span className={LABEL_CLASSES}>{label}</span>
     <button
       type="button"
-      aria-label="Rate this workout up"
+      aria-label={`${label} up`}
       onClick={() => onRate(1)}
       className={THUMB_CLASSES}
     >
@@ -39,7 +63,7 @@ const IdleRow: React.FC<{ onRate: (value: -1 | 1) => void }> = ({ onRate }) => (
     </button>
     <button
       type="button"
-      aria-label="Rate this workout down"
+      aria-label={`${label} down`}
       onClick={() => onRate(-1)}
       className={THUMB_CLASSES}
     >
@@ -58,118 +82,27 @@ const RatedThumb: React.FC<{ rating: -1 | 1 | null }> = ({ rating }) => (
   </span>
 )
 
-const CommentBox: React.FC<{
-  comment: string
-  onChangeComment: (value: string) => void
-  onSend: () => void
-  sendDisabled: boolean
-}> = ({ comment, onChangeComment, onSend, sendDisabled }) => (
-  <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center">
-    <textarea
-      value={comment}
-      onChange={(e) => onChangeComment(e.target.value)}
-      maxLength={2000}
-      placeholder="Tell us more…"
-      aria-label="Feedback comment"
-      className="h-10 min-h-[44px] flex-1 border-2 border-ink bg-bone px-2 text-sm text-fg dark:border-bone dark:bg-ink-2"
-    />
-    <button
-      type="button"
-      onClick={onSend}
-      disabled={sendDisabled || comment.trim().length === 0}
-      className={`${THUMB_CLASSES} px-3`}
-    >
-      Send
-    </button>
-  </div>
-)
-
-const CommentOnlyBody: React.FC<{
-  stage: Stage
-  comment: string
-  onChangeComment: (value: string) => void
-  onSend: () => void
-  sendDisabled: boolean
-}> = ({ stage, comment, onChangeComment, onSend, sendDisabled }) => (
-  <>
-    {stage === 'commenting' && (
-      <CommentBox
-        comment={comment}
-        onChangeComment={onChangeComment}
-        onSend={onSend}
-        sendDisabled={sendDisabled}
-      />
-    )}
-    {stage === 'done' && (
-      <span role="status" className={LABEL_CLASSES}>
-        Sent — thanks!
-      </span>
-    )}
-  </>
-)
-
-const RateModeBody: React.FC<{
-  stage: Stage
-  rating: -1 | 1 | null
-  onRate: (value: -1 | 1) => void
-  onStartComment: () => void
-  comment: string
-  onChangeComment: (value: string) => void
-  onSend: () => void
-  sendDisabled: boolean
-}> = ({
-  stage,
-  rating,
-  onRate,
-  onStartComment,
-  comment,
-  onChangeComment,
-  onSend,
-  sendDisabled,
-}) => (
-  <>
-    {stage === 'idle' && <IdleRow onRate={onRate} />}
-
-    {stage !== 'idle' && (
-      <>
-        <RatedThumb rating={rating} />
-        {stage === 'rated' && (
-          <>
-            <span role="status" className={LABEL_CLASSES}>
-              Thanks!
-            </span>
-            <button type="button" onClick={onStartComment} className={COMMENT_TOGGLE_CLASSES}>
-              Add a comment
-            </button>
-          </>
-        )}
-        {stage === 'commenting' && (
-          <CommentBox
-            comment={comment}
-            onChangeComment={onChangeComment}
-            onSend={onSend}
-            sendDisabled={sendDisabled}
-          />
-        )}
-        {stage === 'done' && (
-          <span role="status" className={LABEL_CLASSES}>
-            Sent — thanks!
-          </span>
-        )}
-      </>
-    )}
-  </>
+const Thanks: React.FC<{ children: string }> = ({ children }) => (
+  <span role="status" className={LABEL_CLASSES}>
+    {children}
+  </span>
 )
 
 export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
+  generatorId,
+  trigger,
+  label = DEFAULT_LABEL,
   sourceUrl,
   className,
   mode = 'rate',
 }) => {
   const [stage, setStage] = useState<Stage>(mode === 'comment-only' ? 'commenting' : 'idle')
   const [rating, setRating] = useState<-1 | 1 | null>(null)
+  const [reasons, setReasons] = useState<string[]>([])
   const [comment, setComment] = useState('')
-  const [sendDisabled, setSendDisabled] = useState(false)
+  const [userOpenedComment, setUserOpenedComment] = useState(false)
+  const [sending, setSending] = useState(false)
+  const sendingRef = useRef(false)
   const [failed, setFailed] = useState<'rating' | 'comment' | null>(null)
 
   if (!isFeedbackEnabled()) return null
@@ -177,26 +110,36 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
   const resolvedSourceUrl =
     sourceUrl ?? (typeof window !== 'undefined' ? window.location.href : undefined)
 
+  const send = async (input: Parameters<typeof submitFeedback>[0]) => {
+    sendingRef.current = true
+    setSending(true)
+    const ok = await submitFeedback({
+      sourceUrl: resolvedSourceUrl,
+      generatorId,
+      trigger,
+      ...input,
+    })
+    sendingRef.current = false
+    setSending(false)
+    if (ok) setFailed(null)
+    return ok
+  }
+
   const handleRate = async (value: -1 | 1) => {
+    if (sendingRef.current) return
     setRating(value)
-    setFailed(null)
-    const ok = await submitFeedback({ rating: value, sourceUrl: resolvedSourceUrl })
+    if (value === -1) void import('@/components/FeedbackReasonPanel').catch(() => {})
+    const ok = await send({ rating: value })
     if (!ok) {
       setFailed('rating')
       return
     }
-    setStage('rated')
+    setStage(value === -1 ? 'reasons' : 'rated')
   }
 
   const handleSendComment = async () => {
-    setSendDisabled(true)
-    setFailed(null)
-    const ok = await submitFeedback({
-      body: comment,
-      sourceUrl: resolvedSourceUrl,
-      ...(rating !== null ? { rating } : {}),
-    })
-    setSendDisabled(false)
+    if (sendingRef.current) return
+    const ok = await send({ body: comment.trim(), reasons })
     if (!ok) {
       setFailed('comment')
       return
@@ -205,42 +148,96 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
   }
 
   const handleRetry = () => {
+    if (sending) return
     if (failed === 'rating' && rating !== null) void handleRate(rating)
     else void handleSendComment()
   }
 
+  const openComment = () => {
+    setUserOpenedComment(true)
+    setStage('commenting')
+  }
+
+  const toggleReason = (value: string) =>
+    setReasons((prev) =>
+      prev.includes(value) ? prev.filter((r) => r !== value) : [...prev, value]
+    )
+
+  const renderCommentPanel = (autoFocus: boolean) => (
+    <FeedbackCommentPanel
+      comment={comment}
+      onChangeComment={setComment}
+      onSend={() => void handleSendComment()}
+      canSend={!sending && (comment.trim().length > 0 || reasons.length > 0)}
+      placeholder={rating === 1 ? 'What worked?' : 'Tell us more…'}
+      autoFocus={autoFocus}
+    />
+  )
+  const commentPanel = renderCommentPanel(userOpenedComment)
+
+  const sent = (
+    <span
+      role="status"
+      tabIndex={-1}
+      ref={focusOnMount}
+      className={`${LABEL_CLASSES} outline-none`}
+    >
+      Sent — thanks!
+    </span>
+  )
+
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className ?? ''}`}>
       {mode === 'comment-only' ? (
-        <CommentOnlyBody
-          stage={stage}
-          comment={comment}
-          onChangeComment={setComment}
-          onSend={() => void handleSendComment()}
-          sendDisabled={sendDisabled}
-        />
+        <>
+          {stage === 'commenting' && commentPanel}
+          {stage === 'done' && sent}
+        </>
       ) : (
-        <RateModeBody
-          stage={stage}
-          rating={rating}
-          onRate={(value) => void handleRate(value)}
-          onStartComment={() => setStage('commenting')}
-          comment={comment}
-          onChangeComment={setComment}
-          onSend={() => void handleSendComment()}
-          sendDisabled={sendDisabled}
-        />
+        <>
+          {stage === 'idle' && <IdleRow label={label} onRate={(value) => void handleRate(value)} />}
+          {stage !== 'idle' && <RatedThumb rating={rating} />}
+          {stage === 'rated' && (
+            <>
+              <Thanks>Thanks!</Thanks>
+              <button
+                type="button"
+                ref={focusOnMount}
+                onClick={openComment}
+                className={COMMENT_TOGGLE_CLASSES}
+              >
+                What worked?
+              </button>
+            </>
+          )}
+          {stage === 'reasons' && (
+            <>
+              <Thanks>Thanks!</Thanks>
+              <ChunkBoundary fallback={renderCommentPanel(true)}>
+                <Suspense
+                  fallback={<span tabIndex={-1} ref={focusOnMount} className="outline-none" />}
+                >
+                  <ReasonPanel reasons={reasons} onToggle={toggleReason}>
+                    {renderCommentPanel(false)}
+                  </ReasonPanel>
+                </Suspense>
+              </ChunkBoundary>
+            </>
+          )}
+          {stage === 'commenting' && commentPanel}
+          {stage === 'done' && sent}
+        </>
       )}
       {failed && (
         <div role="alert" className="flex items-center gap-2">
           <span className={LABEL_CLASSES}>Couldn’t send.</span>
           <button
             type="button"
+            aria-disabled={sending}
             onClick={handleRetry}
-            disabled={sendDisabled}
-            className={`${THUMB_CLASSES} px-3`}
+            className={`${THUMB_CLASSES} px-3 aria-disabled:opacity-50`}
           >
-            Retry
+            {sending ? 'Sending…' : 'Retry'}
           </button>
         </div>
       )}

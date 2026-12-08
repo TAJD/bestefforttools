@@ -312,6 +312,7 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
           runnerSteps={hyroxRoundsSteps(workout.rounds, workout.exercises)}
           share={share}
           feedbackKey={seed}
+          generatorId="hyrox-generic-modal"
         >
           {generatedWith &&
             (generatedWith.timeBoxValue !== selectedTimeBox.value ||

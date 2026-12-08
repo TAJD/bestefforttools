@@ -12,10 +12,28 @@ export function isFeedbackEnabled(): boolean {
   )
 }
 
+export type FeedbackTrigger = 'result' | 'completed' | 'page'
+
 export interface SubmitFeedbackInput {
   rating?: -1 | 1
   body?: string
   sourceUrl?: string
+  generatorId?: string
+  trigger?: FeedbackTrigger
+  reasons?: readonly string[]
+}
+
+function currentViewport(): 'mobile' | 'desktop' {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 'desktop'
+  return window.matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop'
+}
+
+function withContextPrefix(input: SubmitFeedbackInput): string | undefined {
+  if (!input.generatorId) return input.body
+  const reasons = input.reasons?.length ? `[reason:${input.reasons.join(',')}]` : ''
+  const prefix = `[gen:${input.generatorId}][vp:${currentViewport()}][trigger:${input.trigger ?? 'result'}]${reasons}`
+  const text = input.body?.startsWith('[') ? `\\${input.body}` : input.body
+  return text ? `${prefix} ${text}` : prefix
 }
 
 /** Posts one feedback row. Never throws — returns false on any failure. */
@@ -26,9 +44,10 @@ export async function submitFeedback(input: SubmitFeedbackInput): Promise<boolea
 
   const appVersion = process.env.NEXT_PUBLIC_COMMIT_SHA?.slice(0, 7)
 
+  const body = withContextPrefix(input)
   const payload = {
     ...(input.rating !== undefined ? { rating: input.rating, ratingScale: 'thumbs' as const } : {}),
-    ...(input.body !== undefined ? { body: input.body } : {}),
+    ...(body !== undefined ? { body } : {}),
     ...(input.sourceUrl !== undefined ? { sourceUrl: input.sourceUrl } : {}),
     ...(appVersion ? { appVersion } : {}),
   }

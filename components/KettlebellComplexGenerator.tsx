@@ -336,6 +336,7 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
             />
             <FeedbackWidget
               key={seed}
+              generatorId="kettlebell-complex"
               sourceUrl={share.getLink() ?? undefined}
               className="mt-5 flex flex-wrap items-center gap-3"
             />

@@ -4,6 +4,7 @@ import { Link } from '@/components/Link'
 import { LINK_LIST } from '@/components/ui/tool-panel'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
+import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
 import { listDailyKettlebellDates } from '@/lib/dailyKettlebellStore'
 import { encodeComplexSetup, isStaleLink } from '@/lib/kettlebellComplex/shareLink'
@@ -98,6 +99,12 @@ export function KettlebellWod() {
                 </Button>
               )}
             </div>
+            <FeedbackWidget
+              key={daily.dateKey}
+              generatorId="kettlebell-wod"
+              label="Rate today's complex"
+              className="mt-5"
+            />
           </div>
         ) : (
           <p>No complex available for today.</p>
