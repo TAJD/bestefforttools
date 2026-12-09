@@ -1,0 +1,92 @@
+{
+  "dateKey": "2026-12-09",
+  "seed": "lc4a9y",
+  "setup": {
+    "bells": "single",
+    "length": 2,
+    "repScheme": "flat",
+    "baseReps": 5,
+    "exclude": [],
+    "variations": false,
+    "seed": "lc4a9y",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Calm Bramble Crest",
+    "steps": [
+      {
+        "movement": {
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Snatch",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "strict-press",
+          "name": "Strict press",
+          "group": "Press",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "press",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Press",
+        "descendTo": "rack",
+        "amount": 5
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 1
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 16.5,
+      "gripIndex": 15,
+      "drivePatterns": ["ballistic", "press"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-12-09T10:34:12.843Z",
+  "generatorVersion": "10"
+}
