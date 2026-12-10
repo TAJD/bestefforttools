@@ -1,0 +1,42 @@
+{
+  "dateKey": "2026-12-10",
+  "seed": "8rkdew",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [4, 6, 2, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "8rkdew"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Sled Push",
+        "amount": 50,
+        "unit": "distance"
+      },
+      {
+        "name": "Wall Balls",
+        "amount": 23,
+        "unit": "rep"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 20,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 50,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-10T13:51:51.411Z",
+  "generatorVersion": "4"
+}
