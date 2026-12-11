@@ -1,0 +1,139 @@
+{
+  "dateKey": "2026-12-11",
+  "seed": "1w2dn8",
+  "setup": {
+    "bells": "double",
+    "length": 4,
+    "repScheme": "ascending",
+    "baseReps": 4,
+    "exclude": [],
+    "variations": false,
+    "seed": "1w2dn8",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Broad Gust Lookout",
+    "steps": [
+      {
+        "movement": {
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Snatch",
+        "descendTo": null,
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "swing-clean",
+          "name": "Swing clean",
+          "group": "Clean",
+          "from": "hang",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.3,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Clean",
+        "descendTo": "hang",
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "front-squat",
+          "name": "Front squat",
+          "group": "Squat",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "squat",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Squat",
+        "descendTo": null,
+        "amount": 6
+      },
+      {
+        "movement": {
+          "id": "thruster",
+          "name": "Thruster",
+          "group": "Thruster",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "squat",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.7,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Thruster",
+        "descendTo": null,
+        "amount": 7
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "hang",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "rack",
+        "stepIndex": 2
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 3
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 34.6,
+      "gripIndex": 31,
+      "drivePatterns": ["ballistic", "squat"],
+      "ballisticCount": 2,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "2 ballistics land here. Swing, clean, snatch and high pull are one hip drive at different heights, so the posterior-chain cost stacks even though the movements read as varied.",
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-12-11T14:23:11.964Z",
+  "generatorVersion": "10"
+}
