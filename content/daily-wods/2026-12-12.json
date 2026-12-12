@@ -1,0 +1,42 @@
+{
+  "dateKey": "2026-12-12",
+  "seed": "otuo0k",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [2, 3, 1, 8],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "otuo0k"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Farmers Carry",
+        "amount": 100,
+        "unit": "distance"
+      },
+      {
+        "name": "SkiErg",
+        "amount": 400,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 37.5,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Pull",
+        "amount": 37.5,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-12T14:14:38.568Z",
+  "generatorVersion": "4"
+}
