@@ -1,0 +1,157 @@
+{
+  "dateKey": "2026-12-13",
+  "seed": "5kusg6",
+  "setup": {
+    "bells": "single",
+    "length": 5,
+    "repScheme": "flat",
+    "baseReps": 3,
+    "exclude": [],
+    "variations": false,
+    "seed": "5kusg6",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Proud Fjord Beam",
+    "steps": [
+      {
+        "movement": {
+          "id": "hip-thrust",
+          "name": "Hip thrust",
+          "group": "Hip thrust",
+          "from": "ground",
+          "to": "ground",
+          "drive": "grind",
+          "action": "hinge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.2,
+          "doublesCompatible": false,
+          "figurehead": true,
+          "cue": "Upper back on a bench, bell held across the hips with both hands. Drive the hips to full lockout, then set the bell down."
+        },
+        "displayName": "Hip thrust",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "deadlift",
+          "name": "Deadlift",
+          "group": "Deadlift",
+          "from": "ground",
+          "to": "hang",
+          "drive": "grind",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 0,
+          "relativeCostPerUnit": 1,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Deadlift",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "swing-clean",
+          "name": "Swing clean",
+          "group": "Clean",
+          "from": "hang",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.3,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Clean",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "good-morning",
+          "name": "Good morning",
+          "group": "Good morning",
+          "from": "rack",
+          "to": "rack",
+          "drive": "grind",
+          "action": "hinge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.1,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Good morning",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "halo",
+          "name": "Halo",
+          "group": "Halo",
+          "from": "rack",
+          "to": "rack",
+          "drive": "grind",
+          "action": "rotation",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 0.8,
+          "doublesCompatible": false,
+          "figurehead": true
+        },
+        "displayName": "Halo",
+        "descendTo": null,
+        "amount": 3
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "ground",
+        "stepIndex": 0
+      },
+      {
+        "position": "hang",
+        "stepIndex": 1
+      },
+      {
+        "position": "rack",
+        "stepIndex": 2
+      },
+      {
+        "position": "rack",
+        "stepIndex": 3
+      },
+      {
+        "position": "rack",
+        "stepIndex": 4
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 16.2,
+      "gripIndex": 21,
+      "drivePatterns": ["grind", "ballistic"],
+      "ballisticCount": 1,
+      "peak": "rack"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-12-13T12:37:21.640Z",
+  "generatorVersion": "10"
+}
