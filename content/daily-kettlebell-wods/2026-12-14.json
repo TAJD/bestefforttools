@@ -1,0 +1,88 @@
+{
+  "dateKey": "2026-12-14",
+  "seed": "jesjmb",
+  "setup": {
+    "bells": "single",
+    "length": 2,
+    "repScheme": "descending",
+    "baseReps": 5,
+    "exclude": [],
+    "variations": false,
+    "seed": "jesjmb",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Calm Bramble Trench",
+    "steps": [
+      {
+        "movement": {
+          "id": "hip-thrust",
+          "name": "Hip thrust",
+          "group": "Hip thrust",
+          "from": "ground",
+          "to": "ground",
+          "drive": "grind",
+          "action": "hinge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.2,
+          "doublesCompatible": false,
+          "figurehead": true,
+          "cue": "Upper back on a bench, bell held across the hips with both hands. Drive the hips to full lockout, then set the bell down."
+        },
+        "displayName": "Hip thrust",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "deadlift",
+          "name": "Deadlift",
+          "group": "Deadlift",
+          "from": "ground",
+          "to": "hang",
+          "drive": "grind",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 0,
+          "relativeCostPerUnit": 1,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Deadlift",
+        "descendTo": null,
+        "amount": 4
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "ground",
+        "stepIndex": 0
+      },
+      {
+        "position": "hang",
+        "stepIndex": 1
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 10,
+      "gripIndex": 13,
+      "drivePatterns": ["grind"],
+      "ballisticCount": 0,
+      "peak": "hang"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-12-14T13:18:47.285Z",
+  "generatorVersion": "10"
+}
