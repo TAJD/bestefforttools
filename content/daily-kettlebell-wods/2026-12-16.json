@@ -1,0 +1,160 @@
+{
+  "dateKey": "2026-12-16",
+  "seed": "x41l2o",
+  "setup": {
+    "bells": "single",
+    "length": 5,
+    "repScheme": "ascending",
+    "baseReps": 4,
+    "exclude": [],
+    "variations": false,
+    "seed": "x41l2o",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Tough Pebble Halyard",
+    "steps": [
+      {
+        "movement": {
+          "id": "dead-clean",
+          "name": "Dead clean",
+          "group": "Clean",
+          "from": "ground",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Clean",
+        "descendTo": null,
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "reverse-lunge",
+          "name": "Reverse lunge",
+          "group": "Lunge",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Lunge",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "halo",
+          "name": "Halo",
+          "group": "Halo",
+          "from": "rack",
+          "to": "rack",
+          "drive": "grind",
+          "action": "rotation",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 0.8,
+          "doublesCompatible": false,
+          "figurehead": true
+        },
+        "displayName": "Halo",
+        "descendTo": null,
+        "amount": 6
+      },
+      {
+        "movement": {
+          "id": "strict-press",
+          "name": "Strict press",
+          "group": "Press",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "press",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Press",
+        "descendTo": null,
+        "amount": 7
+      },
+      {
+        "movement": {
+          "id": "bent-row",
+          "name": "Bent row",
+          "group": "Row",
+          "from": "hang",
+          "to": "hang",
+          "drive": "grind",
+          "action": "pull",
+          "gripCost": 3,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.2,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Row",
+        "descendTo": "hang",
+        "amount": 8
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "rack",
+        "stepIndex": 2
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 3
+      },
+      {
+        "position": "hang",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 4
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 37.5,
+      "gripIndex": 50,
+      "drivePatterns": ["ballistic", "squat", "grind", "press"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-12-16T11:27:15.743Z",
+  "generatorVersion": "10"
+}
