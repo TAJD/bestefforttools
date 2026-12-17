@@ -1,0 +1,42 @@
+{
+  "dateKey": "2026-12-17",
+  "seed": "sumk7s",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [4, 7, 8, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "sumk7s"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Wall Balls",
+        "amount": 23,
+        "unit": "rep"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 50,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 20,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 300,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-17T05:15:45.743Z",
+  "generatorVersion": "4"
+}
