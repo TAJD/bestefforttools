@@ -1,0 +1,42 @@
+{
+  "dateKey": "2026-12-18",
+  "seed": "lomtmm",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [7, 8, 6, 4],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "lomtmm"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Sandbag Lunges",
+        "amount": 50,
+        "unit": "distance"
+      },
+      {
+        "name": "Wall Balls",
+        "amount": 30,
+        "unit": "rep"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 100,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 20,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-18T04:42:52.509Z",
+  "generatorVersion": "4"
+}

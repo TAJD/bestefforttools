@@ -1,0 +1,133 @@
+{
+  "dateKey": "2026-12-18",
+  "seed": "ez89bp",
+  "setup": {
+    "bells": "single",
+    "length": 4,
+    "repScheme": "flat",
+    "baseReps": 3,
+    "exclude": [],
+    "variations": false,
+    "seed": "ez89bp",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Rare Ember Citadel",
+    "steps": [
+      {
+        "movement": {
+          "id": "dead-clean",
+          "name": "Dead clean",
+          "group": "Clean",
+          "from": "ground",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Clean",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "good-morning",
+          "name": "Good morning",
+          "group": "Good morning",
+          "from": "rack",
+          "to": "rack",
+          "drive": "grind",
+          "action": "hinge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.1,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Good morning",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "front-squat",
+          "name": "Front squat",
+          "group": "Squat",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "squat",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Squat",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "strict-press",
+          "name": "Strict press",
+          "group": "Press",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "press",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Press",
+        "descendTo": null,
+        "amount": 3
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "rack",
+        "stepIndex": 2
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 3
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 16.5,
+      "gripIndex": 15,
+      "drivePatterns": ["ballistic", "grind", "squat", "press"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-12-18T04:42:56.563Z",
+  "generatorVersion": "10"
+}
