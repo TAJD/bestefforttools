@@ -1,0 +1,37 @@
+{
+  "dateKey": "2026-12-19",
+  "seed": "lluwyz",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [6, 1, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "lluwyz"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "SkiErg",
+        "amount": 400,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 200,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 50,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-19T04:34:57.226Z",
+  "generatorVersion": "4"
+}
