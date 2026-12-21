@@ -1,0 +1,87 @@
+{
+  "dateKey": "2026-12-21",
+  "seed": "pojx0l",
+  "setup": {
+    "bells": "single",
+    "length": 2,
+    "repScheme": "descending",
+    "baseReps": 8,
+    "exclude": [],
+    "variations": false,
+    "seed": "pojx0l",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Long Iron Undertow",
+    "steps": [
+      {
+        "movement": {
+          "id": "deadlift",
+          "name": "Deadlift",
+          "group": "Deadlift",
+          "from": "ground",
+          "to": "hang",
+          "drive": "grind",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 0,
+          "relativeCostPerUnit": 1,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Deadlift",
+        "descendTo": null,
+        "amount": 8
+      },
+      {
+        "movement": {
+          "id": "bent-row",
+          "name": "Bent row",
+          "group": "Row",
+          "from": "hang",
+          "to": "hang",
+          "drive": "grind",
+          "action": "pull",
+          "gripCost": 3,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.2,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Row",
+        "descendTo": null,
+        "amount": 7
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 0
+      },
+      {
+        "position": "hang",
+        "stepIndex": 1
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 16.4,
+      "gripIndex": 37,
+      "drivePatterns": ["grind"],
+      "ballisticCount": 0,
+      "peak": "hang"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-12-21T04:50:05.263Z",
+  "generatorVersion": "10"
+}
