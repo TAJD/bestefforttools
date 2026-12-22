@@ -1,0 +1,42 @@
+{
+  "dateKey": "2026-12-22",
+  "seed": "7zuhdk",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [8, 2, 5, 6],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "7zuhdk"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Rowing",
+        "amount": 300,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 25,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 37.5,
+        "unit": "distance"
+      },
+      {
+        "name": "Farmers Carry",
+        "amount": 50,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-22T06:04:08.837Z",
+  "generatorVersion": "4"
+}

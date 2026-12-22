@@ -1,0 +1,165 @@
+{
+  "dateKey": "2026-12-22",
+  "seed": "vxzage",
+  "setup": {
+    "bells": "single",
+    "length": 5,
+    "repScheme": "descending",
+    "baseReps": 5,
+    "exclude": [],
+    "variations": false,
+    "seed": "vxzage",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Lofty Thistle Cupola",
+    "steps": [
+      {
+        "movement": {
+          "id": "dead-snatch",
+          "name": "Dead snatch",
+          "group": "Snatch",
+          "from": "ground",
+          "to": "overhead",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Snatch",
+        "descendTo": null,
+        "amount": 5
+      },
+      {
+        "movement": {
+          "id": "half-get-up",
+          "name": "Half get-up",
+          "group": "Get-up",
+          "from": "overhead",
+          "to": "overhead",
+          "drive": "grind",
+          "action": "core",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.2,
+          "doublesCompatible": false,
+          "figurehead": true
+        },
+        "displayName": "Get-up",
+        "descendTo": null,
+        "amount": 4
+      },
+      {
+        "movement": {
+          "id": "overhead-lunge",
+          "name": "Overhead lunge",
+          "group": "Overhead lunge",
+          "from": "overhead",
+          "to": "overhead",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 2,
+          "technicalDemand": 3,
+          "relativeCostPerUnit": 1.8,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Overhead lunge",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "strict-press",
+          "name": "Strict press",
+          "group": "Press",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "press",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Press",
+        "descendTo": "rack",
+        "amount": 2
+      },
+      {
+        "movement": {
+          "id": "reverse-lunge",
+          "name": "Reverse lunge",
+          "group": "Lunge",
+          "from": "rack",
+          "to": "rack",
+          "drive": "squat",
+          "action": "lunge",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.4,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Lunge",
+        "descendTo": "rack",
+        "amount": 1
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 0
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 1
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 2
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 3
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 4
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 23.6,
+      "gripIndex": 27,
+      "drivePatterns": ["ballistic", "grind", "squat", "press"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it.",
+      "Contains a high-skill movement. Technique degrades before strength does — stop the set when the shape goes, not when the reps run out."
+    ]
+  },
+  "generatedAt": "2026-12-22T06:04:12.877Z",
+  "generatorVersion": "10"
+}
