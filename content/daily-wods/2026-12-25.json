@@ -1,0 +1,42 @@
+{
+  "dateKey": "2026-12-25",
+  "seed": "hmr0a7",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [7, 8, 5, 6],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "hmr0a7"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Farmers Carry",
+        "amount": 50,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 37.5,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 400,
+        "unit": "distance"
+      },
+      {
+        "name": "Wall Balls",
+        "amount": 23,
+        "unit": "rep"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-25T05:17:40.816Z",
+  "generatorVersion": "4"
+}
