@@ -1,0 +1,38 @@
+{
+  "dateKey": "2026-12-26",
+  "seed": "83b2oe",
+  "setup": {
+    "format": "emom",
+    "exerciseIds": [2, 8, 5],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "83b2oe"
+  },
+  "workout": {
+    "format": "emom",
+    "totalMinutes": 12,
+    "intervalSeconds": 60,
+    "rotation": [
+      {
+        "name": "Farmers Carry",
+        "amount": 35,
+        "unit": "distance"
+      },
+      {
+        "name": "Rowing",
+        "amount": 150,
+        "unit": "distance"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 15,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-26T05:15:51.418Z",
+  "generatorVersion": "4"
+}
