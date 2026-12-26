@@ -77,3 +77,5 @@ skills-lock.json
 
 # Local issue-tracker databases; never commit
 .beads/
+
+.vercel
