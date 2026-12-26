@@ -16,6 +16,13 @@ export const APP_UPDATES: AppUpdate[] = [
     changes: ['The page now reloads itself once if part of it fails to load.'],
   },
   {
+    date: '2026-12-26',
+    title: 'Iron Volume is open source',
+    summary: 'The code behind the site is licensed under AGPL-3.0.',
+    changes: ['The Open source page now links to the code on GitHub.'],
+    links: [{ label: 'Open source', href: '/open-source' }],
+  },
+  {
     date: '2026-12-08',
     title: "Tell us what's missing",
     summary: "At most once a month, What's new and History ask what you'd like us to add.",

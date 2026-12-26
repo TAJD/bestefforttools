@@ -6,8 +6,7 @@ gotchas, deploy, and the session-completion and merge-authorization rules. Read 
 ## Issue tracking
 
 Issue tracking uses **projektor** (project **Iron Volume**, key **IV**), via the `mcp__projektor__*`
-tools. Do not use beads (`bd`), TodoWrite, or markdown TODO lists. `.beads/issues.jsonl` is a
-read-only historical export from before the 2026-07-03 migration (IV-6); never mutate it.
+tools. Do not use TodoWrite or markdown TODO lists.
 
 ## Non-interactive shell commands
 

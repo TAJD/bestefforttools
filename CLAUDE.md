@@ -97,11 +97,10 @@ Non-obvious wiring (everything else is discoverable from the tree):
 
 Issue tracking uses **projektor** (MCP-native). Project **Iron Volume**, key **IV**, projectId `e04bf5ba-682b-4596-b6c9-ac8dfbb3144a`.
 
-- Use `mcp__projektor__*` tools for ALL task tracking — not bd/beads, TodoWrite, or markdown TODOs
+- Use `mcp__projektor__*` tools for ALL task tracking — not TodoWrite or markdown TODOs
 - `get_issue` accepts refs like `IV-42`; `get_prioritized_issues` answers "what next?"; search before creating to avoid duplicates
 - Epics are issues labeled `epic`; children link via `parentId`
 - Persistent engineering knowledge lives in the IV project wiki (`engineering-notes` page). When a note there contradicts this file, this file wins — update the wiki.
-- Migrated from beads 2026-07-03 (IV-6); `.beads/issues.jsonl` is a read-only historical export — no bd mutations in this repo
 
 ## Session Completion
 
