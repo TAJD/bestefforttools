@@ -73,13 +73,13 @@ const focusValues = WORKOUT_CONFIG.focusOptions.map((o) => o.value) as [
 
 const movementSchema = z
   .object({
-    exercise: z.object({ name: z.string() }).passthrough(),
+    exercise: z.looseObject({ name: z.string() }),
     units: z.number().int().min(0).max(1000),
   })
   .transform((m, ctx) => {
     const exercise = EXERCISE_BY_NAME.get(canonicalExerciseName(m.exercise.name))
     if (!exercise) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'unknown exercise' })
+      ctx.addIssue({ code: 'custom', message: 'unknown exercise' })
       return z.NEVER
     }
     return { exercise, units: m.units }

@@ -57,6 +57,27 @@ describe('IV-334: ?w= payload validation', () => {
     expect(hydrateFromUrl(new URLSearchParams({ w: encode(badType) })).fullWorkout).toBeNull()
   })
 
+  it.each([
+    ['movements', { movements: Array(10_000).fill(VALID.workout.movements[0]) }],
+    ['ladder rungs', { scheme: { kind: 'ladder', rungs: Array(10_000).fill(1) } }],
+    [
+      'EMOM schedule',
+      {
+        emom: {
+          mode: 'single',
+          intervalSeconds: 60,
+          totalMinutes: 10,
+          schedule: Array(10_000).fill(VALID.workout.movements),
+        },
+      },
+    ],
+    ['a movement without an exercise', { movements: [{ units: 1 }] }],
+    ['a non-array movement list', { movements: { length: 1e9 } }],
+  ])('rejects oversized or malformed %s', (_label, workout) => {
+    const payload = { ...VALID, workout: { ...VALID.workout, ...workout } }
+    expect(hydrateFromUrl(new URLSearchParams({ w: encode(payload) })).fullWorkout).toBeNull()
+  })
+
   it('accepts a valid payload and resolves exercises to the canonical catalogue', () => {
     const tampered = structuredClone(VALID)
     tampered.workout.movements[0].exercise = { ...pushUps, icon: 'skull' }

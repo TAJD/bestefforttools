@@ -1570,7 +1570,7 @@
     },
     {
       "name": "zod",
-      "version": "3.25.76",
+      "version": "4.6.7",
       "license": "MIT",
       "author": "Colin McDonnell",
       "homepage": "https://zod.dev"
