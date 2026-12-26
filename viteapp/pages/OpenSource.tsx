@@ -125,6 +125,22 @@ export function OpenSource() {
           description="Iron Volume is built on open source software. Thank you to everyone who maintains it. Full license texts are in each project's repository."
         />
 
+        <section aria-labelledby="oss-own">
+          <h2 id="oss-own">Iron Volume</h2>
+          <p>
+            Iron Volume&apos;s own code is licensed under AGPL-3.0. The blog posts and the Iron
+            Volume name and logo are not covered by it. Read the source at{' '}
+            <a
+              href="https://github.com/TAJD/bestefforttools"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              github.com/TAJD/bestefforttools
+            </a>
+            .
+          </p>
+        </section>
+
         <section aria-labelledby="oss-fonts">
           <h2 id="oss-fonts">Fonts</h2>
           <p>Served from Iron Volume under the SIL Open Font License.</p>
