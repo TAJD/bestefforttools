@@ -28,3 +28,20 @@ on IndexNow's ownership check).
 
 A separate `pnpm run deploy:vite-preview` command deploys the same static build to a `noindex`
 preview Worker (`ironvolume-vite-preview`) for pre-production checks.
+
+## Contributing
+
+Please open an issue before sending code. Outside contributions need an agreement with the owner
+first.
+
+## Licence
+
+Copyright (C) Thomas Dickson
+
+The code is licensed under the GNU Affero General Public License v3.0 only (`AGPL-3.0-only`); see
+[LICENSE](./LICENSE).
+
+Not covered by that licence, all rights reserved: the blog posts in `content/blog/`, and the Iron
+Volume name and logo.
+
+Third-party packages and fonts keep their own licences.

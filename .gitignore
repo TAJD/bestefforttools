@@ -70,22 +70,10 @@ playwright/.cache/
 .claude/worktrees/
 .worktrees/
 
-# Beads / Dolt files (added by bd init)
-.dolt/
-*.db
-.beads-credential-key
-
-# bv (beads viewer) local config and caches
-.bv/
-
 # Agent skills (installed via `npx skills add`, not tracked)
 .agents/
 .claude/skills/
 skills-lock.json
 
-# bd worktrees (transient)
-a11y-938/
-a11y-5et/
-a11y-p5j/
-
-.vercel
+# Local issue-tracker databases; never commit
+.beads/
