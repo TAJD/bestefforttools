@@ -10,6 +10,12 @@ export interface AppUpdate {
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    date: '2026-12-26',
+    title: 'Fewer broken pages after an update',
+    summary: 'A page opened while we were publishing could load with dead buttons.',
+    changes: ['The page now reloads itself once if part of it fails to load.'],
+  },
+  {
     date: '2026-12-08',
     title: "Tell us what's missing",
     summary: "At most once a month, What's new and History ask what you'd like us to add.",

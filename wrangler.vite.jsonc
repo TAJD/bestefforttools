@@ -8,8 +8,10 @@
   "name": "ironvolume-vite-preview",
   "compatibility_date": "2026-09-03",
   "workers_dev": true,
+  "main": "worker/notFound.js",
   "assets": {
+    "binding": "ASSETS",
     "directory": "dist",
-    "not_found_handling": "404-page",
+    "not_found_handling": "none",
   },
 }
