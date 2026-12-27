@@ -17,7 +17,7 @@ jobs:
   snapshot:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     env:
       SNAPSHOT_DATE: ${{ inputs.date }}
     outputs:
@@ -29,6 +29,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: main
+          ssh-key: ${{ secrets.DAILY_WOD_DEPLOY_KEY }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
