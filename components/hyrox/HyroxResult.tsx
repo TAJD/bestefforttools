@@ -1,17 +1,13 @@
-import { lazy, Suspense, useState, type ReactNode } from 'react'
-import { Play } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import type { ReactNode } from 'react'
 import type { RunnerStep } from '@/components/ActiveWorkoutRunner'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { MarkDone } from '@/components/MarkDone'
-import { logActivity, resultKey, type ToolActivity } from '@/lib/workoutHistory'
-import { formatElapsed, WorkoutCompleteCard } from '@/components/WorkoutCompleteCard'
+import { GuidedWorkout } from '@/components/hyrox/GuidedWorkout'
+import { resultKey, type ToolActivity } from '@/lib/workoutHistory'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import type { UseWorkoutShareResult } from '@/lib/useWorkoutShare'
 import { useRevealResult } from '@/lib/useRevealResult'
 import type { DimensionedExercise } from '@/types/hyrox'
-
-const ActiveWorkoutRunner = lazy(() => import('@/components/ActiveWorkoutRunner'))
 
 interface HyroxResultProps {
   runnerSteps?: RunnerStep[]
@@ -37,9 +33,6 @@ export function HyroxResult({
   log,
 }: HyroxResultProps) {
   const ref = useRevealResult<HTMLElement>(revealKey, { onMount: true })
-  const [runnerOpen, setRunnerOpen] = useState(false)
-  const [finishedRun, setFinishedRun] = useState<{ elapsed: number; key: unknown } | null>(null)
-  const finished = finishedRun && finishedRun.key === revealKey ? finishedRun.elapsed : null
   const link = share.getLink()
   const url = link ? new URL(link) : null
   const href = url ? `${url.pathname}${url.search}` : null
@@ -67,45 +60,15 @@ export function HyroxResult({
       </h3>
       {children}
       {runnerSteps && runnerSteps.length > 0 && (
-        <Button
-          type="button"
-          size="lg"
-          onClick={() => {
-            setFinishedRun(null)
-            setRunnerOpen(true)
-          }}
-          className="min-h-[52px] w-full"
-        >
-          <Play aria-hidden="true" />
-          Start workout
-        </Button>
-      )}
-      {finished !== null && runnerSteps && (
-        <WorkoutCompleteCard
-          stats={[
-            ['Time', formatElapsed(finished)],
-            ['Steps', String(runnerSteps.length)],
-          ]}
+        <GuidedWorkout
+          steps={runnerSteps}
+          resetKey={revealKey}
+          activity={activity}
           difficulty={{ generatorId, seed: feedbackKey, sourceUrl: link ?? undefined }}
-          hint=" Rate the session below."
-        >
-          Saved to your history. Share it below.
-        </WorkoutCompleteCard>
+          savedMessage="Saved to your history. Share it below."
+        />
       )}
       {activity && <MarkDone activity={activity} minutes={log.minutes} className="w-full" />}
-      {runnerOpen && runnerSteps && (
-        <Suspense fallback={null}>
-          <ActiveWorkoutRunner
-            isOpen={runnerOpen}
-            onClose={() => setRunnerOpen(false)}
-            onComplete={(elapsed) => {
-              setFinishedRun({ elapsed, key: revealKey })
-              if (activity) logActivity(activity, Math.max(1, Math.round(elapsed / 60)))
-            }}
-            steps={runnerSteps}
-          />
-        </Suspense>
-      )}
       <div className="border-t-2 border-ink pt-4 dark:border-bone">
         <WorkoutShareMenu controller={share} variant="solid" />
       </div>

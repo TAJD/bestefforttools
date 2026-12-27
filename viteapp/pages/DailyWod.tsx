@@ -6,7 +6,8 @@ import { DatedWodShare } from '../components/DatedWodShare'
 import { PageTitle } from '@/components/ui/page-title'
 import { FaqSection } from '@/components/FaqSection'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
-import { WodOutput } from '@/components/hyrox/WodOutput'
+import { WodOutput, wodRunnerSteps } from '@/components/hyrox/WodOutput'
+import { GuidedWorkout } from '@/components/hyrox/GuidedWorkout'
 import { MarkDone } from '@/components/MarkDone'
 import { dailyHyroxActivity } from '@/lib/dailyActivity'
 import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodStore'
@@ -48,6 +49,7 @@ export function DailyWod({ params }: { params: Record<string, string> }) {
   const enrichment = enrichDailyWod(snapshot.workout, snapshot.setup, label)
   const stationNames = enrichment.splitTargets.map((t) => t.station)
   const pageUrl = `${config.appUrl}/hyrox-wod/${date}`
+  const activity = dailyHyroxActivity(date, true, FORMAT_LABELS[snapshot.setup.format])
 
   const dates = listDailyWodDates()
   const idx = dates.indexOf(date)
@@ -135,11 +137,15 @@ export function DailyWod({ params }: { params: Record<string, string> }) {
 
         <div className="rounded-none border-2 border-ink bg-surface-2 p-5 dark:border-bone dark:bg-ink-2">
           <WodOutput workout={snapshot.workout} />
-          <div className="mt-5">
-            <MarkDone
-              activity={dailyHyroxActivity(date, true, FORMAT_LABELS[snapshot.setup.format])}
-              minutes={enrichment.estimatedMinutes}
+          <div className="mt-5 space-y-3">
+            <GuidedWorkout
+              steps={wodRunnerSteps(snapshot.workout)}
+              resetKey={date}
+              activity={activity}
+              difficulty={{ generatorId: 'hyrox-wod-dated', seed: snapshot.seed }}
+              savedMessage="Saved to your history."
             />
+            <MarkDone activity={activity} minutes={enrichment.estimatedMinutes} />
           </div>
         </div>
 

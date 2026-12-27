@@ -47,7 +47,11 @@ export const loaders = {
     return { default: page.HyroxWorkoutGenerator }
   },
   HyroxWod: async () => {
-    const [page] = await Promise.all([import('./pages/HyroxWod'), preloadLatestDailyWod()])
+    const [page] = await Promise.all([
+      import('./pages/HyroxWod'),
+      preloadLatestDailyWod(),
+      preloadLatestDailyKettlebell(),
+    ])
     return { default: page.HyroxWod }
   },
   KettlebellWod: async () => {
