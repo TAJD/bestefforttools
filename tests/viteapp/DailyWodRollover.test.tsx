@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { act, type ReactElement } from 'react'
 import { renderToString } from 'react-dom/server'
-import { hydrateRoot } from 'react-dom/client'
+import { hydrateRoot, type Root } from 'react-dom/client'
 import { HyroxWod } from '@/viteapp/pages/HyroxWod'
 import { HyroxWorkoutGenerator } from '@/viteapp/pages/HyroxWorkoutGenerator'
 import { DailyWod } from '@/viteapp/pages/DailyWod'
@@ -41,6 +41,8 @@ vi.mock('@/lib/dailyHyroxWod', async (importOriginal) => {
   }
 })
 
+const roots: Root[] = []
+
 async function prerenderThenHydrateOnNextDay(el: ReactElement) {
   clock.now = `${BUILD_DAY}T12:00:00Z`
   const html = renderToString(el)
@@ -51,9 +53,11 @@ async function prerenderThenHydrateOnNextDay(el: ReactElement) {
   document.body.appendChild(container)
   const errors: unknown[] = []
   await act(async () => {
-    hydrateRoot(container, el, {
-      onRecoverableError: (e) => errors.push(e),
-    })
+    roots.push(
+      hydrateRoot(container, el, {
+        onRecoverableError: (e) => errors.push(e),
+      })
+    )
   })
   return { html, container, errors }
 }
@@ -69,6 +73,7 @@ function shownSeed(root: ParentNode): string | null {
 
 describe('IV-333: daily WOD day rollover', () => {
   afterEach(() => {
+    act(() => roots.splice(0).forEach((root) => root.unmount()))
     document.body.innerHTML = ''
     clock.now = `${BUILD_DAY}T12:00:00Z`
   })
