@@ -11,6 +11,16 @@ export interface AppUpdate {
 export const APP_UPDATES: AppUpdate[] = [
   {
     date: '2026-12-27',
+    title: 'Early taps are no longer lost',
+    summary: 'Tapping a button while a page was still loading did nothing.',
+    changes: [
+      'A button you tap early now shows a dashed outline and runs as soon as the page is ready.',
+      'The daily workout pages get ready sooner on slow connections.',
+    ],
+    links: [{ label: 'HYROX Workout of the Day', href: '/hyrox-wod' }],
+  },
+  {
+    date: '2026-12-27',
     title: "Run today's HYROX workout with a timer",
     summary: 'The daily HYROX page now takes you from start to finish.',
     changes: [

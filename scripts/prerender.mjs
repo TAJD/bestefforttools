@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'vite'
+import { routePreloads } from './routePreloads.mjs'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const outDir = path.join(root, 'dist')
@@ -46,45 +47,26 @@ function inlineStylesheets(html) {
   return inlined
 }
 
-/**
- * Chunk URLs a route needs beyond the entry's own static graph, so the browser
- * can fetch them in parallel with the entry rather than discovering them only
- * once the entry has run. These go after the inline <style>: putting preloads
- * ahead of the styles is what regressed first paint in IV-320.
- */
-function routePreloads(manifest, pageSources, alreadyInTemplate) {
-  const closure = (key, seen = new Set()) => {
-    if (seen.has(key)) return seen
-    seen.add(key)
-    for (const dep of manifest[key]?.imports ?? []) closure(dep, seen)
-    return seen
-  }
-
-  const byKey = {}
-  for (const [routeKey, src] of Object.entries(pageSources)) {
-    if (!manifest[src]) throw new Error(`prerender: ${src} is not in the Vite manifest`)
-    byKey[routeKey] = [...closure(src)]
-      .map((k) => manifest[k]?.file)
-      .filter((f) => f && !alreadyInTemplate.has(`/${f}`))
-  }
-  return byKey
-}
-
 async function prerender() {
   const manifest = JSON.parse(fs.readFileSync(path.join(outDir, '.vite', 'manifest.json'), 'utf8'))
-  const { render, getAllRoutes, renderNotFound, pageSources } = await import(
+  const { render, getAllRoutes, renderNotFound, pageSources, pageDailyData } = await import(
     pathToFileURL(path.join(ssrOutDir, 'entry-server.js')).href
   )
   const template = inlineStylesheets(fs.readFileSync(path.join(outDir, 'index.html'), 'utf8'))
   const alreadyInTemplate = new Set(
     [...template.matchAll(/<link rel="modulepreload"[^>]*href="([^"]+)"/g)].map((m) => m[1])
   )
-  const preloadsByKey = routePreloads(manifest, pageSources, alreadyInTemplate)
   const routes = getAllRoutes()
 
   for (const route of routes) {
     const appHtml = await render(route.path)
-    const preloads = (preloadsByKey[route.key] ?? [])
+    const preloads = routePreloads({
+      manifest,
+      source: pageSources[route.key],
+      dailyData: pageDailyData[route.key],
+      date: route.params.date,
+      alreadyInTemplate,
+    })
       .map((f) => `    <link rel="modulepreload" crossorigin href="/${f}">\n`)
       .join('')
     const html = template
