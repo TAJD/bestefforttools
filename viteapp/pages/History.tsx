@@ -254,7 +254,7 @@ export function History() {
                 return (
                   <div
                     key={c.date}
-                    className="group relative flex flex-1 items-end"
+                    className="group relative flex h-full flex-1 items-end"
                     title={`${label}: ${c.count} workout${c.count === 1 ? '' : 's'}`}
                   >
                     <div
