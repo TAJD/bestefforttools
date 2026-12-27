@@ -1,13 +1,15 @@
 {
   // Production config for the Vite SSG static build (dist/), serving the
   // "ironvolume" Worker/custom-domain (www.ironvolume.com) as static assets.
-  // No runtime, no bindings. Deployed by Workers Builds on push to main (IV-281).
+  // The Worker script runs only when no asset matches (IV-425). Deployed by Workers Builds on push to main (IV-281).
   "name": "ironvolume",
   "compatibility_date": "2026-09-03",
   "workers_dev": false,
+  "main": "worker/notFound.js",
   "assets": {
+    "binding": "ASSETS",
     "directory": "dist",
-    "not_found_handling": "404-page",
+    "not_found_handling": "none",
     "html_handling": "drop-trailing-slash",
   },
 }

@@ -15,8 +15,11 @@ Guidance for Claude Code in this repository.
 
 Cutover from Vercel/Next happened in IV-281. Production (`www.ironvolume.com`) is served by the
 `ironvolume` Cloudflare Worker as **static assets** — the prerendered Vite SSG build in `dist/`,
-config `wrangler.production.jsonc`. There is no server runtime — `viteapp/` (React +
-`viteapp/routes.tsx`) is the entire source for the live site. **The pre-cutover Next.js/OpenNext
+config `wrangler.production.jsonc`. `viteapp/` (React +
+`viteapp/routes.tsx`) is the source for the live site. The one piece of server code is
+`worker/notFound.js`, which runs only when no asset matches and returns the 404 page with
+`Cache-Control: no-store`: `_headers` rules match by path, so the `/assets/*` immutable rule would
+otherwise let browsers cache a mid-deploy 404 for a year (IV-425). **The pre-cutover Next.js/OpenNext
 implementation (`app/`, `next.config.ts`, `wrangler.jsonc`, `open-next.config.ts`, the `build:cf` /
 `deploy` / `deploy:staging` scripts) has been removed from this repo** (2026-09-06, completing
 IV-281's stated-but-unexecuted removal criterion) — it is gone, not "kept as rollback". If you need
@@ -45,8 +48,8 @@ it, it's in git history before this cleanup.
   additive, doesn't touch production.
 - Rollback: `git revert` on `main` — Workers Builds redeploys it. For an instant rollback without a
   commit, `wrangler rollback --config wrangler.production.jsonc` (or the dashboard). There is no
-  framework fallback anymore — the Next/OpenNext path is deleted, and the Worker has no bindings
-  (no KV; the OpenNext incremental cache went with it).
+  framework fallback anymore — the Next/OpenNext path is deleted, and the Worker has only the
+  `ASSETS` binding (no KV; the OpenNext incremental cache went with it).
 
 ## Architecture
 

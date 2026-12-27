@@ -11,6 +11,12 @@ export interface AppUpdate {
 export const APP_UPDATES: AppUpdate[] = [
   {
     date: '2026-12-26',
+    title: 'Fewer broken pages after an update',
+    summary: 'A page opened while we were publishing could load with dead buttons.',
+    changes: ['The page now reloads itself once if part of it fails to load.'],
+  },
+  {
+    date: '2026-12-26',
     title: 'Iron Volume is open source',
     summary: 'The code behind the site is licensed under AGPL-3.0.',
     changes: ['The Open source page now links to the code on GitHub.'],

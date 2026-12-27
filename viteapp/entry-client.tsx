@@ -2,6 +2,9 @@ import { hydrateRoot } from 'react-dom/client'
 import { App } from './App'
 import { AppErrorBoundary } from './components/AppErrorBoundary'
 import { loaders, matchRoute, normalizePath } from './clientRoutes'
+import { reloadOnPreloadError } from './reloadOnPreloadError'
+
+reloadOnPreloadError()
 
 const root = document.getElementById('root')!
 const path = normalizePath(window.location.pathname)
