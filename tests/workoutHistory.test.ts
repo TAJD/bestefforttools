@@ -5,7 +5,6 @@ import {
   getDailyWorkoutCounts,
   getExerciseFrequency,
   getLongestStreak,
-  hasLoggedHyroxWod,
   historyToCsv,
   loadHistory,
   removeEntry,
@@ -140,8 +139,8 @@ describe('workoutHistory', () => {
       expect(getCurrentStreak([])).toBe(0)
     })
 
-    it('returns 0 when today has no entry, even if recent days do', () => {
-      expect(getCurrentStreak([at(1), at(2)])).toBe(0)
+    it('returns 0 once a full day has been missed', () => {
+      expect(getCurrentStreak([at(2), at(3)])).toBe(0)
     })
 
     it('counts consecutive days ending today', () => {
@@ -282,26 +281,6 @@ describe('workoutHistory', () => {
 
     it('returns header-only for empty history', () => {
       expect(historyToCsv([])).toBe('date,type,focus,target,movements,estimatedMinutes,seed')
-    })
-  })
-
-  describe('hasLoggedHyroxWod', () => {
-    it('is false when no hyrox-wod entry exists for the date', () => {
-      saveHistoryEntry({ type: 'couplet', focus: 'total', targetTime: 10, workout: sampleWorkout })
-      expect(hasLoggedHyroxWod('2026-09-02')).toBe(false)
-    })
-
-    it('is true once a hyrox-wod entry is saved for that date', () => {
-      saveHistoryEntry({
-        type: 'hyrox-wod',
-        focus: 'total',
-        targetTime: 12,
-        workout: { movements: [], rounds: 1, estimatedTime: 720 },
-        source: 'hyrox-wod',
-        hyroxDateKey: '2026-09-02',
-      })
-      expect(hasLoggedHyroxWod('2026-09-02')).toBe(true)
-      expect(hasLoggedHyroxWod('2026-09-01')).toBe(false)
     })
   })
 })

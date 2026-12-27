@@ -6,6 +6,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
+import { MarkDone } from '@/components/MarkDone'
+import { dailyKettlebellActivity } from '@/lib/dailyActivity'
 import { listDailyKettlebellDates } from '@/lib/dailyKettlebellStore'
 import { encodeComplexSetup, isStaleLink } from '@/lib/kettlebellComplex/shareLink'
 import { useCurrentDailyKettlebell } from '@/lib/useCurrentDailyKettlebell'
@@ -81,6 +83,10 @@ export function KettlebellWod() {
             </p>
             <KettlebellComplexResult complex={daily.complex} bells={daily.setup.bells} />
             <div className="mt-5 flex flex-wrap gap-3">
+              <MarkDone
+                activity={dailyKettlebellActivity(daily.dateKey, hasDatedPage, daily.complex.name)}
+                minutes={0}
+              />
               {!isStaleLink(daily.setup) && (
                 <Button asChild>
                   <Link

@@ -375,6 +375,12 @@ export const HyroxTransitionModal: React.FC<HyroxTransitionModalProps> = ({
           share={share}
           feedbackKey={seed}
           generatorId="hyrox-transition-modal"
+          log={{
+            tool: 'hyrox-transition',
+            title: 'HYROX Transition Workout',
+            summary: `${workout.rounds} rounds · ${workout.exercises.map((e) => e.name).join(', ')}`,
+            minutes: Math.round(workout.totalTimeWithRest),
+          }}
         >
           {generatedWith &&
             (generatedWith.exercise.id !== selectedExercise.id ||

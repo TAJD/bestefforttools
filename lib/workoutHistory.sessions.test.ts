@@ -62,7 +62,7 @@ describe('IV-345: sessions are completions, stats come from an uncapped day reco
     for (let i = 0; i < 50; i++) gen()
     expect(loadHistory().length).toBeLessThanOrEqual(25)
     expect(getLongestStreak()).toBe(40)
-    expect(getCurrentStreak()).toBe(0)
+    expect(getCurrentStreak()).toBe(40)
     expect(getTotalSessions()).toBe(40)
   })
 

@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, Flame, History } from 'lucide-react'
 import { Link } from '@/components/Link'
-import { getCurrentStreak, loadHistory, type HistoryEntry } from '@/lib/workoutHistory'
+import {
+  entryActivity,
+  getCurrentStreak,
+  loadHistory,
+  TOOL_LABEL,
+  type HistoryEntry,
+} from '@/lib/workoutHistory'
 
 const FOCUS_LABEL: Record<string, string> = {
   total: 'Total Body',
@@ -48,6 +54,7 @@ export function ContinueLastSession() {
 
   if (!hydrated || !entry) return null
 
+  const activity = entryActivity(entry)
   const movementCount = entry.workout.movements.length
   const targetLabel =
     entry.type === 'totalreps' ? `${entry.targetTime} reps` : `${entry.targetTime}-min`
@@ -70,8 +77,10 @@ export function ContinueLastSession() {
         <div className="px-5 py-4">
           <div className="flex items-center gap-3">
             <div className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-              {formatRelative(entry.createdAt)} · {FOCUS_LABEL[entry.focus] ?? entry.focus} ·{' '}
-              {TYPE_LABEL[entry.type] ?? entry.type}
+              {formatRelative(entry.createdAt)} ·{' '}
+              {activity
+                ? TOOL_LABEL[activity.tool]
+                : `${FOCUS_LABEL[entry.focus] ?? entry.focus} · ${TYPE_LABEL[entry.type] ?? entry.type}`}
             </div>
             {streak > 1 && (
               <span
@@ -84,19 +93,17 @@ export function ContinueLastSession() {
             )}
           </div>
           <div className="mt-1 font-display text-2xl tracking-wide text-fg">
-            {targetLabel} · {movementCount} movement{movementCount === 1 ? '' : 's'}
+            {activity
+              ? activity.title
+              : `${targetLabel} · ${movementCount} movement${movementCount === 1 ? '' : 's'}`}
           </div>
         </div>
         <div className="flex items-stretch border-t-2 border-ink dark:border-bone sm:border-l-2 sm:border-t-0">
           <Link
-            href={
-              entry.source === 'hyrox-wod'
-                ? `/hyrox-wod/${entry.hyroxDateKey}`
-                : '/workout-generator'
-            }
+            href={activity?.href ?? '/workout-generator'}
             className="inline-flex w-full items-center justify-center gap-2 px-5 py-4 font-mono text-xs font-bold uppercase tracking-widest text-fg no-underline transition-colors hover:bg-ink hover:text-bone dark:hover:bg-lime dark:hover:text-ink"
           >
-            Resume
+            {activity ? 'Open' : 'Resume'}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

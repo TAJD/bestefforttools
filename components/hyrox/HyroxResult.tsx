@@ -3,6 +3,8 @@ import { Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { RunnerStep } from '@/components/ActiveWorkoutRunner'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
+import { MarkDone } from '@/components/MarkDone'
+import { logActivity, resultKey, type ToolActivity } from '@/lib/workoutHistory'
 import { formatElapsed, WorkoutCompleteCard } from '@/components/WorkoutCompleteCard'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import type { UseWorkoutShareResult } from '@/lib/useWorkoutShare'
@@ -20,6 +22,7 @@ interface HyroxResultProps {
   generatorId: string
   children: ReactNode
   footer?: ReactNode
+  log: { tool: ToolActivity['tool']; title: string; summary: string; minutes: number }
 }
 
 export function HyroxResult({
@@ -31,11 +34,24 @@ export function HyroxResult({
   children,
   footer,
   runnerSteps,
+  log,
 }: HyroxResultProps) {
   const ref = useRevealResult<HTMLElement>(revealKey, { onMount: true })
   const [runnerOpen, setRunnerOpen] = useState(false)
   const [finishedRun, setFinishedRun] = useState<{ elapsed: number; key: unknown } | null>(null)
   const finished = finishedRun && finishedRun.key === revealKey ? finishedRun.elapsed : null
+  const link = share.getLink()
+  const url = link ? new URL(link) : null
+  const href = url ? `${url.pathname}${url.search}` : null
+  const activity: ToolActivity | null = href
+    ? {
+        tool: log.tool,
+        title: log.title,
+        summary: log.summary,
+        href,
+        key: resultKey(log.tool, href),
+      }
+    : null
   return (
     <section
       ref={ref}
@@ -70,18 +86,22 @@ export function HyroxResult({
             ['Time', formatElapsed(finished)],
             ['Steps', String(runnerSteps.length)],
           ]}
-          difficulty={{ generatorId, seed: feedbackKey, sourceUrl: share.getLink() ?? undefined }}
+          difficulty={{ generatorId, seed: feedbackKey, sourceUrl: link ?? undefined }}
           hint=" Rate the session below."
         >
-          Share it below.
+          Saved to your history. Share it below.
         </WorkoutCompleteCard>
       )}
+      {activity && <MarkDone activity={activity} minutes={log.minutes} className="w-full" />}
       {runnerOpen && runnerSteps && (
         <Suspense fallback={null}>
           <ActiveWorkoutRunner
             isOpen={runnerOpen}
             onClose={() => setRunnerOpen(false)}
-            onComplete={(elapsed) => setFinishedRun({ elapsed, key: revealKey })}
+            onComplete={(elapsed) => {
+              setFinishedRun({ elapsed, key: revealKey })
+              if (activity) logActivity(activity, Math.max(1, Math.round(elapsed / 60)))
+            }}
             steps={runnerSteps}
           />
         </Suspense>
@@ -92,7 +112,7 @@ export function HyroxResult({
       <FeedbackWidget
         key={feedbackKey ?? undefined}
         generatorId={generatorId}
-        sourceUrl={share.getLink() ?? undefined}
+        sourceUrl={link ?? undefined}
       />
       {footer}
     </section>

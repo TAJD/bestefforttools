@@ -21,6 +21,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import { PlayingCard } from '@/types/DeckOfCards'
+import { logActivity, resultKey } from '@/lib/workoutHistory'
 
 interface DeckOfCardsWorkoutGeneratorProps {
   initialExercises?: [string, string, string, string]
@@ -127,8 +128,19 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
   }
 
   const finishWorkout = () => {
-    setFinishedAt(Date.now())
+    const now = Date.now()
+    setFinishedAt(now)
     setConfirmEnd(false)
+    logActivity(
+      {
+        tool: 'deck-of-cards',
+        title: 'Deck of Cards Workout',
+        summary: `${currentCardIndex + 1} of ${deck.length} cards · ${exercises.join(', ')}`,
+        href: `/deckofcards?${encodeDeckSetup({ exercises: exercises as [string, string, string, string] })}`,
+        key: resultKey('deck-of-cards', String(startedAt)),
+      },
+      Math.max(1, Math.round((now - (startedAt ?? now)) / 60000))
+    )
   }
 
   const buildShareSpec = useCallback((): ShareSpec | null => {
@@ -238,8 +250,9 @@ const DeckOfCardsWorkoutGenerator: React.FC<DeckOfCardsWorkoutGeneratorProps> = 
         </CardHeader>
         <CardContent>
           <p className="sr-only" role="status">
-            Workout finished: {done.length} cards in about {minutes} minutes.
+            Workout finished: {done.length} cards in about {minutes} minutes. Saved to your history.
           </p>
+          <p className="mb-3 text-sm text-fg">Saved to your history.</p>
           <ul className="divide-y divide-ink/20 dark:divide-bone/20">
             {totals.map((t) => (
               <li key={t.exercise} className="flex items-baseline justify-between gap-3 py-2">

@@ -313,6 +313,12 @@ export const HyroxGenericModal: React.FC<HyroxGenericModalProps> = ({
           share={share}
           feedbackKey={seed}
           generatorId="hyrox-generic-modal"
+          log={{
+            tool: 'hyrox-generic',
+            title: 'HYROX Generic Workout',
+            summary: `${workout.rounds} rounds · ${workout.exercises.map((e) => e.name).join(', ')}`,
+            minutes: Math.round(workout.totalTimeWithRest),
+          }}
         >
           {generatedWith &&
             (generatedWith.timeBoxValue !== selectedTimeBox.value ||

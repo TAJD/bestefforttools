@@ -7,6 +7,8 @@ import { PageTitle } from '@/components/ui/page-title'
 import { FaqSection } from '@/components/FaqSection'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { WodOutput } from '@/components/hyrox/WodOutput'
+import { MarkDone } from '@/components/MarkDone'
+import { dailyHyroxActivity } from '@/lib/dailyActivity'
 import { getDailyWodByDate, listDailyWodDates } from '@/lib/dailyWodStore'
 import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
 import { FORMAT_LABELS } from '@/lib/dailyWodEnrichmentContent'
@@ -133,6 +135,12 @@ export function DailyWod({ params }: { params: Record<string, string> }) {
 
         <div className="rounded-none border-2 border-ink bg-surface-2 p-5 dark:border-bone dark:bg-ink-2">
           <WodOutput workout={snapshot.workout} />
+          <div className="mt-5">
+            <MarkDone
+              activity={dailyHyroxActivity(date, true, FORMAT_LABELS[snapshot.setup.format])}
+              minutes={enrichment.estimatedMinutes}
+            />
+          </div>
         </div>
 
         <FeedbackWidget generatorId="hyrox-wod-dated" label="Rate this WOD" />
@@ -142,7 +150,12 @@ export function DailyWod({ params }: { params: Record<string, string> }) {
             Split targets · est. {enrichment.estimatedMinutes} min
           </h2>
           <p className="mb-3 text-sm text-fg-muted">{enrichment.formatCue}</p>
-          <div className="overflow-x-auto">
+          <div
+            role="region"
+            aria-label="Split targets table"
+            tabIndex={0}
+            className="overflow-x-auto"
+          >
             <table className="w-full min-w-[420px] text-left text-sm">
               <thead>
                 <tr className="border-b border-ink dark:border-bone">
