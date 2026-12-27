@@ -63,6 +63,7 @@ describe('IV-346: heatmap dates use real calendar months', () => {
       expect(active).toHaveLength(1)
       expect(active[0]).toMatch(expected)
       expect(titles.some((t) => t?.includes('Invalid Date'))).toBe(false)
+      expect(container.querySelector('[title$=": 1 workout"]')).toHaveClass('h-full')
     })
   }
 })

@@ -22,6 +22,13 @@ export const APP_UPDATES: AppUpdate[] = [
   },
   {
     date: '2026-12-27',
+    title: 'Your 30-day chart works',
+    summary: 'The Last 30 days chart on History showed a flat line.',
+    changes: ['Days you trained now show a bar as tall as the number of sessions.'],
+    links: [{ label: 'History', href: '/history' }],
+  },
+  {
+    date: '2026-12-27',
     title: 'Every workout you finish now counts',
     summary: 'History, goals and streaks now include training from all the tools.',
     changes: [
