@@ -1,0 +1,81 @@
+{
+  "dateKey": "2026-12-27",
+  "seed": "fj6obe",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [7, 3, 4],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "fj6obe"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 40,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Pull",
+            "amount": 50,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 21,
+            "unit": "rep"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 30,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Pull",
+            "amount": 37.5,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 15,
+            "unit": "rep"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "Burpee Broad Jumps",
+            "amount": 20,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Pull",
+            "amount": 25,
+            "unit": "distance"
+          },
+          {
+            "name": "Wall Balls",
+            "amount": 9,
+            "unit": "rep"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-12-27T05:00:20.216Z",
+  "generatorVersion": "4"
+}
