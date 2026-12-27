@@ -5,7 +5,6 @@ import path from 'node:path'
 const ROOTS = ['components', 'viteapp']
 const ALWAYS_DARK = [
   'components/ActiveWorkoutRunner.tsx',
-  'components/DailyHyroxWodMarkDone.tsx',
   'viteapp/components/DailyHyroxWod.tsx',
   'viteapp/components/DailyKettlebellCard.tsx',
   'viteapp/components/Header.tsx',

@@ -4,6 +4,8 @@ import React, { useState, useMemo, useSyncExternalStore } from 'react'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ChoiceChips } from '@/components/ui/choice-chips'
 import { ToolPanel } from '@/components/ui/tool-panel'
+import { MarkDone } from '@/components/MarkDone'
+import { resultKey } from '@/lib/workoutHistory'
 import { Button } from '@/components/ui/button'
 import { ExternalLink, RefreshCw } from 'lucide-react'
 import { ExerciseType } from '@/types/coreActivation'
@@ -105,6 +107,22 @@ const CoreActivation: React.FC = () => {
           </li>
         ))}
       </ol>
+
+      {exercises && (
+        <div className="mb-3">
+          <MarkDone
+            activity={{
+              tool: 'core-activation',
+              title: exerciseType === 'yoga' ? 'Core yoga set' : 'Core exercise set',
+              summary: exercises.map((e) => e.name).join(', '),
+              href: '/core-activation',
+              key: resultKey('core-activation', exercises.map((e) => e.name).join('|')),
+            }}
+            minutes={5}
+            className="w-full"
+          />
+        </div>
+      )}
 
       <Button
         type="button"

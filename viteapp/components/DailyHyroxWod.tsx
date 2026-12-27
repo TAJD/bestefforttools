@@ -3,7 +3,8 @@ import { ArrowRight } from 'lucide-react'
 import { type DailyHyroxWod as DailyHyroxWodData } from '@/lib/dailyHyroxWod'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
 import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
-import { DailyHyroxWodMarkDone } from '@/components/DailyHyroxWodMarkDone'
+import { MarkDone } from '@/components/MarkDone'
+import { dailyHyroxActivity } from '@/lib/dailyActivity'
 
 const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -97,7 +98,12 @@ export function DailyHyroxWod({ className = '', daily, hasDatedPage = true }: Da
           </span>
           <div className="flex items-center gap-4">
             {daily && estimatedMinutes !== null && (
-              <DailyHyroxWodMarkDone dateKey={daily.dateKey} estimatedMinutes={estimatedMinutes} />
+              <div className="dark">
+                <MarkDone
+                  activity={dailyHyroxActivity(daily.dateKey, hasDatedPage, card!.badge)}
+                  minutes={estimatedMinutes}
+                />
+              </div>
             )}
             {daily && (
               <Link

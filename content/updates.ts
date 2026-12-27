@@ -10,6 +10,17 @@ export interface AppUpdate {
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    date: '2026-12-27',
+    title: 'Every workout you finish now counts',
+    summary: 'History, goals and streaks now include training from all the tools.',
+    changes: [
+      'Deck of Cards and the HYROX workout timers save to your history when you finish.',
+      'HYROX, kettlebell, core and daily workouts have a Mark as done button.',
+      'Your streak no longer shows zero in the morning: it only breaks after a full day off.',
+    ],
+    links: [{ label: 'History', href: '/history' }],
+  },
+  {
     date: '2026-12-26',
     title: 'Fewer broken pages after an update',
     summary: 'A page opened while we were publishing could load with dead buttons.',

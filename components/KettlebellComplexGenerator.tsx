@@ -10,6 +10,8 @@ import { NumberField } from '@/components/ui/number-field'
 import { MoreOptions } from '@/components/ui/more-options'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
+import { MarkDone } from '@/components/MarkDone'
+import { resultKey } from '@/lib/workoutHistory'
 import { WorkoutShareMenu } from '@/components/WorkoutShareMenu'
 import { KettlebellComplexPrintCard } from '@/components/KettlebellComplexPrintCard'
 import { generateComplex, ComplexConstraintError } from '@/lib/kettlebellComplex/solver'
@@ -323,6 +325,16 @@ export const KettlebellComplexGenerator: React.FC<KettlebellComplexGeneratorProp
             <KettlebellComplexResult complex={complex} bells={setup.bells} />
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
+              <MarkDone
+                activity={{
+                  tool: 'kettlebell-complex',
+                  title: complex.name,
+                  summary: `${complex.steps.length} movements · ${setup.bells === 'double' ? 'two bells' : 'one bell'}`,
+                  href: `/kettlebell-complex-generator?${encodeComplexSetup({ ...setup, seed })}`,
+                  key: resultKey('kettlebell-complex', encodeComplexSetup({ ...setup, seed })),
+                }}
+                minutes={0}
+              />
               <WorkoutShareMenu controller={share} disabled={!complex} />
               <Button type="button" variant="outline" size="lg" onClick={() => window.print()}>
                 <Printer className="h-4 w-4" aria-hidden="true" />

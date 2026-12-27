@@ -6,6 +6,9 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { WodOutput } from '@/components/hyrox/WodOutput'
+import { MarkDone } from '@/components/MarkDone'
+import { dailyHyroxActivity } from '@/lib/dailyActivity'
+import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
 import { listDailyWodDates } from '@/lib/dailyWodStore'
 import { useCurrentDailyWod } from '@/lib/useCurrentDailyWod'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
@@ -86,6 +89,10 @@ export function HyroxWod() {
             <h2 className="mb-3 font-display text-3xl tracking-wide text-fg">{badge}</h2>
             <WodOutput workout={daily.workout} />
             <div className="mt-5 flex flex-wrap gap-3">
+              <MarkDone
+                activity={dailyHyroxActivity(daily.dateKey, hasDatedPage, badge!)}
+                minutes={enrichDailyWod(daily.workout, daily.setup, daily.dateKey).estimatedMinutes}
+              />
               <Button asChild>
                 <Link href="/hyrox-workout-generator" className="no-underline">
                   Build your own

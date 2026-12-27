@@ -4,11 +4,37 @@ import type { GeneratedWorkout, WorkoutFocus, WorkoutMovement, WorkoutType } fro
 import { canonicalExerciseName } from './workoutConstants'
 import { STORAGE_KEYS } from './storageKeys'
 
+export const TOOL_LABEL = {
+  'deck-of-cards': 'Deck of Cards',
+  'hyrox-transition': 'HYROX Transition',
+  'hyrox-generic': 'HYROX Generic',
+  'hyrox-practice': 'HYROX WOD Practice',
+  'kettlebell-complex': 'Kettlebell Complex',
+  'core-activation': 'Core Activation',
+  'hyrox-wod': 'Daily HYROX WOD',
+  'kettlebell-wod': 'Daily Kettlebell Complex',
+} as const
+
+export type ToolId = keyof typeof TOOL_LABEL
+
+/** A completed workout from any tool other than the Workout Generator. */
+export interface ToolActivity {
+  tool: ToolId
+  title: string
+  summary: string
+  /** Same-site path back to the workout. */
+  href: string
+  /** Identifies the result, so it is only logged once. */
+  key: string
+}
+
 export interface HistoryEntry {
   id: string
   createdAt: number
   favourite: boolean
-  type: WorkoutType | 'hyrox-wod'
+  type: WorkoutType | 'hyrox-wod' | 'activity'
+  /** Present when type === 'activity'. */
+  activity?: ToolActivity
   focus: WorkoutFocus
   targetTime: number
   workout: GeneratedWorkout
@@ -16,9 +42,7 @@ export interface HistoryEntry {
   rpePerMovement?: (number | undefined)[]
   /** Workout-level RPE — auto-derived from rpePerMovement weighted by per-movement work time. */
   workoutRpe?: number
-  /** Set when this entry was logged from the daily HYROX WOD rather than the generator. */
   source?: 'hyrox-wod'
-  /** Present when source === 'hyrox-wod': the dateKey, doubling as the permalink to /hyrox-wod/<dateKey>. */
   hyroxDateKey?: string
   completedAt?: number
 }
@@ -154,8 +178,19 @@ function isValidEntry(e: unknown): e is HistoryEntry {
   ) {
     return false
   }
+  if (entry.type === 'activity') return isValidActivity(entry.activity)
   if (entry.type === 'hyrox-wod' || entry.source === 'hyrox-wod') return true
   return entry.workout.movements.every(isValidMovement)
+}
+
+function isValidActivity(a: unknown): boolean {
+  if (!a || typeof a !== 'object') return false
+  const activity = a as Record<keyof ToolActivity, unknown>
+  return (
+    (['tool', 'title', 'summary', 'href', 'key'] as const).every(
+      (field) => typeof activity[field] === 'string'
+    ) && /^\/(?![/\\])/.test(activity.href as string)
+  )
 }
 
 function isValidMovement(m: unknown): boolean {
@@ -180,8 +215,20 @@ function countCompletedSessions(days: ActivityDays, entries: HistoryEntry[]) {
 function write(entries: HistoryEntry[]) {
   try {
     window.localStorage.setItem(KEY, JSON.stringify(entries))
+    window.dispatchEvent(new Event(CHANGE_EVENT))
   } catch {
     // storage full — drop silently
+  }
+}
+
+const CHANGE_EVENT = 'ironvolume:history'
+
+export function subscribeHistory(onChange: () => void): () => void {
+  window.addEventListener(CHANGE_EVENT, onChange)
+  window.addEventListener('storage', onChange)
+  return () => {
+    window.removeEventListener(CHANGE_EVENT, onChange)
+    window.removeEventListener('storage', onChange)
   }
 }
 
@@ -203,7 +250,9 @@ export function saveHistoryEntry(
   const existing = read()
   // Keep all favourites + newest non-favourites up to MAX_ENTRIES total.
   const favourites = existing.filter((e) => e.favourite)
-  const others = existing.filter((e) => !e.favourite)
+  const others = existing
+    .filter((e) => !e.favourite)
+    .sort((a, b) => Number(!!b.completedAt) - Number(!!a.completedAt) || b.createdAt - a.createdAt)
   const room = Math.max(0, MAX_ENTRIES - favourites.length - 1)
   write(
     [newEntry, ...favourites, ...others.slice(0, room)].sort((a, b) => b.createdAt - a.createdAt)
@@ -296,13 +345,44 @@ export function getExerciseFrequency(
   lookback = 5
 ): number {
   return entries
+    .filter((entry) => entry.workout.movements.length > 0)
     .slice(0, lookback)
     .filter((entry) => entry.workout.movements.some((m) => m.exercise.name === exerciseName)).length
 }
 
-/** Whether the daily HYROX WOD for `dateKey` has already been logged. */
-export function hasLoggedHyroxWod(dateKey: string, entries: HistoryEntry[] = read()): boolean {
-  return entries.some((e) => e.source === 'hyrox-wod' && e.hyroxDateKey === dateKey)
+export function entryActivity(entry: HistoryEntry): ToolActivity | null {
+  if (entry.activity) return entry.activity
+  if (entry.source !== 'hyrox-wod' && entry.type !== 'hyrox-wod') return null
+  return {
+    tool: 'hyrox-wod',
+    title: 'HYROX WOD of the day',
+    summary: entry.hyroxDateKey ?? '',
+    href: entry.hyroxDateKey ? `/hyrox-wod/${entry.hyroxDateKey}` : '/hyrox-wod',
+    key: `hyrox-wod:${entry.hyroxDateKey}`,
+  }
+}
+
+export function hasLoggedActivity(key: string, entries: HistoryEntry[] = read()): boolean {
+  return entries.some((e) => entryActivity(e)?.key === key)
+}
+
+/** Key for one generated result; the same result can be logged again on another day. */
+export function resultKey(tool: ToolId, result: string): string {
+  return `${tool}:${isoDay(Date.now())}:${result}`
+}
+
+/** Records a completed workout from a non-generator tool. Null when already logged. */
+export function logActivity(activity: ToolActivity, minutes: number): HistoryEntry | null {
+  if (hasLoggedActivity(activity.key)) return null
+  const saved = saveHistoryEntry({
+    type: 'activity',
+    focus: 'total',
+    targetTime: minutes,
+    workout: { movements: [], rounds: 1, estimatedTime: minutes * 60 },
+    activity,
+  })
+  markEntryCompleted(saved.id)
+  return saved
 }
 
 function dayKey(ts: number): string {
@@ -310,14 +390,15 @@ function dayKey(ts: number): string {
 }
 
 /**
- * Count consecutive calendar days (ending today, in local time) that have at
- * least one history entry. Returns 0 if today has no entry.
+ * Count consecutive active calendar days in local time. A day isn't missed until
+ * it is over, so a run that reaches yesterday still counts.
  */
 export function getCurrentStreak(source: HistoryEntry[] | ActivityDays = readActivity()): number {
   const days = new Set(toDayCounts(source).keys())
   if (days.size === 0) return 0
   let streak = 0
   const cursor = new Date()
+  if (!days.has(dayKey(cursor.getTime()))) cursor.setDate(cursor.getDate() - 1)
   while (days.has(dayKey(cursor.getTime()))) {
     streak++
     cursor.setDate(cursor.getDate() - 1)
@@ -469,7 +550,9 @@ export function historyToCsv(entries: HistoryEntry[] = read()): string {
     const movements = e.workout.movements.length
     const estMin = Math.round(e.workout.estimatedTime / 60)
     const seed = (e.workout as { seed?: string }).seed ?? ''
-    rows.push([date, e.type, e.focus, e.targetTime, movements, estMin, seed].join(','))
+    rows.push(
+      [date, e.activity?.tool ?? e.type, e.focus, e.targetTime, movements, estMin, seed].join(',')
+    )
   }
   return rows.join('\n')
 }

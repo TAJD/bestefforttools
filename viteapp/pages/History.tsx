@@ -6,6 +6,8 @@ import { Link } from '@/components/Link'
 import MissingPromptSlot from '@/components/MissingPromptSlot'
 import {
   clearHistory,
+  entryActivity,
+  TOOL_LABEL,
   getCurrentStreak,
   getDailyWorkoutCounts,
   getTotalSessions,
@@ -151,8 +153,8 @@ export function History() {
             No history yet
           </p>
           <p className="mt-2 text-fg">
-            Generate a workout and it&apos;ll appear here. Everything stays on this device — no
-            account, no cloud.
+            Finish a workout in any tool and it&apos;ll appear here. Everything stays on this device
+            — no account, no cloud.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
@@ -335,6 +337,7 @@ export function History() {
             <ul className="space-y-2">
               {entries.map((entry) => {
                 const seed = (entry.workout as { seed?: string }).seed
+                const activity = entryActivity(entry)
                 return (
                   <li
                     key={entry.id}
@@ -342,17 +345,25 @@ export function History() {
                   >
                     <div>
                       <div className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-                        {formatDate(entry.createdAt)}
+                        {formatDate(entry.createdAt)} ·{' '}
+                        {activity ? TOOL_LABEL[activity.tool] : 'Workout Generator'}
                       </div>
-                      <div className="mt-0.5 text-fg">
-                        {FOCUS_LABEL[entry.focus] ?? entry.focus} ·{' '}
-                        {TYPE_LABEL[entry.type] ?? entry.type} ·{' '}
-                        {entry.type === 'totalreps'
-                          ? `${entry.targetTime} reps`
-                          : `${entry.targetTime} min`}{' '}
-                        · {entry.workout.movements.length} movement
-                        {entry.workout.movements.length === 1 ? '' : 's'}
-                      </div>
+                      {activity ? (
+                        <>
+                          <div className="mt-0.5 text-fg">{activity.title}</div>
+                          <div className="text-sm text-fg-muted">{activity.summary}</div>
+                        </>
+                      ) : (
+                        <div className="mt-0.5 text-fg">
+                          {FOCUS_LABEL[entry.focus] ?? entry.focus} ·{' '}
+                          {TYPE_LABEL[entry.type] ?? entry.type} ·{' '}
+                          {entry.type === 'totalreps'
+                            ? `${entry.targetTime} reps`
+                            : `${entry.targetTime} min`}{' '}
+                          · {entry.workout.movements.length} movement
+                          {entry.workout.movements.length === 1 ? '' : 's'}
+                        </div>
+                      )}
                     </div>
                     <div className="flex items-center gap-2">
                       {typeof entry.workoutRpe === 'number' && (
@@ -371,6 +382,15 @@ export function History() {
                         >
                           ★ Fav
                         </span>
+                      )}
+                      {activity && (
+                        <Link
+                          href={activity.href}
+                          aria-label={`Open ${activity.title}`}
+                          className="inline-flex min-h-11 items-center gap-1 border-2 border-ink px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink no-underline hover:bg-ink hover:text-bone dark:border-bone dark:text-bone dark:hover:bg-lime dark:hover:text-ink"
+                        >
+                          Open
+                        </Link>
                       )}
                       {seed && (
                         <Link

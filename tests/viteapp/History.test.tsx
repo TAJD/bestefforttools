@@ -6,6 +6,8 @@ vi.mock('@/lib/workoutHistory', () => ({
   loadHistory: () => [],
   clearHistory: vi.fn(),
   getCurrentStreak: () => 0,
+  entryActivity: () => null,
+  TOOL_LABEL: {},
   getLongestStreak: () => 0,
   getDailyWorkoutCounts: () => [],
   getTotalSessions: () => 0,

@@ -21,6 +21,7 @@ import { useLocalStorage } from '@/lib/useLocalStorage'
 import {
   loadHistory,
   markEntryCompleted,
+  entryActivity,
   recordSession,
   updateEntryMovements,
   removeEntry,
@@ -488,7 +489,7 @@ const WorkoutGenerator: React.FC = () => {
 
   const loadFromHistory = (entry: HistoryEntry) => {
     const type = entry.type
-    if (type === 'hyrox-wod') return
+    if (type === 'hyrox-wod' || type === 'activity') return
     setPrefs((p) => ({ ...p, type, focus: entry.focus, targetTime: entry.targetTime }))
     setWorkout(entry.workout)
     setWorkoutEdited(true)
@@ -683,7 +684,7 @@ const WorkoutGenerator: React.FC = () => {
       {/* History panel */}
       {showHistory && (
         <HistoryPanel
-          history={history.filter((entry) => entry.source !== 'hyrox-wod')}
+          history={history.filter((entry) => !entryActivity(entry))}
           onToggleFavourite={handleToggleFavourite}
           onLoadFromHistory={loadFromHistory}
           onRemove={handleRemove}

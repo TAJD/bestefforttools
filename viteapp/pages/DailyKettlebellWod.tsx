@@ -6,6 +6,8 @@ import { PageTitle } from '@/components/ui/page-title'
 import { Button } from '@/components/ui/button'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
 import { KettlebellComplexResult } from '@/components/KettlebellComplexResult'
+import { MarkDone } from '@/components/MarkDone'
+import { dailyKettlebellActivity } from '@/lib/dailyActivity'
 import { getDailyKettlebellSnapshot, listDailyKettlebellDates } from '@/lib/dailyKettlebellStore'
 import { encodeComplexSetup, isStaleLink } from '@/lib/kettlebellComplex/shareLink'
 import { articleStructuredData, breadcrumbStructuredData } from '@/lib/structuredData'
@@ -127,6 +129,10 @@ export function DailyKettlebellWod({ params }: { params: Record<string, string> 
         <FeedbackWidget generatorId="kettlebell-wod-dated" label="Rate this complex" />
 
         <div className="flex flex-wrap gap-3">
+          <MarkDone
+            activity={dailyKettlebellActivity(date, true, snapshot.complex.name)}
+            minutes={0}
+          />
           {!isStaleLink(snapshot.setup) && (
             <Button asChild>
               <Link

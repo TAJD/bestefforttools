@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useCallback, useState } from 'react'
+import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
 import { HYROX_EXERCISES } from '@/lib/hyroxExerciseData'
 import { generateHyroxWod, HYROX_WOD_DEFAULTS } from '@/lib/hyroxWodGenerator'
 import { buildHyroxWodShareSpec, type HyroxWodShareInputs } from '@/lib/hyroxWodSharePayload'
@@ -391,6 +392,14 @@ export const HyroxWodModal: React.FC<HyroxWodModalProps> = ({
           share={share}
           feedbackKey={seed}
           generatorId="hyrox-wod-modal"
+          log={{
+            tool: 'hyrox-practice',
+            title: 'HYROX WOD Practice',
+            summary: buildShareSpec()?.card.eyebrow ?? '',
+            minutes: generatedWith
+              ? enrichDailyWod(workout, generatedWith, '').estimatedMinutes
+              : 0,
+          }}
           footer={
             isSetupCollapsed && (
               <div className="border-t-2 border-ink pt-4 dark:border-bone">
