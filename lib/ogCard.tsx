@@ -50,6 +50,7 @@ export function renderOgCard({
     <div
       style={{
         display: 'flex',
+        boxSizing: 'border-box',
         width: '100%',
         height: '100%',
         background,
