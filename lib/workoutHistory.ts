@@ -178,6 +178,7 @@ function isValidEntry(e: unknown): e is HistoryEntry {
   ) {
     return false
   }
+  if (entry.activity !== undefined && entry.type !== 'activity') return false
   if (entry.type === 'activity') return isValidActivity(entry.activity)
   if (entry.type === 'hyrox-wod' || entry.source === 'hyrox-wod') return true
   return entry.workout.movements.every(isValidMovement)
@@ -189,8 +190,14 @@ function isValidActivity(a: unknown): boolean {
   return (
     (['tool', 'title', 'summary', 'href', 'key'] as const).every(
       (field) => typeof activity[field] === 'string'
-    ) && /^\/(?![/\\])/.test(activity.href as string)
+    ) &&
+    Object.hasOwn(TOOL_LABEL, activity.tool as string) &&
+    isSameSitePath(activity.href as string)
   )
+}
+
+function isSameSitePath(href: string): boolean {
+  return /^\/(?!\/)/.test(href) && !/[\u0000-\u001f\\]/.test(href)
 }
 
 function isValidMovement(m: unknown): boolean {

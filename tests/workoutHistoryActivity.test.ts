@@ -143,6 +143,11 @@ describe('IV-108: every completed workout counts', () => {
       { ...base, id: 'b', activity: { ...deck, href: 'javascript:alert(1)' } },
       { ...base, id: 'c', activity: { ...deck, href: '//evil.example' } },
       { ...base, id: 'd', activity: { ...deck, title: 4 } },
+      { ...base, id: 'e', activity: { ...deck, href: '/\t/evil.example' } },
+      { ...base, id: 'f', activity: { ...deck, href: '/\n\\evil.example' } },
+      { ...base, id: 'g', activity: { ...deck, tool: 'toString' } },
+      { ...oldGeneratorEntry, id: 'h', activity: { ...deck, href: 'https://evil.example' } },
+      { ...oldHyroxEntry, id: 'i', activity: { ...deck, href: 'https://evil.example' } },
     ]
     store[HISTORY_KEY] = JSON.stringify(entries)
     expect(loadHistory()).toEqual([])
