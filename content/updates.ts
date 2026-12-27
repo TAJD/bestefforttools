@@ -11,6 +11,17 @@ export interface AppUpdate {
 export const APP_UPDATES: AppUpdate[] = [
   {
     date: '2026-12-27',
+    title: "Run today's HYROX workout with a timer",
+    summary: 'The daily HYROX page now takes you from start to finish.',
+    changes: [
+      'Start workout runs a guided timer and saves the session when you finish.',
+      'Your streak shows under the workout.',
+      "Also today links to the kettlebell complex and core work, with a tick once they're done.",
+    ],
+    links: [{ label: 'HYROX Workout of the Day', href: '/hyrox-wod' }],
+  },
+  {
+    date: '2026-12-27',
     title: 'Every workout you finish now counts',
     summary: 'History, goals and streaks now include training from all the tools.',
     changes: [

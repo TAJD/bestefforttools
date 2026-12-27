@@ -3,6 +3,7 @@
 import type { GeneratedWorkout, WorkoutFocus, WorkoutMovement, WorkoutType } from '@/types/workouts'
 import { canonicalExerciseName } from './workoutConstants'
 import { STORAGE_KEYS } from './storageKeys'
+import { subscribeToDayChange } from './dailyDateKey'
 
 export const TOOL_LABEL = {
   'deck-of-cards': 'Deck of Cards',
@@ -117,10 +118,10 @@ export function markEntryCompleted(
   const entries = read()
   const entry = entries.find((e) => e.id === id)
   if (!entry || (entry.completedAt && !opts.repeat)) return false
-  write(entries.map((e) => (e.id === id ? { ...e, completedAt: ts } : e)))
   const key = isoDay(ts)
   days[key] = (days[key] ?? 0) + 1
   writeActivity(days)
+  write(entries.map((e) => (e.id === id ? { ...e, completedAt: ts } : e)))
   return true
 }
 
@@ -236,6 +237,15 @@ export function subscribeHistory(onChange: () => void): () => void {
   return () => {
     window.removeEventListener(CHANGE_EVENT, onChange)
     window.removeEventListener('storage', onChange)
+  }
+}
+
+export function subscribeHistoryAndDay(onChange: () => void): () => void {
+  const unsubscribeHistory = subscribeHistory(onChange)
+  const unsubscribeDay = subscribeToDayChange(onChange)
+  return () => {
+    unsubscribeHistory()
+    unsubscribeDay()
   }
 }
 
@@ -371,6 +381,11 @@ export function entryActivity(entry: HistoryEntry): ToolActivity | null {
 
 export function hasLoggedActivity(key: string, entries: HistoryEntry[] = read()): boolean {
   return entries.some((e) => entryActivity(e)?.key === key)
+}
+
+export function hasLoggedToday(tool: ToolId, entries: HistoryEntry[] = read()): boolean {
+  const today = isoDay(Date.now())
+  return entries.some((e) => entryActivity(e)?.tool === tool && isoDay(e.createdAt) === today)
 }
 
 /** Key for one generated result; the same result can be logged again on another day. */

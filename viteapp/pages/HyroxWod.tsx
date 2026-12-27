@@ -1,3 +1,6 @@
+import { useSyncExternalStore } from 'react'
+import { Flame } from 'lucide-react'
+
 import { PageTitle } from '@/components/ui/page-title'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/components/Link'
@@ -5,13 +8,15 @@ import { LINK_LIST } from '@/components/ui/tool-panel'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '@/components/FaqSection'
 import { FeedbackWidget } from '@/components/FeedbackWidget'
-import { WodOutput } from '@/components/hyrox/WodOutput'
+import { WodOutput, wodRunnerSteps } from '@/components/hyrox/WodOutput'
+import { GuidedWorkout } from '@/components/hyrox/GuidedWorkout'
 import { MarkDone } from '@/components/MarkDone'
 import { dailyHyroxActivity } from '@/lib/dailyActivity'
 import { enrichDailyWod } from '@/lib/dailyWodEnrichment'
 import { listDailyWodDates } from '@/lib/dailyWodStore'
 import { useCurrentDailyWod } from '@/lib/useCurrentDailyWod'
 import { buildHyroxWodShareSpec } from '@/lib/hyroxWodSharePayload'
+import { getCurrentStreak, subscribeHistoryAndDay } from '@/lib/workoutHistory'
 import {
   softwareApplicationStructuredData,
   breadcrumbStructuredData,
@@ -20,6 +25,7 @@ import {
 import config from '@/config'
 import { HYROX_WOD_FAQS } from './hyroxWodFaqs'
 import { ToolPage } from '../components/ToolPage'
+import { AlsoToday } from '../components/AlsoToday'
 
 const structuredData = softwareApplicationStructuredData({
   name: 'HYROX Workout of the Day',
@@ -39,6 +45,24 @@ const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
   month: 'short',
   timeZone: 'UTC',
 })
+
+function Streak() {
+  const streak = useSyncExternalStore(
+    subscribeHistoryAndDay,
+    () => getCurrentStreak(),
+    () => 0
+  )
+  return (
+    <p className="mt-3 flex min-h-6 items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-fg">
+      {streak > 0 && (
+        <>
+          <Flame className="h-4 w-4" aria-hidden="true" />
+          {streak}-day streak
+        </>
+      )}
+    </p>
+  )
+}
 
 export function HyroxWod() {
   const { daily, hasDatedPage } = useCurrentDailyWod()
@@ -88,16 +112,20 @@ export function HyroxWod() {
           >
             <h2 className="mb-3 font-display text-3xl tracking-wide text-fg">{badge}</h2>
             <WodOutput workout={daily.workout} />
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5">
+              <GuidedWorkout
+                steps={wodRunnerSteps(daily.workout)}
+                resetKey={daily.dateKey}
+                activity={dailyHyroxActivity(daily.dateKey, hasDatedPage, badge!)}
+                difficulty={{ generatorId: 'hyrox-wod', seed: daily.seed }}
+                savedMessage="Saved to your history."
+              />
+            </div>
+            <div className="mt-3 flex flex-wrap gap-3">
               <MarkDone
                 activity={dailyHyroxActivity(daily.dateKey, hasDatedPage, badge!)}
                 minutes={enrichDailyWod(daily.workout, daily.setup, daily.dateKey).estimatedMinutes}
               />
-              <Button asChild>
-                <Link href="/hyrox-workout-generator" className="no-underline">
-                  Build your own
-                </Link>
-              </Button>
               {hasDatedPage && (
                 <Button asChild variant="outline">
                   <Link href={`/hyrox-wod/${daily.dateKey}`} className="no-underline">
@@ -106,6 +134,7 @@ export function HyroxWod() {
                 </Button>
               )}
             </div>
+            <Streak />
             <FeedbackWidget
               key={daily.dateKey}
               generatorId="hyrox-wod"
@@ -116,6 +145,8 @@ export function HyroxWod() {
         ) : (
           <p>No WOD available for today.</p>
         )}
+
+        <AlsoToday />
 
         {previousDates.length > 0 && (
           <nav aria-labelledby="hyrox-previous-heading" className={LINK_LIST}>
