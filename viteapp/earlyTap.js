@@ -22,6 +22,20 @@
     )
   }
 
+  function locate(button) {
+    return { button: button, index: buttons().indexOf(button), text: button.textContent }
+  }
+
+  function buttons() {
+    return Array.prototype.slice.call(document.querySelectorAll('#root button'))
+  }
+
+  function resolve(tap) {
+    if (tap.button.isConnected) return tap.button
+    var replacement = buttons()[tap.index]
+    return replacement && replacement.textContent === tap.text ? replacement : null
+  }
+
   function announce() {
     if (status) return
     status = document.createElement('div')
@@ -40,7 +54,7 @@
     if (!button || blocked(button)) return
     event.preventDefault()
     event.stopPropagation()
-    pending = button
+    pending = locate(button)
     markPending(button)
     announce()
   }
@@ -55,9 +69,9 @@
     clearTimeout(timer)
     if (mark) mark.cancel()
     if (status) status.remove()
-    var button = pending
+    var button = ready && pending ? resolve(pending) : null
     pending = mark = status = null
-    if (ready && button && button.isConnected && !blocked(button)) button.click()
+    if (button && !blocked(button)) button.click()
   }
 
   document.addEventListener('click', onClick, true)

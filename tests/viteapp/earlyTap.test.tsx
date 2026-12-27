@@ -99,13 +99,31 @@ describe('early tap', () => {
     expect(animate).not.toHaveBeenCalled()
   })
 
-  it('skips a button that was removed or disabled before ready', () => {
+  it('skips a button that was removed before ready, and does not tap its neighbour', () => {
     const a = counter('a')
+    const b = counter('b')
     const removed = byId('a')
     tap(removed)
     removed.remove()
     window.__appReady!(true)
     expect(a).not.toHaveBeenCalled()
+    expect(b).not.toHaveBeenCalled()
+  })
+
+  it('skips a button that was disabled before ready', () => {
+    const a = counter('a')
+    tap(byId('a'))
+    byId('a').disabled = true
+    window.__appReady!(true)
+    expect(a).not.toHaveBeenCalled()
+  })
+
+  it('taps the same button again when the tool was remounted before ready', () => {
+    tap(byId('b'))
+    byId('b').replaceWith(byId('b').cloneNode(true))
+    const b = counter('b')
+    window.__appReady!(true)
+    expect(b).toHaveBeenCalledTimes(1)
   })
 
   it('stops an early submit and submits once when ready', () => {
