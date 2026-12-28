@@ -93,6 +93,18 @@ export const loaders = {
 
 export type RouteKey = keyof typeof loaders
 
+export type DailyDataFolder = 'daily-wods' | 'daily-kettlebell-wods'
+
+/** The day snapshots each loader above fetches: the route's `:date`, or else the latest. */
+export const pageDailyData: Partial<Record<RouteKey, DailyDataFolder[]>> = {
+  Home: ['daily-kettlebell-wods'],
+  HyroxWorkoutGenerator: ['daily-wods'],
+  HyroxWod: ['daily-wods', 'daily-kettlebell-wods'],
+  KettlebellWod: ['daily-kettlebell-wods'],
+  DailyWod: ['daily-wods'],
+  DailyKettlebellWod: ['daily-kettlebell-wods'],
+}
+
 /**
  * Manifest keys for the module each loader pulls in, so the prerenderer can
  * emit a modulepreload for the route's own chunk instead of leaving the browser

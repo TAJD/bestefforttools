@@ -52,10 +52,18 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <Button variant="outline" size="icon" className="h-11 w-11" aria-hidden="true" tabIndex={-1}>
-        <Sun className="h-[1.2rem] w-[1.2rem]" aria-hidden="true" />
-        <span className="sr-only">Toggle theme</span>
-      </Button>
+      <div className="relative">
+        <Button
+          variant="outline"
+          size="icon"
+          className="h-11 w-11"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <Sun className="h-[1.2rem] w-[1.2rem]" aria-hidden="true" />
+          <span className="sr-only">Toggle theme</span>
+        </Button>
+      </div>
     )
   }
 

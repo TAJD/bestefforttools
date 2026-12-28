@@ -5,7 +5,7 @@ import { matchRoute } from './routes'
 import { renderHeadTags } from './seoHead'
 
 export { getAllRoutes } from './routes'
-export { pageSources } from './clientRoutes'
+export { pageSources, pageDailyData } from './clientRoutes'
 
 export async function render(path: string): Promise<string> {
   const route = matchRoute(path)
