@@ -1,0 +1,81 @@
+{
+  "dateKey": "2026-12-28",
+  "seed": "qwwc1d",
+  "setup": {
+    "format": "21-15-9",
+    "exerciseIds": [8, 2, 1],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "qwwc1d"
+  },
+  "workout": {
+    "format": "21-15-9",
+    "rounds": [
+      {
+        "reps": 21,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 600,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Push",
+            "amount": 100,
+            "unit": "distance"
+          },
+          {
+            "name": "Farmers Carry",
+            "amount": 200,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 15,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 500,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Push",
+            "amount": 75,
+            "unit": "distance"
+          },
+          {
+            "name": "Farmers Carry",
+            "amount": 150,
+            "unit": "distance"
+          }
+        ]
+      },
+      {
+        "reps": 9,
+        "prescriptions": [
+          {
+            "name": "SkiErg",
+            "amount": 300,
+            "unit": "distance"
+          },
+          {
+            "name": "Sled Push",
+            "amount": 50,
+            "unit": "distance"
+          },
+          {
+            "name": "Farmers Carry",
+            "amount": 100,
+            "unit": "distance"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedAt": "2026-12-28T05:33:57.392Z",
+  "generatorVersion": "4"
+}
