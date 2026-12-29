@@ -1,0 +1,32 @@
+{
+  "dateKey": "2026-12-29",
+  "seed": "b65hrb",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [3, 6],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "b65hrb"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Sled Pull",
+        "amount": 25,
+        "unit": "distance"
+      },
+      {
+        "name": "Sandbag Lunges",
+        "amount": 25,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-29T06:34:46.644Z",
+  "generatorVersion": "4"
+}
