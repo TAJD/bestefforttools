@@ -1,0 +1,137 @@
+{
+  "dateKey": "2026-12-30",
+  "seed": "b40zaf",
+  "setup": {
+    "bells": "single",
+    "length": 4,
+    "repScheme": "flat",
+    "baseReps": 3,
+    "exclude": [],
+    "variations": false,
+    "seed": "b40zaf",
+    "vocabVersion": 10
+  },
+  "complex": {
+    "name": "The Raw Steel Turbine",
+    "steps": [
+      {
+        "movement": {
+          "id": "deadlift",
+          "name": "Deadlift",
+          "group": "Deadlift",
+          "from": "ground",
+          "to": "hang",
+          "drive": "grind",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 0,
+          "relativeCostPerUnit": 1,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Deadlift",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "swing-clean",
+          "name": "Swing clean",
+          "group": "Clean",
+          "from": "hang",
+          "to": "rack",
+          "drive": "ballistic",
+          "action": "transition",
+          "gripCost": 2,
+          "technicalDemand": 2,
+          "relativeCostPerUnit": 1.3,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Clean",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "strict-press",
+          "name": "Strict press",
+          "group": "Press",
+          "from": "rack",
+          "to": "overhead",
+          "drive": "press",
+          "action": "transition",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 1.5,
+          "doublesCompatible": true,
+          "figurehead": true
+        },
+        "displayName": "Press",
+        "descendTo": null,
+        "amount": 3
+      },
+      {
+        "movement": {
+          "id": "halo",
+          "name": "Halo",
+          "group": "Halo",
+          "from": "rack",
+          "to": "rack",
+          "drive": "grind",
+          "action": "rotation",
+          "gripCost": 1,
+          "technicalDemand": 1,
+          "relativeCostPerUnit": 0.8,
+          "doublesCompatible": false,
+          "figurehead": true
+        },
+        "displayName": "Halo",
+        "descendTo": "rack",
+        "amount": 3
+      }
+    ],
+    "trail": [
+      {
+        "position": "ground",
+        "stepIndex": null
+      },
+      {
+        "position": "hang",
+        "stepIndex": 0
+      },
+      {
+        "position": "rack",
+        "stepIndex": 1
+      },
+      {
+        "position": "overhead",
+        "stepIndex": 2
+      },
+      {
+        "position": "rack",
+        "stepIndex": null
+      },
+      {
+        "position": "rack",
+        "stepIndex": 3
+      },
+      {
+        "position": "ground",
+        "stepIndex": null
+      }
+    ],
+    "metrics": {
+      "relativeLoad": 13.8,
+      "gripIndex": 18,
+      "drivePatterns": ["grind", "ballistic", "press"],
+      "ballisticCount": 1,
+      "peak": "overhead"
+    },
+    "warnings": [
+      "Bell weight is capped by the weakest link — the whole complex runs at the load of the hardest single movement in it."
+    ]
+  },
+  "generatedAt": "2026-12-30T05:40:29.467Z",
+  "generatorVersion": "10"
+}
