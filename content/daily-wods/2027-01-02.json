@@ -1,0 +1,37 @@
+{
+  "dateKey": "2027-01-02",
+  "seed": "disen6",
+  "setup": {
+    "format": "amrap",
+    "exerciseIds": [4, 2, 7],
+    "durationMinutes": 12,
+    "intervalSeconds": 60,
+    "workSeconds": 40,
+    "restSeconds": 20,
+    "totalRounds": 8,
+    "seed": "disen6"
+  },
+  "workout": {
+    "format": "amrap",
+    "durationMinutes": 12,
+    "prescriptions": [
+      {
+        "name": "Wall Balls",
+        "amount": 23,
+        "unit": "rep"
+      },
+      {
+        "name": "Sled Push",
+        "amount": 50,
+        "unit": "distance"
+      },
+      {
+        "name": "Burpee Broad Jumps",
+        "amount": 40,
+        "unit": "distance"
+      }
+    ]
+  },
+  "generatedAt": "2027-01-02T05:30:49.245Z",
+  "generatorVersion": "4"
+}
